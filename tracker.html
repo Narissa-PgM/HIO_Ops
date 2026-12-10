@@ -99,6 +99,7 @@ ol.steps.sm li{padding:5px 9px;font-size:14px}
 .stuck div:nth-child(4) em{background:var(--accent)}
 @media(max-width:900px){.pbg,.ocards{grid-template-columns:repeat(2,minmax(0,1fr))}.tiles,.who4,.stuck{grid-template-columns:repeat(2,minmax(0,1fr))}.chatg{grid-template-columns:1fr}.stg{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media(max-width:560px){.pbg,.ocards,.stuck,.who4{grid-template-columns:1fr}.stg{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.backnav{display:flex;gap:8px}.backnav .btn{text-decoration:none;white-space:nowrap}
 .brand{background:#fff;border-bottom:1px solid var(--line)}.brand-in{display:flex;justify-content:space-between;align-items:center;gap:12px;min-height:50px;flex-wrap:wrap}
 .viewbar{background:#f0eeea;border-bottom:1px solid var(--line)}.views4{display:flex;gap:8px;padding-top:10px}
 .vbtn{flex:1;border:1px solid var(--line);border-bottom:0;background:#fff;border-radius:12px 12px 0 0;padding:9px 13px;text-align:left;color:var(--ink)}
@@ -124,14 +125,14 @@ ol.steps.sm li{padding:5px 9px;font-size:14px}
 .box{display:block;border-radius:6px;padding:6px 10px;font-size:13.5px}.box b{margin-right:6px}.box.ok{background:var(--teal-pale)}.box.warn{background:var(--gold-pale)}
 .mine{background:#fff;border:1px solid var(--line);border-radius:10px;padding:16px 18px;max-width:880px}.mreq{display:flex;flex-direction:column;gap:4px;border:1px solid var(--line);border-radius:8px;padding:10px 12px;margin:6px 0}
 @media(max-width:900px){.views4{flex-wrap:wrap}.vbtn{flex:1 1 45%;border-radius:10px;border-bottom:1px solid var(--line);margin-bottom:6px}.chg{grid-template-columns:repeat(2,minmax(0,1fr))}.wkg{grid-template-columns:repeat(2,minmax(0,1fr))}.tmg{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media(max-width:620px){.vbtn span{display:none}.vbtn b{font-size:14.5px}.att,.rk,.sopg,.chg,.tmg,.wkg{grid-template-columns:1fr}.brand-in .hint{display:none}}
+@media(max-width:620px){.me small{display:none}.backnav .btn{padding:4px 9px;font-size:13px}.vbtn span{display:none}.vbtn b{font-size:14.5px}.att,.rk,.sopg,.chg,.tmg,.wkg{grid-template-columns:1fr}.brand-in .hint{display:none}}
 @media(max-width:900px){.kpis{grid-template-columns:repeat(3,minmax(0,1fr))}.owners{grid-template-columns:repeat(2,minmax(0,1fr))}.prof{grid-template-columns:repeat(2,minmax(0,1fr))}.split{grid-template-columns:1fr}.flow{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media(max-width:560px){.kpis{grid-template-columns:repeat(2,minmax(0,1fr))}.me small{display:none}.wrap{padding:0 12px}h1{font-size:23px}}
 @media print{.top,.ban,.filters,.pager{display:none}.view{display:block!important}}
 @media(prefers-reduced-motion:reduce){main{transition:none}}
 </style></head><body>
 <div class="ban">Work sample by Narissara Khomkhai · synthetic data as of <b>December 10, 2026</b> · sized to HIO’s published 5,627 students and 4,531 scholars · not an HIO or Harvard system</div>
-<header class="brand"><div class="wrap brand-in"><a class="me" href="index.html">HIO operations tracker<small>Associate Director of Operations &amp; Administration · back to the work sample</small></a><span class="hint">Work sample by Narissara Khomkhai</span></div></header>
+<header class="brand"><div class="wrap brand-in"><a class="me" href="index.html">HIO operations tracker<small>Associate Director of Operations &amp; Administration · back to the work sample</small></a><nav class="backnav" aria-label="Back to my other pages"><a class="btn" href="index.html">‹ Work sample</a><a class="btn" href="career-profile.html">Career profile</a></nav></div></header>
 <div class="viewbar"><div class="wrap views4" id="vtabs" aria-label="Views"></div></div>
 <nav class="top ptabs" aria-label="Pages"><div class="wrap" id="ptabs"></div></nav>
 <div class="pdd" id="pdd" role="menu" hidden></div>
@@ -608,6 +609,8 @@ function rTeam() {
   <div class="legend"><span>Open cases by stage</span>${ST.slice(0, 5).map((n, i) => `<span><i class="g${i}"></i>${n}</span>`).join('')}</div>
   <div class="tmg" id="tm-cards">${rows.map(r => `<button type="button" class="tm" data-owner="${esc(r.o)}"><span class="av sm" aria-hidden="true">${esc(r.o[0])}</span><b>${esc(r.o)}</b><span class="nums"><span><em>${fmt(r.m.length)}</em> open</span><span class="${r.lt ? 'bad' : ''}"><em>${r.lt}</em> overdue</span><span><em>${r.ot}%</em> on time</span></span>${stageBar(r.st)}<span class="hint">Most open: ${r.top.map(t => esc(t[0]) + ' ' + t[1]).join(' · ')}</span></button>`).join('')}</div>
   <div class="note" id="tm-bal"><b>Balance:</b> ${mx - mn <= mx * .1 ? `the largest and smallest queues are within 10% (${fmt(mn)} to ${fmt(mx)}). No change needed.` : `queues range from ${fmt(mn)} to ${fmt(mx)}. Move new intake to the smallest queue until they are within 10%.`}</div>
+  <h2 id="tm-adv">Handoffs waiting on advisors</h2><p class="hint">Advisors don’t report to this role, so the tracker shows how many cases wait at advisor review and for how long, by School, not each advisor’s workload. Long waits are raised with the advising leads.</p>
+  <div class="scroll"><table><thead><tr><th>School</th><th class="n">At advisor review</th><th class="n">Waiting past target</th><th>Share past target</th></tr></thead><tbody>${SCH.map(s => { const a = OPEN.filter(c => c.s === s.code && c.sg === 3), l = a.filter(late).length; return a.length ? `<tr class="click" data-sc="${s.code}"><td>${esc(s.name)}</td><td class="n">${a.length}</td><td class="n">${l || '—'}</td><td data-sort="${l / a.length}">${meter(a.length - l, a.length)}</td></tr>` : ''; }).join('')}</tbody></table></div>
   <h2 id="tm-late">Overdue by person and case type</h2><div class="scroll"><table><thead><tr><th>Case type</th>${RAW.staff.map(o => `<th class="n">${esc(o.split(' ')[0])}</th>`).join('')}<th class="n">Total</th></tr></thead><tbody>${L.ty.map(t => { const v = RAW.staff.map(o => OPEN.filter(c => c.ow === o && c.t === t && late(c)).length); const s = v.reduce((a, b) => a + b, 0); return s ? `<tr><td>${esc(t)}</td>${v.map(x => `<td class="n">${x || '—'}</td>`).join('')}<td class="n"><b>${s}</b></td></tr>` : ''; }).join('')}</tbody></table></div>`;
 }
 
@@ -678,7 +681,7 @@ const PAGES = [
  {id: 'raci', g: 'role', t: 'RACI', r: rRaci, subs: [['Every scenario', 'h1'], ['Where I am accountable', '#rc-me']]},
  {id: 'billing', g: 'role', t: 'Billing and disputes', r: rBilling, subs: [['Totals and aging', 'h1'], ['By payer', '#bi-pay'], ['Disputes', '#bi-dis']]},
  {id: 'queue', g: 'team', t: 'Case queue', r: rQueue, subs: [['Owners', 'h1'], ['Every open case', '#qt']]},
- {id: 'team', g: 'team', t: 'Workload', r: rTeam, subs: [['By person', 'h1'], ['Balance', '#tm-bal'], ['Overdue by type', '#tm-late']]},
+ {id: 'team', g: 'team', t: 'Workload', r: rTeam, subs: [['By person', 'h1'], ['Balance', '#tm-bal'], ['Advisor handoffs', '#tm-adv'], ['Overdue by type', '#tm-late']]},
  {id: 'sops', g: 'team', t: 'Procedures', r: rSops, subs: [...new Set(SCEN.map(s => s.g))].map((g, i) => [g, '#sp-' + i])},
  {id: 'person', g: 'client', t: 'Profile', r: rPerson, subs: [['Summary', 'h1'], ['Open cases', '#pf-open'], ['All cases', '#pf-all']]},
  {id: 'roster', g: 'client', t: 'Find a person', r: rRoster, subs: [['Search and filter', 'h1']]},
