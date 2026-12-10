@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="en">
-<head>
+<head><script>document.documentElement.classList.add("jd")</script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Associate Director of Operations &amp; Administration · Harvard International Office · Work sample</title>
@@ -543,7 +543,7 @@ body.rp-print .ig-glance{grid-template-columns:repeat(3,1fr)!important}body.rp-p
 body.rp-print .ig-hr i{height:14px}body.rp-print .ig-hb{gap:3px}
 body.rp-print .ig-pr{grid-template-columns:200px 1fr 50px!important}body.rp-print .ig-pr>span{grid-column:auto!important}body.rp-print .ig-strip-k{grid-template-columns:repeat(3,1fr)!important}body.rp-print .ig-hr{grid-template-columns:200px 1fr!important}body.rp-print .ig-hr>span{text-align:right!important}body.rp-print .ig-steps li{border-top:1px solid var(--line)!important;border-left:0!important}body.rp-print .ig-steps li:first-child{border-left:1px solid var(--line)!important}body.rp-print .ig .rp-svg{min-width:0!important}
 @media print{.ig-pr{grid-template-columns:200px 1fr 50px}.ig-pr>span{grid-column:auto}.ig-hr{grid-template-columns:200px 1fr}.ig-hr>span{text-align:right}.ig-strip-k{grid-template-columns:repeat(3,1fr)}.ig-glance{grid-template-columns:repeat(3,1fr)}.ig-checks{grid-template-columns:repeat(2,1fr)}.ig-row{grid-template-columns:repeat(4,1fr)}.ig-steps{grid-template-columns:repeat(5,1fr)}.ig .rp-svg{min-width:0}}
-</style>
+.jd-card{grid-template-columns:minmax(0,420px)!important;margin:6px 0 4px}.jd-hint{margin-top:2px}.jd-duty{font-size:1.08em;border-left:4px solid var(--accent);padding-left:12px}.jd-sql{background:#f7f5f2;border:1px solid var(--line);border-radius:8px;padding:12px 14px;overflow-x:auto;font:13px/1.5 ui-monospace,Menlo,Consolas,monospace;margin:12px 0}.was>.kick{display:none}html.jd .top-in{flex-direction:column;align-items:stretch;gap:0;padding-top:6px;padding-bottom:2px}html.jd .me{flex:none;font-size:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}html.jd .me small{display:inline;margin-left:8px}html.jd .top .wrap{max-width:1240px}html.jd .idx{justify-content:space-between;overflow-x:auto;scrollbar-width:none}html.jd .idx::-webkit-scrollbar{display:none}html.jd .idx a{font-size:13.5px;padding:5px 4px}@media(max-width:760px){html.jd .idx{justify-content:flex-start}html.jd .me small{display:none}}html.jd .jd-card .area i{display:none}html.jd #r6 .ci-flow,html.jd #r7 .ci-flow{grid-template-columns:repeat(6,minmax(0,1fr))}@media(max-width:760px){html.jd #r6 .ci-flow,html.jd #r7 .ci-flow{grid-template-columns:repeat(2,minmax(0,1fr))}}</style>
 <style id="atlas-css">
 #geo .atlas-intro p{margin:0 0 8px}
 #geo .geo-control.atlas-filters{display:flex;align-items:end;gap:9px;padding:9px 0;background:transparent;border:0;flex-wrap:wrap}
@@ -684,7 +684,7 @@ body.rp-print .ig-pr{grid-template-columns:200px 1fr 50px!important}body.rp-prin
   </div>
 
   <h3 class="h2" id="area-crosswalk" data-s="12 to 8 map">Twelve responsibilities, eight operating areas</h3>
-  <p class="lede sm">The role language names twelve responsibilities. The work sample keeps eight command centers because several duties share one control objective. This crosswalk shows where every responsibility lives, including the three that are embedded rather than standalone.</p>
+  <p class="lede sm">The role language names twelve responsibilities. The work sample keeps eight work areas because several duties share one control objective. This crosswalk shows where every responsibility lives, including the three that are embedded rather than standalone.</p>
   <div class="rp-tw"><table class="score xw">
     <thead><tr><th>Responsibility from the role</th><th>Work area</th><th>Where it shows up</th></tr></thead>
     <tbody>
@@ -1589,6 +1589,137 @@ body.rp-print .ig-pr{grid-template-columns:200px 1fr 50px!important}body.rp-prin
   <p class="src">Prepared for a job application. All data except HIO’s published counts and the cited OIRA country tables is synthetic. This is not a Harvard document and does not describe actual HIO operations.</p>
 </section>
 </main>
+<script>
+/* JD layout: regroup the page into the posting's 12 responsibilities, in the posting's order and wording. Runs before the page script builds the pager and the hover sub-index. */
+(function () {
+  const main = document.getElementById('main');
+  if (!main || main.dataset.jd) return;
+  main.dataset.jd = '1';
+  const $ = (q, r = document) => r.querySelector(q);
+  const old = {};
+  [...main.querySelectorAll(':scope > section.sec')].forEach(s => { old[s.id] = s; });
+
+  /* blocks: each direct-child h3 starts a block; children before the first h3 are the intro */
+  const blocks = {}, order = {}, used = new Set();
+  Object.values(old).forEach(sec => {
+    if (sec.id === 'overview') return;
+    let key = '_intro_' + sec.id; blocks[key] = []; order[sec.id] = [key];
+    [...sec.children].forEach(ch => {
+      if (ch.tagName === 'H3') {
+        key = ch.id || ('_t_' + ch.textContent.trim());
+        blocks[key] = []; order[sec.id].push(key);
+      }
+      blocks[key].push(ch);
+    });
+  });
+  /* pull single nodes out before blocks are placed */
+  const wk = $('.wk', main); if (wk) wk.remove();
+  const smarterNote = [...main.querySelectorAll('#s > p.src')].find(p => /SMARTER lives inside/.test(p.textContent));
+  const portfolio = $('#areaPortfolio');
+  const card = id => document.getElementById(id);
+  const twin = (id, label) => { const b = card(id).cloneNode(true); b.removeAttribute('id'); b.removeAttribute('data-s'); if (label) b.querySelector('b').textContent = label; return b; };
+
+  const wrapIntro = (secId, label) => {
+    const nodes = blocks['_intro_' + secId] || [];
+    used.add('_intro_' + secId);
+    const d = document.createElement('div');
+    d.id = secId; d.className = 'was'; if (label) d.dataset.s = label;
+    nodes.forEach(n => d.appendChild(n));
+    return [d];
+  };
+  const take = key => { if (used.has(key) || !blocks[key]) return []; used.add(key); return blocks[key]; };
+
+  const R = [
+    ['r1', 'Regulatory compliance and data integrity', 'Compliance', 'Keep every student and scholar record accurate for SEVIS, review the data each term, and sign as a DSO and ARO for systems and travel.'],
+    ['r2', 'Business system ownership', 'Systems', 'Own ISSM and ISD and the tools around them, and lead testing with the vendor and HUIT for every upgrade and patch.'],
+    ['r3', 'Data exchange with Schools', 'School data', 'Run the data flow between HIO, SEVIS and each School’s student system, and keep the School templates current.'],
+    ['r4', 'Systems and processes modernization', 'Modernization', 'Lead requirements, evaluation and business ownership for system replacements and integrations, and automate rule-based work.'],
+    ['r5', 'Data analytics and reporting', 'Analytics', 'Build dashboards and reports, keep one program data repository, and answer data requests from leadership and outside bodies.'],
+    ['r6', 'Legal and compliance inquiries', 'Legal', 'Pull and analyze HIO data, including with SQL, for legal, compliance and institutional questions.'],
+    ['r7', 'Revenue and fee processes', 'Revenue', 'Design and run visa, OPT and affiliated-hospital billing with Campus Services Finance.'],
+    ['r8', 'Dispute resolution', 'Disputes', 'Settle billing disputes with affiliated hospitals and assess credit card disputes.'],
+    ['r9', 'Process improvement', 'Process', 'Review and improve HIO processes, bring in new technology, and build training tools.'],
+    ['r10', 'Team leadership', 'Team', 'Lead and develop the three-to-five person operations team, and hire and guide term, temporary and student staff.'],
+    ['r11', 'Office operations', 'Office', 'Run onboarding and offboarding, technology refresh, records retention, scheduling and invoice processing.'],
+    ['r12', 'Data security', 'Security', 'Serve as HIO’s data security lead with the Security Insiders group, and train staff on secure practice.']
+  ];
+  const html = s => { const t = document.createElement('template'); t.innerHTML = s.trim(); return [...t.content.childNodes]; };
+  const cardBox = (...btns) => { const d = document.createElement('div'); d.className = 'areas jd-card'; btns.forEach(b => b && d.appendChild(b)); return [d, ...html('<p class="src jd-hint">Open the card for the full plan: the control that keeps it right, the console and the SMARTER check.</p>')]; };
+
+  const legal = html(`<h3 class="h3" id="legal-flow" data-s="Request to release">From a legal question to a released extract</h3>
+  <p class="lede sm">I prepare the facts. The Director and the Office of the General Counsel decide what is released, and no extract carries a case-level eligibility judgment.</p>
+  <ol class="ci-flow"><li><b>Intake</b>OGC logs the question and its basis</li><li><b>Scope</b>Minimum fields, dates and population</li><li><b>Query</b>Saved, versioned SQL</li><li><b>Check</b>A second person reconciles the counts</li><li><b>Approve</b>Director and OGC</li><li><b>Release</b>Logged with recipient and date</li></ol>
+  <pre class="jd-sql" aria-label="Sample SQL extract"><code>-- Request L-2027-014 · OGC · minimum-necessary extract
+SELECT p.person_id, p.visa_type, s.school,
+       s.program_start, s.program_end, s.sevis_status
+FROM   issm_person p
+JOIN   issm_status s ON s.person_id = p.person_id
+WHERE  s.school = 'GSAS'
+  AND  s.program_start BETWEEN '2025-08-01' AND '2026-07-31'
+  AND  p.visa_type IN ('F-1', 'J-1');
+-- 214 rows · reconciled to the term snapshot · released to OGC 1/12/27</code></pre>
+  <p class="src">Table and field names, the request and the counts are synthetic. The saved query, the reconciliation and the release log are kept together, so the same question gets the same answer next time.</p>`);
+
+  const revenue = html(`<h3 class="h3" id="svc-cash" data-s="Service to cash">Service to cash, one trail</h3>
+  <p class="lede sm">About $300K to $500K a year, per the posting. Every dollar traces back to a completed case, and Campus Services Finance sees the same trail I do.</p>
+  <ol class="ci-flow"><li><b>Case</b>Service completed and logged</li><li><b>Fee</b>From the published fee schedule</li><li><b>Invoice</b>To the hospital or department</li><li><b>Post</b>With Campus Services Finance</li><li><b>Accrue</b>At month-end</li><li><b>Collect</b>Aging and follow-up</li></ol>`);
+
+  const plan = {
+    r1: () => [...cardBox(card('area-sevis')), ...take('sx-pop'), ...take('sx-trig'), ...take('sx-ci')],
+    r2: () => [...cardBox(card('area-systems')), ...take('sx-ven'), ...take('vendor-register'), ...take('pm-cost')],
+    r3: () => [...cardBox(card('area-school-data')), ...take('xw'), ...take('sx-xw2'), ...take('sx-rec'), ...take('sx-trn')],
+    r4: () => [...cardBox(card('area-modernization')), ...wrapIntro('a', 'Automation'), ...take('sx-wf'), ...wrapIntro('pm', 'Program controls'), ...(order.pm || []).flatMap(k => ['pm-cost', 'vendor-register'].includes(k) ? [] : take(k))],
+    r5: () => [...cardBox(card('area-reporting')), ...wrapIntro('m', 'Ten measures'), ...take('sx-m-review'), ...wrapIntro('e', 'Seven reports'), ...take('reporting-cadence'), ...take('report-templates'), ...take('sx-out'), ...take('geo-h'), ...take('ct-history'), ...take('ct-country')],
+    r6: () => [...cardBox(twin('area-reporting', 'Reporting and analytics')), ...legal],
+    r7: () => [...cardBox(card('area-billing')), ...revenue],
+    r8: () => [...cardBox(twin('area-billing', 'Billing and finance')), ...html('<h3 class="h3" id="dispute-case" data-s="Worked example">A hospital dispute, start to finish</h3>'), ...(wk ? [wk] : []), ...html(`<h3 class="h3" id="card-disputes" data-s="Card disputes">Credit card disputes, assessed the same way</h3>
+  <p class="lede sm">The same evidence decides a card chargeback: was the service requested and delivered? I assemble it before the processor’s deadline, and Campus Services Finance decides any refund.</p>
+  <ol class="ci-flow"><li><b>Notice</b>Processor flags the charge</li><li><b>Evidence</b>Request, service log, receipt</li><li><b>Assess</b>Delivered in full, in part or not at all</li><li><b>Respond</b>Before the processor deadline</li><li><b>Learn</b>Fix the step that caused it</li></ol>`)],
+    r9: () => [...take('improvement'), ...take('service-catalog'), ...take('nq'), ...take('sx-ach'), ...take('sx-stress')],
+    r10: () => [...cardBox(card('area-team')), ...take('sx-dev'), ...take('training-matrix'), ...take('raci-h')],
+    r11: () => [...cardBox(twin('area-team', 'Team and office operations')), ...take('sx-off'), ...take('sx-cont'), ...take('sx-rhy'), ...take('sx-org')],
+    r12: () => [...cardBox(card('area-security')), ...take('sx-tier'), ...take('sx-risk')]
+  };
+
+  const ov = old.overview;
+  let after = ov;
+  const place = sec => { after.after(sec); after = sec; };
+  R.forEach(([id, head, , duty], i) => {
+    const sec = document.createElement('section');
+    sec.id = id; sec.className = 'sec wrap'; sec.dataset.s = head;
+    sec.innerHTML = `<p class="kick">Responsibility ${i + 1} of 12</p><h2>${head}</h2><p class="lede sm jd-duty">${duty}</p>`;
+    plan[id]().forEach(n => n && sec.appendChild(n));
+    place(sec);
+  });
+
+  /* Plan: first 90 days, scope, routine, partners and anything not placed above */
+  const ps = document.createElement('section');
+  ps.id = 'plan'; ps.className = 'sec wrap'; ps.dataset.s = 'First 90 days and how I work';
+  ps.innerHTML = '<p class="kick">Plan</p><h2>First 90 days and how I work</h2>';
+  [...wrapIntro('t', 'First 90 days'), ...take('sx-cal'), ...take('gate-register'), ...take('wheel-h'), ...take('sx-swot'),
+   ...wrapIntro('r', 'Scope'), ...take('role-rights'), ...wrapIntro('rd', 'Operating routine'), ...take('sx-jc'),
+   ...wrapIntro('pb', 'Partners')].forEach(n => ps.appendChild(n));
+  if (portfolio) ps.appendChild(portfolio);
+  /* safety net: nothing is lost */
+  Object.keys(blocks).forEach(k => {
+    if (used.has(k) || k === '_intro_s' || k === 'area-crosswalk') return;
+    blocks[k].forEach(n => ps.appendChild(n));
+    used.add(k);
+  });
+  ps.append(...take('sx-dl'));
+  place(ps);
+
+  if (smarterNote) { smarterNote.innerHTML = '<b>SMARTER lives inside each responsibility.</b> Every plan card ends with the same seven-point check: Specific, Measurable, Achievable, Relevant, Time-bound, Evaluate, Readjust. The posting is the navigation, and the framework is the checklist.'; const fm = ov.querySelector('#sx-5'); ov.insertBefore(smarterNote, fm || null); }
+
+  Object.values(old).forEach(s => { if (s.id !== 'overview') s.remove(); });
+
+  /* top index: the posting's twelve responsibilities, in order */
+  const idx = document.querySelector('nav.idx');
+  if (idx) idx.innerHTML = '<a href="#overview">Overview</a>' + R.map(([id, , short], i) => `<a href="#${id}"><b>${i + 1}</b> ${short}</a>`).join('') + '<a href="#plan">Plan</a>';
+  document.documentElement.classList.add('jd');
+})();
+
+</script>
 
 <nav class="page-nav" id="pageNav" aria-label="Section pagination">
   <button type="button" id="pagePrev" aria-label="Previous section">←</button>
@@ -2059,7 +2190,7 @@ LEFT   JOIN cost_estimate c
     const p = AREA_PROGRESS[id] ?? a.progress; const [label, tone] = areaState(p);
     const tabId = 'ac-' + id;
     return `<div class="area-console" data-area-console="${id}">
-      <div class="ac-top"><div><span class="ac-kicker">Area command center</span><b>${eS(a.title)}</b></div><span class="ac-state ${tone}" data-ac-state>${label}</span></div>
+      <div class="ac-top"><div><span class="ac-kicker">Area console</span><b>${eS(a.title)}</b></div><span class="ac-state ${tone}" data-ac-state>${label}</span></div>
       <div class="ac-progress"><div class="ac-bar"><i data-ac-fill="${id}" style="width:${p}%"></i></div><span class="ac-pct" data-ac-pct="${id}">${p}%</span></div>
       <div class="ac-meta"><div><span>Next</span><b>${eS(a.next)}</b></div><div><span>Due</span><b>${eS(a.due)}</b></div><div><span>Owner</span><b>${eS(a.owner)}</b></div></div>
       <div class="ac-tabs" role="tablist" aria-label="${eS(a.title)} controls">
