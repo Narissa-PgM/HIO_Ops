@@ -281,7 +281,7 @@ pre.sql{background:#f6f7f5;border:1px solid var(--line);padding:12px 14px;font-s
 .dd a.top{font-weight:700}.dd a:hover{background:var(--pale)}.dd a.on{color:var(--accent)}.dd a.on i{background:var(--accent);box-shadow:0 0 0 3px #f1dfe4}
 @media(max-width:1000px){:root{--sticky-offset:92px}}
 @media print{.dd,.ni-c{display:none}}
-/* infographic popups */
+/* detail popups */
 .pi{display:grid;gap:12px}
 .pi-obj{margin:0;background:#e7f2ee;border:1px solid #cfe3dc;padding:9px 12px;font-size:15px;color:#1d5548}.pi-obj b{display:block;font-size:11.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--teal)}
 .pi-stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:8px}.pi-stats div{border:1px solid var(--line);background:#fff;padding:9px 11px}.pi-stats b{display:block;font-size:21px;line-height:1.15}.pi-stats span{font-size:12.5px;color:var(--muted)}.pi-stats .acc{background:var(--pale);border-color:#e7c9d1}.pi-stats .acc b{color:var(--accent)}
@@ -512,7 +512,7 @@ body.rp-print .rp-cover{padding-top:120px}body.rp-print .rp-cover h3{font-size:3
 @media(max-width:900px){.rp-rule{grid-template-columns:1fr}.rp-grp{grid-column:1/-1}}
 body.rp-print.hio .rp-svg{max-height:140px}body.rp-print.hio .rp-head h3{font-size:22px}body.rp-print.hio .rp-tile b{font-size:17px}body.rp-print.hio .rp-sec{margin-top:8px}body.rp-print.hio .rp-sum li{margin:1px 0}body.rp-print.hio .rp-t td{padding-top:3px;padding-bottom:3px}
 body.rp-print.hio .rp-sec{break-inside:avoid}body.rp-print.hio .rp-leg,body.rp-print.hio .rp-note{break-before:avoid}
-/* ===== infographic reports ===== */
+/* ===== report detail blocks ===== */
 .ig .rp-head h3{margin-bottom:6px}
 .ig-meta{display:flex;flex-wrap:wrap;gap:4px 18px;margin:0 0 4px;font-size:13.5px;color:var(--muted)}.ig-meta b{color:var(--ink);font-weight:700;font-size:11px;letter-spacing:.06em;text-transform:uppercase;margin-right:4px}
 .ig-glance{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
@@ -1723,7 +1723,7 @@ WHERE  s.school = 'GSAS'
 
 </script>
 <script>
-/* Visual layer: an infographic band on every responsibility, a 12-tile map on the Overview, a 90-day timeline in Plan,
+/* Visual layer: a visual band on every responsibility, a 12-tile map on the Overview, a 90-day timeline in Plan,
    the issue register as tiles, and long tables shown as previews. Details open in the page's own popup. */
 (function () {
   if (!document.documentElement.classList.contains('jd')) return;
@@ -1914,7 +1914,7 @@ WHERE  s.school = 'GSAS'
     $('#fx-q', d).addEventListener('input', e => filter(e.target.value)); $('#fx-q', d).addEventListener('keydown', e => { if (e.key === 'Escape') { e.preventDefault(); d.close(); } });
   }
 
-  /* 3a. Issue popups as an infographic */
+  /* 3a. Issue popups as a visual detail */
   const issueHTML = a => {
     const t = ($('h4', a) || {}).textContent || 'Issue', st = $('.ci-status', a), prob = ($('.ci-problem', a) || {}).textContent || '';
     const steps = $$('.ci-response li', a).map(li => { const txt = li.textContent; const m = txt.match(/^([^·]{1,22})·\s*(.*)$/); return m ? [m[1].trim(), m[2].trim()] : ['', txt.trim()]; });
@@ -2544,7 +2544,7 @@ LEFT   JOIN cost_estimate c
   const BILL = {plan: 420000, ytd: 251600, ytdPlan: 245000, mon: [31.2, 28.4, 46.9, 39.8, 33.6, 27.1, 44.6], age: [['Current', 38200], ['31 to 60 days', 12100], ['61 to 90 days', 6500], ['Over 90 days', 9800]], accr: 27400};
 
   const MON = ['Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec', 'Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun'];
-  // ---------- infographic blocks ----------
+  // ---------- report blocks ----------
   const ICON = {ok: '✓', warn: '!', bad: '×', info: 'i'};
   const glance = items => `<div class="ig-glance">${items.map(x => `<div class="ig-g ${x[0]}"><i>${ICON[x[0]]}</i><b>${x[1]}</b><span>${x[2]}</span></div>`).join('')}</div>`;
   const ring = (pct, col, lab, sub) => { const r = 44, c = 2 * Math.PI * r, f = Math.max(0, Math.min(1, pct)); return `<div class="ig-ring"><svg viewBox="0 0 120 120" role="img" aria-label="${E(lab)} ${p1(f)}"><circle cx="60" cy="60" r="${r}" fill="none" stroke="#e8ebe9" stroke-width="14"/><circle cx="60" cy="60" r="${r}" fill="none" stroke="${col}" stroke-width="14" stroke-dasharray="${(c * f).toFixed(1)} ${c.toFixed(1)}" transform="rotate(-90 60 60)" stroke-linecap="butt"/><text x="60" y="66" text-anchor="middle" class="ig-rt">${(f * 100).toFixed(f >= .999 ? 0 : 1)}%</text></svg><b>${lab}</b>${sub ? `<small>${sub}</small>` : ''}</div>`; };

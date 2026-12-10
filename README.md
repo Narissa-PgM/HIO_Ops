@@ -17,7 +17,7 @@ Work sample by Narissara Khomkhai for the Harvard International Office **Associa
 - Newcomer services queue: nine sample records with intake owner, assigned advisor, stage, progress and next action; filters for unassigned, assigned, needs correction and past due
 - Each work-area popup now has a command center with simulated progress tracking, an automation flow with a human checkpoint, RACI and a delivery gate, plus a section-level portfolio progress summary
 - Sample reports now print one per page: `?print=reports` builds seven scaled Letter pages with the synthetic-data label in each header; `HIO_Sample_Reports.pdf` is the regenerated seven-page version
-- Automation roadmap infographic in Delivery: five builds over 12 weeks with cumulative hours saved to 120 a month
+- Automation roadmap chart in Delivery: five builds over 12 weeks with cumulative hours saved to 120 a month
 - Modernization popup aligned to HUIT Enterprise Architecture/HEART, ITCRB/MYTP, security, accessibility, AI governance and vendor review
 - AI triage concept with RAG citations, public-content-only scope, human handoff and evaluation; no live case advice
 - Work-sample-only content: no years of experience, citizenship, prior-employer metrics or resume-style evidence; those belong in a separate career profile
@@ -30,3 +30,4 @@ Work sample by Narissara Khomkhai for the Harvard International Office **Associa
 
 All figures except HIO's published counts are synthetic. This is not a Harvard document.
 
+The web version is the current one. Federal-policy statuses were verified on **November 24, 2026**; recheck before relying on them.
