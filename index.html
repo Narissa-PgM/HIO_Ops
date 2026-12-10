@@ -2908,5 +2908,65 @@ LEFT   JOIN cost_estimate c
   buttons.forEach(b => b.addEventListener('click', () => apply(b.dataset.nqFilter)));
 })();
 </script>
+<style>
+.dd.rich{width:min(430px,calc(100vw - 16px));padding:0;white-space:normal}
+.dd.rich .ddh{display:flex;gap:12px;align-items:center;padding:12px 16px 10px;background:var(--pale,#f6e9ec);border-bottom:1px solid var(--line,#dfe3e1)}
+.dd.rich .ddh .ic{flex:none;display:grid;place-items:center;width:42px;height:42px;border-radius:10px;background:#fff;color:var(--accent,#8e263e);border:1px solid #e6cfd5}.dd.rich .ddh .ic svg{width:26px;height:26px}
+.dd.rich .ddh small{display:block;font-size:12px;color:var(--muted,#5d6970)}.dd.rich .ddh b{display:block;font-size:15.5px;line-height:1.25}
+.dd.rich .ddk{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1px;background:var(--line,#dfe3e1);border-bottom:1px solid var(--line,#dfe3e1)}.dd.rich .ddk div{background:#fff;padding:7px 10px}.dd.rich .ddk b{display:block;color:var(--accent,#8e263e);font-size:16px}.dd.rich .ddk span{display:block;font-size:11.5px;color:var(--muted,#5d6970);line-height:1.25}
+.dd.rich .ddl{padding:6px 0;max-height:min(46vh,380px);overflow:auto}
+.dd.rich .ddl a{display:flex;align-items:center;gap:10px;padding:6px 16px;white-space:normal;font-size:14.5px}.dd.rich .ddl a em{flex:none;display:grid;place-items:center;width:22px;height:22px;border-radius:50%;background:#eef0ee;color:var(--muted,#5d6970);font-style:normal;font-size:12px;font-weight:700}
+.dd.rich .ddl a span{flex:1}.dd.rich .ddl a u{flex:none;text-decoration:none;font-size:11.5px;padding:1px 7px;border-radius:9px;background:#eef3f7;color:var(--slate,#4c6876)}
+.dd.rich .ddl a.on em{background:var(--accent,#8e263e);color:#fff}.dd.rich .ddl a.on{color:var(--accent,#8e263e);font-weight:700}
+.dd.rich .ddf{display:flex;flex-wrap:wrap;gap:8px;padding:9px 16px 11px;border-top:1px solid var(--line,#dfe3e1);background:#fbfbfa}
+.dd.rich .ddf button,.dd.rich .ddf a.go{display:inline-flex;align-items:center;gap:6px;font:inherit;font-size:13.5px;padding:5px 11px;border-radius:6px;border:1px solid var(--accent,#8e263e);background:#fff;color:var(--accent,#8e263e);text-decoration:none;white-space:nowrap}.dd.rich .ddf .go.fill{background:var(--accent,#8e263e);color:#fff}
+</style>
+<script>
+/* Richer sub-index: header with the duty, three numbers, numbered parts with what each part is, and one-click visuals */
+(() => {
+  const dd = document.getElementById('dd'); if (!dd) return;
+  const E = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'}[c]));
+  const TRK = {r1: ['tracker.html#play', 'Case playbook'], r3: ['tracker.html#schools', 'Tracker by School'], r5: ['tracker.html#schools', 'Live tracker'], r8: ['tracker.html#billing', 'Billing tracker'], overview: ['tracker.html#play', 'Case playbook'], plan: ['tracker.html#play', 'Case playbook']};
+  const GLOBE = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.7 3.8 5.7 3.8 9s-1.3 6.3-3.8 9c-2.5-2.7-3.8-5.7-3.8-9S9.5 5.7 12 3z"/></svg>';
+  const CAL = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3.5" y="5" width="17" height="15" rx="2"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg>';
+  const kind = el => {
+    if (!el) return 'Notes';
+    if (el.tagName === 'BUTTON' || el.classList.contains('area')) return 'Console';
+    if (el.id === 'vx-map') return 'Tiles';
+    if (el.id === 'geo-h') return 'Map';
+    let n = el.nextElementSibling, k = 0;
+    while (n && k < 6 && !/^H[23]$/.test(n.tagName)) {
+      if (n.matches('.wk') || n.querySelector('.wk')) return 'Worked example';
+      if (n.matches('pre') || n.querySelector('pre')) return 'SQL';
+      if (n.querySelector('svg.chart, .vx-chart, canvas') || n.matches('.vx-chart')) return 'Chart';
+      if (n.matches('.vx-ci, .ci') || n.querySelector('.vx-ci, .ci-item')) return 'Issues';
+      if (n.matches('table, .scroll, .tw') || n.querySelector('table')) return 'Table';
+      if (n.querySelector('ol, .steps, .flow')) return 'Steps';
+      n = n.nextElementSibling; k++;
+    }
+    return 'Notes';
+  };
+  const enrich = () => {
+    if (dd.hidden || dd.querySelector('.ddh')) return;
+    const links = [...dd.querySelectorAll('a[href^="#"]')]; if (!links.length) return;
+    const id = links[0].getAttribute('href').slice(1), sec = document.getElementById(id); if (!sec) return;
+    const idxA = document.querySelector(`.idx a[href="#${id}"]`), num = /^r(\d+)$/.exec(id);
+    const ico = sec.querySelector('.vx-ico svg'), kp = [...sec.querySelectorAll('.vx-kpis > div')].slice(0, 3);
+    const title = sec.dataset.s || (idxA ? idxA.textContent : id);
+    const sub = num ? `Responsibility ${num[1]} of 12` : id === 'plan' ? 'First 90 days' : 'Start here';
+    const pops = [...new Map([...sec.querySelectorAll('button[data-pop]')].map(b => [b.dataset.pop, b])).values()].slice(0, 2);
+    const trk = TRK[id];
+    const items = links.slice(1);
+    dd.classList.add('rich');
+    dd.innerHTML = `<div class="ddh"><span class="ic" aria-hidden="true">${ico ? ico.outerHTML : id === 'plan' ? CAL : GLOBE}</span><div><small>${E(sub)}</small><b>${E(title)}</b></div></div>
+      ${kp.length ? `<div class="ddk">${kp.map(k => `<div><b>${E(k.querySelector('b') ? k.querySelector('b').textContent : '')}</b><span>${E(k.querySelector('span') ? k.querySelector('span').textContent : '')}</span></div>`).join('')}</div>` : ''}
+      <div class="ddl">${[links[0]].concat(items).map((a, i) => { const t = a.getAttribute('href').slice(1), el = document.getElementById(t); return `<a href="#${t}" role="menuitem" class="${a.classList.contains('on') ? 'on' : ''}"><em>${i === 0 ? '↑' : i}</em><span>${E(i === 0 ? 'Top of this section' : a.textContent)}</span>${i && kind(el) !== 'Notes' ? `<u>${kind(el)}</u>` : ''}</a>`; }).join('')}</div>
+      ${pops.length || trk ? `<div class="ddf">${pops.map((b, i) => `<button type="button" data-pop="${E(b.dataset.pop)}">${i ? 'Also' : '◫ Infographic'}${i ? ': ' + E((b.textContent || '').trim().slice(0, 28)) : ''}</button>`).join('')}${trk ? `<a class="go fill" href="${trk[0]}">▦ ${E(trk[1])}</a>` : ''}</div>` : ''}`;
+    const r = dd.getBoundingClientRect(); if (r.right > innerWidth - 8) dd.style.left = Math.max(8, innerWidth - r.width - 8) + 'px';
+  };
+  new MutationObserver(enrich).observe(dd, {childList: true, attributes: true, attributeFilter: ['hidden']});
+  dd.addEventListener('click', e => { if (e.target.closest('[data-pop]')) { dd.hidden = true; document.querySelectorAll('.ni').forEach(x => x.classList.remove('open')); } });
+})();
+</script>
 </body>
 </html>

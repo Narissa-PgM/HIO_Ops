@@ -53,6 +53,52 @@ dialog::backdrop{background:rgba(20,20,20,.45)}
 .nmopt{display:block;width:100%;text-align:left;border:0;background:none;padding:7px 9px;border-radius:4px}.nmopt .hint{display:block;font-size:12.5px;color:var(--muted)}.nmopt:hover,.nmopt.hi{background:var(--pale)}
 .nmtag{display:inline-block;font-size:11px;font-weight:700;padding:1px 6px;border-radius:9px;background:#fff3e0;color:#8a5300;border:1px solid #f0d4a8;margin-left:4px}
 .hint{color:var(--muted);font-size:13px}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0}.chip{border:1px solid #c9ceca;background:#fff;border-radius:16px;padding:3px 11px;font-size:13.5px}.chip.on{background:var(--accent);border-color:var(--accent);color:#fff}
+.legend{display:flex;flex-wrap:wrap;gap:12px;font-size:13px;color:var(--muted);margin:6px 0}.legend span{display:inline-flex;align-items:center;gap:5px}.legend i{display:inline-block;width:14px;height:9px;border-radius:3px}
+.g0{background:#c9d3d9}.g1{background:#8fa8b5}.g2{background:var(--slate)}.g3{background:var(--gold)}.g4{background:var(--teal)}
+h2.gh{display:flex;align-items:center;gap:8px;border-bottom:1px solid var(--line);padding-bottom:4px}
+.pbg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.pbc{display:flex;flex-direction:column;gap:7px;text-align:left;background:#fff;border:1px solid var(--line);border-left:5px solid var(--accent);border-radius:8px;padding:12px 14px;color:var(--ink);font-size:14px}
+.pbc:hover,.pbc:focus-visible{background:var(--pale)}.pbc>b{font-size:16px}
+.nums{display:flex;gap:14px;flex-wrap:wrap;font-size:13px;color:var(--muted)}.nums em{font-style:normal;font-weight:700;font-size:18px;color:var(--ink);margin-right:3px}.nums .bad em{color:var(--red)}
+.sbar{display:flex;height:10px;border-radius:5px;overflow:hidden;background:#eceeed;gap:2px}.sbar i{display:block;height:100%}.sbar.empty i{background:#eceeed}
+.sla{font-size:13px;color:var(--muted)}.snote{font-size:13px;background:var(--gold-pale);border-radius:6px;padding:4px 8px}.who{font-size:12.5px;color:var(--muted)}
+.raci{display:inline-grid;place-items:center;min-width:24px;height:22px;padding:0 7px;border-radius:11px;font-size:12px;font-weight:700;white-space:nowrap}
+.raci.r{background:var(--accent);color:#fff}.raci.a{background:var(--ink);color:#fff}.raci.c{background:#e3ebef;color:var(--slate)}.raci.i{background:#eef0ee;color:var(--muted)}.raci.n{color:#c3c8c5;font-weight:400}
+table.racim td.c,table.racim th.c{text-align:center}table.racim th.c{white-space:normal;min-width:78px;font-size:12px}
+table.racit th{white-space:normal;font-size:12px;text-align:center}table.racit td{text-align:center}
+.trig{display:flex;gap:10px;background:var(--pale);border-radius:8px;padding:10px 12px;margin:4px 0 10px}.trig>span{font-size:20px;color:var(--accent)}
+.stg{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px;counter-reset:s}.stg div{background:#fff;border:1px solid var(--line);border-top:4px solid var(--slate);border-radius:6px;padding:8px;font-size:13px;display:flex;flex-direction:column;gap:2px}.stg b{font-size:20px}.stg .sn{font-weight:700}
+.stg div:nth-child(4){border-top-color:var(--gold)}.stg div:nth-child(5){border-top-color:var(--teal)}
+ol.steps{counter-reset:n;list-style:none;padding:0;margin:6px 0;display:grid;gap:6px}ol.steps li{counter-increment:n;display:flex;gap:10px;align-items:flex-start;background:#fff;border:1px solid var(--line);border-radius:6px;padding:7px 10px;font-size:14.5px}
+ol.steps li::before{content:counter(n);flex:none;display:grid;place-items:center;width:24px;height:24px;border-radius:50%;background:var(--accent);color:#fff;font-weight:700;font-size:13px}
+ol.steps.sm li{padding:5px 9px;font-size:14px}
+.lnk{border:0;background:none;color:var(--accent);text-decoration:underline;padding:0;font-size:inherit}
+.phead{display:flex;gap:14px;align-items:flex-start;margin:14px 0 4px}.phead h2{margin:0}.phead p{margin:2px 0}
+.av{flex:none;display:grid;place-items:center;width:56px;height:56px;border-radius:50%;background:var(--accent);color:#fff;font-weight:700;font-size:20px}.av.sm{width:32px;height:32px;font-size:13px}
+.flags{display:flex;flex-wrap:wrap;gap:6px}.fl{font-size:13px;padding:2px 9px;border-radius:10px;border:1px solid}.fl.ok{background:var(--teal-pale);border-color:#c8e2db;color:#1f5a4e}.fl.warn{background:var(--gold-pale);border-color:#ead8b5;color:#6b4b14}.fl.bad{background:var(--red-pale);border-color:#efc9c9;color:var(--red)}
+.tiles{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:12px 0}.tiles div{background:#fff;border:1px solid var(--line);border-top:4px solid var(--teal);border-radius:8px;padding:10px 12px}.tiles b{display:block;font-size:22px}.tiles span{font-size:13px;color:var(--muted)}.tiles .warn{border-top-color:var(--gold)}.tiles .bad{border-top-color:var(--red)}
+.split>div{min-width:0}.prof .meter{border:0;padding:0;background:none}.askfor .nms input{font:inherit;font-size:14.5px;padding:6px 8px;border:1px solid #c9ceca;border-radius:6px}
+.vtl{list-style:none;margin:8px 0 0 10px;padding:0 0 0 18px;border-left:2px solid var(--line)}.vtl li{position:relative;padding:4px 0 8px 8px;font-size:14px}.vtl li::before{content:"";position:absolute;left:-26px;top:9px;width:12px;height:12px;border-radius:50%;background:var(--slate);border:2px solid #fff;box-shadow:0 0 0 1px #9aa6ac}.vtl li.d::before{background:var(--teal)}.vtl li.l::before{background:var(--red)}.vtl button{border:0;background:none;padding:0;color:var(--ink);text-align:left;font-size:14px}.vtl button:hover b{color:var(--accent);text-decoration:underline}
+.prof.two{grid-template-columns:repeat(2,minmax(0,1fr))}
+.tl{position:relative;padding:26px 0 6px}.tlbar{height:10px;background:#eceeed;border-radius:5px;overflow:hidden}.tlbar i{display:block;height:100%;background:#d6e3e8}
+.tlnow{position:absolute;top:2px;transform:translateX(-50%);font-size:12px;color:var(--accent);font-weight:700}.tlnow::after{content:"";position:absolute;left:50%;top:18px;width:2px;height:20px;background:var(--accent)}
+.tlev{position:absolute;top:22px;width:16px;height:16px;margin-left:-8px;border-radius:50%;border:2px solid #fff;box-shadow:0 0 0 1px #9aa6ac;padding:0}.tlev.d{background:var(--teal)}.tlev.o{background:var(--slate)}.tlev.l{background:var(--red)}
+.tlends{display:flex;justify-content:space-between;font-size:12.5px;color:var(--muted);margin-top:6px}
+.legend .tl-d{background:var(--teal);border-radius:50%;width:10px;height:10px}.legend .tl-o{background:var(--slate);border-radius:50%;width:10px;height:10px}.legend .tl-l{background:var(--red);border-radius:50%;width:10px;height:10px}
+.ocards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}.oc{display:flex;flex-direction:column;gap:5px;text-align:left;background:#fff;border:1px solid var(--line);border-left:5px solid var(--slate);border-radius:8px;padding:10px 12px;font-size:14px;color:var(--ink)}.oc.late{border-left-color:var(--red)}.oc:hover{background:var(--pale)}
+.mini{display:flex;gap:3px}.mini i{flex:1;height:7px;border-radius:4px;background:#e4e7e5}.mini i.d{background:var(--teal)}.mini i.c{background:var(--accent)}
+.askfor{display:flex;flex-wrap:wrap;gap:10px;align-items:center;background:#fff;border:1px solid var(--line);border-radius:8px;padding:8px 12px;margin:10px 0}
+.chatg{display:grid;grid-template-columns:3fr 2fr;gap:14px;align-items:start}
+#chatLog{height:340px;overflow:auto;display:flex;flex-direction:column;gap:8px;padding:4px}
+.msg{max-width:88%;padding:8px 12px;border-radius:12px;font-size:14.5px}.msg.bot{background:var(--soft);border:1px solid var(--line);align-self:flex-start}.msg.me{background:var(--accent);color:#fff;align-self:flex-end}
+.chatin{display:flex;gap:8px;margin-top:8px}.chatin input{flex:1;font:inherit;padding:7px 10px;border:1px solid #c9ceca;border-radius:6px}
+.faqs{display:flex;flex-direction:column;gap:6px}.faq{text-align:left;border:1px solid var(--line);background:#fff;border-radius:6px;padding:7px 10px;font-size:14px}.faq:hover{background:var(--pale);border-color:#d9b9c1}
+.who4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}.who4 div{background:#fff;border:1px solid var(--line);border-radius:8px;padding:10px 12px;font-size:14px}.who4 b{display:block}.who4 span{color:var(--muted)}
+.stuck{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}.stuck div{position:relative;background:#fff;border:1px solid var(--line);border-radius:8px;padding:10px 12px 10px 44px;font-size:14px}.stuck em{position:absolute;left:10px;top:10px;font-style:normal;display:grid;place-items:center;width:26px;height:26px;border-radius:50%;background:var(--teal);color:#fff;font-weight:700}.stuck b{display:block}.stuck span{color:var(--muted)}
+.stuck div:nth-child(4) em{background:var(--accent)}
+@media(max-width:900px){.pbg,.ocards{grid-template-columns:repeat(2,minmax(0,1fr))}.tiles,.who4,.stuck{grid-template-columns:repeat(2,minmax(0,1fr))}.chatg{grid-template-columns:1fr}.stg{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:560px){.pbg,.ocards,.stuck,.who4{grid-template-columns:1fr}.stg{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:900px){.kpis{grid-template-columns:repeat(3,minmax(0,1fr))}.owners{grid-template-columns:repeat(2,minmax(0,1fr))}.prof{grid-template-columns:repeat(2,minmax(0,1fr))}.split{grid-template-columns:1fr}.flow{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media(max-width:560px){.kpis{grid-template-columns:repeat(2,minmax(0,1fr))}.me small{display:none}.wrap{padding:0 12px}h1{font-size:23px}}
 @media print{.top,.ban,.filters,.pager{display:none}.view{display:block!important}}
@@ -63,15 +109,19 @@ dialog::backdrop{background:rgba(20,20,20,.45)}
  <a class="me" href="index.html">HIO operations tracker<small>Associate Director of Operations &amp; Administration · back to the work sample</small></a>
  <nav class="tabs" role="tablist" aria-label="Tracker views">
   <button role="tab" data-v="schools" aria-selected="true">By School</button>
+  <button role="tab" data-v="play" aria-selected="false">Case playbook</button>
   <button role="tab" data-v="queue" aria-selected="false">Case queue</button>
   <button role="tab" data-v="person" aria-selected="false">Person record</button>
+  <button role="tab" data-v="ask" aria-selected="false">Questions</button>
   <button role="tab" data-v="deadlines" aria-selected="false">Federal deadlines</button>
   <button role="tab" data-v="billing" aria-selected="false">Billing and disputes</button>
  </nav></div></header>
 <main id="main" class="wrap">
  <section class="view on" id="v-schools"></section>
+ <section class="view" id="v-play"></section>
  <section class="view" id="v-queue"></section>
  <section class="view" id="v-person"></section>
+ <section class="view" id="v-ask"></section>
  <section class="view" id="v-deadlines"></section>
  <section class="view" id="v-billing"></section>
 </main>
@@ -142,14 +192,15 @@ function casePop(id) {
   ${c.f.length ? `<p>${c.f.map(f => `<span class="pill flag">${esc(f)}</span>`).join(' ')}</p>` : ''}
   <div class="note"><b>Next step:</b> ${NEXT[c.sg]}${c.sg === 5 && c.cl ? ` on ${dt(c.cl)}, ${c.cl <= c.du ? 'within' : 'after'} the target.` : '.'}</div>
   ${inv.length ? `<p class="hint">Billing: ${inv.map(i => `${i.id} · ${money(i.amt)} to ${esc(i.payer)} · ${i.paid ? 'paid' : 'unpaid, ' + i.age + ' days'}`).join('; ')}</p>` : ''}
+  ${scenBlock(c)}
   <p class="hint">Advisors decide eligibility, and a designated official signs. The tracker records who did what and when.</p>
   <p><button class="btn" type="button" data-person="${p.id}">Open ${esc(p.fn)}’s full record</button></p>`);
 }
 
 /* ---------- Case queue ---------- */
-let QF = {s: '', g: '', sg: '', ow: '', late: false, q: ''}, QP = 0, QS = null; const QN = 50;
+let QF = {s: '', g: '', t: '', sg: '', ow: '', late: false, q: ''}, QP = 0, QS = null; const QN = 50;
 function qRows() {
-  let L2 = OPEN.filter(c => (!QF.s || c.s === QF.s) && (!QF.g || c.g === QF.g) && (QF.sg === '' || c.sg === +QF.sg) && (!QF.ow || c.ow === QF.ow) && (!QF.late || late(c)));
+  let L2 = OPEN.filter(c => (!QF.s || c.s === QF.s) && (!QF.g || c.g === QF.g) && (!QF.t || c.t === QF.t) && (QF.sg === '' || c.sg === +QF.sg) && (!QF.ow || c.ow === QF.ow) && (!QF.late || late(c)));
   let M = null;
   if (QF.q.trim()) { const mm = nmMatch(QF.q); M = Object.fromEntries(mm.map((m, i) => [m.p.id, {i, how: m.how}])); L2 = L2.filter(c => M[c.p] || c.id.toLowerCase() === QF.q.trim().toLowerCase()); }
   const V = [c => c.id, c => PI[c.p].ln + PI[c.p].fn, c => c.s, c => c.t, c => c.sg, c => c.o, c => c.du, c => -days(c.o), c => c.ow, c => c.f.length];
@@ -165,17 +216,18 @@ function rQueue() {
     <div class="owners" id="owners"></div>
     <div class="filters"><select id="qs" aria-label="School"><option value="">All Schools</option>${SCH.map(s => `<option value="${s.code}">${esc(s.name)}</option>`).join('')}</select>
     <select id="qg" aria-label="Case group"><option value="">All case groups</option>${groups.map(g => `<option>${esc(g)}</option>`).join('')}</select>
+    <select id="qt2" aria-label="Case type"><option value="">All case types</option>${L.ty.map(x => `<option>${esc(x)}</option>`).join('')}</select>
     <select id="qsg" aria-label="Stage"><option value="">All stages</option>${ST.slice(0, 5).map((n, i) => `<option value="${i}">${n}</option>`).join('')}</select>
     <select id="qo" aria-label="Owner"><option value="">All owners</option>${RAW.staff.map(o => `<option>${esc(o)}</option>`).join('')}</select>
     <label><input type="checkbox" id="ql"> Overdue only</label>
     <input type="search" id="qq" placeholder="Name (sounds-like too) or case ID" aria-label="Search by name or case ID" autocomplete="off"></div>
     <div id="qt" data-sorthook></div>`;
     v.dataset.built = 1;
-    const sync = () => { QF = {s: qs.value, g: qg.value, sg: qsg.value, ow: qo.value, late: ql.checked, q: qq.value}; QP = 0; drawQ(); };
-    const qs = v.querySelector('#qs'), qg = v.querySelector('#qg'), qsg = v.querySelector('#qsg'), qo = v.querySelector('#qo'), ql = v.querySelector('#ql'), qq = v.querySelector('#qq');
-    [qs, qg, qsg, qo, ql].forEach(x => x.onchange = sync); let tm; qq.oninput = () => { clearTimeout(tm); tm = setTimeout(sync, 180); };
+    const sync = () => { QF = {s: qs.value, g: qg.value, t: qt2.value, sg: qsg.value, ow: qo.value, late: ql.checked, q: qq.value}; QP = 0; drawQ(); };
+    const qs = v.querySelector('#qs'), qg = v.querySelector('#qg'), qsg = v.querySelector('#qsg'), qo = v.querySelector('#qo'), ql = v.querySelector('#ql'), qq = v.querySelector('#qq'), qt2 = v.querySelector('#qt2');
+    [qs, qg, qt2, qsg, qo, ql].forEach(x => x.onchange = sync); let tm; qq.oninput = () => { clearTimeout(tm); tm = setTimeout(sync, 180); };
   }
-  v.querySelector('#qs').value = QF.s; v.querySelector('#qg').value = QF.g; v.querySelector('#qsg').value = QF.sg; v.querySelector('#qo').value = QF.ow; v.querySelector('#ql').checked = QF.late; v.querySelector('#qq').value = QF.q;
+  v.querySelector('#qs').value = QF.s; v.querySelector('#qg').value = QF.g; v.querySelector('#qt2').value = QF.t || ''; v.querySelector('#qsg').value = QF.sg; v.querySelector('#qo').value = QF.ow; v.querySelector('#ql').checked = QF.late; v.querySelector('#qq').value = QF.q;
   document.getElementById('owners').innerHTML = RAW.staff.map(o => { const mine = OPEN.filter(c => c.ow === o); return `<div class="owner"><b>${esc(o)}</b>${fmt(mine.length)} open · <span style="color:var(--red)">${mine.filter(late).length} overdue</span></div>`; }).join('');
   drawQ();
 }
@@ -190,21 +242,7 @@ function drawQ() {
 window.SORT_HOOK = (tb, c, d, th) => { if (!tb.closest('#qt')) return false; QS = th && th.getAttribute('aria-sort') === 'none' && QS && QS.c === c && QS.d < 0 ? null : {c, d}; QP = 0; drawQ(); return true; };
 
 /* ---------- Person record ---------- */
-let PF = (P.find(p => C.filter(c => c.p === p.id).length >= 3 && p.k === 'K') || P[0]).id;
-function rPerson() {
-  const v = document.getElementById('v-person'), p = PI[PF], cs = C.filter(c => c.p === p.id).sort((a, b) => b.o.localeCompare(a.o)), inv = INV.filter(i => i.p === p.id);
-  v.innerHTML = `<p class="kick">Person record</p><h1>One record per student or scholar</h1>
-  <div class="filters"><label for="pfIn"><b>Find a person</b></label>${nmSearchHtml('pfIn', 'Type a name, e.g. ' + name(p))}</div>
-  <p class="hint">Search by first or last name. Names that sound alike are found too, so spelling does not have to be exact. An ID such as ${p.id} also works.</p>
-  <h2>${esc(name(p))} <span class="hint">${p.id}</span></h2>
-  <div class="prof"><div><span>${p.k === 'S' ? 'Student' : 'Scholar'} · visa</span>${p.v}</div><div><span>Level</span>${esc(p.l)}</div><div><span>School${p.h ? ' · host' : ''}</span>${esc(SC[p.s].name)}${p.h ? '<br>' + esc(p.h) : ''}</div><div><span>Country</span>${esc(p.c)}</div>
-  <div><span>Program start</span>${dt(p.st)}</div><div><span>Program end</span>${dt(p.en)} <span class="hint">(${days(p.en)} days)</span></div><div><span>Dependents</span>${p.dp}</div><div><span>Advisor</span>${esc(p.ad)}</div></div>
-  <h3>Cases, newest first</h3>${cs.length ? caseTable(cs, true) : '<p class="hint">No cases in the last 120 days.</p>'}
-  ${inv.length ? `<h3>Billing</h3><table><thead><tr><th>Invoice</th><th>Payer</th><th class="n">Amount</th><th>Issued</th><th>Status</th></tr></thead><tbody>${inv.map(i => `<tr><td>${i.id}</td><td>${esc(i.payer)}</td><td class="n">${money(i.amt)}</td><td>${dt(i.is)}</td><td>${i.paid ? 'Paid' : `<span class="pill ${i.age > 60 ? 'late' : 's3'}">Unpaid · ${i.age} days</span>`}</td></tr>`).join('')}</tbody></table>` : ''}
-  <p class="src">Every name and record here is invented. At HIO this record would come from the immigration system behind the Harvard login, and each person would see only their own.</p>`;
-  nmWire(v.querySelector('#pfIn'), id => { PF = id; main.classList.add('fade'); setTimeout(() => { rPerson(); scrollTo(0, 0); main.classList.remove('fade'); }, 160); });
-}
-
+let PF = (P.find(p => { const o = C.filter(c => c.p === p.id && c.sg < 5); return p.k === 'S' && o.length >= 2 && o.some(late) && C.filter(c => c.p === p.id).length >= 4; }) || P.find(p => C.filter(c => c.p === p.id && c.sg < 5).length >= 2) || P[0]).id;
 /* ---------- Federal deadlines ---------- */
 function rDeadlines() {
   const kinds = [...new Set(RAW.deadlines.map(d => d.n))].map(n => { const rows = RAW.deadlines.filter(d => d.n === n).sort((a, b) => a.s.localeCompare(b.s)); return {n, d: rows[0].d, rule: rows[0].rule, rows, done: rows.reduce((a, r) => a + r.done, 0), cnt: rows.reduce((a, r) => a + r.cnt, 0)}; }).sort((a, b) => a.d.localeCompare(b.d));
@@ -224,18 +262,277 @@ function rBilling() {
   document.getElementById('v-billing').innerHTML = `<p class="kick">Billing and disputes</p><h1>Every dollar traces to a completed case</h1><p class="lede">Invoices are raised only when the service is done, so each one links back to its case. About $460K a year at this rate, inside the posting’s $300K to $500K.</p>
   <div class="kpis"><div class="kpi"><b>${money(billed)}</b><span>billed, last 120 days</span></div><div class="kpi"><b>${money(ob)}</b><span>not yet paid</span></div><div class="kpi ok"><b>${money(b[0])}</b><span>0 to 30 days</span></div><div class="kpi"><b>${money(b[1])}</b><span>31 to 60 days</span></div><div class="kpi ${b[2] ? 'warn' : 'ok'}"><b>${money(b[2])}</b><span>over 60 days</span></div><div class="kpi"><b>${RAW.disputes.length}</b><span>hospital statement disputes this term</span></div></div>
   <h2>By payer</h2><div class="scroll"><table><thead><tr><th>Payer</th><th class="n">Invoices</th><th class="n">Billed</th><th class="n">Unpaid</th><th class="n">Oldest unpaid, days</th></tr></thead><tbody>${Object.entries(payers).sort((a, b) => b[1].b - a[1].b).map(([k, x]) => `<tr><td>${esc(k)}</td><td class="n">${x.n}</td><td class="n">${money(x.b)}</td><td class="n">${x.o ? money(x.o) : '—'}</td><td class="n">${x.old || '—'}</td></tr>`).join('')}</tbody></table></div>
-  <div class="split"><div><h2>Hospital disputes</h2><table><thead><tr><th>Dispute</th><th>Payer</th><th class="n">Amount</th><th>Reason</th><th>Status</th></tr></thead><tbody>${RAW.disputes.map(d => `<tr><td>${d.id}<br><span class="hint">${esc(d.inv)}</span></td><td>${esc(d.payer)}</td><td class="n">${money(d.amt)}</td><td>${esc(d.reason)}${d.note ? `<br><span class="hint">${esc(d.note)}</span>` : ''}</td><td><span class="pill ${/Escalated|Decision/.test(d.st) ? 's3' : 's4'}">${esc(d.st)}</span></td></tr>`).join('')}</tbody></table><p class="hint">D-301 is the worked example in the work sample’s Disputes tab.</p></div>
-  <div><h2>Card disputes</h2><table><thead><tr><th>Case</th><th class="n">Amount</th><th>Reason</th><th>Status</th></tr></thead><tbody>${RAW.cards.map(d => `<tr><td>${d.id}</td><td class="n">${money(d.amt)}</td><td>${esc(d.reason)}</td><td><span class="pill ${/Due/.test(d.st) ? 's3' : 's4'}">${esc(d.st)}</span></td></tr>`).join('')}</tbody></table></div></div>
+  <div class="split"><div><h2>Hospital disputes</h2><div class="scroll"><table><thead><tr><th>Dispute</th><th>Payer</th><th class="n">Amount</th><th>Reason</th><th>Status</th></tr></thead><tbody>${RAW.disputes.map(d => `<tr><td>${d.id}<br><span class="hint">${esc(d.inv)}</span></td><td>${esc(d.payer)}</td><td class="n">${money(d.amt)}</td><td>${esc(d.reason)}${d.note ? `<br><span class="hint">${esc(d.note)}</span>` : ''}</td><td><span class="pill ${/Escalated|Decision/.test(d.st) ? 's3' : 's4'}">${esc(d.st)}</span></td></tr>`).join('')}</tbody></table></div><p class="hint">D-301 is the worked example in the work sample’s Disputes tab.</p></div>
+  <div><h2>Card disputes</h2><div class="scroll"><table><thead><tr><th>Case</th><th class="n">Amount</th><th>Reason</th><th>Status</th></tr></thead><tbody>${RAW.cards.map(d => `<tr><td>${d.id}</td><td class="n">${money(d.amt)}</td><td>${esc(d.reason)}</td><td><span class="pill ${/Due/.test(d.st) ? 's3' : 's4'}">${esc(d.st)}</span></td></tr>`).join('')}</tbody></table></div></div></div>
   <p class="src">Fees, payers and amounts are synthetic. Hospitals are labeled A to E on purpose. Campus Services Finance decides refunds and credits above the delegated limit.</p>`;
 }
 
-const RENDER = {schools: rSchools, queue: rQueue, person: rPerson, deadlines: rDeadlines, billing: rBilling};
+/* ---------- Case playbook: every scenario, how it is tracked, the response and who does what ---------- */
+const HL = {
+  travel: ['HIO Travel Signature Request Form', 'https://www.hio.harvard.edu/forms/travel-signature-request'],
+  travelInfo: ['HIO: Travel and re-entry', 'https://hio.harvard.edu/visas-immigration/travel'],
+  opt: ['HIO: OPT guide', 'https://www.hio.harvard.edu/employment-training/opt/guide'],
+  optForms: ['HIO: F-1 OPT application forms guide', 'https://www.hio.harvard.edu/forms/opt-application-guide'],
+  stem: ['HIO: STEM OPT guide', 'https://www.hio.harvard.edu/employment-training/opt/stem'],
+  cpt: ['HIO: F-1 Curricular Practical Training (CPT)', 'https://www.hio.harvard.edu/employment-training/curricular-practical-training'],
+  ext: ['HIO: Extensions, by School', 'https://www.hio.harvard.edu/visas-immigration/extensions'],
+  sext: ['HIO: Extending visa status and leaving Harvard (departments)', 'https://www.hio.harvard.edu/extending-visa-status'],
+  h1b: ['HIO: H-1B visa process for administrators', 'https://hio.harvard.edu/h-1b-visa-process-administrators'],
+  spons: ['HIO: Visa sponsorship at Harvard (departments)', 'https://www.hio.harvard.edu/visas-immigration/administrators/sponsorship'],
+  stu: ['HIO: Student visas and responsibilities', 'https://www.hio.harvard.edu/visas-immigration/student'],
+  j1: ['HIO: J-1 scholar visa', 'https://www.hio.harvard.edu/visas-immigration/scholar-student-intern/j-1-scholar'],
+  addr: ['HIO: Report a change of address', 'https://hio.harvard.edu/report-change-address'],
+  reg: ['HIO: Registration and travel signature instructions', 'https://www.hio.harvard.edu/news/2025/08/registration-and-travel-signature-instructions'],
+  admin: ['HIO: FAQ for administrators', 'https://www.hio.harvard.edu/admin-faq'],
+  contact: ['HIO: Contact us', 'https://www.hio.harvard.edu/resources/contact-us']
+};
+/* Roles, left to right in every RACI */
+const ROLES = [['P', 'Student or scholar'], ['S', 'School or department'], ['O', 'HIO operations'], ['V', 'HIO advisor (DSO/ARO)'], ['AD', 'Associate Director'], ['DR', 'HIO Director'], ['X', 'Partner office']];
+const RACI_N = {R: 'Responsible', A: 'Accountable', C: 'Consulted', I: 'Informed'};
+/* each scenario: k, t (title), g (group), who (S students, K scholars, B both), data (case type name in the tracker, if tracked there), trig, sla, track [[stage, what is checked]], resp [steps], raci {role: letter}, x (partner), school {code: note}, link [keys] */
+const SCEN = [
+ {k: 'reg', t: 'SEVIS registration each term', g: 'Status and enrollment', who: 'S', data: 'SEVIS registration',
+  trig: 'A new term starts. Every continuing F-1 and J-1 student must be registered in SEVIS within 30 days of the term start date.', sla: 'Federal deadline: 30 days after the term starts',
+  track: [['Received', 'School enrollment file loaded for the term'], ['Documents complete', 'Every student matched on SEVIS ID and School ID'], ['Data validated', 'Address, program end date and course load checked'], ['Advisor review', 'Exceptions only: reduced loads, passed end dates, missing addresses'], ['DSO/ARO action', 'Batch registered, every SEVIS response reviewed the next business day']],
+  resp: ['Load each School file on day one and match it to SEVIS', 'Send exceptions to the advisor and the School contact the same day', 'Run the batch in daily waves, never all on the last day', 'Review every SEVIS response the next business day and resubmit errors', 'Report progress daily to the Director until 100%'],
+  raci: {P: 'I', S: 'R', O: 'R', V: 'C', AD: 'A', DR: 'I'}, x: 'SEVIS (federal system)', link: ['stu', 'reg'],
+  school: {HC: 'The College registrar sends one file for all undergraduates.', GSAS: 'GSAS sends separate files for PhD and master’s students.', HOSP: 'Not applicable: hospitals host scholars only.'}},
+ {k: 'i20', t: 'New student: I-20 or DS-2019 issued', g: 'Arrivals', who: 'S', data: 'I-20 issuance',
+  trig: 'A School admits an international student and sends the visa document request with proof of funding.', sla: 'Target: 10 business days from a complete request',
+  track: [['Received', 'Request from the School’s admissions office'], ['Documents complete', 'Funding, passport page and program dates'], ['Data validated', 'Program code and dates match the School’s record'], ['Advisor review', 'Anything unusual: transfers, dependents, changes of level'], ['DSO/ARO action', 'Form issued in SEVIS and emailed']],
+  resp: ['Check the request against the School’s crosswalk before drafting', 'Return incomplete requests to the School within one day, with the exact gap', 'Issue, email and log the form', 'Remind the student to register with HIO after arrival'],
+  raci: {P: 'C', S: 'R', O: 'R', V: 'A', AD: 'I', DR: ''}, x: 'School admissions', link: ['stu', 'reg']},
+ {k: 'arrive', t: 'Arrival registration and SEVIS validation', g: 'Arrivals', who: 'B', data: 'SEVIS validation',
+  trig: 'A new student or scholar arrives. HIO must register them in SEVIS within 30 days of the start date on their form.', sla: 'Federal deadline: 30 days from the form’s start date',
+  track: [['Received', 'HIO registration form submitted after arrival'], ['Documents complete', 'I-94, passport and visa uploaded'], ['Data validated', 'U.S. address and start date checked'], ['Advisor review', 'Late arrivals and mismatched dates'], ['DSO/ARO action', 'Record validated in SEVIS']],
+  resp: ['Send a reminder before the start date, with the registration link', 'Chase anyone not registered at day 15, through the School or department', 'Validate in SEVIS and confirm by email', 'Escalate to the advisor at day 25 if still not registered'],
+  raci: {P: 'R', S: 'C', O: 'R', V: 'A', AD: 'I', DR: ''}, x: 'SEVIS', link: ['reg', 'j1']},
+ {k: 'travel', t: 'Travel signature', g: 'Travel', who: 'B', data: 'Travel signature',
+  trig: 'An F-1 or J-1 student or scholar, or a dependent, plans to travel and needs a valid travel signature, in most cases no older than 12 months.', sla: 'Target: 3 business days, same day at walk-in hours',
+  track: [['Received', 'Travel Signature Request Form submitted'], ['Documents complete', 'Travel dates and current form'], ['Data validated', 'Record active, address current, no holds'], ['Advisor review', 'Only if the record has an issue'], ['DSO/ARO action', 'Signed form emailed']],
+  resp: ['Sort requests by travel date, soonest first', 'Clear routine requests the same week', 'Send anything with a hold to the advisor', 'Urgent travel: the person also emails HIO and their advisor'],
+  raci: {P: 'R', S: '', O: 'R', V: 'A', AD: 'I', DR: ''}, x: '', link: ['travel', 'travelInfo']},
+ {k: 'opt', t: 'OPT recommendation', g: 'Employment', who: 'S', data: 'OPT recommendation',
+  trig: 'An F-1 student asks for Optional Practical Training before or after completing the program.', sla: 'Target: 5 business days to the OPT I-20; the student then files with USCIS within 30 days',
+  track: [['Received', 'HIO OPT Request Form submitted'], ['Documents complete', 'Date verification form and, after completion, the fee'], ['Data validated', 'Completion date confirmed with the School'], ['Advisor review', 'Eligibility and requested dates'], ['DSO/ARO action', 'Recommendation entered in SEVIS, new I-20 emailed']],
+  resp: ['Check the completion date with the School before the advisor review', 'Return incomplete requests with the exact gap', 'Email the OPT I-20 and the USCIS filing reminder', 'Track the 30-day filing window and remind at day 20'],
+  raci: {P: 'R', S: 'C', O: 'R', V: 'A', AD: 'I', DR: ''}, x: 'USCIS decides the application', link: ['opt', 'optForms']},
+ {k: 'stem', t: 'STEM OPT extension', g: 'Employment', who: 'S', data: 'STEM OPT extension',
+  trig: 'A student on OPT with an eligible STEM degree asks for the 24-month extension.', sla: 'HIO’s published processing: about 14 business days',
+  track: [['Received', 'HIO STEM OPT Request Form'], ['Documents complete', 'Form I-983, EAD card and I-94'], ['Data validated', 'Degree code on the STEM list, employer in E-Verify'], ['Advisor review', 'Training plan and dates'], ['DSO/ARO action', 'Recommendation in SEVIS, new I-20 emailed']],
+  resp: ['Check the I-983 against HIO’s instructions before review', 'Return gaps in one message', 'Issue the I-20 and set the reporting reminders at 6, 12, 18 and 24 months'],
+  raci: {P: 'R', S: '', O: 'R', V: 'A', AD: 'I', DR: ''}, x: 'Employer signs the I-983; USCIS decides', link: ['stem']},
+ {k: 'cpt', t: 'CPT authorization', g: 'Employment', who: 'S', data: 'CPT authorization',
+  trig: 'An F-1 student needs Curricular Practical Training for a required internship or practicum.', sla: 'Target: 5 business days from a complete request',
+  track: [['Received', 'School-specific CPT request'], ['Documents complete', 'Offer letter and the School’s academic approval'], ['Data validated', 'Course and dates match the program requirement'], ['Advisor review', 'Eligibility under current guidance'], ['DSO/ARO action', 'CPT entered in SEVIS, new I-20 issued']],
+  resp: ['Route each request to the School’s own CPT process', 'Confirm the program requires the training before review', 'Issue the I-20 and confirm the student has it before work starts'],
+  raci: {P: 'R', S: 'R', O: 'C', V: 'A', AD: 'I', DR: 'C'}, x: '', link: ['cpt'],
+  school: {HBS: 'Authorized where the degree program requires a curricular internship.', HKS: 'Authorized where the degree program requires a curricular internship.', HGSE: 'Authorized where the degree program requires a curricular internship.', HDS: 'Authorized where the degree program requires a curricular internship.', HSPH: 'Authorized where the degree program requires a curricular internship.', HC: 'College students need their concentration’s approval for a specific course.', HOSP: 'Not applicable: hospitals host scholars only.'}},
+ {k: 'rcl', t: 'Reduced course load', g: 'Status and enrollment', who: 'S', data: 'Reduced course load',
+  trig: 'A student asks to drop below full time. Prior written authorization from an HIO advisor is required, unless it is the final semester.', sla: 'Target: 5 business days, before the drop takes effect',
+  track: [['Received', 'Student request with the reason'], ['Documents complete', 'School or clinician letter where needed'], ['Data validated', 'Term and course load from the School'], ['Advisor review', 'Reason allowed under the rules'], ['DSO/ARO action', 'Reduced load entered in SEVIS']],
+  resp: ['Advisor decides first, before any SEVIS change', 'Confirm the term with the School', 'Diary the return to full time and update SEVIS when it happens'],
+  raci: {P: 'R', S: 'C', O: 'C', V: 'A', AD: 'I', DR: ''}, x: '', link: ['stu']},
+ {k: 'sext', t: 'Student program extension', g: 'Extensions', who: 'S', data: 'Program extension',
+  trig: 'A student will not finish by the end date on the I-20 or DS-2019.', sla: 'Request at least 30 days before the program end date',
+  track: [['Received', 'Request through the School’s extension route'], ['Documents complete', 'Academic reason and updated funding'], ['Data validated', 'New end date from the School'], ['Advisor review', 'Eligibility'], ['DSO/ARO action', 'Extended form issued in SEVIS']],
+  resp: ['Run a 60-day end-date list by School every month', 'Send it to each School contact with the route for that School', 'Escalate anyone inside 30 days without a request'],
+  raci: {P: 'R', S: 'R', O: 'R', V: 'A', AD: 'I', DR: ''}, x: '', link: ['ext'],
+  school: {HKS: 'Request goes through the HKS visa document request form to Admissions and Financial Aid.', HLS: 'LLM and SJD students contact the Graduate Program Office.', HSPH: 'Follows the Chan School’s own instructions.', HC: 'Uses the Harvard College I-20 Extension/Update Request Form.', GSAS: 'Uses the GSAS Visa Document Extension/Update Request Form.', HOSP: 'Not applicable: see the scholar J-1 extension.'}},
+ {k: 'jext', t: 'Scholar J-1 extension', g: 'Extensions', who: 'K', data: 'J-1 extension',
+  trig: 'A department renews a J-1 scholar’s appointment and funding.', sla: 'Department submits at least 30 days before the DS-2019 ends; processing can take up to 30 working days',
+  track: [['Received', 'Notice of Extension or Departure (NED) from the department'], ['Documents complete', 'Reappointment and funding confirmed'], ['Data validated', 'New dates inside the category’s limit'], ['Advisor review', 'Category limit and insurance'], ['DSO/ARO action', 'Extended DS-2019 issued']],
+  resp: ['Send each department its end-date memo months ahead', 'Chase any NED not in at 45 days', 'Issue and email the DS-2019 to the scholar and department'],
+  raci: {P: 'I', S: 'R', O: 'R', V: 'A', AD: 'I', DR: ''}, x: '', link: ['sext', 'j1'],
+  school: {HOSP: 'The hospital department submits the NED; sponsorship fees are billed to the hospital.', HMS: 'Most HMS scholars are J-1; departments submit through ISD.'}},
+ {k: 'ds', t: 'New scholar: DS-2019 issued', g: 'Arrivals', who: 'K', data: 'DS-2019 issuance',
+  trig: 'A department appoints an international scholar and requests J-1 sponsorship through ISD.', sla: 'Department requests at least 3 months before the start date',
+  track: [['Received', 'ISD record from the department'], ['Documents complete', 'Appointment letter, funding and passport'], ['Data validated', 'Category, dates and site'], ['Advisor review', 'Eligibility, including no fully remote positions'], ['DSO/ARO action', 'DS-2019 issued and emailed']],
+  resp: ['Check new ISD records daily', 'Return gaps to the department administrator', 'Issue the DS-2019 and send the arrival steps'],
+  raci: {P: 'C', S: 'R', O: 'R', V: 'A', AD: 'I', DR: ''}, x: '', link: ['spons']},
+ {k: 'h1b', t: 'H-1B petition', g: 'Employment', who: 'K', data: 'H-1B petition',
+  trig: 'A department wants to employ or extend a scholar in H-1B status.', sla: 'Department starts at least 6 months before the start date',
+  track: [['Received', 'Prevailing Wage Request Form'], ['Documents complete', 'Wage, position and scholar documents'], ['Data validated', 'Labor Condition Application posted'], ['Advisor review', 'Petition prepared'], ['DSO/ARO action', 'Petition filed; approval notice logged']],
+  resp: ['Confirm eligibility within HIO’s published 10 business days', 'Hold a filing calendar with each department', 'Bill the department or hospital when the petition is filed'],
+  raci: {P: 'C', S: 'R', O: 'R', V: 'A', AD: 'I', DR: ''}, x: 'Department of Labor and USCIS', link: ['h1b']},
+ {k: 'end', t: 'End of program or early departure', g: 'Departures', who: 'B', data: 'End of program',
+  trig: 'A program ends, or a scholar leaves before the end date on the DS-2019 or I-797.', sla: 'Department tells HIO as soon as the departure is known',
+  track: [['Received', 'NED or advisor notice'], ['Documents complete', 'Last day confirmed'], ['Data validated', 'Dates and any billing open'], ['Advisor review', 'Status after departure'], ['DSO/ARO action', 'SEVIS record closed; DOL and USCIS notified for H-1B']],
+  resp: ['Run a monthly list of end dates in the next 60 days', 'Ask each department to confirm or extend', 'Close the record and the billing together'],
+  raci: {P: 'I', S: 'R', O: 'R', V: 'A', AD: 'I', DR: ''}, x: 'Department of Labor and USCIS (H-1B only)', link: ['admin', 'sext']},
+ {k: 'xfer', t: 'Transfer out', g: 'Status and enrollment', who: 'S', data: 'Transfer out',
+  trig: 'A student moves to another U.S. school and asks HIO to release the SEVIS record.', sla: 'Release on the date agreed with the student',
+  track: [['Received', 'Transfer request with the new school’s admission'], ['Documents complete', 'Release date chosen'], ['Data validated', 'Last enrolled term'], ['Advisor review', 'Timing'], ['DSO/ARO action', 'Record released in SEVIS']],
+  resp: ['Confirm the release date in writing', 'Release on that date, not before', 'Close any open requests for the student'],
+  raci: {P: 'R', S: 'C', O: 'R', V: 'A', AD: 'I', DR: ''}, x: 'The new school', link: ['stu']},
+ {k: 'addr', t: 'Change of address', g: 'Status and enrollment', who: 'B', data: '',
+  trig: 'A student or scholar moves. F and J visa holders must report a new U.S. address within 10 days.', sla: 'Person reports within 10 days; HIO updates SEVIS in the next batch',
+  track: [['Received', 'Change of Address form'], ['Data validated', 'Address format'], ['DSO/ARO action', 'SEVIS updated in the batch']],
+  resp: ['Batch address updates weekly', 'Hold registration for anyone with a missing U.S. address and contact them', 'H-1B and other categories file Form AR-11 and send HIO a copy'],
+  raci: {P: 'R', S: '', O: 'R', V: 'I', AD: 'A', DR: ''}, x: 'USCIS (Form AR-11 for H-1B and others)', link: ['addr']},
+ {k: 'mismatch', t: 'School data does not match SEVIS', g: 'Data quality', who: 'B', data: '',
+  trig: 'A School file disagrees with SEVIS on a name, date, program or status.', sla: 'Fix before the next batch',
+  track: [['Received', 'Validation flags the record'], ['Data validated', 'Which system is right, checked with the School'], ['DSO/ARO action', 'Corrected in the right system, then re-checked']],
+  resp: ['Fix at the source: the School corrects its record first', 'Add the error to the crosswalk so it does not repeat', 'Report first-pass validation by School each month'],
+  raci: {P: '', S: 'R', O: 'R', V: 'C', AD: 'A', DR: 'I'}, x: '', link: ['contact']},
+ {k: 'hdisp', t: 'Hospital billing dispute', g: 'Billing', who: 'K', data: '',
+  trig: 'An affiliated hospital disputes a sponsorship charge.', sla: 'Decision within 10 business days',
+  track: [['Received', 'Dispute logged against the statement'], ['Documents complete', 'Agreement, service log and SEVIS record'], ['Data validated', 'Work actually done'], ['Advisor review', 'Not needed unless status is unclear'], ['DSO/ARO action', 'Credit, revised invoice or hold, with a written reason']],
+  resp: ['Resolve inside the delegated limit and reply with the reasoning', 'Escalate to the Director above the limit or where the agreement is unclear', 'Fix the step that caused it'],
+  raci: {P: '', S: 'C', O: 'R', V: '', AD: 'A', DR: 'C'}, x: 'Campus Services Finance', link: ['contact'],
+  school: {HOSP: 'Every hospital dispute starts here; statement disputes are tracked in Billing and disputes.'}},
+ {k: 'card', t: 'Credit card dispute', g: 'Billing', who: 'B', data: '',
+  trig: 'A card processor flags a fee payment as disputed.', sla: 'Respond before the processor’s deadline',
+  track: [['Received', 'Processor notice'], ['Documents complete', 'Request, service log and receipt'], ['Data validated', 'Service delivered in full, in part or not at all'], ['DSO/ARO action', 'Evidence sent, or refund through Finance']],
+  resp: ['Assemble the evidence the day the notice arrives', 'Send before the deadline', 'Finance decides any refund'],
+  raci: {P: 'C', S: '', O: 'R', V: '', AD: 'A', DR: 'I'}, x: 'Campus Services Finance', link: ['contact']},
+ {k: 'legal', t: 'Legal or compliance data request', g: 'Data quality', who: 'B', data: '',
+  trig: 'The Office of the General Counsel, an auditor or University leadership asks for HIO data.', sla: 'As agreed with the requester',
+  track: [['Received', 'Request logged with its basis'], ['Documents complete', 'Minimum fields, dates and population agreed'], ['Data validated', 'Saved query run and counts reconciled'], ['Advisor review', 'Not a case decision'], ['DSO/ARO action', 'Release approved and logged']],
+  resp: ['Prepare the minimum extract with a saved query', 'A second person reconciles the counts', 'The Director and OGC approve the release'],
+  raci: {P: '', S: '', O: 'C', V: '', AD: 'R', DR: 'A'}, x: 'Office of the General Counsel', link: ['contact']}
+];
 
+/* ---------- shared helpers for the playbook, record and questions ---------- */
+const lk = k => `<a href="${HL[k][1]}" target="_blank" rel="noopener">${esc(HL[k][0])}</a>`;
+const RP = {R: ['Responsible', 'r'], A: ['Accountable', 'a'], C: ['Consulted', 'c'], I: ['Informed', 'i']};
+const rx = (sc, role) => role === 'X' ? (sc.x ? (sc.raci.X || 'C') : '') : (sc.raci[role] || '');
+const rpill = (l, short) => l ? `<span class="raci ${RP[l][1]}" title="${RP[l][0]}">${short ? l : RP[l][0]}</span>` : '<span class="raci n">·</span>';
+const SBT = Object.fromEntries(SCEN.filter(s => s.data).map(s => [s.data, s]));
+const fitsSchool = (sc, code) => !code || !(code === 'HOSP' && sc.who === 'S');
+const ICON = {'Status and enrollment': '🎓', Arrivals: '✈︎', Travel: '🧳', Employment: '💼', Extensions: '⏳', Departures: '🚪', 'Data quality': '🔎', Billing: '💲'};
+function scStats(sc, code) {
+  if (!sc.data) return null;
+  const all = C.filter(c => c.t === sc.data && (!code || c.s === code)), op = all.filter(c => c.sg < 5), [ok, n] = withinSLA(all);
+  return {all: all.length, op: op.length, lt: op.filter(late).length, ok, n, st: ST.slice(0, 5).map((x, i) => op.filter(c => c.sg === i).length)};
+}
+function stageBar(st) { const t = st.reduce((a, b) => a + b, 0); if (!t) return '<div class="sbar empty"><i style="width:100%"></i></div>'; return `<div class="sbar" role="img" aria-label="Open cases by stage: ${st.map((n, i) => ST[i] + ' ' + n).join(', ')}">${st.map((n, i) => n ? `<i class="g${i}" style="width:${n / t * 100}%" title="${ST[i]}: ${n}"></i>` : '').join('')}</div>`; }
+function raciTable(sc) {
+  return `<div class="scroll"><table class="nosort racit"><thead><tr>${ROLES.map(r => `<th>${esc(r[1])}</th>`).join('')}</tr></thead><tbody><tr>${ROLES.map(r => `<td>${rpill(rx(sc, r[0]))}</td>`).join('')}</tr></tbody></table></div>${sc.x ? `<p class="hint">Partner office: ${esc(sc.x)}.</p>` : ''}`;
+}
+
+/* ---------- Case playbook ---------- */
+let PB = '';
+function rPlay() {
+  const v = document.getElementById('v-play');
+  const groups = [...new Set(SCEN.map(s => s.g))];
+  const list = SCEN.filter(s => fitsSchool(s, PB));
+  v.innerHTML = `<p class="kick">Case playbook</p><h1>Every scenario: how it is tracked, how we respond, who does what</h1>
+  <p class="lede">${SCEN.length} scenarios cover every case type in the tracker plus the ones that arrive by email. Pick a School to see its live numbers and its own route. Select a card for the stages, the response steps and the RACI.</p>
+  <div class="chips" role="group" aria-label="School">${[['', 'All Schools']].concat(SCH.map(s => [s.code, s.code])).map(([c, n]) => `<button type="button" class="chip${PB === c ? ' on' : ''}" data-pb="${c}" aria-pressed="${PB === c}" title="${c ? esc(SC[c].name) : 'All Schools'}">${n}</button>`).join('')}</div>
+  ${PB ? `<p class="hint">${esc(SC[PB].name)} · ${fmt(SC[PB].stu)} students · ${fmt(SC[PB].sch)} scholars${PB === 'HOSP' ? ' · student scenarios are hidden because hospitals host scholars only' : ''}</p>` : ''}
+  <div class="legend"><span>Open cases by stage</span>${ST.slice(0, 5).map((n, i) => `<span><i class="g${i}"></i>${n}</span>`).join('')}</div>
+  ${groups.map(g => { const gs = list.filter(s => s.g === g); if (!gs.length) return ''; return `<h2 class="gh"><span aria-hidden="true">${ICON[g] || '•'}</span> ${esc(g)}</h2><div class="pbg">${gs.map(s => { const x = scStats(s, PB), note = PB && s.school && s.school[PB]; return `<button type="button" class="pbc" data-sc-k="${s.k}"><b>${esc(s.t)}</b>
+   ${x ? `<span class="nums"><span><em>${fmt(x.op)}</em> open</span><span class="${x.lt ? 'bad' : ''}"><em>${x.lt}</em> overdue</span>${x.n ? `<span><em>${Math.round(x.ok / x.n * 100)}%</em> on time</span>` : '<span>none closed yet this term</span>'}</span>${stageBar(x.st)}` : '<span class="nums"><span class="hint">Logged from forms, email and statements</span></span>'}
+   <span class="sla">⏱ ${esc(s.sla)}</span>${note ? `<span class="snote">${esc(SC[PB].code)}: ${esc(note)}</span>` : ''}
+   <span class="who">${ROLES.filter(r => rx(s, r[0]) === 'R' || rx(s, r[0]) === 'A').map(r => `<span class="raci ${RP[rx(s, r[0])][1]}">${rx(s, r[0])}</span> ${esc(r[1])}`).join(' &nbsp; ')}</span></button>`; }).join('')}</div>`; }).join('')}
+  <h2>RACI at a glance</h2><p class="hint">R does the work, A answers for the result, C is asked before, I is told after. One accountable role per scenario.</p>
+  <div class="scroll"><table class="racim"><thead><tr><th>Scenario</th>${ROLES.map(r => `<th class="c">${esc(r[1])}</th>`).join('')}</tr></thead><tbody>${list.map(s => `<tr class="click" data-sc-k="${s.k}"><td><b>${esc(s.t)}</b><br><span class="hint">${esc(s.g)}</span></td>${ROLES.map(r => `<td class="c" data-sort="${'RACI'.indexOf(rx(s, r[0])) < 0 ? 9 : 'RACI'.indexOf(rx(s, r[0]))}">${rpill(rx(s, r[0]), true)}</td>`).join('')}</tr>`).join('')}</tbody></table></div>
+  <p class="src">Steps and service targets follow HIO’s published guidance where it states one, linked in each scenario. Roles are generic on purpose. The School or department column means the School’s registrar, admissions office or department administrator, depending on the case.</p>`;
+}
+function scenPop(k, code) {
+  const s = SCEN.find(x => x.k === k), x = scStats(s, code), note = code && s.school && s.school[code];
+  const late5 = x ? C.filter(c => c.t === s.data && (!code || c.s === code) && late(c)).sort((a, b) => a.du.localeCompare(b.du)).slice(0, 6) : [];
+  openDlg(`Case playbook · ${s.g}${code ? ' · ' + SC[code].name : ''}`, s.t, `
+  <div class="trig"><span aria-hidden="true">⚑</span><div><b>When it starts</b><br>${esc(s.trig)}</div></div>
+  <div class="prof"><div><span>Service target</span>${esc(s.sla)}</div><div><span>Applies to</span>${s.who === 'S' ? 'Students' : s.who === 'K' ? 'Scholars' : 'Students and scholars'}</div>${x ? `<div><span>Open now</span><b>${fmt(x.op)}</b>${x.lt ? ` · <span style="color:var(--red)">${x.lt} overdue</span>` : ''}</div><div><span>Closed on time, 120 days</span>${x.n ? meter(x.ok, x.n) : '—'}</div>` : '<div><span>Where it is logged</span>Forms, shared inbox and statements</div>'}</div>
+  ${note ? `<div class="note"><b>${esc(SC[code].name)}:</b> ${esc(note)}</div>` : ''}
+  <h3>1 · How it is tracked</h3><div class="stg">${s.track.map((t, i) => { const si = ST.indexOf(t[0]); return `<div><b>${si >= 0 && x ? fmt(x.st[si]) : '✓'}</b><span class="sn">${esc(t[0])}</span><span class="hint">${esc(t[1])}</span></div>`; }).join('')}</div>
+  <h3>2 · How we respond</h3><ol class="steps">${s.resp.map(r => `<li>${esc(r)}</li>`).join('')}</ol>
+  <h3>3 · Who does what</h3>${raciTable(s)}
+  ${late5.length ? `<h3>Overdue now</h3>${caseTable(late5, !!code)}` : ''}
+  <p class="hint">Official guidance: ${s.link.map(lk).join(' · ')}</p>
+  ${s.data ? `<p><button class="btn fill" type="button" data-qt="${esc(s.data)}" data-qs="${code || ''}">Open these cases in the queue</button></p>` : ''}`);
+}
+
+/* ---------- Person record, profile style ---------- */
+function rPerson() {
+  const v = document.getElementById('v-person'), p = PI[PF], cs = C.filter(c => c.p === p.id).sort((a, b) => b.o.localeCompare(a.o)), op = cs.filter(c => c.sg < 5), inv = INV.filter(i => i.p === p.id), unpaid = inv.filter(i => !i.paid).reduce((a, i) => a + i.amt, 0);
+  const nx = op.slice().sort((a, b) => a.du.localeCompare(b.du))[0], de = days(p.en);
+  const flags = [];
+  if (op.some(late)) flags.push(['bad', 'A case is past its service target']);
+  if (de >= 0 && de <= 60) flags.push(['warn', `Program ends in ${de} days: extension, OPT or close-out`]);
+  if (unpaid) flags.push(['warn', `${money(unpaid)} billing not yet paid`]);
+  if (!flags.length) flags.push(['ok', 'Nothing needs attention today']);
+  v.innerHTML = `<p class="kick">Person record</p><h1>One record per student or scholar</h1>
+  <div class="filters"><label for="pfIn"><b>Find a person</b></label>${nmSearchHtml('pfIn', 'Type a name, e.g. ' + name(p))}<button class="btn" type="button" data-ask-for="${p.id}">Ask a question about ${esc(p.fn)}</button></div>
+  <p class="hint">Search by first or last name. Names that sound alike are found too, so spelling does not have to be exact. An ID such as ${p.id} also works.</p>
+  <div class="phead"><div class="av" aria-hidden="true">${esc(p.fn[0] + p.ln[0])}</div><div><h2>${esc(name(p))} <span class="hint">${p.id}</span></h2><p class="hint">${p.k === 'S' ? 'Student' : 'Scholar'} · ${p.v} · ${esc(p.l)} · ${esc(SC[p.s].name)}${p.h ? ' · ' + esc(p.h) : ''} · ${esc(p.c)}</p>
+   <p class="flags">${flags.map(f => `<span class="fl ${f[0]}">${esc(f[1])}</span>`).join('')}</p></div></div>
+  <div class="tiles"><div><b>${op.length}</b><span>open cases</span></div><div class="${op.some(late) ? 'bad' : ''}"><b>${nx ? dt(nx.du) : '—'}</b><span>${nx ? 'next due: ' + esc(nx.t) : 'nothing due'}</span></div><div class="${de >= 0 && de <= 60 ? 'warn' : ''}"><b>${de < 0 ? 'Ended' : fmt(de)}</b><span>days to program end, ${dt(p.en)}</span></div><div class="${unpaid ? 'warn' : ''}"><b>${unpaid ? money(unpaid) : '$0'}</b><span>billing unpaid</span></div></div>
+  <div class="split"><div><h3>Program timeline</h3>${personLine(p, cs)}</div>
+  <div><h3>Details</h3><div class="prof two"><div><span>Program start</span>${dt(p.st)}</div><div><span>Program end</span>${dt(p.en)}</div><div><span>Dependents</span>${p.dp}</div><div><span>Advisor</span>${esc(p.ad)}</div></div></div></div>
+  <h3>Open cases: who acts now</h3>${op.length ? `<div class="ocards">${op.map(c => { const s = SBT[c.t]; const R = s ? ROLES.filter(r => rx(s, r[0]) === 'R').map(r => r[1]) : []; const A = s ? ROLES.find(r => rx(s, r[0]) === 'A') : null; return `<button type="button" class="oc${late(c) ? ' late' : ''}" data-case="${c.id}"><span class="hint">${c.id} · due ${dt(c.du)}${late(c) ? ' · overdue' : ''}</span><b>${esc(c.t)}</b><span class="mini">${ST.slice(0, 5).map((n, i) => `<i class="${i < c.sg ? 'd' : i === c.sg ? 'c' : ''}" title="${n}"></i>`).join('')}</span><span>${esc(ST[c.sg])}: ${esc(NEXT[c.sg])}</span><span class="hint">Does it: ${esc(R.join(', ') || '—')} · Answers for it: ${esc(A ? A[1] : '—')}</span></button>`; }).join('')}</div>` : '<p class="hint">No open cases. Closed cases are below.</p>'}
+  <h3>All cases, newest first</h3>${cs.length ? caseTable(cs, true) : '<p class="hint">No cases in the last 120 days.</p>'}
+  ${inv.length ? `<h3>Billing</h3><table><thead><tr><th>Invoice</th><th>Payer</th><th class="n">Amount</th><th>Issued</th><th>Status</th></tr></thead><tbody>${inv.map(i => `<tr><td>${i.id}</td><td>${esc(i.payer)}</td><td class="n">${money(i.amt)}</td><td>${dt(i.is)}</td><td>${i.paid ? 'Paid' : `<span class="pill ${i.age > 60 ? 'late' : 's3'}">Unpaid · ${i.age} days</span>`}</td></tr>`).join('')}</tbody></table>` : ''}
+  <p class="src">Every name and record here is invented. At HIO this record would come from the immigration system behind the Harvard login, and each person would see only their own.</p>`;
+  nmWire(v.querySelector('#pfIn'), id => { PF = id; main.classList.add('fade'); setTimeout(() => { rPerson(); scrollTo(0, 0); main.classList.remove('fade'); }, 160); });
+}
+function personLine(p, cs) {
+  const a = new Date(p.st + 'T12:00:00'), z = new Date(p.en + 'T12:00:00'), span = Math.max(1, z - a);
+  const pos = s => Math.max(0, Math.min(100, (new Date(s + 'T12:00:00') - a) / span * 100));
+  const now = pos(RAW.today);
+  return `<div class="tl"><div class="tlbar"><i style="width:${now}%"></i></div><span class="tlnow" style="left:${now}%">Today</span><div class="tlends"><span>Start ${dt(p.st)}</span><span>${Math.round(now)}% of the program</span><span>End ${dt(p.en)}</span></div></div>
+  <ul class="vtl">${cs.slice(0, 6).map(c => `<li class="${c.sg === 5 ? 'd' : late(c) ? 'l' : 'o'}"><button type="button" data-case="${c.id}"><span class="hint">${dt(c.o)}</span> <b>${esc(c.t)}</b> · ${c.sg === 5 ? 'closed ' + dt(c.cl) : late(c) ? 'overdue since ' + dt(c.du) : esc(ST[c.sg]) + ', due ' + dt(c.du)}</button></li>`).join('') || '<li>No cases in the last 120 days.</li>'}</ul>
+  <p class="legend"><span><i class="tl-d"></i>Closed</span><span><i class="tl-o"></i>Open</span><span><i class="tl-l"></i>Overdue</span></p>`;
+}
+/* ---------- Questions: prewritten answers, personalized ---------- */
+const FAQ = [
+ {q: 'Where is my case?', k: ['where', 'status', 'case', 'waiting', 'pending', 'update', 'heard'], a: f => { const op = C.filter(c => c.p === f.id && c.sg < 5); return op.length ? `${esc(f.fn)} has ${op.length} open ${op.length > 1 ? 'cases' : 'case'}: ${op.map(c => `<b>${esc(c.t)}</b> (${c.id}) is at <b>${ST[c.sg]}</b>, due ${dt(c.du)}${late(c) ? ', past its target, so it is with the Associate Director today' : ''}`).join('; ')}. Next step: ${esc(NEXT[op[0].sg])}.` : `${esc(f.fn)} has no open cases. The last request was closed; if something new is needed, start with the form for that request.`; }},
+ {q: 'I am traveling. Do I need a travel signature?', k: ['travel', 'signature', 'trip', 'reentry', 're-entry', 'abroad', 'flight', 'home'], a: f => /F-1|J-1/.test(f.v) ? `Yes, for ${f.v} holders in most cases the signature on the ${f.v === 'F-1' ? 'I-20' : 'DS-2019'} should be no older than 12 months on the day you return. Request it with the ${lk('travel')}; if the trip is urgent, also email HIO and your advisor. What to carry: ${lk('travelInfo')}.` : `${f.v} status has no travel signature. Carry the documents for your category listed under ${lk('travelInfo')}, and check with your advisor (${esc(f.ad)}) before a trip if your petition is pending.`, sc: 'travel'},
+ {q: 'How do I apply for OPT?', k: ['opt', 'practical', 'work after', 'graduate', 'job', 'employment'], a: f => f.v === 'F-1' ? `Two steps. First, ask HIO for an OPT recommendation I-20 through the HIO OPT Request Form, with the date verification form and, after completion, the fee. Second, file with USCIS once the new I-20 arrives, within 30 days of the recommendation. Start here: ${lk('opt')} and ${lk('optForms')}.` : `OPT is for F-1 students. For ${f.v} employment questions, ask your advisor (${esc(f.ad)}).`, sc: 'opt'},
+ {q: 'Can I extend STEM OPT?', k: ['stem', '24', 'i-983', 'i983', 'extension opt'], a: f => f.v === 'F-1' ? `If your degree is on the STEM list and your employer uses E-Verify, request a STEM OPT I-20 through HIO with the Form I-983, your EAD card and I-94. HIO says to expect about 14 business days. Guide: ${lk('stem')}.` : 'STEM OPT is for F-1 students on OPT.', sc: 'stem'},
+ {q: 'Can I do an internship (CPT)?', k: ['cpt', 'internship', 'curricular', 'practicum', 'intern'], a: f => f.v === 'F-1' ? `CPT depends on your School and on whether your program requires the training. At ${esc(SC[f.s].name)}, start with the School’s CPT route on ${lk('cpt')} and confirm with your advisor (${esc(f.ad)}) before you accept dates.` : 'CPT is for F-1 students.', sc: 'cpt'},
+ {q: 'I need more time to finish my program.', k: ['extend', 'extension', 'more time', 'finish', 'end date', 'late', 'delay'], a: f => f.k === 'S' ? `Ask at least 30 days before your program end date (${dt(f.en)}, ${days(f.en)} days from today). Each School has its own route; ${esc(SC[f.s].name)}’s is listed on ${lk('ext')}.${SBT['Program extension'].school[f.s] ? ' ' + esc(SBT['Program extension'].school[f.s]) : ''}` : `Your department asks for the extension, not you. For a J-1 scholar the department submits the Notice of Extension at least 30 days before the DS-2019 ends (${dt(f.en)}); for H-1B and O-1, at least 6 months ahead. See ${lk('sext')}.`, sc: 'sext'},
+ {q: 'My department wants to hire me on H-1B.', k: ['h-1b', 'h1b', 'petition', 'hire', 'prevailing', 'wage'], a: f => `The department starts it, at least six months before the start date, with the Prevailing Wage Request Form. HIO confirms eligibility within about 10 business days and then prepares the petition. Process: ${lk('h1b')}.`, sc: 'h1b'},
+ {q: 'I moved. How do I update my address?', k: ['address', 'moved', 'move', 'apartment', 'housing'], a: f => /F-1|J-1/.test(f.v) ? `Report the new U.S. address within 10 days with the HIO Change of Address form. Details: ${lk('addr')}.` : `File Form AR-11 with USCIS and send HIO a copy so the record matches. Details: ${lk('addr')}.`, sc: 'addr'},
+ {q: 'Can I drop below full time?', k: ['reduced', 'part time', 'part-time', 'drop', 'course load', 'rcl', 'medical'], a: f => f.k === 'S' ? `Only with written approval from your HIO advisor first, unless it is your final semester. Talk to ${esc(f.ad)} before you drop a course. Rules: ${lk('stu')}.` : 'This applies to students only.', sc: 'rcl'},
+ {q: 'I just arrived. What do I do?', k: ['arrive', 'arrived', 'register', 'registration', 'new', 'check in', 'check-in'], a: f => `Register with HIO online after you arrive; HIO must activate your record within 30 days of the start date on your form. Instructions: ${lk('reg')}.`, sc: 'arrive'},
+ {q: 'I am transferring to another school.', k: ['transfer', 'another school', 'release', 'leaving'], a: f => f.k === 'S' ? `Tell your advisor the new school and the date you want the record released. HIO releases it on that date, not before. Ask ${esc(f.ad)}.` : `Your department tells HIO the last day, and HIO closes the record. See ${lk('admin')}.`, sc: 'xfer'},
+ {q: 'Our hospital disputes an invoice.', k: ['invoice', 'dispute', 'bill', 'billing', 'charge', 'credit', 'refund', 'hospital'], a: () => 'Send the invoice number and the reason to HIO operations. We check the agreement, the service log and the record, then reply within 10 business days with a credit, a revised invoice or the reason it stands. Above the delegated limit, the HIO Director and Campus Services Finance decide.', sc: 'hdisp'},
+ {q: 'Who is my advisor? How do I reach HIO?', k: ['advisor', 'contact', 'who', 'email', 'phone', 'hours', 'reach', 'help'], a: f => `Your advisor in this sample is ${esc(f.ad)}. HIO also offers virtual advisor sessions for quick questions and a general inbox, internationaloffice@harvard.edu. Current hours and options: ${lk('contact')}.`}
+];
+let ASKP = null;
+function ansFor(t, f) {
+  const s = t.toLowerCase(); let best = null, bs = 0;
+  FAQ.forEach(x => { const sc = x.k.reduce((a, k) => a + (s.includes(k) ? k.length : 0), 0); if (sc > bs) { bs = sc; best = x; } });
+  return best;
+}
+function rAsk() {
+  const v = document.getElementById('v-ask'), f = PI[ASKP || PF];
+  v.innerHTML = `<p class="kick">Questions</p><h1>Ask a question, get the route</h1>
+  <p class="lede">Prewritten answers to the questions HIO hears most, filled in from the person’s own record. This is a sample, not a live advisor: advisors and designated officials decide eligibility.</p>
+  <div class="askfor"><span class="av sm" aria-hidden="true">${esc(f.fn[0] + f.ln[0])}</span><span>Answering for <b>${esc(name(f))}</b> · ${f.v} · ${esc(SC[f.s].code)} · advisor ${esc(f.ad)}</span>${nmSearchHtml('askIn', 'Answer for someone else')}</div>
+  <div class="chatg"><div class="card"><div id="chatLog" aria-live="polite"><div class="msg bot">Hello ${esc(f.fn)}. Pick a question or type your own. I will point you to the right form and tell you who acts next.</div></div>
+   <form id="chatF" class="chatin"><input id="chatIn" autocomplete="off" placeholder="e.g. I’m flying home in January" aria-label="Your question"><button class="btn fill" type="submit">Ask</button></form></div>
+   <div><h3>Common questions</h3><div class="faqs">${FAQ.map((x, i) => `<button type="button" class="faq" data-faq="${i}">${esc(x.q)}</button>`).join('')}</div></div></div>
+  <h2>Who to contact</h2><div class="who4"><div><b>Your HIO advisor</b><span>${esc(f.ad)}: status, eligibility and anything with a decision in it.</span></div><div><b>HIO general inbox</b><span>internationaloffice@harvard.edu, when you are not sure who to ask.</span></div><div><b>Your School or department</b><span>Enrollment, appointments, funding and the School’s own forms.</span></div><div><b>HIO operations</b><span>Where a request is, missing documents, invoices and disputes.</span></div></div>
+  <h2>When you are stuck</h2><div class="stuck">${[['Check', 'Read the official page for your request and the status in this record.'], ['Ask', 'Use the common questions or the virtual advisor session.'], ['Raise', 'Email your advisor with your case number and the date you need.'], ['Escalate', 'If the date is inside a week, operations brings it to the Associate Director the same day.']].map((s, i) => `<div><em>${i + 1}</em><b>${s[0]}</b><span>${s[1]}</span></div>`).join('')}</div>
+  <p class="src">Official pages linked in the answers were checked on December 10, 2026. Contact details are HIO’s published general ones; advisor names are invented.</p>`;
+  const log = v.querySelector('#chatLog');
+  const say = (q, x) => { log.insertAdjacentHTML('beforeend', `<div class="msg me">${esc(q)}</div><div class="msg bot">${x ? x.a(f) + (x.sc ? `<br><button type="button" class="lnk" data-sc-k="${x.sc}">See how this request is handled, step by step</button>` : '') : `I don’t have a prewritten answer for that. Try a common question, or email your advisor (${esc(f.ad)}) with your case number.`}</div>`); log.scrollTop = log.scrollHeight; };
+  v.querySelector('#chatF').onsubmit = e => { e.preventDefault(); const i = v.querySelector('#chatIn'); if (!i.value.trim()) return; say(i.value, ansFor(i.value, f)); i.value = ''; };
+  v.querySelectorAll('[data-faq]').forEach(b => b.onclick = () => { const x = FAQ[+b.dataset.faq]; say(x.q, x); });
+  nmWire(v.querySelector('#askIn'), id => { ASKP = id; rAsk(); });
+}
+function scenBlock(c) {
+  const s = SBT[c.t]; if (!s) return '';
+  return `<h3>How this case type is handled</h3><ol class="steps sm">${s.resp.map(r => `<li>${esc(r)}</li>`).join('')}</ol>${raciTable(s)}<p class="hint">${esc(s.sla)} · ${s.link.map(lk).join(' · ')} · <button type="button" class="lnk" data-sc-k="${s.k}" data-sc-s="${c.s}">Full playbook for ${esc(c.s)}</button></p>`;
+}
+
+const RENDER = {schools: rSchools, play: rPlay, queue: rQueue, person: rPerson, ask: rAsk, deadlines: rDeadlines, billing: rBilling};
+
+document.addEventListener('click', e => {
+  const pb = e.target.closest('[data-pb]'); if (pb) { PB = pb.dataset.pb; main.classList.add('fade'); setTimeout(() => { rPlay(); main.classList.remove('fade'); }, 160); return; }
+  const sk = e.target.closest('[data-sc-k]'); if (sk) return scenPop(sk.dataset.scK, sk.dataset.scS != null ? sk.dataset.scS : PB);
+  const qt = e.target.closest('[data-qt]'); if (qt) { dlg.close(); QF = {s: qt.dataset.qs, g: '', t: qt.dataset.qt, sg: '', ow: '', late: false, q: ''}; QS = null; QP = 0; return go('queue'); }
+  const af = e.target.closest('[data-ask-for]'); if (af) { ASKP = af.dataset.askFor; return go('ask'); }
+});
 /* clicks */
 document.addEventListener('click', e => {
   const sc = e.target.closest('tr[data-sc]'); if (sc) return schoolPop(sc.dataset.sc);
-  const cs = e.target.closest('tr[data-case]'); if (cs) return casePop(cs.dataset.case);
-  const q = e.target.closest('[data-q]'); if (q) { dlg.close(); QF = {s: q.dataset.q, g: '', sg: '', ow: '', late: false, q: ''}; QS = null; QP = 0; return go('queue'); }
+  const cs = e.target.closest('[data-case]'); if (cs) return casePop(cs.dataset.case);
+  const q = e.target.closest('[data-q]'); if (q) { dlg.close(); QF = {s: q.dataset.q, g: '', t: '', sg: '', ow: '', late: false, q: ''}; QS = null; QP = 0; return go('queue'); }
   const pr = e.target.closest('[data-person]'); if (pr) { dlg.close(); PF = pr.dataset.person; return go('person'); }
   const pg = e.target.closest('[data-qp]'); if (pg) { QP += +pg.dataset.qp; drawQ(); }
 });
