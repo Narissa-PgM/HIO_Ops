@@ -30,4 +30,3 @@ Work sample by Narissara Khomkhai for the Harvard International Office **Associa
 
 All figures except HIO's published counts are synthetic. This is not a Harvard document.
 
-The web version is the current one. Federal-policy statuses were verified on **November 24, 2026**; recheck before relying on them.
