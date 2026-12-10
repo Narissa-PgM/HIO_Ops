@@ -40,7 +40,14 @@ tr.click{cursor:pointer}tr.click:hover td{background:var(--pale)}
 .owner{background:#fff;border:1px solid var(--line);border-radius:8px;padding:10px 12px;font-size:14px}.owner b{display:block}
 .flow{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:6px;margin:10px 0}
 .flow div{background:#fff;border:1px solid var(--line);border-top:4px solid #d5dad7;border-radius:6px;padding:8px;font-size:13px}.flow div b{display:block;font-size:20px;color:var(--ink)}
-.flow div.done{border-top-color:var(--teal)}.flow div.cur{border-top-color:var(--accent);background:var(--pale)}
+.flow div.done{border-top-color:var(--teal)}.flow div.cur{border-top-color:var(--slate);background:#eef3f7}.flow div.cur.late{border-top-color:var(--red);background:var(--red-pale)}.flow .fd{display:block;font-size:12px;color:var(--muted);margin-top:2px}.flow div.cur.late .fd{color:var(--red);font-weight:700}
+.acts{display:grid;gap:8px;margin:6px 0 10px}.act{display:grid;grid-template-columns:150px 1fr;gap:12px;align-items:start;background:#fff;border:1px solid var(--line);border-left:5px solid #d5dad7;border-radius:8px;padding:9px 12px;font-size:14.5px}.act>div{display:flex;flex-direction:column;gap:3px;min-width:0}
+.act .ad{font-size:12.5px;font-weight:700;color:var(--slate);background:#eef3f7;border-radius:10px;padding:2px 9px;justify-self:start}.act.now{border-left-color:var(--slate)}.act.late{border-left-color:var(--red)}.act.late .ad{background:var(--red-pale);color:var(--red)}.act.done{opacity:.62}.act.done .ad{background:var(--teal-pale);color:#1f5a4e}
+details.mail{margin-top:5px}details.mail summary{cursor:pointer;color:var(--accent);font-size:14px;font-weight:700;list-style:none}details.mail summary::-webkit-details-marker{display:none}details.mail[open] summary{margin-bottom:6px}
+.mailc{border:1px solid #d9dfe3;border-radius:8px;background:#fbfcfc;padding:10px 12px}.mh{display:grid;gap:3px;font-size:13.5px;margin-bottom:6px}.mh small{display:inline-block;min-width:58px;color:var(--muted)}
+.mailc pre{white-space:pre-wrap;font:14px/1.5 var(--serif);background:#fff;border:1px solid var(--line);border-radius:6px;padding:10px 12px;margin:0 0 8px;max-height:300px;overflow:auto}.mact{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.mhow{margin-top:8px;font-size:13.5px}.mhow ol{margin:4px 0 0;padding-left:20px}b.lt{color:var(--red)}
+@media(max-width:560px){.act{grid-template-columns:1fr;gap:4px}}
 .split{display:grid;grid-template-columns:1fr 1fr;gap:14px}
 .prof{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin:10px 0}.prof div{background:#fff;border:1px solid var(--line);border-radius:8px;padding:8px 12px}.prof span{display:block;font-size:12.5px;color:var(--muted)}
 .btn{border:1px solid var(--accent);color:var(--accent);background:#fff;border-radius:6px;padding:6px 12px;font-size:14px}.btn.fill{background:var(--accent);color:#fff}
@@ -130,6 +137,22 @@ ol.steps.sm li{padding:5px 9px;font-size:14px}
 @media(max-width:560px){.kpis{grid-template-columns:repeat(2,minmax(0,1fr))}.me small{display:none}.wrap{padding:0 12px}h1{font-size:23px}}
 @media print{.top,.ban,.filters,.pager{display:none}.view{display:block!important}}
 @media(prefers-reduced-motion:reduce){main{transition:none}}
+
+.df-wrap{background:#fff;border:1px solid #dfe3e1;border-radius:10px;padding:12px 14px;margin:8px 0}
+.df-bar{display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin-bottom:6px}.df-play{font:inherit;font-size:14px;font-weight:700;border:1px solid #8e263e;background:#8e263e;color:#fff;border-radius:6px;padding:6px 12px;cursor:pointer}
+.df-cap{flex:1;min-width:240px;font-size:14px;color:#1f2a30;min-height:2.6em}
+.df-scroll{overflow-x:auto}.df-svg{display:block;width:100%;min-width:760px;height:auto;font-family:Cambria,Georgia,serif}
+.df-col{font-size:12.5px;font-weight:700;fill:#5d6970;letter-spacing:.04em}
+.df-path{fill:none;stroke-width:2.2;opacity:.55;transition:opacity .25s}
+.df-node{cursor:pointer}.df-node rect:first-child{transition:stroke .2s,filter .2s}.df-node:hover rect:first-child,.df-node:focus rect:first-child{stroke:#8e263e;stroke-width:2}
+.df-node:focus{outline:none}.df-t{font-size:15px;font-weight:700;fill:#1f2a30}.df-s{font-size:12px;fill:#5d6970}
+.df-story .df-node{opacity:.28}.df-story .df-path,.df-story .df-dot{opacity:.12}.df-story .df-node.on{opacity:1}.df-story .df-node.on rect:first-child{stroke:#8e263e;stroke-width:2.5}.df-story .df-path.on{opacity:1;stroke-width:3.4}.df-story .df-dot.on{opacity:1}
+.df-node,.df-path,.df-dot{transition:opacity .3s}
+.df-leg{display:flex;flex-wrap:wrap;gap:14px;font-size:13px;color:#5d6970;margin:6px 0 0}.df-leg span{display:inline-flex;align-items:center;gap:6px}.df-leg i{display:inline-block;width:18px;height:4px;border-radius:2px}.df-leg i.dash{background:repeating-linear-gradient(90deg,#9aa6ac 0 5px,transparent 5px 9px)}
+.df-swipe{display:none;font-size:13px;color:#5d6970;margin:4px 0 0}@media(max-width:800px){.df-swipe{display:block}}
+.df-det dl{display:grid;grid-template-columns:130px 1fr;gap:6px 12px;margin:8px 0}.df-det dt{font-weight:700;color:#5d6970;font-size:14px}.df-det dd{margin:0}.df-ds{color:#5d6970;margin:0}.df-in{font-size:14px;background:#f6f7f5;border-radius:8px;padding:8px 12px}
+@media(max-width:700px){.df-swipe{display:none;font-size:13px;color:#5d6970;margin:4px 0 0}@media(max-width:800px){.df-swipe{display:block}}
+.df-det dl{grid-template-columns:1fr}.df-det dt{margin-top:6px}}
 </style></head><body>
 <div class="ban">Work sample by Narissara Khomkhai · synthetic data as of <b>December 10, 2026</b> · sized to HIO’s published 5,627 students and 4,531 scholars · not an HIO or Harvard system</div>
 <header class="brand"><div class="wrap brand-in"><a class="me" href="index.html">HIO operations tracker<small>Associate Director of Operations &amp; Administration · back to the work sample</small></a><nav class="backnav" aria-label="Back to my other pages"><a class="btn" href="index.html">‹ Work sample</a><a class="btn" href="career-profile.html">Career profile</a></nav></div></header>
@@ -200,11 +223,11 @@ const NEXT = ['Request the missing documents from the person or School', 'Valida
 function casePop(id) {
   const c = C.find(x => x.id === id), p = PI[c.p], inv = INV.filter(i => i.c === id);
   openDlg(`Case ${c.id} · ${c.g}`, `${c.t} · ${name(p)}`, `<div class="prof"><div><span>School</span>${esc(SC[c.s].name)}${c.h ? '<br>' + esc(c.h) : ''}</div><div><span>Visa and level</span>${p.v} · ${esc(p.l)}</div><div><span>Opened · due</span>${dt(c.o)} · ${dt(c.du)}${c.sg < 5 ? ` <span class="hint">(${days(c.du) >= 0 ? days(c.du) + ' days left' : -days(c.du) + ' days late'})</span>` : ''}</div><div><span>Owner · advisor</span>${esc(c.ow)} · ${esc(c.ad)}</div></div>
-  <h3>Progress</h3><div class="flow">${ST.map((n, i) => `<div class="${i < c.sg || c.sg === 5 ? 'done' : i === c.sg ? 'cur' : ''}"><b>${i < c.sg || c.sg === 5 ? '✓' : i + 1}</b>${n}</div>`).join('')}</div>
+  <h3>Progress and target dates</h3><div class="flow">${ST.map((n, i) => { const sd = stageDates(c), d = i < 5 ? sd[i] : c.du, done = i < c.sg || c.sg === 5, cur = !done && i === c.sg, lt = cur && d < RAW.today; return `<div class="${done ? 'done' : cur ? 'cur' + (lt ? ' late' : '') : ''}"><b>${done ? '✓' : cur ? 'Now' : i + 1}</b>${n}<span class="fd">${i === 5 ? (c.sg === 5 && c.cl ? 'closed ' + dt(c.cl) : 'target ' + dt(c.du)) : done ? '' : (lt ? 'was due ' : 'by ') + dt(d)}</span></div>`; }).join('')}</div>
   ${c.f.length ? `<p>${c.f.map(f => `<span class="pill flag">${esc(f)}</span>`).join(' ')}</p>` : ''}
-  <div class="note"><b>Next step:</b> ${NEXT[c.sg]}${c.sg === 5 && c.cl ? ` on ${dt(c.cl)}, ${c.cl <= c.du ? 'within' : 'after'} the target.` : '.'}</div>
+  <div class="note">${(() => { const n = nextStep(c); return n ? `<b>Next step, by ${dt(n.d)}${n.d < RAW.today ? ' (overdue)' : ''}:</b> ${esc(n.txt)}. The steps below have a draft email where a message is needed.` : `<b>Next step:</b> ${NEXT[c.sg]}${c.sg === 5 && c.cl ? ` on ${dt(c.cl)}, ${c.cl <= c.du ? 'within' : 'after'} the target.` : '.'}`; })()}</div>
   ${inv.length ? `<p class="hint">Billing: ${inv.map(i => `${i.id} · ${money(i.amt)} to ${esc(i.payer)} · ${i.paid ? 'paid' : 'unpaid, ' + i.age + ' days'}`).join('; ')}</p>` : ''}
-  ${scenBlock(c)}
+  ${actBlock(c)}
   <p class="hint">Advisors decide eligibility, and a designated official signs. The tracker records who did what and when.</p>
   <p><button class="btn" type="button" data-person="${p.id}">Open ${esc(p.fn)}’s full record</button></p>`);
 }
@@ -306,7 +329,7 @@ const SCEN = [
  {k: 'reg', t: 'SEVIS registration each term', g: 'Status and enrollment', who: 'S', data: 'SEVIS registration',
   trig: 'A new term starts. Every continuing F-1 and J-1 student must be registered in SEVIS within 30 days of the term start date.', sla: 'Federal deadline: 30 days after the term starts',
   track: [['Received', 'School enrollment file loaded for the term'], ['Documents complete', 'Every student matched on SEVIS ID and School ID'], ['Data validated', 'Address, program end date and course load checked'], ['Advisor review', 'Exceptions only: reduced loads, passed end dates, missing addresses'], ['DSO/ARO action', 'Batch registered, every SEVIS response reviewed the next business day']],
-  resp: ['Load each School file on day one and match it to SEVIS', 'Send exceptions to the advisor and the School contact the same day', 'Run the batch in daily waves, never all on the last day', 'Review every SEVIS response the next business day and resubmit errors', 'Report progress daily to the Director until 100%'],
+  resp: ['Load each School file on day one and match it to SEVIS', 'Email the School contact about the one exception, copy the advisor, the same day', 'Run the batch in daily waves, never all on the last day', 'Review every SEVIS response the next business day and resubmit errors', 'Email the Director a daily progress note until 100%'],
   raci: {P: 'I', S: 'R', O: 'R', V: 'C', AD: 'A', DR: 'I'}, x: 'SEVIS (federal system)', link: ['stu', 'reg'],
   school: {HC: 'The College registrar sends one file for all undergraduates.', GSAS: 'GSAS sends separate files for PhD and master’s students.', HOSP: 'Not applicable: hospitals host scholars only.'}},
  {k: 'i20', t: 'New student: I-20 or DS-2019 issued', g: 'Arrivals', who: 'S', data: 'I-20 issuance',
@@ -449,7 +472,7 @@ function scenPop(k, code) {
   <div class="prof"><div><span>Service target</span>${esc(s.sla)}</div><div><span>Applies to</span>${s.who === 'S' ? 'Students' : s.who === 'K' ? 'Scholars' : 'Students and scholars'}</div>${x ? `<div><span>Open now</span><b>${fmt(x.op)}</b>${x.lt ? ` · <span style="color:var(--red)">${x.lt} overdue</span>` : ''}</div><div><span>Closed on time, 120 days</span>${x.n ? meter(x.ok, x.n) : '—'}</div>` : '<div><span>Where it is logged</span>Forms, shared inbox and statements</div>'}</div>
   ${note ? `<div class="note"><b>${esc(SC[code].name)}:</b> ${esc(note)}</div>` : ''}
   <h3>1 · How it is tracked</h3><div class="stg">${s.track.map((t, i) => { const si = ST.indexOf(t[0]); return `<div><b>${si >= 0 && x ? fmt(x.st[si]) : '✓'}</b><span class="sn">${esc(t[0])}</span><span class="hint">${esc(t[1])}</span></div>`; }).join('')}</div>
-  <h3>2 · How we respond</h3><ol class="steps">${s.resp.map(r => `<li>${esc(r)}</li>`).join('')}</ol>
+  <h3>2 · How we respond</h3><p class="hint">Each step happens at the stage shown. Steps that need a message come with a draft email.</p>${scenSteps(s)}
   <h3>3 · Who does what</h3>${raciTable(s)}
   ${late5.length ? `<h3>Overdue now</h3>${caseTable(late5, !!code)}` : ''}
   <p class="hint">Official guidance: ${s.link.map(lk).join(' · ')}</p>
@@ -473,7 +496,7 @@ function rPerson() {
   <div class="tiles"><div><b>${op.length}</b><span>open cases</span></div><div class="${op.some(late) ? 'bad' : ''}"><b>${nx ? dt(nx.du) : '—'}</b><span>${nx ? 'next due: ' + esc(nx.t) : 'nothing due'}</span></div><div class="${de >= 0 && de <= 60 ? 'warn' : ''}"><b>${de < 0 ? 'Ended' : fmt(de)}</b><span>days to program end, ${dt(p.en)}</span></div><div class="${unpaid ? 'warn' : ''}"><b>${unpaid ? money(unpaid) : '$0'}</b><span>billing unpaid</span></div></div>
   <div class="split"><div><h3>Program timeline</h3>${personLine(p, cs)}</div>
   <div><h3>Details</h3><div class="prof two"><div><span>Program start</span>${dt(p.st)}</div><div><span>Program end</span>${dt(p.en)}</div><div><span>Dependents</span>${p.dp}</div><div><span>Advisor</span>${esc(p.ad)}</div></div></div></div>
-  <h3 id="pf-open">Open cases: who acts now</h3>${op.length ? `<div class="ocards">${op.map(c => { const s = SBT[c.t]; const R = s ? ROLES.filter(r => rx(s, r[0]) === 'R').map(r => r[1]) : []; const A = s ? ROLES.find(r => rx(s, r[0]) === 'A') : null; return `<button type="button" class="oc${late(c) ? ' late' : ''}" data-case="${c.id}"><span class="hint">${c.id} · due ${dt(c.du)}${late(c) ? ' · overdue' : ''}</span><b>${esc(c.t)}</b><span class="mini">${ST.slice(0, 5).map((n, i) => `<i class="${i < c.sg ? 'd' : i === c.sg ? 'c' : ''}" title="${n}"></i>`).join('')}</span><span>${esc(ST[c.sg])}: ${esc(NEXT[c.sg])}</span><span class="hint">Does it: ${esc(R.join(', ') || '—')} · Answers for it: ${esc(A ? A[1] : '—')}</span></button>`; }).join('')}</div>` : '<p class="hint">No open cases. Closed cases are below.</p>'}
+  <h3 id="pf-open">Open cases: who acts now</h3>${op.length ? `<div class="ocards">${op.map(c => { const s = SBT[c.t]; const R = s ? ROLES.filter(r => rx(s, r[0]) === 'R').map(r => r[1]) : []; const A = s ? ROLES.find(r => rx(s, r[0]) === 'A') : null; return `<button type="button" class="oc${late(c) ? ' late' : ''}" data-case="${c.id}"><span class="hint">${c.id} · due ${dt(c.du)}${late(c) ? ' · overdue' : ''}</span><b>${esc(c.t)}</b><span class="mini">${ST.slice(0, 5).map((n, i) => `<i class="${i < c.sg ? 'd' : i === c.sg ? 'c' : ''}" title="${n}"></i>`).join('')}</span>${(() => { const n = nextStep(c) || {txt: NEXT[c.sg], d: stageDates(c)[c.sg]}; return `<span>${esc(ST[c.sg])}: ${esc(n.txt)} <b class="${n.d < RAW.today ? 'lt' : ''}">by ${dt(n.d)}</b></span>`; })()}<span class="hint">Does it: ${esc(R.join(', ') || '—')} · Answers for it: ${esc(A ? A[1] : '—')}</span></button>`; }).join('')}</div>` : '<p class="hint">No open cases. Closed cases are below.</p>'}
   <h3 id="pf-all">All cases, newest first</h3>${cs.length ? caseTable(cs, true) : '<p class="hint">No cases in the last 120 days.</p>'}
   ${inv.length ? `<h3>Billing</h3><table><thead><tr><th>Invoice</th><th>Payer</th><th class="n">Amount</th><th>Issued</th><th>Status</th></tr></thead><tbody>${inv.map(i => `<tr><td>${i.id}</td><td>${esc(i.payer)}</td><td class="n">${money(i.amt)}</td><td>${dt(i.is)}</td><td>${i.paid ? 'Paid' : `<span class="pill ${i.age > 60 ? 'late' : 's3'}">Unpaid · ${i.age} days</span>`}</td></tr>`).join('')}</tbody></table>` : ''}
   <p class="src">Every name and record here is invented. At HIO this record would come from the immigration system behind the Harvard login, and each person would see only their own.</p>`;
@@ -531,6 +554,180 @@ function scenBlock(c) {
   return `<h3>How this case type is handled</h3><ol class="steps sm">${s.resp.map(r => `<li>${esc(r)}</li>`).join('')}</ol>${raciTable(s)}<p class="hint">${esc(s.sla)} · ${s.link.map(lk).join(' · ')} · <button type="button" class="lnk" data-sc-k="${s.k}" data-sc-s="${c.s}">Full playbook for ${esc(c.s)}</button></p>`;
 }
 
+
+
+/* ---------- dated steps and ready-to-send email drafts ---------- */
+const longDate = s => new Date(s + 'T12:00:00').toLocaleDateString('en-US', {weekday: 'long', month: 'long', day: 'numeric', year: 'numeric'});
+const iso = d => d.toISOString().slice(0, 10);
+function addBD(s, n) { const d = new Date(s + 'T12:00:00'); let k = 0; while (k < n) { d.setDate(d.getDate() + 1); if (d.getDay() % 6) k++; } return iso(d); }
+/* target date for each of the five working stages, spread from opened to due */
+function stageDates(c) { const a = new Date(c.o + 'T12:00:00'), z = new Date(c.du + 'T12:00:00'), span = Math.max(1, (z - a) / 864e5); return ST.slice(0, 5).map((_, i) => i === 4 ? c.du : iso(new Date(a.getTime() + Math.round(span * (i + 1) / 5) * 864e5))); }
+/* per scenario: one entry per response step, [stage index, email key] */
+const STEPS = {
+ reg: [[0], [1, 'reg-exc'], [2], [4], [4, 'dir-update']],
+ i20: [[1], [1, 'gap-school'], [4, 'form-issued'], [4, 'arrive-remind']],
+ arrive: [[0, 'arrive-remind'], [1, 'arrive-chase'], [4, 'validated'], [3, 'adv-escalate']],
+ travel: [[0], [4, 'travel-ready'], [3, 'adv-hold'], [4]],
+ opt: [[2, 'school-confirm'], [1, 'gap-person'], [4, 'opt-issued'], [4, 'opt-remind']],
+ stem: [[2], [1, 'gap-person'], [4, 'stem-issued']],
+ cpt: [[0, 'school-route'], [2, 'school-confirm'], [4, 'cpt-issued']],
+ rcl: [[3, 'adv-decide'], [2, 'school-confirm'], [4]],
+ sext: [[0], [1, 'enddate-school'], [3, 'ad-escalate']],
+ jext: [[0, 'dept-memo'], [1, 'dept-chase'], [4, 'ds-issued']],
+ ds: [[0], [1, 'gap-dept'], [4, 'ds-issued']],
+ h1b: [[2, 'h1b-elig'], [3], [4, 'invoice']],
+ end: [[0], [1, 'dept-confirm'], [4]],
+ xfer: [[1, 'xfer-confirm'], [4], [4]],
+ addr: [[0], [1, 'addr-missing'], [2]],
+ mismatch: [[1, 'school-fix'], [2], [4]],
+ hdisp: [[1, 'dispute-reply'], [3, 'dir-dispute'], [4]],
+ card: [[1], [2], [4]],
+ legal: [[1], [2], [4, 'dir-release']]
+};
+/* email drafts: m(ctx) returns {to, cc, subj, body, how} */
+const SIG_OPS = x => `${x.own}\nHIO Operations, Harvard International Office`;
+const SIG_AD = 'Associate Director of Operations & Administration\nHarvard International Office';
+const MAIL = {
+ 'reg-exc': x => ({to: `Registrar contact, ${x.sch}`, cc: x.adv, subj: `Spring registration exception: ${x.n} (${x.id}), reply by ${x.reply}`,
+  body: `Hello,\n\n${x.n} (${x.id}) did not pass our spring registration check:\n[One exception only: course load below full time / program end date has passed / no U.S. address on file]\n\nCould you confirm the correct enrollment details, or tell us if an advisor approved a reduced course load, by ${x.replyL}? The federal registration deadline for this student is ${x.dueL}.\n\n${x.adv} is copied in case an advisor decision is needed.\n\nThank you,\n${SIG_OPS(x)}`,
+  how: ['Open the School file row and find the one field that failed', 'Replace the bracket with that exception, in plain words', 'Send to the School contact, copy the advisor', 'Log the sent date in the case', `No reply by ${x.reply}: send once more and tell the Associate Director`]}),
+ 'dir-update': x => ({to: 'HIO Director', cc: '', subj: `Spring registration, ${dt(RAW.today)}: progress and exceptions`,
+  body: `Hello,\n\nToday’s spring registration status:\n• Validated: [n] of [total] ([pct]%)\n• Open exceptions: [n], each with an owner and a reply date\n• Schools behind plan: [list, or none]\n\nThe federal deadline is ${x.dueL}. Nothing needs your decision today [or: one decision needed, below].\n\n${SIG_AD}`,
+  how: ['Copy today’s numbers from the Schools scorecard', 'List only Schools below plan', 'Send by 4 pm each day until 100%']}),
+ 'gap-school': x => ({to: `Admissions contact, ${x.sch}`, cc: '', subj: `Missing for ${x.t}: ${x.n} (${x.id})`,
+  body: `Hello,\n\nWe can’t draft the ${x.t.toLowerCase()} for ${x.n} (${x.id}) yet. We still need:\n[One line per missing item, e.g. proof of funding for the first year]\n\nIf it reaches us by ${x.replyL}, the form is on track for ${x.dueL}.\n\nThank you,\n${SIG_OPS(x)}`,
+  how: ['List each missing item exactly as the crosswalk names it', 'Send within one business day of receiving the request', 'Move the case to Documents complete only when every item is in']}),
+ 'gap-person': x => ({to: x.n, cc: x.adv, subj: `Your ${x.t} request ${x.cid}: one item needed`,
+  body: `Dear ${x.f},\n\nThank you for your ${x.t} request. Before your advisor can review it, we need:\n[The missing item, e.g. the signed OPT date verification form]\n\nPlease upload it through the same form by ${x.replyL}. Once it is in, we expect to finish by ${x.dueL}.\n\nBest regards,\n${SIG_OPS(x)}`,
+  how: ['Name the one item and where to upload it', 'Keep it to one message, with every gap in it', 'Set a reminder for the reply date']}),
+ 'form-issued': x => ({to: x.n, cc: `Admissions contact, ${x.sch}`, subj: `Your visa document is ready, ${x.n}`,
+  body: `Dear ${x.f},\n\nYour form is attached. Please check that your name and dates match your passport, then sign it and keep it with your passport.\n\nNext steps: book your visa appointment, and register with HIO online after you arrive.\n\nWe look forward to welcoming you to Harvard.\n\n${SIG_OPS(x)}`,
+  how: ['Attach the signed form', 'Log the issued date', 'Close the case and set the arrival reminder']}),
+ 'arrive-remind': x => ({to: x.n, cc: '', subj: `Welcome! Please register with HIO after you arrive`,
+  body: `Dear ${x.f},\n\nWelcome to Harvard. After you arrive in the U.S., please complete the online HIO registration form. HIO must register you in SEVIS within 30 days of your program start date, so please register by ${x.replyL}.\n\nIf your arrival is delayed, tell us and your department or School right away.\n\nWarm regards,\n${SIG_OPS(x)}`,
+  how: ['Send a week before the start date', 'Include the registration link from HIO’s instructions page', 'Check registrations at day 15']}),
+ 'arrive-chase': x => ({to: x.n, cc: `Contact, ${x.sch}`, subj: `Reminder: HIO registration needed by ${x.reply}`,
+  body: `Dear ${x.f},\n\nWe have not received your HIO registration yet. Please complete the online form by ${x.replyL} so your SEVIS record stays active.\n\nIf you have not arrived yet, please let us know your new arrival date.\n\nThank you,\n${SIG_OPS(x)}`,
+  how: ['Send at day 15 after the start date', 'Copy the School or department contact', 'Day 25 with no registration: go to the advisor']}),
+ 'validated': x => ({to: x.n, cc: '', subj: `You are registered with HIO`,
+  body: `Dear ${x.f},\n\nYour HIO registration is complete and your SEVIS record is active. Keep your I-94, passport and form together.\n\nPlease tell HIO within 10 days if your U.S. address changes.\n\nBest wishes,\n${SIG_OPS(x)}`,
+  how: ['Send the same day the record is validated', 'Close the case']}),
+ 'adv-escalate': x => ({to: x.adv, cc: 'Associate Director of Operations', subj: `Day 25, still not registered: ${x.n} (${x.id})`,
+  body: `Hello,\n\n${x.n} (${x.id}, ${x.sch}) has not registered, and the 30-day SEVIS window closes on ${x.dueL}. We sent reminders on [dates] and copied the School contact.\n\nCould you reach out directly, or tell us how you would like the record handled?\n\nThank you,\n${SIG_OPS(x)}`,
+  how: ['List the dates of earlier reminders', 'Send at day 25', 'The advisor decides what happens to the record']}),
+ 'travel-ready': x => ({to: x.n, cc: '', subj: `Your travel signature is ready`,
+  body: `Dear ${x.f},\n\nYour travel signature is attached. In most cases it is valid for 12 months on the day you return. Please carry a printed copy with your passport, visa and I-94.\n\nSafe travels,\n${SIG_OPS(x)}`,
+  how: ['Send by the travel date order', 'Close the case once sent']}),
+ 'adv-hold': x => ({to: x.adv, cc: '', subj: `Travel signature on hold: ${x.n} (${x.id}), travels [date]`,
+  body: `Hello,\n\n${x.n}’s travel signature request is on hold because [the issue, e.g. program end date passed / registration not complete]. The student travels on [date].\n\nCould you review by ${x.replyL}?\n\nThank you,\n${SIG_OPS(x)}`,
+  how: ['State the one issue that blocks the signature', 'Give the travel date', 'Don’t tell the student the outcome before the advisor decides']}),
+ 'school-confirm': x => ({to: `Contact, ${x.sch}`, cc: '', subj: `Please confirm: ${x.n} (${x.id}), ${x.t}`,
+  body: `Hello,\n\nFor ${x.n}’s ${x.t.toLowerCase()} request, could you confirm:\n[e.g. expected completion date / the term and course load / that the program requires this training]\n\nWe need this by ${x.replyL} to stay on track for ${x.dueL}.\n\nThank you,\n${SIG_OPS(x)}`,
+  how: ['Ask one specific question', 'Use the School’s own record as the answer, not the student’s', 'Log the answer in the case']}),
+ 'opt-issued': x => ({to: x.n, cc: x.adv, subj: `Your OPT recommendation I-20 is ready`,
+  body: `Dear ${x.f},\n\nYour new I-20 with the OPT recommendation is attached. Please sign it, then file your I-765 with USCIS within 30 days of the recommendation date, and no later than ${x.optL}.\n\nHIO’s USCIS OPT application checklist walks you through each document.\n\nBest wishes,\n${SIG_OPS(x)}`,
+  how: ['Attach the I-20', 'Put the 30-day filing date in bold', 'Set the day-20 reminder']}),
+ 'opt-remind': x => ({to: x.n, cc: '', subj: `Reminder: file your OPT application by ${dt(x.opt)}`,
+  body: `Dear ${x.f},\n\nA reminder that your OPT application must reach USCIS by ${x.optL}. An OPT I-20 older than 30 days can’t be used.\n\nIf you need new dates, request a new OPT I-20 through HIO.\n\nBest regards,\n${SIG_OPS(x)}`,
+  how: ['Send 20 days after the recommendation', 'Skip if the student already shared a receipt notice']}),
+ 'stem-issued': x => ({to: x.n, cc: x.adv, subj: `Your STEM OPT I-20 is ready`,
+  body: `Dear ${x.f},\n\nYour STEM OPT I-20 is attached. Next, file with USCIS. While on STEM OPT you report to HIO at 6, 12, 18 and 24 months, and within 10 days of any change.\n\nBest wishes,\n${SIG_OPS(x)}`,
+  how: ['Attach the I-20', 'Create the four reporting reminders', 'Close the case']}),
+ 'school-route': x => ({to: x.n, cc: '', subj: `Your CPT request: next step at ${x.sch}`,
+  body: `Dear ${x.f},\n\nCPT at ${x.sch} follows the School’s own process. Please complete the School’s CPT form and academic approval, then send them to us with your offer letter by ${x.replyL}.\n\nBest regards,\n${SIG_OPS(x)}`,
+  how: ['Link the School’s CPT page from HIO’s CPT guide', 'Don’t start review until the School’s approval is in']}),
+ 'cpt-issued': x => ({to: x.n, cc: x.adv, subj: `Your CPT I-20 is ready`,
+  body: `Dear ${x.f},\n\nYour I-20 with CPT authorization is attached. You may start work only on the dates and with the employer shown on it.\n\nBest wishes,\n${SIG_OPS(x)}`,
+  how: ['Confirm the student has the I-20 before the start date', 'Close the case']}),
+ 'adv-decide': x => ({to: x.adv, cc: '', subj: `Decision needed by ${x.reply}: reduced course load, ${x.n} (${x.id})`,
+  body: `Hello,\n\n${x.n} asked to drop below full time for [term]. Reason given: [reason]. Supporting letter: [attached / not yet].\n\nCould you decide by ${x.replyL}? We will make no SEVIS change until you do.\n\nThank you,\n${SIG_OPS(x)}`,
+  how: ['Attach the request and any letter', 'Don’t change SEVIS before the decision', 'Log the decision and date']}),
+ 'enddate-school': x => ({to: `Contact, ${x.sch}`, cc: '', subj: `Students whose program ends in the next 60 days`,
+  body: `Hello,\n\nAttached is the list of ${x.sch} students whose I-20 or DS-2019 ends in the next 60 days. If any of them need more time, they should request an extension through your School’s route at least 30 days before the end date.\n\nCould you flag anyone you expect to extend by ${x.replyL}?\n\nThank you,\n${SIG_OPS(x)}`,
+  how: ['Run the list on the first business day of the month', 'One email per School, with only its students', 'Anyone inside 30 days with no request goes to the Associate Director']}),
+ 'ad-escalate': x => ({to: x.adv, cc: `Contact, ${x.sch}`, subj: `Inside 30 days, no extension request: ${x.n} (${x.id})`,
+  body: `Hello,\n\n${x.n}’s program ends on ${longDate(PI[x.pid] ? PI[x.pid].en : x.due)}, and we have no extension request yet. Could you check with the student this week?\n\n${SIG_AD}`,
+  how: ['Send for anyone inside 30 days', 'Keep the School contact copied']}),
+ 'dept-memo': x => ({to: `Department administrator, ${x.sch}`, cc: '', subj: `J-1 end dates coming up: please confirm extensions`,
+  body: `Hello,\n\nThese scholars’ DS-2019 forms end in the coming months: [list]. If you plan to extend any of them, please send a Notice of Extension at least 30 days before the end date. Processing can take up to 30 working days.\n\nThank you,\n${SIG_OPS(x)}`,
+  how: ['Send months ahead of the end date', 'One memo per department']}),
+ 'dept-chase': x => ({to: `Department administrator, ${x.sch}`, cc: x.adv, subj: `Notice of Extension needed: ${x.n} (${x.id})`,
+  body: `Hello,\n\nWe haven’t received a Notice of Extension for ${x.n}, whose DS-2019 ends soon. To extend in time, we need it by ${x.replyL}. If the scholar is leaving instead, please tell us the last day.\n\nThank you,\n${SIG_OPS(x)}`,
+  how: ['Send at 45 days before the end date', 'Ask for either an extension or a last day']}),
+ 'ds-issued': x => ({to: x.n, cc: `Department administrator, ${x.sch}`, subj: `Your DS-2019 is ready`,
+  body: `Dear ${x.f},\n\nYour DS-2019 is attached. Please sign it and keep it with your passport. If you are outside the U.S., you can now book your visa appointment.\n\nWelcome to Harvard,\n${SIG_OPS(x)}`,
+  how: ['Attach the form', 'Copy the department', 'Close the case']}),
+ 'gap-dept': x => ({to: `Department administrator, ${x.sch}`, cc: '', subj: `ISD record incomplete: ${x.n}`,
+  body: `Hello,\n\nThe ISD record for ${x.n} is missing:\n[item, e.g. funding letter / appointment dates]\n\nPlease update it by ${x.replyL} so the DS-2019 can be issued on time.\n\nThank you,\n${SIG_OPS(x)}`,
+  how: ['Name the missing ISD field', 'Check ISD again the next morning']}),
+ 'h1b-elig': x => ({to: `Department administrator, ${x.sch}`, cc: x.adv, subj: `H-1B eligibility confirmed: ${x.n}`,
+  body: `Hello,\n\nThank you for the Prevailing Wage Request Form for ${x.n}. The position and the individual qualify for H-1B. Next steps and the document checklist are attached. To keep the requested start date, we need them by ${x.replyL}.\n\nThank you,\n${SIG_OPS(x)}`,
+  how: ['Send within 10 business days of the request', 'Attach the checklist', 'Add the filing date to the department calendar']}),
+ 'invoice': x => ({to: x.h ? `Accounts payable, ${x.h}` : `Department administrator, ${x.sch}`, cc: '', subj: `Invoice for ${x.t}: ${x.n} (${x.cid})`,
+  body: `Hello,\n\nAttached is the invoice for the ${x.t.toLowerCase()} completed for ${x.n} (case ${x.cid}). Payment is due within 30 days.\n\nThank you,\n${SIG_OPS(x)}`,
+  how: ['Raise the invoice only once the service is complete', 'Link the invoice to the case']}),
+ 'dept-confirm': x => ({to: `Department administrator, ${x.sch}`, cc: '', subj: `Please confirm: end of program for ${x.n}`,
+  body: `Hello,\n\n${x.n}’s current program ends soon. Please confirm whether they are leaving on that date, leaving earlier, or extending, by ${x.replyL}.\n\nThank you,\n${SIG_OPS(x)}`,
+  how: ['Ask for one of three answers', 'Close the record and billing together once confirmed']}),
+ 'xfer-confirm': x => ({to: x.n, cc: x.adv, subj: `Your SEVIS transfer release date`,
+  body: `Dear ${x.f},\n\nAs requested, we will release your SEVIS record to [new school] on [date]. Please make sure the new school has what it needs before then.\n\nWe wish you all the best,\n${SIG_OPS(x)}`,
+  how: ['Confirm the date in writing', 'Release on that date, not before']}),
+ 'addr-missing': x => ({to: x.n, cc: '', subj: `Please update your U.S. address with HIO`,
+  body: `Dear ${x.f},\n\nWe don’t have a current U.S. address for you. Please report it with the HIO Change of Address form by ${x.replyL}.\n\nThank you,\n${SIG_OPS(x)}`,
+  how: ['Send to anyone with a missing address before registration']}),
+ 'school-fix': x => ({to: `Contact, ${x.sch}`, cc: '', subj: `Data correction needed: [student ID]`,
+  body: `Hello,\n\nYour file and SEVIS disagree on [field] for [name, ID]. Could you correct it in your system by ${x.replyL}? We will re-check it in the next batch.\n\nThank you,\n${SIG_OPS(x)}`,
+  how: ['The School fixes its record first', 'Add the error to the crosswalk']}),
+ 'dispute-reply': x => ({to: 'Accounts payable, [hospital]', cc: '', subj: `Your invoice dispute [number]: our decision`,
+  body: `Hello,\n\nThank you for raising invoice [number]. We checked the agreement, the service log and the record. [Decision: credit of $X / revised invoice attached / the charge stands because ...].\n\nIf you have questions, reply to this email.\n\nThank you,\n${SIG_OPS(x)}`,
+  how: ['Reply within 10 business days', 'Give the reason in one sentence']}),
+ 'dir-dispute': x => ({to: 'HIO Director', cc: 'Campus Services Finance', subj: `Decision needed: dispute [number], $[amount]`,
+  body: `Hello,\n\nDispute [number] from [hospital] is above the delegated limit. My recommendation: [credit / revised invoice / stands], because [reason]. Evidence is attached.\n\nCould you decide by [date]?\n\n${SIG_AD}`,
+  how: ['Attach the agreement and service log', 'Give one recommendation, not options']}),
+ 'dir-release': x => ({to: 'HIO Director', cc: 'Office of the General Counsel', subj: `Approval to release data: [request]`,
+  body: `Hello,\n\nThe extract for [request] is ready: [fields], [population], [date range]. Counts were reconciled by a second person. May I release it?\n\n${SIG_AD}`,
+  how: ['Release only after written approval', 'Log the release']})
+};
+function mailCtx(c, sc) {
+  const p = c ? PI[c.p] : null, sd = c ? stageDates(c) : null;
+  const base = c ? {n: name(p), f: p.fn, id: p.id, pid: p.id, cid: c.id, t: c.t, sch: SC[c.s].name, h: c.h, adv: p.ad, own: c.ow.split(' ')[0], due: c.du, dueL: longDate(c.du)} :
+    {n: '[Full name]', f: '[First name]', id: '[ID]', pid: '', cid: '[Case]', t: sc.data || sc.t, sch: '[School]', h: '', adv: '[Advisor]', own: '[Your name]', due: RAW.today, dueL: '[due date]'};
+  return base;
+}
+function mailFor(key, c, sc, stepDate) {
+  const x = mailCtx(c, sc);
+  x.reply = c ? dt(addBD(stepDate, 2) < c.du ? addBD(stepDate, 2) : c.du) : '[date]';
+  x.replyL = c ? longDate(addBD(stepDate, 2) < c.du ? addBD(stepDate, 2) : c.du) : '[reply date]';
+  x.opt = c ? addBD(c.du, 22) : RAW.today; x.optL = c ? longDate(x.opt) : '[30 days after the recommendation]';
+  return MAIL[key](x);
+}
+let MAILN = 0;
+function mailCard(m) {
+  const id = 'ml' + (++MAILN), txt = `To: ${m.to}${m.cc ? '\nCc: ' + m.cc : ''}\nSubject: ${m.subj}\n\n${m.body}`;
+  return `<details class="mail"><summary>✉ Draft email</summary><div class="mailc"><div class="mh"><span><small>To</small>${esc(m.to)}</span>${m.cc ? `<span><small>Cc</small>${esc(m.cc)}</span>` : ''}<span><small>Subject</small><b>${esc(m.subj)}</b></span></div>
+  <pre id="${id}">${esc(m.body)}</pre><div class="mact"><button type="button" class="btn fill" data-copy="${id}" data-full="${esc(txt)}">Copy email</button><span class="hint">Text in [brackets] is filled in before sending.</span></div>
+  <div class="mhow"><b>How to send it</b><ol>${m.how.map(h => `<li>${esc(h)}</li>`).join('')}</ol></div></div></details>`;
+}
+function nextStep(c) {
+  const s = SBT[c.t]; if (!s || c.sg === 5) return null; const sd = stageDates(c);
+  const x = (STEPS[s.k] || []).map((a, i) => ({sg: a[0], txt: s.resp[i]})).filter(x => x.txt && x.sg >= c.sg).sort((a, b) => a.sg - b.sg)[0];
+  return x ? {txt: x.txt, d: sd[Math.min(x.sg, 4)]} : null;
+}
+/* dated steps for one case */
+function actBlock(c) {
+  const s = SBT[c.t]; if (!s) return '';
+  const sd = stageDates(c), plan = (STEPS[s.k] || []).map((a, i) => ({i, sg: a[0], mk: a[1], txt: s.resp[i]})).filter(x => x.txt).sort((a, b) => a.sg - b.sg || a.i - b.i);
+  return `<h3>What to do, step by step</h3><div class="acts">${plan.map(x => { const d = sd[Math.min(x.sg, 4)], done = c.sg === 5 || x.sg < c.sg, now = !done && x.sg === c.sg, lt = !done && d < RAW.today;
+   return `<div class="act${done ? ' done' : ''}${now ? ' now' : ''}${lt ? ' late' : ''}"><span class="ad">${done ? '✓ Done' : lt ? 'Overdue · ' + dt(d) : now ? 'Now · by ' + dt(d) : 'By ' + dt(d)}</span><div><b>${esc(x.txt)}</b><span class="hint">Stage: ${esc(ST[x.sg])}</span>${x.mk && !done ? mailCard(mailFor(x.mk, c, s, d)) : ''}</div></div>`; }).join('')}</div>
+  ${raciTable(s)}<p class="hint">${esc(s.sla)} · ${s.link.map(lk).join(' · ')} · <button type="button" class="lnk" data-sc-k="${s.k}" data-sc-s="${c.s}">Full playbook for ${esc(c.s)}</button></p>`;
+}
+/* steps with timing and template emails for a scenario (no case) */
+function scenSteps(s) {
+  const plan = (STEPS[s.k] || s.resp.map(() => [0])).map((a, i) => ({i, sg: a[0], mk: a[1], txt: s.resp[i]})).filter(x => x.txt).sort((a, b) => a.sg - b.sg || a.i - b.i);
+  return `<div class="acts">${plan.map(x => `<div class="act"><span class="ad">${esc(ST[x.sg])}</span><div><b>${esc(x.txt)}</b>${x.mk ? mailCard(mailFor(x.mk, null, s, RAW.today)) : ''}</div></div>`).join('')}</div>`;
+}
+async function copyText(t) { try { await navigator.clipboard.writeText(t); return true; } catch (e) { const a = document.createElement('textarea'); a.value = t; a.style.position = 'fixed'; a.style.opacity = '0'; document.body.appendChild(a); a.select(); let ok = false; try { ok = document.execCommand('copy'); } catch (e2) {} a.remove(); return ok; } }
+document.addEventListener('click', async e => { const b = e.target.closest('[data-copy]'); if (!b) return; const ok = await copyText(b.dataset.full); const o = b.textContent; b.textContent = ok ? 'Copied ✓' : 'Select and copy'; setTimeout(() => b.textContent = o, 1600); });
 
 /* ---------- extra pages for the four views ---------- */
 const pct = (a, b) => b ? Math.round(a / b * 100) : 0;
@@ -658,12 +855,96 @@ function rMine() {
   <p class="lede">The same record, in plain words, for the student or scholar. No staff notes, no other people. <button type="button" class="lnk" data-goto="roster">Choose someone else</button></p>
   <div class="mine"><div class="phead"><div class="av" aria-hidden="true">${esc(p.fn[0] + p.ln[0])}</div><div><h2>Hello, ${esc(p.fn)}</h2><p class="hint">${p.v} · ${esc(SC[p.s].name)} · your advisor is ${esc(p.ad)}</p></div></div>
   <h3 id="mi-todo">What you need to do</h3>${you.length ? `<div class="box warn"><b>Send your documents</b> We need them for your ${you.map(c => esc(c.t)).join(' and ')} request. Reply to the email from HIO or upload them in the form you used.</div>` : '<div class="box ok"><b>Nothing right now.</b> We will email you if we need anything.</div>'}
-  <h3 id="mi-req">Your requests</h3>${op.length ? op.map(c => `<div class="mreq"><b>${esc(c.t)}</b><span class="hint">Request ${c.id} · expected by ${dt(c.du)}</span><span class="mini">${ST.slice(0, 5).map((n, i) => `<i class="${i < c.sg ? 'd' : i === c.sg ? 'c' : ''}"></i>`).join('')}</span><span>${plain[c.sg]}.</span></div>`).join('') : '<p class="hint">No open requests.</p>'}
+  <h3 id="mi-req">Your requests</h3>${op.length ? op.map(c => `<div class="mreq"><b>${esc(c.t)}</b><span class="hint">Request ${c.id} · next update by ${dt(stageDates(c)[c.sg] < RAW.today ? addBD(RAW.today, 2) : stageDates(c)[c.sg])} · expected by ${dt(c.du)}</span><span class="mini">${ST.slice(0, 5).map((n, i) => `<i class="${i < c.sg ? 'd' : i === c.sg ? 'c' : ''}"></i>`).join('')}</span><span>${plain[c.sg]}.</span></div>`).join('') : '<p class="hint">No open requests.</p>'}
   <h3 id="mi-dates">Dates to watch</h3><div class="tiles"><div class="${de >= 0 && de <= 60 ? 'warn' : ''}"><b>${dt(p.en)}</b><span>your program end date (${de < 0 ? 'passed' : de + ' days'})</span></div><div><b>${/F-1|J-1/.test(p.v) ? '12 months' : '—'}</b><span>${/F-1|J-1/.test(p.v) ? 'how long a travel signature usually lasts' : 'no travel signature for your visa'}</span></div><div><b>10 days</b><span>to report a new U.S. address</span></div><div><b>30 days</b><span>before your end date to ask for more time</span></div></div>
   <p><button type="button" class="btn fill" data-ask-for="${p.id}">Ask a question</button></p></div>
   <p class="src">A sample of the client side. At HIO this would sit behind Harvard Key, and each person would see only their own record.</p>`;
 }
 
+/* Animated data-flow diagram, shared by the work sample and the tracker. renderFlow(host, showDetail) */
+window.renderFlow = function (host, show) {
+  const C = {acc: '#8e263e', sl: '#4c6876', te: '#2f7d6d', go: '#a5762a', re: '#a83232', mu: '#5d6970', li: '#dfe3e1'};
+  const N = {
+    sch: {x: 20, y: 24, t: 'School systems', s: 'Slate and student systems', c: C.sl, d: ['Enrollment, program, funding and admit files for 13 Schools and hospitals', 'Nightly in peak season, weekly otherwise', 'Each School’s registrar or admissions office', 'Files arrive in the School’s own template, so every field is checked before it is used']},
+    dep: {x: 20, y: 142, t: 'Departments', s: 'ISD sponsorship requests', c: C.sl, d: ['Scholar appointments, funding, extensions and departures', 'As each request is submitted', 'Department administrators', 'Missing fields go back to the department the next morning']},
+    per: {x: 20, y: 260, t: 'Students and scholars', s: 'HIO online forms', c: C.sl, d: ['Registration, travel signatures, OPT, address changes, questions', 'Every day, about 70 to 100 requests', 'The person, with help from their advisor', 'Forms only start a case. Nothing changes in SEVIS without a check and a decision']},
+    hos: {x: 20, y: 378, t: 'Affiliated hospitals', s: 'Agreements and statements', c: C.sl, d: ['Scholar requests, sponsorship agreements and payments', 'Monthly statements, requests as they come', 'Hospital research administrators and accounts payable', 'Charges trace to a completed case before an invoice goes out']},
+    chk: {x: 300, y: 84, t: 'Checks and crosswalk', s: 'Five steps for every record', c: C.go, d: ['Receive, normalize names and dates, map program codes, validate, route', 'Each file and form, the day it arrives', 'HIO operations', 'About 86% of records pass on their own today, with a target of 96%. Exceptions go back to the source the same day']},
+    rec: {x: 300, y: 222, t: 'Case record', s: 'ISSM and the operations tracker', c: C.acc, d: ['One record per person, one case per request, with owner, stage and dates', 'Updated as each step is done', 'HIO operations, with the Associate Director accountable', 'Every stage has a target date. Late cases rise to the Associate Director automatically']},
+    adv: {x: 300, y: 340, t: 'Advisor review', s: 'Eligibility decisions', c: C.te, d: ['Cases that need a judgment, with the facts already checked', 'Within the service target for each case type', 'HIO advisors', 'Advisors decide. Operations prepares and tracks, never decides eligibility']},
+    dso: {x: 300, y: 446, t: 'DSO / ARO action', s: 'Signed in SEVIS', c: C.te, d: ['The official update, form or signature', 'Batch for registration, one at a time for everything else', 'Designated officials', 'A sample of records is audited each month']},
+    sev: {x: 640, y: 24, t: 'SEVIS', s: 'Federal student and exchange visitor system', c: C.re, d: ['Registrations, forms, OPT and CPT records, address updates', 'Batch files and real-time updates', 'Designated officials', 'Every batch response is reviewed the next business day and errors resubmitted']},
+    usc: {x: 640, y: 142, t: 'USCIS and Labor', s: 'Petitions and filings', c: C.re, d: ['H-1B and O-1 petitions, Labor Condition Applications', 'Per petition', 'HIO advisors with the department', 'Filing calendar set with each department six months ahead']},
+    out: {x: 640, y: 260, t: 'Back to the person', s: 'Forms, signatures, emails', c: C.sl, d: ['The signed form, the next step and the date', 'The day the action is done', 'HIO operations', 'Every case closes with a message that says what happens next']},
+    fin: {x: 640, y: 378, t: 'Campus Services Finance', s: 'Invoices and accruals', c: C.go, d: ['Invoices to School departments and hospitals, monthly accruals', 'When each service is complete; accruals each quarter', 'HIO operations with Finance', 'About $460K a year. Nothing is billed before the case closes']},
+    rep: {x: 900, y: 200, t: 'Reports', s: 'Director, Schools, leadership', c: C.acc, d: ['Scorecards, deadlines, billing and trends', 'Daily during peaks, weekly and termly', 'Associate Director', 'Built from saved queries, with a second person checking counts before release']}
+  };
+  const W = 200, H = 76;
+  const mid = (k, side) => { const n = N[k]; return side === 'r' ? [n.x + W, n.y + H / 2] : side === 'l' ? [n.x, n.y + H / 2] : side === 't' ? [n.x + W / 2, n.y] : [n.x + W / 2, n.y + H]; };
+  const cur = (a, b) => { const dx = (b[0] - a[0]) * .5; return `M${a[0]} ${a[1]} C${a[0] + dx} ${a[1]} ${b[0] - dx} ${b[1]} ${b[0]} ${b[1]}`; };
+  const vline = (a, b) => `M${a[0]} ${a[1]} L${b[0]} ${b[1]}`;
+  const P = [
+    ['p1', cur(mid('sch', 'r'), mid('chk', 'l')), C.sl, 'nightly files', 0, 4],
+    ['p2', cur(mid('dep', 'r'), mid('chk', 'l')), C.sl, 'requests', 0, 3],
+    ['p3', cur(mid('per', 'r'), mid('chk', 'l')), C.sl, '70–100 forms a day', 0, 3],
+    ['p4', cur(mid('hos', 'r'), mid('chk', 'l')), C.sl, 'scholar requests', 0, 2],
+    ['p5', vline(mid('chk', 'b'), mid('rec', 't')), C.te, 'clean records', 0, 3],
+    ['p6', `M${N.chk.x + 30} ${N.chk.y} C${N.chk.x + 10} ${N.chk.y - 60} ${N.sch.x + W + 40} ${N.sch.y - 10} ${N.sch.x + W} ${N.sch.y + 18}`, C.re, 'exceptions back, same day', 1, 2],
+    ['p7', vline(mid('rec', 'b'), mid('adv', 't')), C.te, 'decisions needed', 0, 2],
+    ['p8', vline(mid('adv', 'b'), mid('dso', 't')), C.te, 'approved', 0, 2],
+    ['p9', cur(mid('dso', 'r'), mid('sev', 'l')), C.re, 'batch and real-time', 0, 3],
+    ['p10', cur(mid('dso', 'r'), mid('usc', 'l')), C.re, 'petitions', 0, 1],
+    ['p11', cur(mid('dso', 'r'), mid('out', 'l')), C.sl, 'form or signature', 0, 2],
+    ['p12', cur([N.rec.x + W, N.rec.y + 58], mid('fin', 'l')), C.go, 'invoice when service closes', 0, 2],
+    ['p13', cur(mid('rec', 'r'), mid('rep', 'l')), C.acc, 'nightly snapshot', 0, 3],
+    ['p14', `M${N.sev.x} ${N.sev.y + 60} C${N.sev.x - 120} ${N.sev.y + 110} ${N.rec.x + W + 90} ${N.rec.y - 20} ${N.rec.x + W} ${N.rec.y + 14}`, C.go, 'responses next morning', 1, 2],
+    ['p15', `M${N.fin.x + 30} ${N.fin.y + H} C${N.fin.x + 30} 585 ${N.hos.x + 60} 585 ${N.hos.x + 60} ${N.hos.y + H}`, C.go, 'invoices and statements', 1, 1]
+  ];
+  const STORY = [
+    ['sch', 'p1', 'A School sends its spring enrollment file at night.'],
+    ['chk', '', 'Operations checks every row: names, program codes, dates and funding.'],
+    ['chk', 'p6', 'One record has no U.S. address, so it goes back to the School the same day, with a draft email.'],
+    ['rec', 'p5', 'Clean records become cases, each with an owner and a target date.'],
+    ['adv', 'p7', 'Only the cases that need a judgment wait for an advisor.'],
+    ['dso', 'p8', 'A designated official signs the update.'],
+    ['sev', 'p9', 'SEVIS receives the batch. The response file is reviewed the next morning.'],
+    ['rec', 'p14', 'Errors from SEVIS come back to the case record and are fixed the same day.'],
+    ['out', 'p11', 'The person gets a message: what was done and what happens next.'],
+    ['fin', 'p12', 'If a fee applies, the invoice goes out only now that the service is complete.'],
+    ['rep', 'p13', 'Tonight’s snapshot updates the Director’s scorecard and each School’s report.']
+  ];
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let s = '<defs><marker id="df-ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#9aa6ac"/></marker></defs>';
+  s += `<text x="120" y="16" text-anchor="middle" class="df-col">Where data comes from</text><text x="400" y="16" text-anchor="middle" class="df-col">Inside HIO</text><text x="740" y="16" text-anchor="middle" class="df-col">Where it goes</text>`;
+  P.forEach(p => {
+    s += `<path id="df-${p[0]}" class="df-path" data-p="${p[0]}" d="${p[1]}" stroke="${p[2]}" ${p[4] ? 'stroke-dasharray="6 5"' : ''} marker-end="url(#df-ar)"/>`;
+    if (!reduce) for (let i = 0; i < p[5]; i++) s += `<circle r="4.2" fill="${p[2]}" class="df-dot" data-p="${p[0]}"><animateMotion dur="${3.2 + (p[0].length % 3) * .6}s" begin="${(i * (3.2 / p[5])).toFixed(2)}s" repeatCount="indefinite" rotate="auto"><mpath href="#df-${p[0]}"/></animateMotion></circle>`;
+  });
+  Object.entries(N).forEach(([k, n]) => {
+    s += `<g class="df-node" data-n="${k}" tabindex="0" role="button" aria-label="${n.t}: details"><rect x="${n.x}" y="${n.y}" width="${W}" height="${H}" rx="10" fill="#fff" stroke="${C.li}"/><rect x="${n.x}" y="${n.y}" width="6" height="${H}" rx="3" fill="${n.c}"/><text x="${n.x + 18}" y="${n.y + 30}" class="df-t">${n.t}</text><text x="${n.x + 18}" y="${n.y + 52}" class="df-s">${n.s}</text></g>`;
+  });
+  host.innerHTML = `<div class="df-wrap"><div class="df-bar"><button type="button" class="df-play">▶ Follow one record</button><span class="df-cap" aria-live="polite">Moving dots show data on its way. Select any box for what moves, how often, who owns it and the check that keeps it right.</span></div>
+  <div class="df-scroll"><svg viewBox="0 0 1110 575" class="df-svg" role="img" aria-label="How data flows from Schools, departments, students and hospitals through HIO checks, the case record, advisors and designated officials to SEVIS, USCIS, Finance and reports">${s}</svg></div>
+  <p class="df-swipe">Swipe the diagram sideways to see where the data goes.</p><p class="df-leg"><span><i style="background:${C.sl}"></i>Requests and files</span><span><i style="background:${C.te}"></i>Inside HIO</span><span><i style="background:${C.re}"></i>Federal systems</span><span><i style="background:${C.go}"></i>Money and responses</span><span><i class="dash"></i>Coming back</span></p></div>`;
+  const svg = host.querySelector('svg'), cap = host.querySelector('.df-cap'), btn = host.querySelector('.df-play');
+  const detail = k => { const n = N[k]; show(n.t, `<div class="df-det"><p class="df-ds">${n.s}</p><dl><dt>What moves</dt><dd>${n.d[0]}</dd><dt>How often</dt><dd>${n.d[1]}</dd><dt>Who owns it</dt><dd>${n.d[2]}</dd><dt>The check</dt><dd>${n.d[3]}</dd></dl><p class="df-in"><b>Comes in from:</b> ${P.filter(p => flowTo(p[0]) === k).map(p => label(p)).join(', ') || '—'}<br><b>Goes out to:</b> ${P.filter(p => flowFrom(p[0]) === k).map(p => label(p)).join(', ') || '—'}</p></div>`); };
+  const ENDS = {p1: ['sch', 'chk'], p2: ['dep', 'chk'], p3: ['per', 'chk'], p4: ['hos', 'chk'], p5: ['chk', 'rec'], p6: ['chk', 'sch'], p7: ['rec', 'adv'], p8: ['adv', 'dso'], p9: ['dso', 'sev'], p10: ['dso', 'usc'], p11: ['dso', 'out'], p12: ['rec', 'fin'], p13: ['rec', 'rep'], p14: ['sev', 'rec'], p15: ['fin', 'hos']};
+  const flowFrom = id => ENDS[id][0], flowTo = id => ENDS[id][1];
+  const label = p => `${p[3]} (${N[ENDS[p[0]][0]].t} → ${N[ENDS[p[0]][1]].t})`;
+  svg.addEventListener('click', e => { const g = e.target.closest('.df-node'); if (g) detail(g.dataset.n); });
+  svg.addEventListener('keydown', e => { const g = e.target.closest && e.target.closest('.df-node'); if (g && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); detail(g.dataset.n); } });
+  let tm = null, step = -1;
+  const clear = () => { svg.classList.remove('df-story'); svg.querySelectorAll('.on').forEach(x => x.classList.remove('on')); };
+  const stop = () => { clearInterval(tm); tm = null; step = -1; clear(); btn.textContent = '▶ Follow one record'; cap.textContent = 'Moving dots show data on its way. Select any box for what moves, how often, who owns it and the check that keeps it right.'; };
+  const show1 = () => { step++; if (step >= STORY.length) { stop(); cap.textContent = 'That is one record, end to end. Play again, or select any box for details.'; return; } const [n, p, t] = STORY[step]; clear(); svg.classList.add('df-story'); svg.querySelector(`[data-n="${n}"]`).classList.add('on'); if (p) svg.querySelectorAll(`[data-p="${p}"]`).forEach(x => x.classList.add('on')); cap.innerHTML = `<b>${step + 1} of ${STORY.length}.</b> ${t}`; };
+  btn.addEventListener('click', () => { if (tm) return stop(); btn.textContent = '■ Stop'; show1(); tm = setInterval(show1, reduce ? 4200 : 3000); });
+};
+
+function rFlow() {
+  const v = document.getElementById('v-flow');
+  v.innerHTML = `<p class="kick">Executive view</p><h1>How the data flows</h1><p class="lede">From the School files and forms that come in, through HIO’s checks and decisions, to SEVIS, the person, Finance and the reports. Press play to follow one record, or select a box for its details.</p><div id="df-host"></div><p class="src">Volumes are synthetic, sized to HIO’s published totals. System names are generic.</p>`;
+  window.renderFlow(v.querySelector('#df-host'), (t, h) => pushDlg(() => openDlg('How the data flows', t, h)));
+}
 /* ---------- shell: four views, page tabs, hover sub-index ---------- */
 const GROUPS = [
  {id: 'exec', t: 'Executive view', d: 'For the HIO Director: the whole picture on one screen'},
@@ -673,6 +954,7 @@ const GROUPS = [
 ];
 const PAGES = [
  {id: 'exec', g: 'exec', t: 'Summary', r: rExec, subs: [['Key numbers', 'h1'], ['Needs attention', '#ex-att'], ['Charts', '#ex-ch']]},
+ {id: 'flow', g: 'exec', t: 'How the data flows', r: rFlow, subs: [['The diagram', 'h1']]},
  {id: 'schools', g: 'exec', t: 'Schools scorecard', r: rSchools, subs: [['Every School', 'h1'], ['School table', '#t-schools']]},
  {id: 'deadlines', g: 'exec', t: 'Federal deadlines', r: rDeadlines, subs: [['Rules by date', 'h1']]},
  {id: 'risks', g: 'exec', t: 'Risks and decisions', r: rRisks, subs: [['Decisions waiting', '#rk-dec'], ['Federal dates at risk', '#rk-dates'], ['Schools falling behind', '#rk-sch']]},

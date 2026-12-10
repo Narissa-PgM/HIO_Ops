@@ -1947,6 +1947,252 @@ WHERE  s.school = 'GSAS'
 })();
 
 </script>
+<style>
+.shotrow{display:grid;grid-template-columns:minmax(0,400px) minmax(0,1fr);gap:18px;align-items:center;margin:-4px 0 18px}
+.shot{position:relative;display:block;width:100%;height:236px;overflow:hidden;border:1px solid var(--line);border-radius:10px;background:#eef0ee;padding:0;cursor:zoom-in;text-align:left;box-shadow:0 6px 18px rgba(31,42,48,.10)}
+.shot:hover{border-color:var(--accent)}.shot-in{width:800px;transform:scale(.5);transform-origin:0 0;pointer-events:none}
+.shot em{position:absolute;right:8px;bottom:6px;font-size:11.5px;font-style:normal;color:var(--accent);background:rgba(255,255,255,.92);border-radius:8px;padding:1px 8px}
+.shot-txt .kick2{display:block;font-size:12px;font-weight:700;color:var(--accent);letter-spacing:.04em}.shot-txt b{display:block;font-size:17px;margin:2px 0 6px}.shot-txt ul{margin:0 0 6px;padding-left:18px;font-size:14.5px}.hint2{font-size:12.5px;color:var(--muted)}
+.shot-big{overflow-x:auto;margin:8px 0}.shot-big .scr,.shot-big .inv{min-width:680px}.shot-ul{font-size:15px}
+.scr{font:13.5px/1.45 "Segoe UI",Helvetica,Arial,sans-serif;color:#1f2a30;background:#fff;border:1px solid #cfd5d8;border-radius:8px;overflow:hidden}
+.scr-top{display:flex;align-items:center;gap:6px;background:#eef1f3;border-bottom:1px solid #d7dde0;padding:7px 10px}.scr-top i{width:10px;height:10px;border-radius:50%;background:#d0d6d9}.scr-top i:first-child{background:#e3a5a5}.scr-top i:nth-child(2){background:#e8cf96}.scr-top i:nth-child(3){background:#a9cfa9}
+.scr-top b{margin-left:8px;font-size:13px}.scr-top span{margin-left:10px;flex:1;background:#fff;border:1px solid #d7dde0;border-radius:5px;padding:1px 8px;font-size:12px;color:#5d6970;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.scr-tools{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end;padding:7px 10px;border-bottom:1px solid #eef0ee;background:#fbfcfc;order:3}
+.scr-body{padding:12px 14px}
+.sb{display:inline-block;font-size:12px;border:1px solid #c9d1d5;border-radius:5px;padding:3px 10px;background:#fff;color:#1f2a30}.sb.fill{background:#8e263e;border-color:#8e263e;color:#fff}.sb.off{opacity:.45}
+.ss{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:8px;margin-bottom:10px}.ss div{border:1px solid #e3e7e9;border-radius:6px;padding:6px 10px}.ss b{display:block;font-size:19px}.ss b.ok{color:#2f7d6d}.ss b.bad{color:#a83232}.ss b.warn{color:#a5762a}.ss span{font-size:11.5px;color:#5d6970}
+.sprog{height:7px;background:#e6e9e7;border-radius:4px;margin:-2px 0 10px}.sprog i{display:block;height:100%;background:#2f7d6d;border-radius:4px}
+table.st{width:100%;border-collapse:collapse;font-size:12.5px}table.st th{background:#f3f5f6;color:#5d6970;font-weight:600;text-align:left;padding:5px 7px;border-bottom:1px solid #dfe3e5}table.st td{padding:5px 7px;border-bottom:1px solid #eef0f1}
+table.st.grid td{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:11.5px;border:1px solid #eef0f1}table.st.grid td.bad{background:#fbe3e3;color:#a83232;font-weight:700}table.st.grid td.warn{background:#fbf0dc;color:#7a5413;font-weight:700}
+.sp{display:inline-block;font-size:11px;border-radius:9px;padding:1px 8px;background:#eef1f3;color:#4c6876;white-space:nowrap}.sp.ok{background:#e3f1ec;color:#1f5a4e}.sp.bad{background:#fbe3e3;color:#a83232}.sp.warn{background:#fbf0dc;color:#7a5413}
+.snote{font-size:12px;color:#5d6970;margin:8px 0 0}
+.sline{width:100%;font-size:10.5px;fill:#5d6970}
+.kv{display:grid;grid-template-columns:120px 1fr;gap:4px 10px;margin-bottom:10px}.kv span{color:#5d6970}
+ol.stl{list-style:none;margin:0;padding:0 0 0 14px;border-left:2px solid #dfe3e5}ol.stl li{position:relative;padding:3px 0 7px 10px;display:flex;justify-content:space-between;gap:10px}ol.stl li::before{content:"";position:absolute;left:-21px;top:6px;width:10px;height:10px;border-radius:50%;background:#2f7d6d;border:2px solid #fff}ol.stl li.warn::before{background:#a5762a}ol.stl li span{color:#5d6970;font-size:12px}
+.inv{font:13.5px/1.45 "Segoe UI",Helvetica,Arial,sans-serif;background:#fff;border:1px solid #cfd5d8;border-radius:4px;padding:22px 26px;box-shadow:0 2px 0 #e9ecee}.inv-h{display:flex;justify-content:space-between;gap:16px;border-bottom:3px solid #8e263e;padding-bottom:10px;margin-bottom:12px}.inv-h span,.inv-n span{display:block;font-size:12px;color:#5d6970}.inv-n{text-align:right}.inv-n b{font-size:20px;letter-spacing:.08em;color:#8e263e}
+.inv-to{margin-bottom:12px}.inv-to span{display:block;font-size:12px;color:#5d6970}.inv-t{display:flex;justify-content:flex-end;gap:20px;border-top:2px solid #1f2a30;margin-top:6px;padding-top:6px;font-size:16px}
+.rec{background:#e3f1ec;border-radius:6px;padding:8px 10px;margin-top:10px}.rec b{display:block;color:#1f5a4e}
+.pmap>div{display:flex;flex-wrap:wrap;align-items:center;gap:6px;padding:8px;border:1px solid #e3e7e9;border-radius:6px;margin-bottom:8px}.pmap b{width:60px}.pmap span{background:#f3f5f6;border-radius:5px;padding:3px 8px;font-size:12px}.pmap .aft span{background:#e3f1ec}.pmap i{color:#9aa6ac;font-style:normal}.pmap em{margin-left:auto;font-style:normal;font-weight:700}
+.kb{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}.kb>div{background:#f3f5f6;border-radius:6px;padding:8px;display:flex;flex-direction:column;gap:5px}.kb span{font-size:11.5px;color:#5d6970}.kb em{color:#a83232;font-style:normal}.kb i{font-style:normal;background:#fff;border:1px solid #e3e7e9;border-left:3px solid #4c6876;border-radius:4px;padding:5px 7px;font-size:12px}
+.df-host{margin:6px 0 18px}
+@media(max-width:800px){.shotrow{grid-template-columns:1fr}.shot{height:210px}}
+
+.df-wrap{background:#fff;border:1px solid #dfe3e1;border-radius:10px;padding:12px 14px;margin:8px 0}
+.df-bar{display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin-bottom:6px}.df-play{font:inherit;font-size:14px;font-weight:700;border:1px solid #8e263e;background:#8e263e;color:#fff;border-radius:6px;padding:6px 12px;cursor:pointer}
+.df-cap{flex:1;min-width:240px;font-size:14px;color:#1f2a30;min-height:2.6em}
+.df-scroll{overflow-x:auto}.df-svg{display:block;width:100%;min-width:760px;height:auto;font-family:Cambria,Georgia,serif}
+.df-col{font-size:12.5px;font-weight:700;fill:#5d6970;letter-spacing:.04em}
+.df-path{fill:none;stroke-width:2.2;opacity:.55;transition:opacity .25s}
+.df-node{cursor:pointer}.df-node rect:first-child{transition:stroke .2s,filter .2s}.df-node:hover rect:first-child,.df-node:focus rect:first-child{stroke:#8e263e;stroke-width:2}
+.df-node:focus{outline:none}.df-t{font-size:15px;font-weight:700;fill:#1f2a30}.df-s{font-size:12px;fill:#5d6970}
+.df-story .df-node{opacity:.28}.df-story .df-path,.df-story .df-dot{opacity:.12}.df-story .df-node.on{opacity:1}.df-story .df-node.on rect:first-child{stroke:#8e263e;stroke-width:2.5}.df-story .df-path.on{opacity:1;stroke-width:3.4}.df-story .df-dot.on{opacity:1}
+.df-node,.df-path,.df-dot{transition:opacity .3s}
+.df-leg{display:flex;flex-wrap:wrap;gap:14px;font-size:13px;color:#5d6970;margin:6px 0 0}.df-leg span{display:inline-flex;align-items:center;gap:6px}.df-leg i{display:inline-block;width:18px;height:4px;border-radius:2px}.df-leg i.dash{background:repeating-linear-gradient(90deg,#9aa6ac 0 5px,transparent 5px 9px)}
+.df-swipe{display:none;font-size:13px;color:#5d6970;margin:4px 0 0}@media(max-width:800px){.df-swipe{display:block}}
+.df-det dl{display:grid;grid-template-columns:130px 1fr;gap:6px 12px;margin:8px 0}.df-det dt{font-weight:700;color:#5d6970;font-size:14px}.df-det dd{margin:0}.df-ds{color:#5d6970;margin:0}.df-in{font-size:14px;background:#f6f7f5;border-radius:8px;padding:8px 12px}
+@media(max-width:700px){.df-swipe{display:none;font-size:13px;color:#5d6970;margin:4px 0 0}@media(max-width:800px){.df-swipe{display:block}}
+.df-det dl{grid-template-columns:1fr}.df-det dt{margin-top:6px}}
+</style>
+<script>
+/* Animated data-flow diagram, shared by the work sample and the tracker. renderFlow(host, showDetail) */
+window.renderFlow = function (host, show) {
+  const C = {acc: '#8e263e', sl: '#4c6876', te: '#2f7d6d', go: '#a5762a', re: '#a83232', mu: '#5d6970', li: '#dfe3e1'};
+  const N = {
+    sch: {x: 20, y: 24, t: 'School systems', s: 'Slate and student systems', c: C.sl, d: ['Enrollment, program, funding and admit files for 13 Schools and hospitals', 'Nightly in peak season, weekly otherwise', 'Each School’s registrar or admissions office', 'Files arrive in the School’s own template, so every field is checked before it is used']},
+    dep: {x: 20, y: 142, t: 'Departments', s: 'ISD sponsorship requests', c: C.sl, d: ['Scholar appointments, funding, extensions and departures', 'As each request is submitted', 'Department administrators', 'Missing fields go back to the department the next morning']},
+    per: {x: 20, y: 260, t: 'Students and scholars', s: 'HIO online forms', c: C.sl, d: ['Registration, travel signatures, OPT, address changes, questions', 'Every day, about 70 to 100 requests', 'The person, with help from their advisor', 'Forms only start a case. Nothing changes in SEVIS without a check and a decision']},
+    hos: {x: 20, y: 378, t: 'Affiliated hospitals', s: 'Agreements and statements', c: C.sl, d: ['Scholar requests, sponsorship agreements and payments', 'Monthly statements, requests as they come', 'Hospital research administrators and accounts payable', 'Charges trace to a completed case before an invoice goes out']},
+    chk: {x: 300, y: 84, t: 'Checks and crosswalk', s: 'Five steps for every record', c: C.go, d: ['Receive, normalize names and dates, map program codes, validate, route', 'Each file and form, the day it arrives', 'HIO operations', 'About 86% of records pass on their own today, with a target of 96%. Exceptions go back to the source the same day']},
+    rec: {x: 300, y: 222, t: 'Case record', s: 'ISSM and the operations tracker', c: C.acc, d: ['One record per person, one case per request, with owner, stage and dates', 'Updated as each step is done', 'HIO operations, with the Associate Director accountable', 'Every stage has a target date. Late cases rise to the Associate Director automatically']},
+    adv: {x: 300, y: 340, t: 'Advisor review', s: 'Eligibility decisions', c: C.te, d: ['Cases that need a judgment, with the facts already checked', 'Within the service target for each case type', 'HIO advisors', 'Advisors decide. Operations prepares and tracks, never decides eligibility']},
+    dso: {x: 300, y: 446, t: 'DSO / ARO action', s: 'Signed in SEVIS', c: C.te, d: ['The official update, form or signature', 'Batch for registration, one at a time for everything else', 'Designated officials', 'A sample of records is audited each month']},
+    sev: {x: 640, y: 24, t: 'SEVIS', s: 'Federal student and exchange visitor system', c: C.re, d: ['Registrations, forms, OPT and CPT records, address updates', 'Batch files and real-time updates', 'Designated officials', 'Every batch response is reviewed the next business day and errors resubmitted']},
+    usc: {x: 640, y: 142, t: 'USCIS and Labor', s: 'Petitions and filings', c: C.re, d: ['H-1B and O-1 petitions, Labor Condition Applications', 'Per petition', 'HIO advisors with the department', 'Filing calendar set with each department six months ahead']},
+    out: {x: 640, y: 260, t: 'Back to the person', s: 'Forms, signatures, emails', c: C.sl, d: ['The signed form, the next step and the date', 'The day the action is done', 'HIO operations', 'Every case closes with a message that says what happens next']},
+    fin: {x: 640, y: 378, t: 'Campus Services Finance', s: 'Invoices and accruals', c: C.go, d: ['Invoices to School departments and hospitals, monthly accruals', 'When each service is complete; accruals each quarter', 'HIO operations with Finance', 'About $460K a year. Nothing is billed before the case closes']},
+    rep: {x: 900, y: 200, t: 'Reports', s: 'Director, Schools, leadership', c: C.acc, d: ['Scorecards, deadlines, billing and trends', 'Daily during peaks, weekly and termly', 'Associate Director', 'Built from saved queries, with a second person checking counts before release']}
+  };
+  const W = 200, H = 76;
+  const mid = (k, side) => { const n = N[k]; return side === 'r' ? [n.x + W, n.y + H / 2] : side === 'l' ? [n.x, n.y + H / 2] : side === 't' ? [n.x + W / 2, n.y] : [n.x + W / 2, n.y + H]; };
+  const cur = (a, b) => { const dx = (b[0] - a[0]) * .5; return `M${a[0]} ${a[1]} C${a[0] + dx} ${a[1]} ${b[0] - dx} ${b[1]} ${b[0]} ${b[1]}`; };
+  const vline = (a, b) => `M${a[0]} ${a[1]} L${b[0]} ${b[1]}`;
+  const P = [
+    ['p1', cur(mid('sch', 'r'), mid('chk', 'l')), C.sl, 'nightly files', 0, 4],
+    ['p2', cur(mid('dep', 'r'), mid('chk', 'l')), C.sl, 'requests', 0, 3],
+    ['p3', cur(mid('per', 'r'), mid('chk', 'l')), C.sl, '70–100 forms a day', 0, 3],
+    ['p4', cur(mid('hos', 'r'), mid('chk', 'l')), C.sl, 'scholar requests', 0, 2],
+    ['p5', vline(mid('chk', 'b'), mid('rec', 't')), C.te, 'clean records', 0, 3],
+    ['p6', `M${N.chk.x + 30} ${N.chk.y} C${N.chk.x + 10} ${N.chk.y - 60} ${N.sch.x + W + 40} ${N.sch.y - 10} ${N.sch.x + W} ${N.sch.y + 18}`, C.re, 'exceptions back, same day', 1, 2],
+    ['p7', vline(mid('rec', 'b'), mid('adv', 't')), C.te, 'decisions needed', 0, 2],
+    ['p8', vline(mid('adv', 'b'), mid('dso', 't')), C.te, 'approved', 0, 2],
+    ['p9', cur(mid('dso', 'r'), mid('sev', 'l')), C.re, 'batch and real-time', 0, 3],
+    ['p10', cur(mid('dso', 'r'), mid('usc', 'l')), C.re, 'petitions', 0, 1],
+    ['p11', cur(mid('dso', 'r'), mid('out', 'l')), C.sl, 'form or signature', 0, 2],
+    ['p12', cur([N.rec.x + W, N.rec.y + 58], mid('fin', 'l')), C.go, 'invoice when service closes', 0, 2],
+    ['p13', cur(mid('rec', 'r'), mid('rep', 'l')), C.acc, 'nightly snapshot', 0, 3],
+    ['p14', `M${N.sev.x} ${N.sev.y + 60} C${N.sev.x - 120} ${N.sev.y + 110} ${N.rec.x + W + 90} ${N.rec.y - 20} ${N.rec.x + W} ${N.rec.y + 14}`, C.go, 'responses next morning', 1, 2],
+    ['p15', `M${N.fin.x + 30} ${N.fin.y + H} C${N.fin.x + 30} 585 ${N.hos.x + 60} 585 ${N.hos.x + 60} ${N.hos.y + H}`, C.go, 'invoices and statements', 1, 1]
+  ];
+  const STORY = [
+    ['sch', 'p1', 'A School sends its spring enrollment file at night.'],
+    ['chk', '', 'Operations checks every row: names, program codes, dates and funding.'],
+    ['chk', 'p6', 'One record has no U.S. address, so it goes back to the School the same day, with a draft email.'],
+    ['rec', 'p5', 'Clean records become cases, each with an owner and a target date.'],
+    ['adv', 'p7', 'Only the cases that need a judgment wait for an advisor.'],
+    ['dso', 'p8', 'A designated official signs the update.'],
+    ['sev', 'p9', 'SEVIS receives the batch. The response file is reviewed the next morning.'],
+    ['rec', 'p14', 'Errors from SEVIS come back to the case record and are fixed the same day.'],
+    ['out', 'p11', 'The person gets a message: what was done and what happens next.'],
+    ['fin', 'p12', 'If a fee applies, the invoice goes out only now that the service is complete.'],
+    ['rep', 'p13', 'Tonight’s snapshot updates the Director’s scorecard and each School’s report.']
+  ];
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let s = '<defs><marker id="df-ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#9aa6ac"/></marker></defs>';
+  s += `<text x="120" y="16" text-anchor="middle" class="df-col">Where data comes from</text><text x="400" y="16" text-anchor="middle" class="df-col">Inside HIO</text><text x="740" y="16" text-anchor="middle" class="df-col">Where it goes</text>`;
+  P.forEach(p => {
+    s += `<path id="df-${p[0]}" class="df-path" data-p="${p[0]}" d="${p[1]}" stroke="${p[2]}" ${p[4] ? 'stroke-dasharray="6 5"' : ''} marker-end="url(#df-ar)"/>`;
+    if (!reduce) for (let i = 0; i < p[5]; i++) s += `<circle r="4.2" fill="${p[2]}" class="df-dot" data-p="${p[0]}"><animateMotion dur="${3.2 + (p[0].length % 3) * .6}s" begin="${(i * (3.2 / p[5])).toFixed(2)}s" repeatCount="indefinite" rotate="auto"><mpath href="#df-${p[0]}"/></animateMotion></circle>`;
+  });
+  Object.entries(N).forEach(([k, n]) => {
+    s += `<g class="df-node" data-n="${k}" tabindex="0" role="button" aria-label="${n.t}: details"><rect x="${n.x}" y="${n.y}" width="${W}" height="${H}" rx="10" fill="#fff" stroke="${C.li}"/><rect x="${n.x}" y="${n.y}" width="6" height="${H}" rx="3" fill="${n.c}"/><text x="${n.x + 18}" y="${n.y + 30}" class="df-t">${n.t}</text><text x="${n.x + 18}" y="${n.y + 52}" class="df-s">${n.s}</text></g>`;
+  });
+  host.innerHTML = `<div class="df-wrap"><div class="df-bar"><button type="button" class="df-play">▶ Follow one record</button><span class="df-cap" aria-live="polite">Moving dots show data on its way. Select any box for what moves, how often, who owns it and the check that keeps it right.</span></div>
+  <div class="df-scroll"><svg viewBox="0 0 1110 575" class="df-svg" role="img" aria-label="How data flows from Schools, departments, students and hospitals through HIO checks, the case record, advisors and designated officials to SEVIS, USCIS, Finance and reports">${s}</svg></div>
+  <p class="df-swipe">Swipe the diagram sideways to see where the data goes.</p><p class="df-leg"><span><i style="background:${C.sl}"></i>Requests and files</span><span><i style="background:${C.te}"></i>Inside HIO</span><span><i style="background:${C.re}"></i>Federal systems</span><span><i style="background:${C.go}"></i>Money and responses</span><span><i class="dash"></i>Coming back</span></p></div>`;
+  const svg = host.querySelector('svg'), cap = host.querySelector('.df-cap'), btn = host.querySelector('.df-play');
+  const detail = k => { const n = N[k]; show(n.t, `<div class="df-det"><p class="df-ds">${n.s}</p><dl><dt>What moves</dt><dd>${n.d[0]}</dd><dt>How often</dt><dd>${n.d[1]}</dd><dt>Who owns it</dt><dd>${n.d[2]}</dd><dt>The check</dt><dd>${n.d[3]}</dd></dl><p class="df-in"><b>Comes in from:</b> ${P.filter(p => flowTo(p[0]) === k).map(p => label(p)).join(', ') || '—'}<br><b>Goes out to:</b> ${P.filter(p => flowFrom(p[0]) === k).map(p => label(p)).join(', ') || '—'}</p></div>`); };
+  const ENDS = {p1: ['sch', 'chk'], p2: ['dep', 'chk'], p3: ['per', 'chk'], p4: ['hos', 'chk'], p5: ['chk', 'rec'], p6: ['chk', 'sch'], p7: ['rec', 'adv'], p8: ['adv', 'dso'], p9: ['dso', 'sev'], p10: ['dso', 'usc'], p11: ['dso', 'out'], p12: ['rec', 'fin'], p13: ['rec', 'rep'], p14: ['sev', 'rec'], p15: ['fin', 'hos']};
+  const flowFrom = id => ENDS[id][0], flowTo = id => ENDS[id][1];
+  const label = p => `${p[3]} (${N[ENDS[p[0]][0]].t} → ${N[ENDS[p[0]][1]].t})`;
+  svg.addEventListener('click', e => { const g = e.target.closest('.df-node'); if (g) detail(g.dataset.n); });
+  svg.addEventListener('keydown', e => { const g = e.target.closest && e.target.closest('.df-node'); if (g && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); detail(g.dataset.n); } });
+  let tm = null, step = -1;
+  const clear = () => { svg.classList.remove('df-story'); svg.querySelectorAll('.on').forEach(x => x.classList.remove('on')); };
+  const stop = () => { clearInterval(tm); tm = null; step = -1; clear(); btn.textContent = '▶ Follow one record'; cap.textContent = 'Moving dots show data on its way. Select any box for what moves, how often, who owns it and the check that keeps it right.'; };
+  const show1 = () => { step++; if (step >= STORY.length) { stop(); cap.textContent = 'That is one record, end to end. Play again, or select any box for details.'; return; } const [n, p, t] = STORY[step]; clear(); svg.classList.add('df-story'); svg.querySelector(`[data-n="${n}"]`).classList.add('on'); if (p) svg.querySelectorAll(`[data-p="${p}"]`).forEach(x => x.classList.add('on')); cap.innerHTML = `<b>${step + 1} of ${STORY.length}.</b> ${t}`; };
+  btn.addEventListener('click', () => { if (tm) return stop(); btn.textContent = '■ Stop'; show1(); tm = setInterval(show1, reduce ? 4200 : 3000); });
+};
+window.FLOW_CSS = `
+.df-wrap{background:#fff;border:1px solid #dfe3e1;border-radius:10px;padding:12px 14px;margin:8px 0}
+.df-bar{display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin-bottom:6px}.df-play{font:inherit;font-size:14px;font-weight:700;border:1px solid #8e263e;background:#8e263e;color:#fff;border-radius:6px;padding:6px 12px;cursor:pointer}
+.df-cap{flex:1;min-width:240px;font-size:14px;color:#1f2a30;min-height:2.6em}
+.df-scroll{overflow-x:auto}.df-svg{display:block;width:100%;min-width:760px;height:auto;font-family:Cambria,Georgia,serif}
+.df-col{font-size:12.5px;font-weight:700;fill:#5d6970;letter-spacing:.04em}
+.df-path{fill:none;stroke-width:2.2;opacity:.55;transition:opacity .25s}
+.df-node{cursor:pointer}.df-node rect:first-child{transition:stroke .2s,filter .2s}.df-node:hover rect:first-child,.df-node:focus rect:first-child{stroke:#8e263e;stroke-width:2}
+.df-node:focus{outline:none}.df-t{font-size:15px;font-weight:700;fill:#1f2a30}.df-s{font-size:12px;fill:#5d6970}
+.df-story .df-node{opacity:.28}.df-story .df-path,.df-story .df-dot{opacity:.12}.df-story .df-node.on{opacity:1}.df-story .df-node.on rect:first-child{stroke:#8e263e;stroke-width:2.5}.df-story .df-path.on{opacity:1;stroke-width:3.4}.df-story .df-dot.on{opacity:1}
+.df-node,.df-path,.df-dot{transition:opacity .3s}
+.df-leg{display:flex;flex-wrap:wrap;gap:14px;font-size:13px;color:#5d6970;margin:6px 0 0}.df-leg span{display:inline-flex;align-items:center;gap:6px}.df-leg i{display:inline-block;width:18px;height:4px;border-radius:2px}.df-leg i.dash{background:repeating-linear-gradient(90deg,#9aa6ac 0 5px,transparent 5px 9px)}
+.df-swipe{display:none;font-size:13px;color:#5d6970;margin:4px 0 0}@media(max-width:800px){.df-swipe{display:block}}
+.df-det dl{display:grid;grid-template-columns:130px 1fr;gap:6px 12px;margin:8px 0}.df-det dt{font-weight:700;color:#5d6970;font-size:14px}.df-det dd{margin:0}.df-ds{color:#5d6970;margin:0}.df-in{font-size:14px;background:#f6f7f5;border-radius:8px;padding:8px 12px}
+@media(max-width:700px){.df-swipe{display:none;font-size:13px;color:#5d6970;margin:4px 0 0}@media(max-width:800px){.df-swipe{display:block}}
+.df-det dl{grid-template-columns:1fr}.df-det dt{margin-top:6px}}
+`;
+
+/* Overview: how the data flows */
+(() => {
+  const ov = document.getElementById('overview'); if (!ov || !window.renderFlow) return;
+  const box = document.createElement('div');
+  box.innerHTML = '<h3 class="h2" id="df-h" data-s="How the data flows">How the data flows</h3><p class="lede sm">From the School files and forms that come in, through HIO’s checks and decisions, to SEVIS, the person, Finance and the reports. Press play to follow one record.</p><div class="df-host" id="df-host"></div>';
+  const tiles = ov.querySelector('.vx-map'); const anchor = tiles ? tiles.nextElementSibling : null;
+  [...box.children].forEach(n => ov.insertBefore(n, anchor));
+  const pop = (title, html) => { const d = document.getElementById('pop'); if (!d) return; d.querySelector('#pop-t').textContent = title; d.querySelector('.pop-body').innerHTML = html; const b = d.querySelector('.pop-back'); if (b) b.hidden = true; if (!d.open) d.showModal(); };
+  window.renderFlow(document.getElementById('df-host'), pop);
+})();
+/* Sample working screens for each responsibility: what the work looks like day to day. Synthetic data, generic systems. */
+(() => {
+  const $ = (s, r) => (r || document).querySelector(s);
+  const pill = (t, k) => `<span class="sp ${k || ''}">${t}</span>`;
+  const win = (app, path, body, tools) => `<div class="scr"><div class="scr-top"><i></i><i></i><i></i><b>${app}</b><span>${path}</span></div>${tools ? `<div class="scr-tools">${tools}</div>` : ''}<div class="scr-body">${body}</div></div>`;
+  const tbl = (h, rows) => `<table class="st"><thead><tr>${h.map(x => `<th>${x}</th>`).join('')}</tr></thead><tbody>${rows.map(r => `<tr>${r.map(c => `<td>${c}</td>`).join('')}</tr>`).join('')}</tbody></table>`;
+  const stats = a => `<div class="ss">${a.map(x => `<div><b class="${x[2] || ''}">${x[0]}</b><span>${x[1]}</span></div>`).join('')}</div>`;
+  const btn = (t, k) => `<span class="sb ${k || ''}">${t}</span>`;
+  const line = () => { const pts = [3, 9, 17, 24, 31, 38, 42], tg = [10, 25, 45, 65, 85, 100, 100], X = i => 40 + i * 70, Y = v => 150 - v * 1.3;
+    return `<svg viewBox="0 0 500 175" class="sline"><g stroke="#e6e9e7">${[0, 25, 50, 75, 100].map(v => `<line x1="40" x2="470" y1="${Y(v)}" y2="${Y(v)}"/>`).join('')}</g>${[0, 50, 100].map(v => `<text x="34" y="${Y(v) + 4}" text-anchor="end">${v}%</text>`).join('')}
+    <polyline fill="none" stroke="#a5762a" stroke-width="2" stroke-dasharray="5 4" points="${tg.map((v, i) => X(i) + ',' + Y(v)).join(' ')}"/><polyline fill="none" stroke="#8e263e" stroke-width="3" points="${pts.map((v, i) => X(i) + ',' + Y(v)).join(' ')}"/>
+    ${pts.map((v, i) => `<circle cx="${X(i)}" cy="${Y(v)}" r="3.5" fill="#8e263e"/>`).join('')}${['Dec 7', 'Dec 14', 'Dec 21', 'Jan 4', 'Jan 18', 'Feb 1', 'Feb 25'].map((d, i) => `<text x="${X(i)}" y="168" text-anchor="middle">${d}</text>`).join('')}
+    <text x="${X(6) - 4}" y="${Y(42) - 8}" text-anchor="end" fill="#8e263e" font-weight="700">42% today</text><text x="${X(5)}" y="${Y(100) - 6}" text-anchor="middle" fill="#a5762a">plan</text></svg>`; };
+  const S = {
+    r1: ['ISSM · Spring 2027 registration', 'Registration › Batch 7 of 12 · HSDM, HMS, HSPH', win('ISSM', 'Registration / Spring 2027 / Batch 7',
+      stats([['1,844', 'continuing students'], ['42%', 'validated', 'ok'], ['19', 'exceptions open', 'bad'], ['2/25/27', 'federal deadline']]) +
+      `<div class="sprog"><i style="width:42%"></i></div>` +
+      tbl(['SEVIS ID', 'Student', 'School', 'Check', 'Result'], [['N0034417721', 'Hana Rao', 'HSDM', 'Course load', pill('Exception · email drafted', 'bad')], ['N0034429980', 'Wei Chen', 'GSAS', 'All checks', pill('Ready', 'ok')], ['N0034431152', 'Priya Raman', 'HKS', 'Address', pill('Missing U.S. address', 'warn')], ['N0034442019', 'Tomás Ferreira', 'HLS', 'All checks', pill('Registered', 'ok')], ['N0034450873', 'Aiko Tanaka', 'GSD', 'All checks', pill('Ready', 'ok')], ['N0034461307', 'Sandar', 'HBS', 'One-name rule', pill('Ready', 'ok')]]),
+      btn('Run batch for ready records', 'fill') + btn('Export exceptions') + btn('Email School contacts')),
+      ['One batch per School group, never all on the last day', 'Exceptions carry a draft email to the School', 'Responses reviewed the next business day']],
+    r2: ['Release gate · ISSM spring update 26.3', 'Systems › Releases › 26.3', win('Release gate', 'Systems / Releases / 26.3 spring update',
+      stats([['214 / 214', 'regression tests passed', 'ok'], ['0', 'critical defects', 'ok'], ['3', 'minor, with workarounds'], ['Jan 9', 'planned go-live']]) +
+      tbl(['Gate item', 'Owner', 'Status'], [['Release notes read, impact listed by School', 'Operations', pill('Done', 'ok')], ['Test plan run in the test environment', 'Operations', pill('Done', 'ok')], ['SEVIS batch file format unchanged', 'Operations', pill('Done', 'ok')], ['Rollback steps tested', 'HUIT', pill('Done', 'ok')], ['Sign-off: Associate Director', 'Associate Director', pill('Signed 12/9', 'ok')], ['Sign-off: HIO Director', 'Director', pill('Waiting', 'warn')]]),
+      btn('Go', 'off') + btn('Request Director sign-off', 'fill')),
+      ['No release goes live without every sign-off', 'Rollback is tested before go-live, not after', 'Release freezes before each registration peak']],
+    r3: ['School file intake · Kennedy School', 'Data exchange › HKS_spring2027_enrollment.csv', win('File intake', 'Data exchange / HKS / HKS_spring2027_enrollment.csv',
+      stats([['412', 'rows received'], ['398', 'pass all checks', 'ok'], ['14', 'back to the School', 'bad'], ['96.6%', 'first pass']]) +
+      `<table class="st grid"><thead><tr><th>#</th><th>HUID</th><th>Surname</th><th>Given name</th><th>Program code</th><th>Start</th><th>End</th><th>Credits</th></tr></thead><tbody>
+      <tr><td>1</td><td>41207733</td><td>RAMAN</td><td>PRIYA</td><td>HKS-MPP</td><td>2026-08-24</td><td>2028-05-25</td><td>16</td></tr>
+      <tr><td>2</td><td>41208810</td><td>OKAFOR</td><td>CHIDI</td><td class="bad" title="Not in the crosswalk">HKS-MPAID2</td><td>2025-08-25</td><td>2027-05-27</td><td>16</td></tr>
+      <tr><td>3</td><td>41209154</td><td>ANDERSEN</td><td>SARA</td><td>HKS-MPA</td><td>2026-08-24</td><td class="bad" title="Before the start date">2026-05-29</td><td>16</td></tr>
+      <tr><td>4</td><td>41211206</td><td>KATO</td><td>TARIQ</td><td>HKS-MPP</td><td>2025-08-25</td><td>2027-05-27</td><td class="warn" title="Below full time">8</td></tr>
+      <tr><td>5</td><td>41212087</td><td>GAO</td><td>DANIELA</td><td>HKS-MPA</td><td>2026-08-24</td><td>2027-05-27</td><td>16</td></tr></tbody></table>
+      <p class="snote">Red cells fail a check and go back to the School with the reason. Amber cells need an advisor decision.</p>`,
+      btn('Load 398 clean rows', 'fill') + btn('Send 14 back with reasons') + btn('Update crosswalk')),
+      ['Every field is checked before anyone drafts a form', 'Errors are fixed in the School’s system, not by hand at HIO', 'First-pass rate is tracked by School']],
+    r4: ['Automations · each with a person checking', 'Operations › Automations', win('Workflow', 'Operations / Automations',
+      tbl(['Automation', 'Runs', 'Person checks', 'Last run', 'Hours a month'], [['Registration batch prep', 'Daily in peaks', 'Operations reviews exceptions', 'Today 6:00', '−42'], ['School file checks', 'On arrival', 'Operations clears red cells', 'Today 7:14', '−30'], ['Invoice from closed case', 'Nightly', 'Finance approves', 'Today 2:00', '−18'], ['OPT 30-day reminders', 'Daily', 'Advisor sees list', 'Today 8:00', '−16'], ['End-date lists to Schools', 'Monthly', 'Operations sends', 'Dec 1', '−14']]) +
+      stats([['310', 'manual hours a month today'], ['190', 'after the five automations', 'ok'], ['120', 'hours back to the team', 'ok']]),
+      btn('Pause an automation') + btn('View run log')),
+      ['Automations prepare, people decide', 'Each one can be paused and has a run log', 'Hours saved are measured, not estimated once']],
+    r5: ['Leadership dashboard · spring registration', 'Reports › Director › Registration', win('Dashboard', 'Reports / Director / Spring registration',
+      stats([['42%', 'validated today'], ['45%', 'plan for this week', 'warn'], ['3', 'Schools behind plan', 'warn'], ['77', 'days to the deadline']]) + line() +
+      `<p class="snote">Dashed line is the plan. Each point is a weekly snapshot from a saved query, checked by a second person before release.</p>`,
+      btn('Download PDF') + btn('Open School detail', 'fill')),
+      ['One page, the same measures every week', 'Plan line shows if the office is ahead or behind', 'Counts reconciled before anyone sees them']],
+    r6: ['Data request REQ-0412', 'Requests › Legal and compliance › REQ-0412', win('Request log', 'Requests / REQ-0412',
+      `<div class="kv"><span>Requested by</span><b>Office of the General Counsel</b><span>Question</span><b>J-1 scholars by host department, fall 2026</b><span>Fields</span><b>Department, J-1 category, program dates (no names)</b><span>Due</span><b>Dec 15, 2026</b></div>` +
+      `<ol class="stl">${[['Logged with its basis', 'Dec 3', 'ok'], ['Scope agreed: minimum fields', 'Dec 4', 'ok'], ['Saved query run, 214 rows', 'Dec 8', 'ok'], ['Second person reconciled counts', 'Dec 9', 'ok'], ['Director approval', 'Dec 10', 'ok'], ['OGC release approval', 'Waiting', 'warn']].map(x => `<li class="${x[2]}"><b>${x[0]}</b><span>${x[1]}</span></li>`).join('')}</ol>`,
+      btn('Release', 'off') + btn('Add note')),
+      ['Minimum fields, no names unless required', 'Two approvals before anything leaves HIO', 'Every release is logged']],
+    r7: ['Invoice HIO-26-1187', 'Billing › Invoices › HIO-26-1187', `<div class="inv"><div class="inv-h"><div><b>Harvard International Office</b><span>1350 Massachusetts Avenue, Cambridge, MA 02138</span></div><div class="inv-n"><b>INVOICE</b><span>HIO-26-1187</span><span>Issued Dec 8, 2026 · Due Jan 7, 2027</span></div></div>
+      <div class="inv-to"><span>Bill to</span><b>Affiliated hospital B · Research administration</b><span>Reference: sponsorship agreement 2025–2028</span></div>
+      ${tbl(['Service', 'Case', 'Completed', 'Amount'], [['H-1B petition, new employment', 'C31942', 'Dec 2', '$700.00'], ['DS-2019 issuance, research scholar', 'C30577', 'Nov 24', '$200.00'], ['J-1 extension', 'C29903', 'Nov 20', '$100.00']])}
+      <div class="inv-t"><span>Total due</span><b>$1,000.00</b></div><p class="snote">Every line links to a closed case. Questions: HIO operations.</p></div>`,
+      ['Raised only when the service is complete', 'Each line traces to a case number', 'Unpaid over 60 days is followed up weekly']],
+    r8: ['Dispute D-301', 'Billing › Disputes › D-301', win('Disputes', 'Billing / Disputes / D-301',
+      stats([['$6,200', 'disputed by hospital C'], ['Scholar left early', 'reason given'], ['5', 'business days left', 'warn']]) +
+      tbl(['Evidence', 'Found', ''], [['Sponsorship agreement, fee terms', 'Clause 4.2: fees not refundable after filing', pill('Checked', 'ok')], ['Service log', 'Petition filed Sep 12; scholar left Oct 30', pill('Checked', 'ok')], ['SEVIS / case record', 'Record closed Nov 2', pill('Checked', 'ok')]]) +
+      `<div class="rec"><b>Recommendation</b> The fee stands, but offer a $700 prorated credit for the unused extension. Within the delegated limit.</div>`,
+      btn('Approve credit', 'fill') + btn('Escalate to Director') + btn('Draft reply')),
+      ['Agreement, log and record checked before deciding', 'One recommendation with the reason', 'Decision inside 10 business days']],
+    r9: ['Process change · batch preparation', 'Improvement › PI-07', win('Improvement', 'Improvement / PI-07 Batch preparation',
+      `<div class="pmap"><div><b>Before</b>${['Export by School', 'Copy into spreadsheet', 'Check by eye', 'Fix and re-export', 'Upload'].map(x => `<span>${x}</span>`).join('<i>→</i>')}<em>64 hours a month</em></div><div class="aft"><b>After</b>${['Saved query', 'Automatic checks', 'Exceptions only', 'Upload'].map(x => `<span>${x}</span>`).join('<i>→</i>')}<em>22 hours a month</em></div></div>` +
+      stats([['−66%', 'hours', 'ok'], ['Owner', 'Operations, one name'], ['Measure', 'hours and first-pass rate']]),
+      btn('View measure history')),
+      ['One owner and one measure per change', 'Before and after timed the same way', 'Tested before the next peak']],
+    r10: ['Team board · week of December 7', 'Team › Board', win('Team board', 'Team / Board / Week of Dec 7',
+      `<div class="kb">${[['Lena', 619, 22, ['Travel signatures · 12 due', 'CPT · 3 waiting on School']], ['Marco', 607, 15, ['HSDM registration exceptions', 'Program extensions · 4']], ['Priya', 568, 27, ['SEVIS validation · day 25 list', 'End of program · 6']], ['Sam', 625, 19, ['OPT · 9 recommendations', 'STEM OPT · 5']]].map(p => `<div><b>${p[0]}</b><span>${p[1]} open · <em>${p[2]} late</em></span>${p[3].map(c => `<i>${c}</i>`).join('')}</div>`).join('')}</div>` +
+      `<p class="snote">Monday huddle: late cases first, then balance. Every critical process has two trained people.</p>`,
+      btn('Rebalance intake') + btn('Open queue', 'fill')),
+      ['Late work is visible to the whole team', 'Intake is rebalanced when queues differ by over 10%', 'Backups are named for every process']],
+    r11: ['New hire · Day 1 ready', 'Office › Onboarding › New operations coordinator', win('Onboarding', 'Office / Onboarding / Start date Jan 4',
+      tbl(['Item', 'Owner', 'By', 'Status'], [['Harvard Key and email', 'HUIT', 'Dec 28', pill('Done', 'ok')], ['ISSM access, operations role', 'Associate Director', 'Dec 30', pill('Done', 'ok')], ['Laptop and phone', 'Office manager', 'Dec 30', pill('Ordered', 'warn')], ['Privacy and FERPA training', 'New hire', 'Jan 6', pill('Scheduled')], ['Shadow registration batch', 'Marco', 'Jan 7', pill('Scheduled')], ['30-day check-in', 'Associate Director', 'Feb 3', pill('Scheduled')]]),
+      btn('Send welcome email', 'fill')),
+      ['Access ready on day one, least privilege', 'Training before any live record', 'A named buddy for the first month']],
+    r12: ['Quarterly access review', 'Security › Access review › Q2 FY27', win('Access review', 'Security / Access review / Q2 FY27',
+      stats([['46 of 46', 'accounts reviewed', 'ok'], ['3', 'changes made'], ['0', 'incidents', 'ok']]) +
+      tbl(['Account', 'System', 'Role', 'Last sign-in', 'Decision'], [['ops.coordinator2', 'ISSM', 'Operations', 'Today', pill('Keep', 'ok')], ['advisor.scholars3', 'ISSM', 'Advisor', 'Dec 9', pill('Keep', 'ok')], ['temp.summer01', 'ISSM', 'Operations', 'Aug 29', pill('Remove', 'bad')], ['finance.liaison', 'Billing', 'Read only', 'Nov 30', pill('Keep', 'ok')], ['ops.lead.old', 'Reports', 'Editor', 'Jul 2', pill('Change to read', 'warn')]]),
+      btn('Sign review', 'fill') + btn('Export evidence')),
+      ['Every account reviewed each quarter', 'Unused access removed, not left open', 'Evidence kept for audit']]
+  };
+  const pop = (title, html) => { const d = $('#pop'); if (!d) return; $('#pop-t', d).textContent = title; $('.pop-body', d).innerHTML = html; const b = $('.pop-back', d); if (b) b.hidden = true; if (!d.open) d.showModal(); $('.pop-body', d).scrollTop = 0; };
+  Object.entries(S).forEach(([id, s]) => {
+    const sec = document.getElementById(id); if (!sec) return; const band = $('.vx-band', sec); if (!band) return;
+    const row = document.createElement('div'); row.className = 'shotrow';
+    row.innerHTML = `<button type="button" class="shot" data-shot="${id}" aria-label="Enlarge sample screen: ${s[0]}"><div class="shot-in">${s[2]}</div><em>Click to enlarge</em></button><div class="shot-txt"><span class="kick2">What it looks like · sample screen</span><b>${s[0]}</b><ul>${s[3].map(x => `<li>${x}</li>`).join('')}</ul><span class="hint2">Synthetic data. A generic screen, not an HIO or Harvard system.</span></div>`;
+    band.after(row);
+  });
+  document.addEventListener('click', e => { const b = e.target.closest('[data-shot]'); if (!b) return; const s = S[b.dataset.shot]; pop(s[0], `<p class="hint2">${s[1]} · sample screen, synthetic data</p><div class="shot-big">${s[2]}</div><ul class="shot-ul">${s[3].map(x => `<li>${x}</li>`).join('')}</ul>`); });
+})();
+
+</script>
 
 <nav class="page-nav" id="pageNav" aria-label="Section pagination">
   <button type="button" id="pagePrev" aria-label="Previous section">←</button>
@@ -2567,7 +2813,7 @@ LEFT   JOIN cost_estimate c
   dlg.addEventListener('close', () => { stack = []; });
   // ---------- fade jump ----------
   const main = $('#main'), top = () => $('.top').getBoundingClientRect().height;
-  const jump = (hash, after) => { const t = document.getElementById(hash.slice(1)); if (!t) return; main.classList.add('fade'); setTimeout(() => { if (after) after(); scrollTo({top: t.getBoundingClientRect().top + scrollY - top() + 1, behavior: 'instant'}); history.replaceState(null, '', hash); main.classList.remove('fade'); }, 170); };
+  const jump = (hash, after) => { const t = document.getElementById(hash.slice(1)); if (!t) return; main.classList.add('fade'); setTimeout(() => { if (window.HIO_PAGE) window.HIO_PAGE(t); if (after) after(); const sec = t.closest('main > section[data-s]'); scrollTo({top: sec === t ? 0 : t.getBoundingClientRect().top + scrollY - top() + 1, behavior: 'instant'}); history.replaceState(null, '', hash); main.classList.remove('fade'); }, 170); };
   const pickReport = k => { const b = document.querySelector(`#rp-host .rp-b[data-rk="${k}"]`); if (!b) return; $$('#rp-host .rp-b').forEach(x => x.setAttribute('aria-selected', String(x === b))); $('#rp-host .rp-view').innerHTML = HIO_REPORTS.html(k); };
   document.addEventListener('click', e => {
     const g = e.target.closest('.pop-go'); if (g) { const k = g.dataset.gorep; close(); jump(g.dataset.go, k ? () => pickReport(k) : null); return; }
@@ -2616,7 +2862,7 @@ LEFT   JOIN cost_estimate c
 
   // ---------- active index ----------
   const links = $$('.idx a'), secs = links.map(a => document.getElementById(a.getAttribute('href').slice(1)));
-  const mark = () => { const y = scrollY + top() + 40; let k = 0; secs.forEach((s, i) => { if (s && s.offsetTop <= y) k = i; }); links.forEach((a, i) => a.classList.toggle('on', i === k)); };
+  const mark = () => { const y = scrollY + top() + 40; let k = 0; secs.forEach((s, i) => { if (s && s.offsetParent !== null && s.offsetTop <= y) k = i; }); const pgOn = secs.findIndex(s => s && s.classList.contains('pg-on')); if (pgOn >= 0 && !(secs[k] && secs[pgOn].contains(secs[k]))) k = pgOn; links.forEach((a, i) => a.classList.toggle('on', i === k)); };
   addEventListener('scroll', mark, {passive: true}); mark();
   if (location.hash && document.getElementById(location.hash.slice(1))) setTimeout(() => jump(location.hash), 50);
 })();
@@ -2801,14 +3047,16 @@ LEFT   JOIN cost_estimate c
       const target = Math.max(0, Math.min(pagerSections.length - 1, i));
       current = target;
       update();
-      pagerSections[target].scrollIntoView({ behavior: smooth && !matchMedia('(prefers-reduced-motion: reduce)').matches ? 'smooth' : 'auto', block: 'start' });
+      if (window.HIO_PAGE) { const m = document.getElementById('main'); m.classList.add('fade'); setTimeout(() => { window.HIO_PAGE(pagerSections[target]); scrollTo({top: 0, behavior: 'instant'}); try { history.replaceState(null, '', '#' + pagerSections[target].id); } catch (e) {} m.classList.remove('fade'); }, 170); }
+      else pagerSections[target].scrollIntoView({ behavior: 'auto', block: 'start' });
     };
+    window.HIO_GOTO = go;
     prev.addEventListener('click', () => go(current - 1));
     next.addEventListener('click', () => go(current + 1));
     const sync = () => {
       const y = scrollY + ($('.top')?.getBoundingClientRect().height || 0) + 24;
       let idx = 0;
-      pagerSections.forEach((sec, i) => { if (sec.offsetTop <= y) idx = i; });
+      pagerSections.forEach((sec, i) => { if (sec.offsetParent !== null && sec.offsetTop <= y) idx = i; }); const pgOn = pagerSections.findIndex(s => s.classList.contains('pg-on')); if (pgOn >= 0) idx = pgOn;
       if (idx !== current) { current = idx; update(); }
     };
     addEventListener('scroll', sync, { passive: true });
@@ -2827,7 +3075,7 @@ LEFT   JOIN cost_estimate c
     const show = id => {
       clearTimeout(tmr); const w = document.querySelector(`.ni[data-sec="${id}"]`); if (!w) return;
       const secEl = document.getElementById(id), yy = scrollY + $('.top').getBoundingClientRect().height + 40, nxt = secs[secs.indexOf(secEl) + 1];
-      const inSec = secEl.offsetTop <= yy && (!nxt || nxt.offsetTop > yy), on = inSec ? curSub(id) : null;
+      const inSec = secEl.offsetParent !== null && secEl.offsetTop <= yy && (!nxt || nxt.offsetParent === null || nxt.offsetTop > yy), on = inSec ? curSub(id) : null;
       dd.innerHTML = map[id].map((x, k) => `<a href="#${x[0]}" role="menuitem" class="${x[0] === on ? 'on' : ''}${k === 0 ? ' top' : ''}"><i></i>${E(x[1])}</a>`).join('');
       const r = w.getBoundingClientRect(), tr = $('.top').getBoundingClientRect();
       dd.hidden = false; const ww = dd.offsetWidth; let left = Math.min(Math.max(8, r.left), innerWidth - ww - 8);
@@ -2994,6 +3242,35 @@ html.scan main li.lp{display:list-item;-webkit-line-clamp:unset;max-height:3em}h
   set(mode);
   bar.addEventListener('click', e => { const b = e.target.closest('[data-mode]'); if (b) set(b.dataset.mode); });
   document.addEventListener('click', e => { if (!root.classList.contains('scan')) return; const p = e.target.closest('main .lp'); if (p && !e.target.closest('a, button')) p.classList.toggle('open'); });
+})();
+</script>
+<style>
+html.paged{scroll-snap-type:none}
+html.paged main>section[data-s]{display:none}
+html.paged main>section[data-s].pg-on{display:block;min-height:auto}
+.pg-end{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;border-top:1px solid var(--line,#dfe3e1);margin:34px 0 10px;padding-top:16px}
+.pg-end button{font:inherit;font-size:14.5px;border:1px solid var(--line,#dfe3e1);background:#fff;border-radius:8px;padding:9px 14px;cursor:pointer;color:var(--ink,#1f2a30);text-align:left;max-width:48%}
+.pg-end button:hover{border-color:var(--accent,#8e263e);color:var(--accent,#8e263e)}.pg-end small{display:block;font-size:12px;color:var(--muted,#5d6970)}
+.pg-end .nx{margin-left:auto;text-align:right;border-color:var(--accent,#8e263e)}
+@media print{html.paged main>section[data-s]{display:block}.pg-end{display:none}}
+</style>
+<script>
+/* One section per page: each page ends where its section ends, like the tracker. Tabs, the index, the pager and links fade to the section. */
+(() => {
+  const secs = [...document.querySelectorAll('main > section[data-s]')]; if (!secs.length) return;
+  const root = document.documentElement;
+  const label = s => { const a = document.querySelector(`.idx a[href="#${s.id}"]`); return a ? a.textContent.replace(/▾/g, '').trim() : s.dataset.s; };
+  secs.forEach((s, i) => {
+    const bar = document.createElement('div'); bar.className = 'pg-end';
+    bar.innerHTML = (i ? `<button type="button" data-pg="${i - 1}"><small>‹ Previous</small>${label(secs[i - 1])}</button>` : '') + (i < secs.length - 1 ? `<button type="button" class="nx" data-pg="${i + 1}"><small>Next ›</small>${label(secs[i + 1])}</button>` : `<button type="button" class="nx" data-pg="0"><small>Back to the start</small>${label(secs[0])}</button>`);
+    s.appendChild(bar);
+  });
+  window.HIO_PAGE = el => { const s = el && (el.matches && el.matches('main > section[data-s]') ? el : el.closest && el.closest('main > section[data-s]')); if (!s) return; secs.forEach(x => x.classList.toggle('pg-on', x === s)); setTimeout(() => dispatchEvent(new Event('scroll')), 0); };
+  root.classList.add('paged');
+  const h = location.hash && document.getElementById(location.hash.slice(1));
+  window.HIO_PAGE(h || secs[0]);
+  document.addEventListener('click', e => { const b = e.target.closest('[data-pg]'); if (b && window.HIO_GOTO) window.HIO_GOTO(+b.dataset.pg); });
+  addEventListener('hashchange', () => { const t = document.getElementById(location.hash.slice(1)); if (t) { window.HIO_PAGE(t); } });
 })();
 </script>
 </body>
