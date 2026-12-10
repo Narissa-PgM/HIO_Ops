@@ -25,7 +25,8 @@ Work sample by Narissara Khomkhai for the Harvard International Office **Associa
 - Country data section: OIRA 2019-20 to 2025-26 unique nonresident totals, three planning scenarios, and an explanation of the OIRA country × School denominator problem
 - Workflow management board (one queue, six stages, WIP limits) and a stress-test plan with sample peak scenarios
 - Registration report includes a student ID / advisor follow-up queue, presented as a filtered view of ISSM/ISD rather than a second tracker
-- `HIO_Work_Sample.pdf` legacy print version; not linked from the page because it may contain career-profile material. Regenerate before sharing.
+- `tracker.html` operations tracker in four views (Executive, This role, Team, Client profile). The Early warning page under This role reads nine warning signs live from the tracker data, lists the cases to look at first using transparent points (no personal traits), shows an individuals control chart of weekly turnaround and a School grouping, and holds 96 scenarios (12 common issues × 4 seasons × one case or a batch), each with the early sign, prevention, steps, standard procedure, RACI and a draft email
+- `HIO_Work_Sample.pdf` full print of the current site (Full detail mode, all sections), regenerated Dec 10, 2026
 - `HIO_Sample_Reports.pdf` the seven reports
 
 All figures except HIO's published counts are synthetic. This is not a Harvard document.

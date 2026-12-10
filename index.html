@@ -1504,6 +1504,15 @@ body.rp-print .ig-pr{grid-template-columns:200px 1fr 50px!important}body.rp-prin
       <tr><td>Peak workload or a team absence</td><td>Queue items older than five days</td><td>Named backups and a pause on non-urgent changes</td></tr>
     </tbody>
   </table></div>
+  <h3 id="sx-ew" data-s="Early warning" class="h3">Early warning, live in the tracker</h3>
+  <p class="lede sm">The same risks, read from the tracker every day so the team acts before a date is missed. Each sign is a plain rule with a threshold. A flag asks a person to look and never decides a case.</p>
+  <div class="dev">
+    <div><b>9 warning signs</b><span>Overdue share, advisor waits, end dates with nothing on file, OPT filing windows, School pace, billing age, queue balance</span></div>
+    <div><b>Cases to look at first</b><span>Points for plain reasons such as past target or tied to a federal date. No nationality, country or other personal traits</span></div>
+    <div><b>Turnaround control chart</b><span>Shows whether a slow week is a real change or normal noise, before anyone reacts</span></div>
+    <div><b>96 scenarios</b><span>12 common issues, 4 seasons, one case or a whole batch. Each has the early sign, prevention, steps, procedure and a draft email</span></div>
+  </div>
+  <p><a class="btn ghost" href="tracker.html#warn">Open the early-warning page ↗</a></p>
 </section>
 
 <!-- ================= PLAYBOOK ================= -->
@@ -1681,7 +1690,7 @@ WHERE  s.school = 'GSAS'
     r9: () => [...take('improvement'), ...take('service-catalog'), ...take('nq'), ...take('sx-ach'), ...take('sx-stress')],
     r10: () => [...cardBox(card('area-team')), ...take('sx-dev'), ...take('training-matrix'), ...take('raci-h')],
     r11: () => [...cardBox(twin('area-team', 'Team and office operations')), ...take('sx-off'), ...take('sx-cont'), ...take('sx-rhy'), ...take('sx-org')],
-    r12: () => [...cardBox(card('area-security')), ...take('sx-tier'), ...take('sx-risk')]
+    r12: () => [...cardBox(card('area-security')), ...take('sx-tier'), ...take('sx-risk'), ...take('sx-ew')]
   };
 
   const ov = old.overview;

@@ -174,6 +174,34 @@ ol.steps.sm li{padding:5px 9px;font-size:14px}
 .os-note{font-size:12.5px;color:#5d6970;margin:8px 0 0}
 .df-os{display:inline-block;margin-top:10px;font:inherit;font-size:14px;font-weight:700;border:1px solid #8e263e;background:#8e263e;color:#fff;border-radius:6px;padding:6px 12px;cursor:pointer}
 @media(max-width:900px){.os-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.os-facts{grid-template-columns:1fr 1fr}}@media(max-width:560px){.os-grid,.os-facts{grid-template-columns:1fr}.os-meta{grid-template-columns:1fr}}
+.kri{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:8px 0}
+.kr{display:flex;flex-direction:column;gap:2px;text-align:left;background:#fff;border:1px solid var(--line);border-left:6px solid var(--teal);border-radius:8px;padding:10px 12px;color:var(--ink)}.kr:hover{background:var(--pale)}
+.kr b{font-size:24px;line-height:1.15}.kr .krt{font-weight:700;font-size:14.5px}.kr.amber{border-left-color:var(--gold)}.kr.red{border-left-color:var(--red)}
+.krs{align-self:flex-start;font-size:12px;font-weight:700;border-radius:9px;padding:1px 8px;background:var(--teal-pale);color:#1f5a4e}.kr.amber .krs,.krs.amber{background:var(--gold-pale);color:#6b4b14}.kr.red .krs,.krs.red{background:var(--red-pale);color:var(--red)}.krs.green{background:var(--teal-pale);color:#1f5a4e}
+.kr.red b{color:var(--red)}.kr.amber b{color:#7a5418}.kr.green b{color:var(--teal)}
+.kr.mini{display:inline-flex;flex-direction:row;align-items:center;gap:10px;margin-top:6px;padding:6px 10px}.kr.mini b{font-size:18px}
+.ewpts{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0 10px}.ewpts span{background:#fff;border:1px solid var(--line);border-radius:14px;padding:2px 10px;font-size:13px}.ewpts b{color:var(--accent);margin-right:5px}
+.why{display:inline-block;font-size:12px;background:var(--soft);border:1px solid var(--line);border-radius:9px;padding:0 7px;margin:1px 3px 1px 0;color:var(--muted)}
+.ewp{display:inline-grid;place-items:center;min-width:26px;height:24px;border-radius:12px;background:var(--gold-pale);color:#6b4b14}.ewp.p6,.ewp.p7{background:var(--red-pale);color:var(--red)}
+.ewtwo{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px;align-items:start}.ewtwo .ch{width:100%;max-width:480px}.ewtwo .ch svg{max-height:230px}.ewtwo .note{margin:0}
+.ewq{display:grid;grid-template-columns:1fr 1fr;gap:8px}.ewq>div{background:#fff;border:1px solid var(--line);border-top:4px solid var(--teal);border-radius:8px;padding:8px 10px}.ewq .support{border-top-color:var(--red)}.ewq .watch{border-top-color:var(--gold)}.ewq .busy{border-top-color:var(--slate)}.ewq b{display:block}.ewq p{margin:6px 0 0;display:flex;flex-wrap:wrap;gap:4px}
+.ewq .chip{border:1px solid var(--line);background:var(--soft);border-radius:12px;padding:1px 9px;font-size:13px;color:var(--ink)}.ewq .chip:hover{background:var(--pale);border-color:var(--accent)}
+.ewtop{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:6px 0 12px}.ewt{display:flex;flex-direction:column;gap:3px;text-align:left;background:#fff;border:1px solid var(--line);border-radius:8px;padding:9px 11px;color:var(--ink)}.ewt:hover{background:var(--pale)}.ewt.cr{border-left:5px solid var(--red)}.ewt.hi{border-left:5px solid #b4692a}.ewt.md{border-left:5px solid var(--gold)}.ewt.lo{border-left:5px solid var(--teal)}
+.lvb{align-self:flex-start;display:inline-block;font-size:12px;font-weight:700;border-radius:9px;padding:1px 8px}
+.lvb.cr,.hmc.cr{background:#f6d5d5;color:#8a2424}.lvb.hi,.hmc.hi{background:#f6dcc4;color:#7a3f0e}.lvb.md,.hmc.md{background:var(--gold-pale);color:#6b4b14}.lvb.lo,.hmc.lo{background:var(--teal-pale);color:#1f5a4e}
+table.hm{font-size:13.5px}table.hm th,table.hm td{padding:4px 5px}table.hm th.c{text-align:center}table.hm th.c span{display:block;font-weight:400;font-size:11.5px}table.hm th.sm{font-size:12px;font-weight:400}
+table.hm tbody th{background:#fff;font-weight:400;white-space:normal;min-width:220px;color:var(--ink)}table.hm tbody th .lnk{text-align:left;font-weight:700;text-decoration:none;color:var(--ink)}table.hm tbody th .lnk:hover{color:var(--accent);text-decoration:underline}table.hm tbody th .hint{display:block;font-size:12px}
+table.hm td{text-align:center}table.hm .now{background:#fbf3f5}table.hm thead th.now{color:var(--accent);background:#f6e9ec}
+.hmc{display:inline-grid;place-items:center;min-width:38px;height:30px;border:0;border-radius:6px;font-weight:700;font-size:14px;cursor:pointer}.hmc:hover{outline:2px solid var(--ink);outline-offset:1px}
+.hml{margin:6px 0}.hml i.hmc{min-width:18px;height:14px;display:inline-block;vertical-align:middle;cursor:default}
+.ewf{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-bottom:8px}.ewf>div{background:var(--soft);border-radius:8px;padding:7px 10px}.ewf small{display:block;font-size:12px;color:var(--muted);font-weight:700}.ewf .w2{grid-column:span 2}
+.ewsig{border-left:4px solid var(--gold);background:#fffdf8;padding:8px 12px;margin:8px 0;border-radius:0 8px 8px 0}.ewsig p{margin:3px 0}
+.ew2{display:grid;grid-template-columns:1fr 1fr;gap:14px}.ewol{margin:4px 0;padding-left:22px}.ewol li{margin:3px 0}
+.ewsop{display:grid;grid-template-columns:130px 1fr;gap:4px 12px;margin:4px 0 8px;font-size:14.5px}.ewsop dt{font-weight:700;color:var(--muted)}.ewsop dd{margin:0}
+.ewraci{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:14px;margin-bottom:8px}.ewraci span{display:inline-flex;align-items:center;gap:6px}
+.ewrow{display:flex;flex-wrap:wrap;gap:6px}.ewrow .hmc{flex-direction:column;min-width:56px;height:44px;line-height:1.1}.ewrow .hmc small{font-weight:400;font-size:11px}.ewrow .hmc.cur{outline:2px solid var(--accent);outline-offset:1px}
+@media(max-width:900px){.kri,.ewtop{grid-template-columns:repeat(2,minmax(0,1fr))}.ewtwo{grid-template-columns:1fr}}
+@media(max-width:620px){.kri,.ewtop,.ewq,.ew2{grid-template-columns:1fr}.ewf{grid-template-columns:1fr 1fr}.ewsop{grid-template-columns:1fr}.ewsop dt{margin-top:4px}}
 </style></head><body>
 <div class="ban">Work sample by Narissara Khomkhai · synthetic data as of <b>December 10, 2026</b> · sized to HIO’s published 5,627 students and 4,531 scholars · not an HIO or Harvard system</div>
 <header class="brand"><div class="wrap brand-in"><a class="me" href="index.html">HIO operations tracker<small>Associate Director of Operations &amp; Administration · back to the work sample</small></a><nav class="backnav" aria-label="Back to my other pages"><a class="btn" href="index.html">‹ Work sample</a><a class="btn" href="career-profile.html">Career profile</a></nav></div></header>
@@ -1074,9 +1102,287 @@ function rFlow() {
   window.renderOutTiles(v.querySelector('#os-host'), (t, h) => pushDlg(() => openDlg('What goes out', t, h)));
 }
 /* ---------- shell: four views, page tabs, hover sub-index ---------- */
+/* ===== Early warning: live warning signs, cases to look at, turnaround chart, School groups, 96 scenarios ===== */
+const EW_SEAS = [
+ {k: 'fall', t: 'Fall arrivals', m: 'Aug to Oct', mo: [7, 8, 9]},
+ {k: 'spring', t: 'Spring start', m: 'Nov to Feb', mo: [10, 11, 0, 1]},
+ {k: 'grad', t: 'OPT and graduation', m: 'Mar to May', mo: [2, 3, 4]},
+ {k: 'summer', t: 'Summer and new admits', m: 'Jun to Jul', mo: [5, 6]}
+];
+const EW_NOW = EW_SEAS.findIndex(s => s.mo.includes(TODAY.getMonth()));
+const EW_LV = [[17, 'Critical', 'cr'], [12, 'High', 'hi'], [7, 'Medium', 'md'], [0, 'Low', 'lo']];
+const ewLevel = sc => EW_LV.find(l => sc >= l[0]);
+/* 12 common issues the HIO operations team faces. L = likelihood 1-5 by season (fall, spring, grad, summer). I = impact for one case, for a batch. */
+const EW_ISS = [
+ {k: 'file', t: 'School data file late or incomplete', g: 'Data from Schools', L: [5, 4, 3, 2], I: [2, 4], kri: 'fed', qt: 'SEVIS registration',
+  peak: 'Schools send their largest enrollment files at the start of each term, so this peaks in fall and spring.',
+  sig: 'A School’s enrollment or appointment file has not arrived by the agreed day, or more than 2% of its rows are rejected.', thr: 'File one business day late, or rejects above 2%.',
+  prev: ['Publish each School’s file calendar in July and November.', 'Ask for a test file two weeks before the term starts.', 'Keep a named backup contact for every School.'],
+  one: ['Email the School contact the same day with the one record and what is missing.', 'Mark the record as an exception in the tracker, with the date asked.', 'Copy the advisor so nothing is registered on old data.'],
+  bat: ['Call the School lead the same day and agree a delivery time.', 'Register every record that validates, so the batch never waits on the late rows.', 'Send the Director a daily progress note until the School reaches 100%.'],
+  raci: {O: 'R', AD: 'A', S: 'C', V: 'I', DR: 'I'}, sla: 'Same business day', check: 'Every rejected row has an owner by the end of the day.', esc: 'Director, if not fixed 5 business days before the federal date.',
+  mail: b => ({to: '[School registrar contact]', cc: '[Advisor for the School]', subj: b ? 'Enrollment file for [term]: [number] records still needed' : 'One enrollment record needed for [term] registration',
+   body: `Hello [first name],\n\n${b ? 'Thank you for this term’s file. [Number] records did not come through, or came through without a full-time enrollment status. The list is in the secure folder: [link].' : 'One record in this term’s file needs a correction before we can register the student in SEVIS: [Name], [student ID]. The enrollment status is [missing or part-time].'}\n\nThe federal deadline is [date]. Could you send the correction by [date, 3 business days earlier]?\n\nIf a student is on an approved reduced course load, just let me know and I will note it.\n\nThank you,\n[Your name]\nHarvard International Office`,
+   how: ['Send from the shared operations mailbox.', 'Attach nothing: point to the secure folder.', 'Set a reminder for the reply date in the tracker.']})},
+ {k: 'batch', t: 'SEVIS batch returns errors', g: 'Federal systems', L: [4, 5, 2, 2], I: [3, 5], kri: 'fed', qt: 'SEVIS registration',
+  peak: 'Registration batches run in waves at the start of each term, and spring has the shortest window.',
+  sig: 'More than 1% of records in the first wave come back with errors, or the same error code appears on 3 or more records.', thr: 'Error rate above 1% in any wave.',
+  prev: ['Run the validation check before every upload.', 'Send a small first wave of about 50 records before the full batch.', 'Keep the error-code guide current after each term.'],
+  one: ['Fix the record from the School’s data, not by hand in SEVIS.', 'Send it in the next wave and note the error code.', 'Tell the advisor if the error points to a status question.'],
+  bat: ['Pause further waves until the cause is found.', 'Look for a shared cause, such as one field mapped wrong for one School.', 'Fix it at the source, test 10 records, then resume the waves.', 'Tell the Director the same day with the count and the fix date.'],
+  raci: {O: 'R', AD: 'A', V: 'C', X: 'C', DR: 'I'}, sla: 'Cause found within 1 business day', check: 'The rerun wave has an error rate under 1%.', esc: 'Director and the system vendor, if errors repeat after the fix.',
+  mail: b => ({to: '[HIO Director]', cc: '[Operations team]', subj: b ? 'SEVIS batch paused: [number] errors, fix under way' : 'SEVIS record error: [error code]',
+   body: `Hello [first name],\n\n${b ? 'Today’s registration wave returned [number] errors out of [number] records ([percent]%). Most share one cause: [cause]. I have paused the next waves.\n\nPlan: fix at the source by [date], test 10 records, then resume. We still expect to finish [number] business days before the federal date.' : 'One record returned [error code] today: [student ID]. The School’s data shows [detail]. It goes in tomorrow’s wave once corrected.'}\n\nI will send an update by [time].\n\n[Your name]`,
+   how: ['Send to the Director the same day.', 'Keep the error file in the secure folder, not in the email.', 'Add the cause to the error-code guide afterwards.']})},
+ {k: 'addr', t: 'U.S. address missing or out of date', g: 'Student and scholar records', L: [5, 3, 2, 3], I: [3, 4],
+  peak: 'New arrivals often check in before they have a lease, so fall carries most of the missing addresses.',
+  sig: 'Someone has checked in but has no U.S. address after 7 days, or a reported move has not been updated.', thr: 'Any record without a U.S. address 7 days after check-in.',
+  prev: ['Make the U.S. address a required field at check-in.', 'Send a reminder on day 3 after arrival.', 'Share the missing-address list with each School weekly in September.'],
+  one: ['Email the student or scholar with the reporting rule and a link to update.', 'Give a date: within 10 days of the move or arrival.', 'The advisor updates SEVIS once the address is in.'],
+  bat: ['Pull the list by School and send each School contact its names.', 'Send one reminder wave to everyone on the list.', 'Review the list again after 5 business days and call those still missing.'],
+  raci: {V: 'R', AD: 'A', O: 'C', S: 'I', P: 'I'}, sla: 'Reminder within 1 business day', check: 'No record without an address 10 days after arrival.', esc: 'Advisor lead, for anyone still missing at day 10.',
+  mail: b => ({to: b ? '[School contact]' : '[Student or scholar email]', cc: '[Advisor]', subj: b ? 'U.S. addresses still missing for [number] new arrivals' : 'Please add your U.S. address by [date]',
+   body: b ? `Hello [first name],\n\n[Number] students at [School] have checked in without a U.S. address. The list is in the secure folder: [link].\n\nThey need to report it within 10 days of arrival. Could you mention it in your next message to them?\n\nThank you,\n[Your name]\nHarvard International Office` : `Hello [first name],\n\nWelcome to Harvard. We do not yet have your U.S. address. Federal rules ask you to report it within 10 days of arriving or moving.\n\nPlease add it here by [date]: [link to the portal].\n\nIf you are still in temporary housing, add that address now and update it when you move.\n\nBest wishes,\n[Your name]\nHarvard International Office`,
+   how: ['Send from the shared mailbox.', 'Set the follow-up for day 10 in the tracker.']})},
+ {k: 'opt', t: 'OPT filing window about to close', g: 'Work authorization', L: [2, 3, 5, 3], I: [4, 5], kri: 'opt', qt: 'OPT recommendation',
+  peak: 'Most graduating students ask for OPT between March and May.',
+  sig: 'A DSO recommended OPT 20 or more days ago and no USCIS receipt has been reported.', thr: '20 days after the recommendation with no receipt.',
+  prev: ['Tell the student at the recommendation: file within 30 days.', 'Send reminders on day 14 and day 21.', 'Ask for the receipt notice to be uploaded to the portal.'],
+  one: ['Email the student a reminder with the last filing date.', 'If the 30 days have passed, the advisor reviews whether a new recommendation is still possible.', 'Note the outcome in the case.'],
+  bat: ['Pull every recommendation from 20 to 30 days ago.', 'Send one reminder wave and post the date in the advisor huddle.', 'Call anyone still without a receipt on day 27.'],
+  raci: {P: 'R', V: 'A', O: 'C', AD: 'I'}, sla: 'Reminder on day 20', check: 'Every recommendation has a receipt or a recorded decision by day 30.', esc: 'Advisor lead, for any student past day 30.',
+  mail: b => ({to: '[Student email]', cc: '[Advisor]', subj: 'Your OPT application must reach USCIS by [date]',
+   body: `Hello [first name],\n\nYour advisor recommended OPT on [date]. USCIS must receive your application within 30 days of that date, so the last day is [date].\n\nIf you have already filed, please upload your receipt notice here: [link]. If you have not, please file before [date] and tell us if anything is holding you up.\n\nBest wishes,\n[Your name]\nHarvard International Office`,
+   how: ['Send on day 20 after the recommendation.', b ? 'Send as a mail merge from the list, one email per student.' : 'Copy the advisor.', 'Set a check for day 27.']})},
+ {k: 'end', t: 'Program end date passes with no request', g: 'Status and enrollment', L: [2, 4, 5, 3], I: [4, 5], kri: 'end', qt: 'Program extension',
+  peak: 'Program end dates cluster in December and May, and scholar appointments often end in June.',
+  sig: 'An end date is within 60 days and there is no extension, transfer or end-of-program request.', thr: 'Within 60 days with nothing on file.',
+  prev: ['Send each School its end-date list 60 days out, every month.', 'Remind the person at 45 days with their options.', 'Ask departments to confirm scholar end dates each quarter.'],
+  one: ['Email the person and the department contact with the date and options.', 'The advisor reviews before the end date: extend, transfer, change or depart.', 'Record the choice in the tracker.'],
+  bat: ['Send the School contact the full list with each date.', 'Follow up daily in the last 10 days.', 'Tell the Director about anyone still open 5 days out.'],
+  raci: {O: 'R', AD: 'A', V: 'C', S: 'C', P: 'I'}, sla: 'List sent 60 days out', check: 'Nobody reaches the end date without a recorded choice.', esc: 'Director, 5 days before the date.',
+  mail: b => ({to: b ? '[School contact]' : '[Student or scholar email]', cc: b ? '[Advisor]' : '[Department contact]', subj: b ? 'Program end dates in the next 60 days: [number] people' : 'Your program end date is [date]: what to do next',
+   body: b ? `Hello [first name],\n\nThe list in the secure folder shows [number] students and scholars whose program ends in the next 60 days with no extension or other request on file: [link].\n\nCould you let us know by [date] who is extending, finishing or transferring?\n\nThank you,\n[Your name]\nHarvard International Office` : `Hello [first name],\n\nYour program end date is [date]. If you need more time, an extension must be requested before that date.\n\nYour options are: extend, transfer to another school, change status, or depart. Please book a time with your advisor by [date]: [link].\n\nBest wishes,\n[Your name]\nHarvard International Office`,
+   how: ['Send the first message 60 days out.', 'Set reminders at 45 and 10 days in the tracker.']})},
+ {k: 'pet', t: 'Scholar petition or DS-2019 request arrives late', g: 'Scholars and departments', L: [3, 3, 4, 4], I: [3, 4], qt: 'H-1B petition',
+  peak: 'Departments plan fall appointments in spring and summer, when most late requests arrive.',
+  sig: 'A department request arrives less than 120 days before an H-1B start date or 60 days before a J-1 start date.', thr: 'Request inside the lead time.',
+  prev: ['Share the lead-time calendar with department administrators each term.', 'Use an intake form that checks the start date against the lead time.', 'Hold a short check-in with high-volume departments each quarter.'],
+  one: ['Tell the department the same day what the timeline allows.', 'Offer a later start date, or faster processing if the department chooses to pay for it.', 'Open the case with the new target date.'],
+  bat: ['Meet the department administrators involved within the week.', 'Set a priority order by start date.', 'Report the pattern to the Director with a lead-time reminder plan.'],
+  raci: {O: 'R', AD: 'A', S: 'C', V: 'C', DR: 'I'}, sla: 'Reply within 1 business day', check: 'Every late request has an agreed start date in writing.', esc: 'Director, if a start date cannot be met.',
+  mail: b => ({to: '[Department administrator]', cc: '[Scholar advisor]', subj: b ? 'Start dates for [number] scholars: timing options' : 'Request for [scholar name]: what the timeline allows',
+   body: `Hello [first name],\n\nThank you for the ${b ? 'requests' : 'request'}. ${b ? 'Several' : 'This'} start ${b ? 'dates fall' : 'date falls'} inside the usual lead time, so I want to agree a workable date with you now.\n\nOptions:\n1. Move the start date to [date] or later.\n2. Keep the date and use faster processing, which has a fee the department would cover.\n\nCould you let me know your choice by [date]?\n\nThank you,\n[Your name]\nHarvard International Office`,
+   how: ['Reply the same business day.', 'Record the agreed date in the case.']})},
+ {k: 'adv', t: 'Advisor review queue builds up', g: 'Team capacity', L: [5, 4, 4, 2], I: [2, 4], kri: 'adv', qt: '',
+  peak: 'Arrivals in fall and OPT season in spring both send many files to advisors at once.',
+  sig: 'More than 8% of cases at advisor review are past their target.', thr: '8% past target, or any School above 20%.',
+  prev: ['Share weekly counts at advisor review with the advising leads.', 'Operations checks every file is complete before it goes to an advisor.', 'Agree review blocks before each peak.'],
+  one: ['Raise the case with the advising lead, with the date it is needed.', 'Make sure the file is complete so the review is quick.'],
+  bat: ['Share the list by School with the advising leads.', 'Agree a review block for the oldest cases.', 'Move routine renewals to a checklist review where policy allows.'],
+  raci: {V: 'R', DR: 'A', AD: 'C', O: 'C', S: 'I'}, sla: 'Raised at the Thursday handoff meeting', check: 'The share past target is under 8% the next week.', esc: 'Director, if over 15% for two weeks.',
+  mail: b => ({to: '[Advising lead]', cc: '', subj: b ? 'Cases waiting at advisor review: [number] past target' : 'One case waiting at advisor review: [case number]',
+   body: `Hello [first name],\n\n${b ? '[Number] cases are past their target at advisor review, mostly at [School]. The list is in the tracker under Workload.' : 'Case [number] for [Name] has been waiting at advisor review since [date]. The file is complete.'}\n\nCould we agree a review time this week? I can bring the files to the Thursday handoff meeting.\n\nThank you,\n[Your name]`,
+   how: ['Send before the Thursday handoff meeting.', 'Share counts, not individual advisor workloads.']})},
+ {k: 'staff', t: 'Staff absence during a peak', g: 'Team capacity', L: [4, 4, 3, 2], I: [2, 4], kri: 'bal', qt: '',
+  peak: 'Peaks fall in fall arrivals and the winter season, when absences hit hardest.',
+  sig: 'Two of the four operations staff are out in the same peak week, or any queue is 20% above the average.', thr: 'Queue spread above 20%.',
+  prev: ['Keep the cross-training matrix current.', 'Bring term staff in two weeks before each peak.', 'Plan leave around the federal dates together, early.'],
+  one: ['Move new intake to the smallest queue.', 'Hand over open cases with notes in the tracker.'],
+  bat: ['Pause work that has no federal date for the week.', 'Start term staff on the checklists they are trained for.', 'Tell the Director which dates are at risk, if any.'],
+  raci: {O: 'R', AD: 'A', DR: 'C', V: 'I'}, sla: 'Rebalance the same day', check: 'Queues are back within 10% by the end of the week.', esc: 'Director, if a federal date is at risk.',
+  mail: b => ({to: '[Operations team]', cc: '[HIO Director]', subj: b ? 'Coverage plan for this week' : 'Covering [name]’s cases today',
+   body: `Hello team,\n\n${b ? '[Names] are out this week. For the week:\n1. New intake goes to [name] and [name].\n2. Work without a federal date waits until [date].\n3. [Term staff name] takes the checklist reviews.' : '[Name] is out today. [Name] covers the cases due today and tomorrow. Notes are in each case.'}\n\nTell me straight away if anything due this week looks at risk.\n\nThank you,\n[Your name]`,
+   how: ['Send before 9 a.m.', 'Update the owner field in the tracker for moved cases.']})},
+ {k: 'sys', t: 'System outage or release defect', g: 'Federal systems', L: [3, 3, 2, 4], I: [3, 5], qt: '',
+  peak: 'Vendors schedule upgrades in summer, and SEVIS slowdowns hit during registration peaks.',
+  sig: 'A nightly import fails, SEVIS returns error pages, or a release test has any failed or blocked item.', thr: 'Any failed import or failed release test.',
+  prev: ['Run release tests before every peak.', 'No upgrades in the weeks before a federal date.', 'Keep paper and spreadsheet fallbacks ready.'],
+  one: ['Record the action on the fallback form.', 'Enter it in the system once it is back, the same day.'],
+  bat: ['Start the standing outage procedure.', 'Tell the Director and the vendor within one hour.', 'Log every manual action, then check each one after the system is back.'],
+  raci: {O: 'R', AD: 'A', X: 'C', DR: 'I', V: 'I'}, sla: 'Vendor told within 1 hour', check: 'Every manual action is entered and checked after the outage.', esc: 'Director, if the outage passes 4 hours on a peak day.',
+  mail: b => ({to: '[System vendor support]', cc: '[HIO Director]', subj: b ? 'Outage affecting SEVIS work since [time]' : 'Error in [system] on [date]',
+   body: `Hello,\n\n${b ? 'Since [time], [system] has [description]. This affects SEVIS registration during our peak. Our ticket number is [number].' : 'We saw [error] in [system] at [time] when [action]. It affected one record. Screenshot attached without personal data.'}\n\nCould you confirm the cause and a time to fix? We are using our manual fallback until then.\n\nThank you,\n[Your name]\nHarvard International Office`,
+   how: ['Open a ticket first and add its number.', 'Leave student data out of the email.']})},
+ {k: 'bill', t: 'Billing ages or a hospital disputes a statement', g: 'Billing', L: [3, 3, 3, 4], I: [2, 3], kri: 'bill', qt: '',
+  peak: 'Fiscal year-end in June brings the most statement questions from payers.',
+  sig: 'More than 15% of unpaid billing is over 60 days, or a dispute is open 10 days without a decision.', thr: '15% over 60 days.',
+  prev: ['Invoice within 5 days of a case closing.', 'Confirm payer contacts each July.', 'Share the dispute rules with each hospital.'],
+  one: ['Resend the statement with the case detail.', 'Call the payer contact after 5 business days.'],
+  bat: ['Meet the payer about all open items.', 'Decide credits inside the delegated limit, and bring larger ones to the Director.'],
+  raci: {O: 'R', AD: 'A', X: 'C', DR: 'I'}, sla: 'Decision within 10 business days', check: 'Over-60 share is under 15% at month end.', esc: 'Director, for any credit above the delegated limit.',
+  mail: b => ({to: '[Payer contact]', cc: '[HIO finance]', subj: b ? 'Open statements from HIO: [number] items' : 'Statement [number]: details for your records',
+   body: `Hello [first name],\n\n${b ? 'There are [number] statements open over 60 days, totaling [amount]. A list with case references is attached.' : 'Statement [number] for [amount] covers [service] for [scholar initials] in [month]. The case reference is [number].'}\n\nCould you let me know by [date] if anything is in question? I am glad to set up a short call.\n\nThank you,\n[Your name]\nHarvard International Office`,
+   how: ['Attach the statement only, never the case file.', 'Log the reply date in Billing and disputes.']})},
+ {k: 'rule', t: 'Federal rule or guidance changes mid-term', g: 'Policy', L: [3, 3, 3, 3], I: [3, 5], qt: '',
+  peak: 'Changes can arrive at any time of year.',
+  sig: 'A Federal Register notice, SEVP broadcast message or State Department notice touches a group the tracker holds.', thr: 'Any notice that affects an active group.',
+  prev: ['Name one reader for federal notices each day.', 'Keep records tagged by type so an affected group can be pulled in minutes.', 'Keep message templates ready for the Director to approve.'],
+  one: ['The advisor answers the person with current guidance.', 'Note the question for the shared answers page.'],
+  bat: ['Pull the affected group from the tracker.', 'Draft a message and answers page for the Director to approve.', 'Update the templates and procedures that change.'],
+  raci: {V: 'R', DR: 'A', AD: 'C', O: 'C', S: 'I', P: 'I'}, sla: 'Affected group pulled within 1 business day', check: 'Templates and procedures updated within 5 business days.', esc: 'Director and the Office of the General Counsel, for legal questions.',
+  mail: b => ({to: '[HIO Director]', cc: '[Advising leads]', subj: 'New guidance on [topic]: who it affects',
+   body: `Hello [first name],\n\n[Agency] issued [notice] on [date]. It affects [description].\n\nIn the tracker this is [number] students and scholars, mostly at [Schools]. ${b ? 'A draft message and answers page are ready for your review: [link].' : 'One person has asked so far, and their advisor has replied.'}\n\nWhat changes for us: [templates and procedures].\n\n[Your name]`,
+   how: ['Send within one business day of the notice.', 'Keep the list in the tracker, not in the email.']})},
+ {k: 'priv', t: 'A record is shared with the wrong person', g: 'Privacy and access', L: [2, 2, 2, 2], I: [4, 5], qt: '',
+  peak: 'The chance is about the same all year, a little higher when lists go out in volume.',
+  sig: 'A list is emailed outside Harvard, a shared folder is open to anyone with the link, or access stays on after someone leaves.', thr: 'Any one of these.',
+  prev: ['Send lists only through the secure folder.', 'Review access every quarter and on the day someone leaves.', 'Put the minimum data in emails: no IDs with names.'],
+  one: ['Ask the recipient to delete it and confirm.', 'Remove the access or the link.', 'Report it to the University privacy office the same day.'],
+  bat: ['Contain first: remove the link and access.', 'Report to the privacy office and the Director within the hour.', 'Follow the privacy office’s steps for notice and record the facts.'],
+  raci: {O: 'R', AD: 'A', X: 'C', DR: 'I'}, sla: 'Reported the same day', check: 'Access review shows no open links and no former staff.', esc: 'Director and the privacy office, at once.',
+  mail: b => ({to: '[University privacy office]', cc: '[HIO Director]', subj: 'Possible privacy incident at HIO on [date]',
+   body: `Hello,\n\nI am reporting a possible incident. On [date] at [time], ${b ? 'a list of [number] records' : 'one record'} was [sent or shared] with [who]. It contained [types of data].\n\nWhat we have done: [removed access, asked for deletion, confirmed].\n\nPlease let me know the next steps. I am available at [phone].\n\n[Your name]\nHarvard International Office`,
+   how: ['Send the same day, then call.', 'Describe the data types, not the data itself.']})}
+];
+/* 96 = 12 issues x 4 seasons x 2 scales */
+const EW96 = []; EW_ISS.forEach((is, ii) => EW_SEAS.forEach((se, si) => [0, 1].forEach(b => { const L = b ? Math.max(1, is.L[si] - 1) : is.L[si], I = is.I[b]; EW96.push({n: EW96.length + 1, ii, si, b, L, I, sc: L * I}); })));
+
+let EW = null;
+function ewData() {
+  if (EW) return EW;
+  const reqT = ['Program extension', 'J-1 extension', 'End of program', 'Transfer out', 'OPT recommendation', 'STEM OPT extension', 'H-1B petition'];
+  const fedT = ['SEVIS registration', 'SEVIS validation', 'OPT recommendation', 'STEM OPT extension', 'Program extension', 'J-1 extension', 'End of program', 'Transfer out', 'H-1B petition', 'I-20 issuance', 'DS-2019 issuance'];
+  const req = new Set(OPEN.filter(c => reqT.includes(c.t)).map(c => c.p));
+  const endP = P.filter(p => p.en && days(p.en) >= 0 && days(p.en) <= 60 && !req.has(p.id)).sort((a, b) => a.en.localeCompare(b.en));
+  const end30 = endP.filter(p => days(p.en) <= 30);
+  const lt = OPEN.filter(late), a3 = OPEN.filter(c => c.sg === 3), a3l = a3.filter(late);
+  const soon = OPEN.filter(c => !late(c) && days(c.du) <= 7 && c.sg < 3).sort((a, b) => a.du.localeCompare(b.du));
+  const opt = C.filter(c => c.t === 'OPT recommendation' && c.sg === 5 && c.cl && -days(c.cl) >= 20 && -days(c.cl) <= 30).sort((a, b) => a.cl.localeCompare(b.cl));
+  const fed = RAW.deadlines.filter(d => days(d.d) >= 0 && days(d.d) <= 60 && d.cnt && d.done / d.cnt < .6).sort((a, b) => a.d.localeCompare(b.d) || a.done / a.cnt - b.done / b.cnt);
+  const unpaid = INV.filter(i => !i.paid), ub = unpaid.reduce((a, i) => a + i.amt, 0), o60 = unpaid.filter(i => i.age > 60), o60a = o60.reduce((a, i) => a + i.amt, 0);
+  const own = RAW.staff.map(o => [o, OPEN.filter(c => c.ow === o).length]), mx = Math.max(...own.map(x => x[1])), mn = Math.min(...own.map(x => x[1]));
+  /* weekly turnaround, individuals (XmR) control chart */
+  const mon = s => { const d = new Date(s + 'T12:00:00'); d.setDate(d.getDate() - (d.getDay() + 6) % 7); return iso(d); };
+  const thisWk = mon(RAW.today), W = {};
+  C.forEach(c => { if (c.sg === 5 && c.cl) { const w = mon(c.cl); if (w < thisWk) (W[w] = W[w] || []).push((new Date(c.cl + 'T12:00:00') - new Date(c.o + 'T12:00:00')) / 864e5); } });
+  const wk = Object.keys(W).sort().filter(w => W[w].length >= 20).map(w => ({w, n: W[w].length, v: W[w].reduce((a, b) => a + b, 0) / W[w].length})).slice(2);
+  const base = wk.slice(0, Math.min(8, wk.length)), cl = base.reduce((a, b) => a + b.v, 0) / base.length;
+  const mr = base.slice(1).map((x, i) => Math.abs(x.v - base[i].v)), sig = (mr.reduce((a, b) => a + b, 0) / Math.max(1, mr.length)) / 1.128;
+  const ucl = cl + 3 * sig, lcl = Math.max(0, cl - 3 * sig);
+  wk.forEach((x, i) => { x.out = x.v > ucl || x.v < lcl; x.run = i >= 5 && wk.slice(i - 5, i + 1).every(y => y.v > cl); });
+  const last = wk[wk.length - 1], runN = (() => { let k = 0; for (let i = wk.length - 1; i >= 0 && wk[i].v > cl; i--) k++; return k; })();
+  /* School groups */
+  const sch = SCH.map(s => { const all = C.filter(c => c.s === s.code), [a, b] = withinSLA(all); return {s, op: OPEN.filter(c => c.s === s.code).length, ot: pct(a, b), lt: lt.filter(c => c.s === s.code).length}; });
+  const med = [...sch.map(x => x.op)].sort((a, b) => a - b)[Math.floor(sch.length / 2)], [ao, an] = withinSLA(C), avg = pct(ao, an);
+  sch.forEach(x => x.q = x.ot >= avg ? (x.op > med ? 'busy' : 'steady') : (x.op > med ? 'support' : 'watch'));
+  const schOT = Object.fromEntries(sch.map(x => [x.s.code, x.ot]));
+  /* points for each open case */
+  const perP = {}; OPEN.forEach(c => perP[c.p] = (perP[c.p] || 0) + 1);
+  const scored = OPEN.map(c => { const w = []; if (late(c)) w.push(['Past its target', 3]); else if (days(c.du) <= 7 && c.sg < 3) w.push(['Due within 7 days, not yet at advisor review', 2]); if (fedT.includes(c.t)) w.push(['Tied to a federal date', 1]); if (-days(c.o) > 30) w.push(['Open more than 30 days', 1]); if (schOT[c.s] < avg) w.push(['School below the HIO-wide on-time rate', 1]); if (perP[c.p] > 1) w.push(['Same person has another open case', 1]); return {c, w, pts: w.reduce((a, x) => a + x[1], 0)}; }).filter(x => x.pts >= 4).sort((a, b) => b.pts - a.pts || a.c.du.localeCompare(b.c.du));
+  const st = (v, a, r) => v >= r ? 'red' : v >= a ? 'amber' : 'green';
+  const K = [
+   {k: 'over', t: 'Open cases past target', v: pct(lt.length, OPEN.length) + '%', sub: `${fmt(lt.length)} of ${fmt(OPEN.length)} open`, s: st(lt.length / OPEN.length * 100, 4, 6), thr: 'Amber at 4%, red at 6%', why: 'The broadest sign that work is slipping. It moves before a federal date is missed.', act: 'Overdue cases go to the Monday huddle. Anything past 14 days comes to me.', list: lt.sort((a, b) => a.du.localeCompare(b.du))},
+   {k: 'adv', t: 'Advisor review past target', v: pct(a3l.length, a3.length) + '%', sub: `${a3l.length} of ${a3.length} at advisor review`, s: st(a3l.length / a3.length * 100, 8, 15), thr: 'Amber at 8%, red at 15%', why: 'Advisors decide status questions. A wait here holds every step after it.', act: 'Raised with the advising leads at the Thursday handoff meeting, with counts by School.', list: a3l, iss: 'adv'},
+   {k: 'soon', t: 'Due in 7 days, not yet at advisor review', v: fmt(soon.length), sub: 'cases still at intake or checks', s: st(soon.length, 150, 250), thr: 'Amber at 150, red at 250', why: 'These are on time today but cannot all finish unless they move this week.', act: 'Owners move these first. Missing documents are chased the same day.', list: soon},
+   {k: 'end', t: 'Ending in 30 days, nothing on file', v: fmt(end30.length), sub: `${fmt(endP.length)} within 60 days`, s: st(end30.length, 26, 100), thr: 'Amber at 26, red at 100', why: 'A program end date with no request is the most common way someone falls out of status without meaning to.', act: 'Each School gets its list 60 days out. People get a reminder at 45 days.', people: end30, iss: 'end'},
+   {k: 'opt', t: 'OPT filing window closing', v: fmt(opt.length), sub: 'recommended 20 to 30 days ago', s: opt.length ? 'amber' : 'green', thr: 'Amber at 1 or more', why: 'USCIS must receive the application within 30 days of the recommendation, or the student needs a new one.', act: 'A reminder goes on day 20, and a call on day 27 if there is no receipt.', list: opt, iss: 'opt'},
+   {k: 'fed', t: 'Federal dates behind pace', v: fmt(fed.length), sub: 'School rules under 60% started, next 60 days', s: fed.some(d => days(d.d) <= 21) ? 'red' : fed.length ? 'amber' : 'green', thr: 'Amber for any in 60 days, red inside 21 days', why: 'Shows which School and which rule will be tight while there is still time to act.', act: 'Each School below pace gets a call and a daily note until it is back on track.', dl: fed, iss: 'file'},
+   {k: 'ctl', t: 'Weekly days to close', v: last ? last.v.toFixed(1) : '—', sub: last ? `week of ${dt(last.w)} · limit ${ucl.toFixed(1)}` : '', s: last && last.out ? 'red' : runN >= 6 ? 'amber' : 'green', thr: 'Red above the upper limit, amber after 6 weeks in a row above average', why: 'Separates a real change in turnaround from normal week-to-week noise.', act: 'A point outside the limits gets a cause review in the Monday huddle.'},
+   {k: 'bill', t: 'Unpaid billing over 60 days', v: pct(o60a, ub) + '%', sub: `${money(o60a)} of ${money(ub)}`, s: st(o60a / ub * 100, 15, 25), thr: 'Amber at 15%, red at 25%', why: 'Aging billing becomes a dispute, and disputes take staff time from cases.', act: 'Payers over 60 days get a call every week. Credits above the limit go to the Director.', inv: o60, iss: 'bill'},
+   {k: 'bal', t: 'Spread between queues', v: pct(mx - mn, mx) + '%', sub: `${fmt(mn)} to ${fmt(mx)} open cases each`, s: st((mx - mn) / mx * 100, 10, 20), thr: 'Amber at 10%, red at 20%', why: 'An uneven queue means one person is overloaded while others wait.', act: 'New intake goes to the smallest queue until the spread is back under 10%.', own, iss: 'staff'}
+  ];
+  return EW = {K, scored, wk, cl, ucl, lcl, runN, sch, med, avg, end30, endP};
+}
+const EW_ST = {red: 'Act now', amber: 'Watch', green: 'On track'};
+function ewCtlSvg(d, big) {
+  const W = 620, H = big ? 260 : 200, l = 40, r = 14, t = 14, b = 30, wk = d.wk, n = wk.length;
+  const vmax = Math.ceil(Math.max(d.ucl, ...wk.map(x => x.v)) + .5), vmin = Math.max(0, Math.floor(Math.min(d.lcl, ...wk.map(x => x.v)) - .5));
+  const X = i => l + (W - l - r) * (n > 1 ? i / (n - 1) : .5), Y = v => t + (H - t - b) * (1 - (v - vmin) / (vmax - vmin));
+  const hl = (v, c, lab, dash) => `<line x1="${l}" x2="${W - r}" y1="${Y(v)}" y2="${Y(v)}" stroke="${c}" stroke-width="1.5"${dash ? ' stroke-dasharray="5 4"' : ''}/><text x="${l + 4}" y="${Y(v) - 4}" font-size="11" fill="${c}">${lab} ${v.toFixed(1)}</text>`;
+  let ticks = ''; for (let v = vmin; v <= vmax; v++) ticks += `<line x1="${l}" x2="${W - r}" y1="${Y(v)}" y2="${Y(v)}" stroke="#eef0ee"/><text x="${l - 6}" y="${Y(v) + 4}" text-anchor="end" font-size="11" fill="#5d6970">${v}</text>`;
+  const xl = wk.map((x, i) => i % 3 === 0 || i === n - 1 ? `<text x="${X(i)}" y="${H - 10}" text-anchor="middle" font-size="11" fill="#5d6970">${dt(x.w).slice(0, -3)}</text>` : '').join('');
+  return `<svg viewBox="0 0 ${W} ${H}" width="100%" role="img" aria-label="Average days to close each week, with control limits">${ticks}${hl(d.ucl, '#a83232', 'Upper limit', 1)}${hl(d.cl, '#4c6876', 'Average')}${d.lcl > vmin ? hl(d.lcl, '#a83232', 'Lower limit', 1) : ''}
+  <polyline fill="none" stroke="#8e263e" stroke-width="2" points="${wk.map((x, i) => X(i) + ',' + Y(x.v)).join(' ')}"/>${wk.map((x, i) => `<circle cx="${X(i)}" cy="${Y(x.v)}" r="${x.out ? 6 : 4.5}" fill="${x.out ? '#a83232' : x.run ? '#a5762a' : '#fff'}" stroke="${x.out ? '#a83232' : x.run ? '#a5762a' : '#8e263e'}" stroke-width="2"><title>Week of ${dt(x.w)}: ${x.v.toFixed(1)} days, ${x.n} cases closed</title></circle>`).join('')}${xl}</svg>`;
+}
+function ewQuadSvg(d) {
+  const W = 620, H = 300, l = 44, r = 16, t = 16, b = 36, xs = d.sch.map(x => Math.log10(Math.max(1, x.op))), x0 = Math.floor(Math.min(...xs) * 2) / 2, x1 = Math.ceil(Math.max(...xs) * 2) / 2;
+  const ys = d.sch.map(x => x.ot), y0 = Math.floor((Math.min(...ys) - 2) / 2) * 2, y1 = Math.min(100, Math.ceil((Math.max(...ys) + 2) / 2) * 2);
+  const X = v => l + (W - l - r) * (Math.log10(Math.max(1, v)) - x0) / (x1 - x0), Y = v => t + (H - t - b) * (1 - (v - y0) / (y1 - y0));
+  const QC = {steady: '#2f7d6d', busy: '#4c6876', watch: '#a5762a', support: '#a83232'};
+  const qx = X(d.med), qy = Y(d.avg);
+  const lab = [['Smaller, above average', l + 6, t + 14, 'start'], ['Busy, above average', W - r - 6, t + 14, 'end'], ['Smaller, below average', l + 6, H - b - 8, 'start'], ['Busy, below average: support first', W - r - 6, H - b - 8, 'end']].map(a => `<text x="${a[1]}" y="${a[2]}" text-anchor="${a[3]}" font-size="11.5" fill="#5d6970" font-style="italic">${a[0]}</text>`).join('');
+  let yt = ''; for (let v = y0; v <= y1; v += 2) yt += `<text x="${l - 6}" y="${Y(v) + 4}" text-anchor="end" font-size="11" fill="#5d6970">${v}%</text>`;
+  const xt = [10, 30, 100, 300, 1000].filter(v => Math.log10(v) >= x0 && Math.log10(v) <= x1).map(v => `<text x="${X(v)}" y="${H - 14}" text-anchor="middle" font-size="11" fill="#5d6970">${v}</text>`).join('');
+  return `<svg viewBox="0 0 ${W} ${H}" width="100%" role="img" aria-label="Schools by open cases and on-time rate"><rect x="${l}" y="${t}" width="${W - l - r}" height="${H - t - b}" fill="#fff" stroke="#dfe3e1"/>
+  <line x1="${qx}" x2="${qx}" y1="${t}" y2="${H - b}" stroke="#9aa6ac" stroke-dasharray="4 4"/><line x1="${l}" x2="${W - r}" y1="${qy}" y2="${qy}" stroke="#9aa6ac" stroke-dasharray="4 4"/>${lab}${yt}${xt}
+  <text x="${(l + W - r) / 2}" y="${H - 1}" text-anchor="middle" font-size="11" fill="#5d6970">Open cases (spaced by size: 10, 100, 1,000)</text>
+  ${d.sch.map(x => `<circle cx="${X(x.op)}" cy="${Y(x.ot)}" r="7" fill="${QC[x.q]}" stroke="#fff" stroke-width="2"><title>${x.s.name}: ${x.op} open, ${x.ot}% on time</title></circle><text x="${X(x.op) + 10}" y="${Y(x.ot) + 4}" font-size="11.5" fill="#1f2a30">${x.s.code}</text>`).join('')}</svg>`;
+}
+const EW_Q = {steady: ['Smaller, above average', 'Light touch: the monthly scorecard is enough.'], busy: ['Busy, above average', 'Protect what works: keep the file calendar and contacts steady.'], watch: ['Smaller, below average', 'A call with the School contact to find the one cause.'], support: ['Busy, below average', 'Support first: a standing weekly check-in until above average.']};
+function ewHeat() {
+  const rows = EW_ISS.map((is, ii) => `<tr><th scope="row"><button type="button" class="lnk ewiss" data-ewi="${ii}">${esc(is.t)}</button><span class="hint">${esc(is.g)}</span></th>${EW_SEAS.map((se, si) => [0, 1].map(b => { const x = EW96.find(y => y.ii === ii && y.si === si && y.b === b), lv = ewLevel(x.sc); return `<td class="${si === EW_NOW ? 'now' : ''}"><button type="button" class="hmc ${lv[2]}" data-ew="${x.n}" aria-label="Scenario ${x.n}: ${esc(is.t)}, ${se.t}, ${b ? 'a batch' : 'one case'}. ${lv[1]}, score ${x.sc}">${x.sc}</button></td>`; }).join('')).join('')}</tr>`).join('');
+  return `<div class="scroll"><table class="hm"><thead><tr><th rowspan="2">Common issue</th>${EW_SEAS.map((s, i) => `<th colspan="2" class="c${i === EW_NOW ? ' now' : ''}">${esc(s.t)}${i === EW_NOW ? ' · now' : ''}<span>${s.m}</span></th>`).join('')}</tr><tr>${EW_SEAS.map((s, i) => `<th class="c sm${i === EW_NOW ? ' now' : ''}">One</th><th class="c sm${i === EW_NOW ? ' now' : ''}">Batch</th>`).join('')}</tr></thead><tbody>${rows}</tbody></table></div>`;
+}
+function rWarn() {
+  const d = ewData(), cnt = {}; EW96.forEach(x => { const l = ewLevel(x.sc)[1]; cnt[l] = (cnt[l] || 0) + 1; });
+  const top = EW96.filter(x => x.si === EW_NOW).sort((a, b) => b.sc - a.sc || a.b - b.b).slice(0, 6);
+  const qn = {}; d.sch.forEach(x => (qn[x.q] = qn[x.q] || []).push(x));
+  document.getElementById('v-warn').innerHTML = `<p class="kick">This role · prevention</p><h1>Early warning</h1>
+  <p class="lede">Warning signs read live from the tracker, so the team acts before a date is missed. Each sign is a plain rule with a threshold, not a prediction. A flag asks a person to look. It never decides a case.</p>
+  <h2 id="ew-k">Warning signs today</h2><div class="kri">${d.K.map(k => `<button type="button" class="kr ${k.s}" data-kri="${k.k}"><span class="krs">${EW_ST[k.s]}</span><b>${k.v}</b><span class="krt">${esc(k.t)}</span><span class="hint">${esc(k.sub)}</span></button>`).join('')}</div>
+  <p class="src">Select a sign for its threshold, why it matters, what happens next and the cases behind it.</p>
+  <h2 id="ew-cases">Cases to look at first (${fmt(d.scored.length)})</h2><p class="hint">Each open case collects points for plain reasons. Cases with 4 or more points are listed, highest first. No nationality, country, age or other personal trait is used.</p>
+  <div class="ewpts">${[['Past its target', 3], ['Due within 7 days, not yet at advisor review', 2], ['Tied to a federal date', 1], ['Open more than 30 days', 1], ['School below the HIO-wide on-time rate', 1], ['Same person has another open case', 1]].map(x => `<span><b>+${x[1]}</b>${x[0]}</span>`).join('')}</div>
+  <div class="scroll"><table><thead><tr><th>Case</th><th>Person</th><th>School</th><th>Type</th><th>Due</th><th class="n">Points</th><th>Why</th></tr></thead><tbody>${d.scored.slice(0, 20).map(x => `<tr class="click" data-case="${x.c.id}"><td>${x.c.id}</td><td>${esc(name(PI[x.c.p]))}</td><td>${x.c.s}</td><td>${esc(x.c.t)}</td><td>${dt(x.c.du)}</td><td class="n"><b class="ewp p${Math.min(x.pts, 7)}">${x.pts}</b></td><td><span class="why">${x.w.map(w => esc(w[0])).join('</span><span class="why">')}</span></td></tr>`).join('')}</tbody></table></div>
+  ${d.scored.length > 20 ? `<p class="hint">${fmt(d.scored.length - 20)} more with 4 or more points. They show first in each owner’s queue.</p>` : ''}
+  <h2 id="ew-ctl">Is turnaround changing, or is it noise?</h2>
+  <div class="ewtwo"><div>${chartTile('ewctl', 'Average days to close, by week', ewCtlSvg(d), 'Each point is one week’s average days from opening to closing. The average and limits come from the first 8 weeks shown. The tracker’s first two weeks are left out because they held only quick cases. A point outside the red limits is a real change worth a cause review. Amber points are 6 or more weeks in a row above the average, a slow drift.')}</div>
+  <div class="note"><b>Reading it:</b> ${d.wk.some(x => x.out) ? `${d.wk.filter(x => x.out).map(x => 'The week of ' + dt(x.w)).join(', ')} fell outside the limits${d.wk[d.wk.length - 1].out ? '.' : ', and the next week came back inside, so the cause review looks at that week only.'}` : 'No week fell outside the limits.'} ${d.runN >= 6 ? `The last ${d.runN} weeks sit above the average, so turnaround is drifting up as spring registration builds. It goes to the Monday huddle.` : 'Recent weeks move around the average, which is normal noise.'}<br><span class="hint">This is a standard individuals control chart. It needs no forecasting, only the tracker’s own history.</span></div></div>
+  <h2 id="ew-sch">Schools by volume and on-time rate</h2>
+  <div class="ewtwo"><div>${chartTile('ewq', 'Schools: open cases against on-time rate', ewQuadSvg(d), `The dashed lines are the median number of open cases and the HIO-wide on-time rate (${d.avg}%). Every School is above the 88% target today, so the average shows who to support first. With 13 Schools, two fixed lines are clearer than a clustering model, and they give each School the same rule.`)}</div>
+  <div class="ewq">${['support', 'watch', 'busy', 'steady'].map(q => `<div class="${q}"><b>${EW_Q[q][0]}</b><span class="hint">${EW_Q[q][1]}</span><p>${(qn[q] || []).map(x => `<button type="button" class="chip" data-ewsc="${x.s.code}">${x.s.code} · ${x.ot}%</button>`).join('') || '<span class="hint">None</span>'}</p></div>`).join('')}</div></div>
+  <h2 id="ew-96">96 scenarios: the common issues, by season and size</h2>
+  <p class="lede">Twelve issues the HIO operations team meets most, across four seasons of the HIO year, each for one case and for a whole batch: 12 × 4 × 2 = 96. The score is likelihood (1 to 5) times impact (1 to 5). Select any cell for the early sign, how to prevent it, the steps if it happens, the standard procedure and a draft email.</p>
+  <h3>Highest for ${esc(EW_SEAS[EW_NOW].t)} (${EW_SEAS[EW_NOW].m}), the season we are in</h3>
+  <div class="ewtop">${top.map(x => { const is = EW_ISS[x.ii], lv = ewLevel(x.sc); return `<button type="button" class="ewt ${lv[2]}" data-ew="${x.n}"><span class="lvb ${lv[2]}">${lv[1]} · ${x.sc}</span><b>${esc(is.t)}</b><span class="hint">${x.b ? 'A whole batch' : 'One case'} · scenario ${x.n}</span></button>`; }).join('')}</div>
+  <div class="legend hml">${EW_LV.slice().reverse().map(l => `<span><i class="hmc ${l[2]}"></i>${l[1]} (${l[1] === 'Low' ? '1 to 6' : l[1] === 'Medium' ? '7 to 11' : l[1] === 'High' ? '12 to 16' : '17 to 25'}) · ${cnt[l[1]] || 0}</span>`).join('')}</div>
+  ${ewHeat()}
+  <h2 id="ew-how">How it works, and what it does not do</h2><div class="stuck">${[['Rules, not predictions', 'Every sign is a count against a threshold the team can read and change.'], ['People decide', 'A flag puts a case in front of a person. Nobody’s status changes because of a score.'], ['Fair by design', 'Points use dates, stages and School on-time rates only. No personal traits.'], ['Tuned each term', 'Thresholds and scores are reviewed after each peak, using what actually went wrong.']].map((s, i) => `<div><em>${i + 1}</em><b>${s[0]}</b><span>${s[1]}</span></div>`).join('')}</div>
+  <p class="src">Synthetic data. Scores in the 96 scenarios are a planning model for this sample, set from common HIO patterns, and are reviewed with the team each term.</p>`;
+}
+function ewRaci(r) { return `<div class="ewraci">${ROLES.filter(x => r[x[0]]).map(x => `<span>${rpill(r[x[0]])} ${esc(x[1])}</span>`).join('')}</div>`; }
+function ewPop(n) {
+  const x = EW96[n - 1], is = EW_ISS[x.ii], se = EW_SEAS[x.si], lv = ewLevel(x.sc), d = ewData(), k = is.kri ? d.K.find(y => y.k === is.kri) : null;
+  const sib = EW96.filter(y => y.ii === x.ii);
+  openDlg(`Scenario ${n} of 96 · ${is.g}`, `${is.t} · ${se.t} · ${x.b ? 'a batch' : 'one case'}`, `
+  <div class="ewf"><div><small>Level</small><span class="lvb ${lv[2]}">${lv[1]} · ${x.sc}</span></div><div><small>Likelihood</small><b>${x.L} of 5</b></div><div><small>Impact</small><b>${x.I} of 5</b></div><div><small>Season</small><b>${se.m}</b></div></div>
+  <p class="hint">${esc(is.peak)}${x.b ? ' A whole batch is less likely than one case but harder to recover from.' : ''}</p>
+  <div class="ewsig"><b>Early warning sign</b><p>${esc(is.sig)}</p><p class="hint">Act at: ${esc(is.thr)}</p>${k ? `<button type="button" class="kr mini ${k.s}" data-kri="${k.k}"><span class="krs">Today: ${EW_ST[k.s]}</span><b>${k.v}</b><span class="krt">${esc(k.t)}</span></button>` : ''}</div>
+  <div class="ew2"><div><h3>Prevent it</h3><ul class="os-chk">${is.prev.map(p => `<li>${esc(p)}</li>`).join('')}</ul></div>
+  <div><h3>If it happens${x.b ? ' to a batch' : ''}</h3><ol class="ewol">${(x.b ? is.bat : is.one).map(p => `<li>${esc(p)}</li>`).join('')}</ol></div></div>
+  <h3>Standard procedure</h3><dl class="ewsop"><dt>Owner</dt><dd>${esc(ROLES.find(r => is.raci[r[0]] === 'A')[1])} (accountable)</dd><dt>Trigger</dt><dd>${esc(is.thr)}</dd><dt>Standard time</dt><dd>${esc(is.sla)}</dd><dt>Check</dt><dd>${esc(is.check)}</dd><dt>Escalation</dt><dd>${esc(is.esc)}</dd></dl>
+  <h3>Who does what</h3>${ewRaci(is.raci)}
+  ${mailCard(is.mail(x.b))}
+  <h3>The same issue across the year</h3><div class="ewrow">${sib.map(y => { const l2 = ewLevel(y.sc); return `<button type="button" class="hmc ${l2[2]}${y.n === n ? ' cur' : ''}" data-ew="${y.n}" title="${esc(EW_SEAS[y.si].t)}, ${y.b ? 'a batch' : 'one case'}">${y.sc}<small>${esc(EW_SEAS[y.si].t.split(' ')[0])} ${y.b ? 'B' : '1'}</small></button>`; }).join('')}</div>
+  ${is.qt ? `<p><button type="button" class="btn" data-qt="${esc(is.qt)}" data-qs="">Open ${esc(is.qt)} cases in the queue</button></p>` : ''}`);
+}
+function ewIssPop(ii) { const x = EW96.find(y => y.ii === ii && y.si === EW_NOW && y.b === 0); ewPop(x.n); }
+function kriPop(key) {
+  const d = ewData(), k = d.K.find(y => y.k === key);
+  let body = '';
+  if (k.list) body = k.list.length ? caseTable(k.list.slice(0, 15)) + (k.list.length > 15 ? `<p class="hint">${fmt(k.list.length - 15)} more in the case queue.</p>` : '') : '<p class="hint">No cases right now.</p>';
+  if (k.people) body = `<div class="scroll"><table><thead><tr><th>Person</th><th>School</th><th>Type</th><th>Ends</th><th class="n">Days</th></tr></thead><tbody>${k.people.slice(0, 15).map(p => `<tr class="click" data-person="${p.id}"><td>${esc(name(p))}</td><td>${p.s}</td><td>${p.k === 'S' ? 'Student' : 'Scholar'} · ${esc(p.v)}</td><td>${dt(p.en)}</td><td class="n">${days(p.en)}</td></tr>`).join('')}</tbody></table></div>${k.people.length > 15 ? `<p class="hint">${fmt(k.people.length - 15)} more on the monthly end-date lists.</p>` : ''}`;
+  if (k.dl) body = k.dl.length ? `<div class="scroll"><table><thead><tr><th>Rule</th><th>School</th><th>Date</th><th class="n">Days</th><th>Started</th></tr></thead><tbody>${k.dl.map(x => `<tr class="click" data-sc="${x.s}"><td>${esc(x.n)}</td><td>${esc(SC[x.s].name)}</td><td>${dt(x.d)}</td><td class="n">${days(x.d)}</td><td>${meter(x.done, x.cnt, days(x.d) > 21 ? 'p' : '')}</td></tr>`).join('')}</tbody></table></div>` : '<p class="hint">Every rule due in 60 days is on pace.</p>';
+  if (k.inv) body = `<div class="scroll"><table><thead><tr><th>Invoice</th><th>Payer</th><th>School</th><th class="n">Amount</th><th class="n">Days unpaid</th></tr></thead><tbody>${k.inv.sort((a, b) => b.age - a.age).slice(0, 15).map(i => `<tr><td>${esc(i.id)}</td><td>${esc(i.payer)}</td><td>${i.s}</td><td class="n">${money(i.amt)}</td><td class="n">${i.age}</td></tr>`).join('')}</tbody></table></div>`;
+  if (k.own) body = hbars(k.own.map(o => [o[0].split(' ')[0], o[1], '#4c6876']), {label: 'Open cases by owner', lw: 60});
+  if (key === 'ctl') body = `<div class="chbig">${ewCtlSvg(d, true)}</div>`;
+  openDlg('Warning sign', k.t, `<div class="ewf"><div><small>Today</small><b>${k.v}</b></div><div><small>Status</small><span class="krs ${k.s}">${EW_ST[k.s]}</span></div><div class="w2"><small>Threshold</small><b>${esc(k.thr)}</b></div></div>
+  <p class="hint">${esc(k.sub)}</p><div class="ew2"><div><h3>Why it matters</h3><p>${esc(k.why)}</p></div><div><h3>What happens next</h3><p>${esc(k.act)}</p></div></div>
+  ${k.iss ? `<p><button type="button" class="btn" data-ewi="${EW_ISS.findIndex(i => i.k === k.iss)}">See the matching scenario and draft email</button></p>` : ''}
+  <h3>Behind the number</h3>${body}`);
+}
+function ewSchPop(code) { schoolPop(code); }
+document.addEventListener('click', e => {
+  const a = e.target.closest('[data-ew]'); if (a) return pushDlg(() => ewPop(+a.dataset.ew));
+  const b = e.target.closest('[data-ewi]'); if (b) return pushDlg(() => ewIssPop(+b.dataset.ewi));
+  const c = e.target.closest('[data-kri]'); if (c) return pushDlg(() => kriPop(c.dataset.kri));
+  const s = e.target.closest('[data-ewsc]'); if (s) return pushDlg(() => ewSchPop(s.dataset.ewsc));
+});
+
 const GROUPS = [
  {id: 'exec', t: 'Executive view', d: 'For the HIO Director: the whole picture on one screen'},
- {id: 'role', t: 'This role', d: 'Associate Director: playbook, RACI, billing and my week'},
+ {id: 'role', t: 'This role', d: 'Associate Director: my week, early warning, playbook, RACI and billing'},
  {id: 'team', t: 'Team view', d: 'Operations staff: queue, workload and procedures'},
  {id: 'client', t: 'Client profile', d: 'One page per student or scholar, and what they see'}
 ];
@@ -1087,6 +1393,7 @@ const PAGES = [
  {id: 'deadlines', g: 'exec', t: 'Federal deadlines', r: rDeadlines, subs: [['Rules by date', 'h1']]},
  {id: 'risks', g: 'exec', t: 'Risks and decisions', r: rRisks, subs: [['Decisions waiting', '#rk-dec'], ['Federal dates at risk', '#rk-dates'], ['Schools falling behind', '#rk-sch']]},
  {id: 'week', g: 'role', t: 'My week', r: rWeek, subs: [['Escalated to me', '#wk-esc'], ['Weekly rhythm', '#wk-rh'], ['Term calendar', '#wk-term']]},
+ {id: 'warn', g: 'role', t: 'Early warning', r: rWarn, subs: [['Warning signs', 'h1'], ['Cases to look at', '#ew-cases'], ['Turnaround chart', '#ew-ctl'], ['Schools', '#ew-sch'], ['96 scenarios', '#ew-96'], ['How it works', '#ew-how']]},
  {id: 'play', g: 'role', t: 'Case playbook', r: rPlay, subs: [['By School', 'h1']].concat([...new Set(SCEN.map(s => s.g))].map((g, i) => [g, '#pg-' + i]))},
  {id: 'raci', g: 'role', t: 'RACI', r: rRaci, subs: [['Every scenario', 'h1'], ['Where I am accountable', '#rc-me']]},
  {id: 'billing', g: 'role', t: 'Billing and disputes', r: rBilling, subs: [['Totals and aging', 'h1'], ['By payer', '#bi-pay'], ['Disputes', '#bi-dis']]},
