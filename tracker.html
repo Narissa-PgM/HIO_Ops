@@ -153,6 +153,27 @@ ol.steps.sm li{padding:5px 9px;font-size:14px}
 .df-det dl{display:grid;grid-template-columns:130px 1fr;gap:6px 12px;margin:8px 0}.df-det dt{font-weight:700;color:#5d6970;font-size:14px}.df-det dd{margin:0}.df-ds{color:#5d6970;margin:0}.df-in{font-size:14px;background:#f6f7f5;border-radius:8px;padding:8px 12px}
 @media(max-width:700px){.df-swipe{display:none;font-size:13px;color:#5d6970;margin:4px 0 0}@media(max-width:800px){.df-swipe{display:block}}
 .df-det dl{grid-template-columns:1fr}.df-det dt{margin-top:6px}}
+
+.os-grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px;margin:8px 0 6px}
+.os-tile{display:flex;flex-direction:column;gap:4px;text-align:left;background:#fff;border:1px solid #dfe3e1;border-top:4px solid #a83232;border-radius:8px;padding:10px 12px;font:inherit;font-size:13.5px;color:#1f2a30;cursor:pointer}.os-tile:hover{background:#f6e9ec}
+.os-tile b{font-size:15px}.os-tile em{font-style:normal;color:#8e263e;font-size:12.5px;margin-top:auto}.os-ic{font-size:20px}
+.os-lab{font-size:12.5px;color:#5d6970;background:#f7efe1;border-radius:6px;padding:6px 10px;margin:0 0 10px}
+.os-facts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-bottom:10px}.os-facts div{background:#fff;border:1px solid #dfe3e1;border-radius:8px;padding:8px 10px;font-size:13.5px}.os-facts small{display:block;font-size:12px;font-weight:700;color:#5d6970}
+.os-tabs{margin:12px 0 6px;font-size:14.5px;color:#8e263e}
+.os-win{font:13.5px/1.45 "Segoe UI",Helvetica,Arial,sans-serif;color:#1f2a30;background:#fff;border:1px solid #cfd5d8;border-radius:8px;overflow:hidden}
+.os-top{display:flex;align-items:center;gap:6px;background:#eef1f3;border-bottom:1px solid #d7dde0;padding:7px 10px}.os-top i{width:10px;height:10px;border-radius:50%;background:#d0d6d9}.os-top i:first-child{background:#e3a5a5}.os-top i:nth-child(2){background:#e8cf96}.os-top i:nth-child(3){background:#a9cfa9}.os-top b{margin-left:8px;font-size:13px}.os-top span{margin-left:10px;flex:1;background:#fff;border:1px solid #d7dde0;border-radius:5px;padding:1px 8px;font-size:12px;color:#5d6970;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.os-body{padding:12px 14px}
+.os-meta{display:grid;grid-template-columns:150px 1fr;gap:4px 12px;margin:0 0 8px}.os-meta dt{color:#5d6970}.os-meta dd{margin:0}
+.os-code{background:#1f2a30;color:#e6edf0;border-radius:6px;padding:10px 12px;font:12px/1.5 ui-monospace,Menlo,Consolas,monospace;overflow-x:auto;margin:6px 0 0;white-space:pre}
+.os-t{width:100%;border-collapse:collapse;font-size:13px}.os-t th{background:#f3f5f6;color:#5d6970;text-align:left;padding:5px 8px;border-bottom:1px solid #dfe3e5}.os-t td{padding:5px 8px;border-bottom:1px solid #eef0f1}
+.os-p{display:inline-block;font-size:11.5px;border-radius:9px;padding:1px 8px;background:#eef1f3;color:#4c6876}.os-p.ok{background:#e3f1ec;color:#1f5a4e}.os-p.bad{background:#fbe3e3;color:#a83232}
+.os-chk{list-style:none;margin:4px 0;padding:0;display:grid;gap:4px}.os-chk li{position:relative;padding:5px 10px 5px 30px;background:#fff;border:1px solid #dfe3e1;border-radius:6px;font-size:14px}.os-chk li::before{content:"✓";position:absolute;left:10px;top:5px;color:#2f7d6d;font-weight:700}
+.os-letter{border:1px solid #e3e7e9;border-radius:4px;padding:12px 14px;margin-bottom:8px;font-size:13.5px;background:#fffefc}
+.os-mail{border:1px solid #d9dfe3;border-radius:8px;background:#fbfcfc;padding:10px 12px}.os-mh{display:grid;gap:3px;font-size:13.5px;margin-bottom:6px}.os-mh small{display:inline-block;min-width:64px;color:#5d6970}
+.os-mail pre{white-space:pre-wrap;font:14px/1.5 Cambria,Georgia,serif;background:#fff;border:1px solid #dfe3e1;border-radius:6px;padding:10px 12px;margin:0}
+.os-note{font-size:12.5px;color:#5d6970;margin:8px 0 0}
+.df-os{display:inline-block;margin-top:10px;font:inherit;font-size:14px;font-weight:700;border:1px solid #8e263e;background:#8e263e;color:#fff;border-radius:6px;padding:6px 12px;cursor:pointer}
+@media(max-width:900px){.os-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.os-facts{grid-template-columns:1fr 1fr}}@media(max-width:560px){.os-grid,.os-facts{grid-template-columns:1fr}.os-meta{grid-template-columns:1fr}}
 </style></head><body>
 <div class="ban">Work sample by Narissara Khomkhai · synthetic data as of <b>December 10, 2026</b> · sized to HIO’s published 5,627 students and 4,531 scholars · not an HIO or Harvard system</div>
 <header class="brand"><div class="wrap brand-in"><a class="me" href="index.html">HIO operations tracker<small>Associate Director of Operations &amp; Administration · back to the work sample</small></a><nav class="backnav" aria-label="Back to my other pages"><a class="btn" href="index.html">‹ Work sample</a><a class="btn" href="career-profile.html">Career profile</a></nav></div></header>
@@ -927,7 +948,8 @@ window.renderFlow = function (host, show) {
   <div class="df-scroll"><svg viewBox="0 0 1110 575" class="df-svg" role="img" aria-label="How data flows from Schools, departments, students and hospitals through HIO checks, the case record, advisors and designated officials to SEVIS, USCIS, Finance and reports">${s}</svg></div>
   <p class="df-swipe">Swipe the diagram sideways to see where the data goes.</p><p class="df-leg"><span><i style="background:${C.sl}"></i>Requests and files</span><span><i style="background:${C.te}"></i>Inside HIO</span><span><i style="background:${C.re}"></i>Federal systems</span><span><i style="background:${C.go}"></i>Money and responses</span><span><i class="dash"></i>Coming back</span></p></div>`;
   const svg = host.querySelector('svg'), cap = host.querySelector('.df-cap'), btn = host.querySelector('.df-play');
-  const detail = k => { const n = N[k]; show(n.t, `<div class="df-det"><p class="df-ds">${n.s}</p><dl><dt>What moves</dt><dd>${n.d[0]}</dd><dt>How often</dt><dd>${n.d[1]}</dd><dt>Who owns it</dt><dd>${n.d[2]}</dd><dt>The check</dt><dd>${n.d[3]}</dd></dl><p class="df-in"><b>Comes in from:</b> ${P.filter(p => flowTo(p[0]) === k).map(p => label(p)).join(', ') || '—'}<br><b>Goes out to:</b> ${P.filter(p => flowFrom(p[0]) === k).map(p => label(p)).join(', ') || '—'}</p></div>`); };
+  const detail = k => { const n = N[k]; show(n.t, `<div class="df-det"><p class="df-ds">${n.s}</p><dl><dt>What moves</dt><dd>${n.d[0]}</dd><dt>How often</dt><dd>${n.d[1]}</dd><dt>Who owns it</dt><dd>${n.d[2]}</dd><dt>The check</dt><dd>${n.d[3]}</dd></dl><p class="df-in"><b>Comes in from:</b> ${P.filter(p => flowTo(p[0]) === k).map(p => label(p)).join(', ') || '—'}<br><b>Goes out to:</b> ${P.filter(p => flowFrom(p[0]) === k).map(p => label(p)).join(', ') || '—'}</p>${window.OUT_SAMPLES && window.OUT_SAMPLES.S[k] ? `<button type="button" class="df-os" data-osk2="${k}">See a sample of what is sent ›</button>` : k === 'dso' ? '<p class="df-in">Select SEVIS, USCIS and Labor, Back to the person, Finance or Reports for a sample of what is sent.</p>' : ''}</div>`); };
+  window.__flowShow = show;
   const ENDS = {p1: ['sch', 'chk'], p2: ['dep', 'chk'], p3: ['per', 'chk'], p4: ['hos', 'chk'], p5: ['chk', 'rec'], p6: ['chk', 'sch'], p7: ['rec', 'adv'], p8: ['adv', 'dso'], p9: ['dso', 'sev'], p10: ['dso', 'usc'], p11: ['dso', 'out'], p12: ['rec', 'fin'], p13: ['rec', 'rep'], p14: ['sev', 'rec'], p15: ['fin', 'hos']};
   const flowFrom = id => ENDS[id][0], flowTo = id => ENDS[id][1];
   const label = p => `${p[3]} (${N[ENDS[p[0]][0]].t} → ${N[ENDS[p[0]][1]].t})`;
@@ -940,10 +962,116 @@ window.renderFlow = function (host, show) {
   btn.addEventListener('click', () => { if (tm) return stop(); btn.textContent = '■ Stop'; show1(); tm = setInterval(show1, reduce ? 4200 : 3000); });
 };
 
+/* What goes out after the DSO/ARO action: illustrative samples for each destination. Synthetic data, simplified fields. */
+window.OUT_SAMPLES = (() => {
+  const doc = (app, path, body) => `<div class="os-win"><div class="os-top"><i></i><i></i><i></i><b>${app}</b><span>${path}</span></div><div class="os-body">${body}</div></div>`;
+  const meta = rows => `<dl class="os-meta">${rows.map(r => `<dt>${r[0]}</dt><dd>${r[1]}</dd>`).join('')}</dl>`;
+  const checks = a => `<ul class="os-chk">${a.map(x => `<li>${x}</li>`).join('')}</ul>`;
+  const tbl = (h, rows) => `<table class="os-t"><thead><tr>${h.map(x => `<th>${x}</th>`).join('')}</tr></thead><tbody>${rows.map(r => `<tr>${r.map(c => `<td>${c}</td>`).join('')}</tr>`).join('')}</tbody></table>`;
+  const pill = (t, k) => `<span class="os-p ${k || ''}">${t}</span>`;
+  const mail = (to, cc, subj, att, body) => `<div class="os-mail"><div class="os-mh"><span><small>To</small>${to}</span>${cc ? `<span><small>Cc</small>${cc}</span>` : ''}<span><small>Subject</small><b>${subj}</b></span>${att ? `<span><small>Attached</small>${att}</span>` : ''}</div><pre>${body}</pre></div>`;
+  const label = '<p class="os-lab">Illustrative sample. Synthetic people and numbers, simplified field names. The live formats follow the SEVP batch specification, USCIS and Department of Labor forms, and Harvard Finance templates.</p>';
+  const S = {
+    sev: {t: 'To SEVIS: registration batch and a real-time update', who: 'Designated official (DSO for F-1, ARO/RO for J-1)', when: 'Registration in daily batches each term; extensions, OPT and address changes one at a time', how: 'SEVIS batch upload, or the SEVIS screens for single records', back: 'A response file the next morning: each record registered, or an error with its reason',
+      body: () => `<div class="os-tabs"><b>1 · The batch file</b></div>` + doc('SEVIS batch', 'Upload / Spring 2027 / Batch 7 of 12',
+        meta([['Batch', 'HRV-S27-07'], ['Records', '412 students, HSDM, HMS, HSPH'], ['Prepared by', 'HIO operations'], ['Signed and sent by', 'DSO, Feb 22, 2027, 6:40 pm']]) +
+        `<pre class="os-code">&lt;!-- Illustrative only. Field names simplified. --&gt;
+&lt;Batch id="HRV-S27-07" records="412" submittedBy="DSO"&gt;
+  &lt;Student sevisId="N0034429980" action="Register"&gt;
+    &lt;Name surname="CHEN" given="WEI"/&gt;
+    &lt;USAddress city="Cambridge" state="MA" zip="02138"/&gt;
+    &lt;Term session="Spring 2027" load="FullTime"/&gt;
+    &lt;NextSessionStart&gt;2027-08-30&lt;/NextSessionStart&gt;
+  &lt;/Student&gt;
+  &lt;Student sevisId="N0034442019" action="Register"&gt; … &lt;/Student&gt;
+  … 410 more
+&lt;/Batch&gt;</pre>`) +
+        `<div class="os-tabs"><b>2 · A real-time update</b></div>` + doc('SEVIS', 'Student record / N0034417721 / Program extension',
+        meta([['Student', 'Hana Rao, HSDM, Master’s'], ['Change', 'Program end date 2027-05-27 → 2027-12-17'], ['Reason', 'Academic: research delay, approved by the School'], ['Approved by', 'Advisor, Feb 19'], ['Entered by', 'DSO, Feb 22'], ['Then', 'New I-20 printed, signed, emailed to the student']])) +
+        `<div class="os-tabs"><b>3 · What comes back</b></div>` + doc('SEVIS batch', 'Response / HRV-S27-07',
+        tbl(['Result', 'Records', 'Next step'], [[pill('Registered', 'ok'), '408', 'Close the cases'], [pill('Error: U.S. address required', 'bad'), '2', 'Student emailed, resubmit tomorrow'], [pill('Error: program end date passed', 'bad'), '1', 'Advisor decides extension or completion'], [pill('Error: record not in active status', 'bad'), '1', 'Advisor review today']])),
+      before: ['Every record passed the five checks: name, program code, dates, funding, address', 'Exceptions held back, never sent to “see what happens”', 'A second person samples 1 in 20 records in the file', 'Response reviewed the next business day, errors resubmitted the same day']},
+    usc: {t: 'To the Department of Labor and USCIS: an H-1B petition', who: 'HIO advisor for H-1B, with the hiring department', when: 'The department starts at least 6 months before the start date', how: 'Labor Condition Application with the Department of Labor first, then the petition to USCIS', back: 'A certified LCA from Labor, then a USCIS receipt notice and, later, the approval notice (I-797)',
+      body: () => `<div class="os-tabs"><b>1 · To the Department of Labor: Labor Condition Application</b></div>` + doc('LCA summary', 'H-1B / Research Fellow / Dept. of Cell Biology',
+        meta([['Employer', 'President and Fellows of Harvard College'], ['Position', 'Research Fellow, Department of Cell Biology (sample)'], ['Worksite', 'Boston, MA'], ['Wage offered', '$72,000 a year (sample), at or above the prevailing wage'], ['Prevailing wage', 'From the department’s Prevailing Wage Request Form'], ['Notice', 'Posted for 10 business days and published on HIO’s LCA page']])) +
+        `<div class="os-tabs"><b>2 · To USCIS: the petition package</b></div>` + doc('Petition package', 'H-1B / Cover letter and checklist',
+        `<div class="os-letter"><p><b>Re: Form I-129, H-1B petition for [Scholar name], Research Fellow</b></p><p>Harvard University requests H-1B classification for [Scholar name] as a Research Fellow in the Department of Cell Biology from [start date] to [end date]. The position requires at least a doctorate in a biological science, and the beneficiary holds a Ph.D. in Molecular Biology. The enclosed documents are listed below.</p><p>Harvard International Office, on behalf of the Department of Cell Biology</p></div>` +
+        checks(['Form I-129 with the H classification and H-1B data collection supplements', 'Certified Labor Condition Application', 'Offer letter with duties, salary and dates', 'Degree and, if earned abroad, an evaluation', 'Passport, current visa and I-94', 'Filing fees, paid by the department'])) +
+        `<div class="os-tabs"><b>3 · If the scholar leaves early</b></div>` + doc('Notice', 'H-1B / Early departure',
+        meta([['To', 'USCIS, with the Department of Labor notified'], ['Says', 'Employment ended on [date]; Harvard withdraws the petition'], ['Why', 'HIO must notify both agencies when an H-1B scholar leaves before the approved end date']])),
+      before: ['Eligibility confirmed within 10 business days of the department’s request', 'Wage at or above the prevailing wage', 'Notice posted before filing', 'Filing date on the department’s calendar, with the fee charged to the department']},
+    out: {t: 'Back to the person: the signed form and what happens next', who: 'HIO operations, after the DSO/ARO signs', when: 'The same day the action is done', how: 'Email from HIO with the signed form attached', back: 'The person’s reply or next request, which starts a new case',
+      body: () => mail('Hana Rao', 'Student advisor 2', 'Your updated I-20 is ready', 'I-20_Rao_H8743.pdf', `Dear Hana,
+
+Your program extension is approved, and your updated I-20 is attached. Your new program end date is December 17, 2027.
+
+What to do now:
+1. Print the I-20, check that your name and dates match your passport, and sign page 1.
+2. Keep it with your passport. You will need it to travel and re-enter the U.S.
+3. Your F-1 visa stamp is not extended automatically. If it has expired, you will need a new one before you travel abroad.
+
+If anything looks wrong, reply to this email within 5 days.
+
+Warm regards,
+HIO Operations, Harvard International Office`) +
+        `<div class="os-tabs"><b>Other messages that go out the same way</b></div>` + tbl(['Action', 'What the person gets'], [['Travel signature', 'Signed form, how long it lasts, what to carry'], ['OPT recommendation', 'New I-20 and the date the USCIS filing must arrive by'], ['DS-2019 issued', 'Signed DS-2019 and the visa appointment step'], ['Registration complete', 'Confirmation, and the 10-day rule for address changes']]),
+      before: ['Form signed and dated by the designated official', 'Name and dates checked against the passport page', 'One message, with the next step and the date in it']},
+    fin: {t: 'To Campus Services Finance: invoices and the quarterly accrual', who: 'HIO operations, approved by the Associate Director', when: 'Invoices when each service is complete; accruals at quarter end', how: 'Invoice register and accrual worksheet to Finance', back: 'Payments posted, and any dispute logged against the invoice',
+      body: () => doc('Accrual worksheet', 'Billing / FY27 Q3 / delivered, not yet invoiced',
+        meta([['Quarter', 'FY27 Q3, through March 31, 2027'], ['Prepared', 'HIO operations, April 2'], ['Approved', 'Associate Director, April 3'], ['Sent to', 'Campus Services Finance']]) +
+        tbl(['Payer', 'Service', 'Cases', 'Amount'], [['Affiliated hospital B', 'H-1B petitions filed in March', '6', '$4,200'], ['Affiliated hospital D', 'DS-2019 issued in March', '9', '$1,800'], ['School departments', 'J-1 extensions in March', '14', '$1,400'], ['<b>Total accrued</b>', '', '<b>29</b>', '<b>$7,400</b>']]) +
+        `<p class="os-note">Each line lists its case numbers, so Finance can trace any amount to a completed service. Account codes come from Finance’s template.</p>`),
+      before: ['Only completed cases are billed or accrued', 'Hospital confirms the scholar and the charge before the invoice', 'Totals tie to the service log']},
+    rep: {t: 'To the Director and the Schools: the daily registration note', who: 'Associate Director', when: 'Daily during registration, weekly otherwise', how: 'Email with the one-page dashboard attached', back: 'Decisions from the Director, and School follow-up on their own lists',
+      body: () => mail('HIO Director', '', 'Spring registration, Feb 22: 96.1%, nothing needs your decision today', 'Leadership_dashboard_Feb22.pdf', `Hello,
+
+Spring registration as of Feb 22:
+• Registered: 5,248 of 5,463 (96.1%). The federal deadline is Feb 25.
+• Waiting on School files: 158, all due tomorrow. Each School has its list.
+• Exceptions: 57, each with an advisor and a date.
+
+One item for Thursday: the ISSM release stays on hold until the retest on Feb 26.
+
+Associate Director of Operations & Administration`),
+      before: ['Numbers come from a saved query', 'A second person checks the counts', 'Only items that need a decision go to the Director']}
+  };
+  const html = k => { const s = S[k]; return `${label}<div class="os-facts"><div><small>Who sends it</small>${s.who}</div><div><small>When</small>${s.when}</div><div><small>How</small>${s.how}</div><div><small>What comes back</small>${s.back}</div></div>${s.body()}<div class="os-tabs"><b>Checked before it goes</b></div>${checks(s.before)}`; };
+  return {S, html, keys: ['sev', 'usc', 'out', 'fin', 'rep']};
+})();
+window.renderOutTiles = function (host, show) {
+  const O = window.OUT_SAMPLES, ic = {sev: '🏛', usc: '⚖', out: '✉', fin: '$', rep: '▤'}, nm = {sev: 'SEVIS', usc: 'USCIS and Labor', out: 'Back to the person', fin: 'Campus Services Finance', rep: 'Reports'};
+  host.innerHTML = `<div class="os-grid">${O.keys.map(k => `<button type="button" class="os-tile" data-osk="${k}"><span class="os-ic" aria-hidden="true">${ic[k]}</span><b>${nm[k]}</b><span>${O.S[k].t.split(': ')[1]}</span><em>See the sample ›</em></button>`).join('')}</div>`;
+  host.addEventListener('click', e => { const b = e.target.closest('[data-osk]'); if (b) show(O.S[b.dataset.osk].t, O.html(b.dataset.osk)); });
+};
+window.OUT_CSS = `
+.os-grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px;margin:8px 0 6px}
+.os-tile{display:flex;flex-direction:column;gap:4px;text-align:left;background:#fff;border:1px solid #dfe3e1;border-top:4px solid #a83232;border-radius:8px;padding:10px 12px;font:inherit;font-size:13.5px;color:#1f2a30;cursor:pointer}.os-tile:hover{background:#f6e9ec}
+.os-tile b{font-size:15px}.os-tile em{font-style:normal;color:#8e263e;font-size:12.5px;margin-top:auto}.os-ic{font-size:20px}
+.os-lab{font-size:12.5px;color:#5d6970;background:#f7efe1;border-radius:6px;padding:6px 10px;margin:0 0 10px}
+.os-facts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-bottom:10px}.os-facts div{background:#fff;border:1px solid #dfe3e1;border-radius:8px;padding:8px 10px;font-size:13.5px}.os-facts small{display:block;font-size:12px;font-weight:700;color:#5d6970}
+.os-tabs{margin:12px 0 6px;font-size:14.5px;color:#8e263e}
+.os-win{font:13.5px/1.45 "Segoe UI",Helvetica,Arial,sans-serif;color:#1f2a30;background:#fff;border:1px solid #cfd5d8;border-radius:8px;overflow:hidden}
+.os-top{display:flex;align-items:center;gap:6px;background:#eef1f3;border-bottom:1px solid #d7dde0;padding:7px 10px}.os-top i{width:10px;height:10px;border-radius:50%;background:#d0d6d9}.os-top i:first-child{background:#e3a5a5}.os-top i:nth-child(2){background:#e8cf96}.os-top i:nth-child(3){background:#a9cfa9}.os-top b{margin-left:8px;font-size:13px}.os-top span{margin-left:10px;flex:1;background:#fff;border:1px solid #d7dde0;border-radius:5px;padding:1px 8px;font-size:12px;color:#5d6970;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.os-body{padding:12px 14px}
+.os-meta{display:grid;grid-template-columns:150px 1fr;gap:4px 12px;margin:0 0 8px}.os-meta dt{color:#5d6970}.os-meta dd{margin:0}
+.os-code{background:#1f2a30;color:#e6edf0;border-radius:6px;padding:10px 12px;font:12px/1.5 ui-monospace,Menlo,Consolas,monospace;overflow-x:auto;margin:6px 0 0;white-space:pre}
+.os-t{width:100%;border-collapse:collapse;font-size:13px}.os-t th{background:#f3f5f6;color:#5d6970;text-align:left;padding:5px 8px;border-bottom:1px solid #dfe3e5}.os-t td{padding:5px 8px;border-bottom:1px solid #eef0f1}
+.os-p{display:inline-block;font-size:11.5px;border-radius:9px;padding:1px 8px;background:#eef1f3;color:#4c6876}.os-p.ok{background:#e3f1ec;color:#1f5a4e}.os-p.bad{background:#fbe3e3;color:#a83232}
+.os-chk{list-style:none;margin:4px 0;padding:0;display:grid;gap:4px}.os-chk li{position:relative;padding:5px 10px 5px 30px;background:#fff;border:1px solid #dfe3e1;border-radius:6px;font-size:14px}.os-chk li::before{content:"✓";position:absolute;left:10px;top:5px;color:#2f7d6d;font-weight:700}
+.os-letter{border:1px solid #e3e7e9;border-radius:4px;padding:12px 14px;margin-bottom:8px;font-size:13.5px;background:#fffefc}
+.os-mail{border:1px solid #d9dfe3;border-radius:8px;background:#fbfcfc;padding:10px 12px}.os-mh{display:grid;gap:3px;font-size:13.5px;margin-bottom:6px}.os-mh small{display:inline-block;min-width:64px;color:#5d6970}
+.os-mail pre{white-space:pre-wrap;font:14px/1.5 Cambria,Georgia,serif;background:#fff;border:1px solid #dfe3e1;border-radius:6px;padding:10px 12px;margin:0}
+.os-note{font-size:12.5px;color:#5d6970;margin:8px 0 0}
+.df-os{display:inline-block;margin-top:10px;font:inherit;font-size:14px;font-weight:700;border:1px solid #8e263e;background:#8e263e;color:#fff;border-radius:6px;padding:6px 12px;cursor:pointer}
+@media(max-width:900px){.os-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.os-facts{grid-template-columns:1fr 1fr}}@media(max-width:560px){.os-grid,.os-facts{grid-template-columns:1fr}.os-meta{grid-template-columns:1fr}}
+`;
+document.addEventListener('click', e => { const b = e.target.closest('[data-osk2]'); if (b && window.__flowShow) { const k = b.dataset.osk2; window.__flowShow(window.OUT_SAMPLES.S[k].t, window.OUT_SAMPLES.html(k)); } });
+
 function rFlow() {
   const v = document.getElementById('v-flow');
-  v.innerHTML = `<p class="kick">Executive view</p><h1>How the data flows</h1><p class="lede">From the School files and forms that come in, through HIO’s checks and decisions, to SEVIS, the person, Finance and the reports. Press play to follow one record, or select a box for its details.</p><div id="df-host"></div><p class="src">Volumes are synthetic, sized to HIO’s published totals. System names are generic.</p>`;
+  v.innerHTML = `<p class="kick">Executive view</p><h1>How the data flows</h1><p class="lede">From the School files and forms that come in, through HIO’s checks and decisions, to SEVIS, the person, Finance and the reports. Press play to follow one record, or select a box for its details.</p><div id="df-host"></div><h2 id="os-h">What goes out after the DSO or ARO signs</h2><p class="lede">A sample of each transmission: the SEVIS batch and its response, an H-1B petition, the message back to the person, the Finance accrual and the Director’s note.</p><div id="os-host"></div><p class="src">Volumes are synthetic, sized to HIO’s published totals. System names are generic.</p>`;
   window.renderFlow(v.querySelector('#df-host'), (t, h) => pushDlg(() => openDlg('How the data flows', t, h)));
+  window.renderOutTiles(v.querySelector('#os-host'), (t, h) => pushDlg(() => openDlg('What goes out', t, h)));
 }
 /* ---------- shell: four views, page tabs, hover sub-index ---------- */
 const GROUPS = [
@@ -954,7 +1082,7 @@ const GROUPS = [
 ];
 const PAGES = [
  {id: 'exec', g: 'exec', t: 'Summary', r: rExec, subs: [['Key numbers', 'h1'], ['Needs attention', '#ex-att'], ['Charts', '#ex-ch']]},
- {id: 'flow', g: 'exec', t: 'How the data flows', r: rFlow, subs: [['The diagram', 'h1']]},
+ {id: 'flow', g: 'exec', t: 'How the data flows', r: rFlow, subs: [['The diagram', 'h1'], ['What goes out', '#os-h']]},
  {id: 'schools', g: 'exec', t: 'Schools scorecard', r: rSchools, subs: [['Every School', 'h1'], ['School table', '#t-schools']]},
  {id: 'deadlines', g: 'exec', t: 'Federal deadlines', r: rDeadlines, subs: [['Rules by date', 'h1']]},
  {id: 'risks', g: 'exec', t: 'Risks and decisions', r: rRisks, subs: [['Decisions waiting', '#rk-dec'], ['Federal dates at risk', '#rk-dates'], ['Schools falling behind', '#rk-sch']]},
