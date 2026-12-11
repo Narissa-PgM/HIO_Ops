@@ -1132,7 +1132,7 @@ function rMine() {
   document.getElementById('v-mine').innerHTML = `<p class="kick">Client profile · their view</p><h1>What ${esc(p.fn)} sees</h1>
   <p class="lede">The same record, in plain words, for the student or scholar. No staff notes, no other people. <button type="button" class="lnk" data-goto="roster">Choose someone else</button></p>
   <div class="mine"><div class="phead"><div class="av" aria-hidden="true">${esc(p.fn[0] + p.ln[0])}</div><div><h2>Hello, ${esc(p.fn)}</h2><p class="hint">${p.v} · ${esc(SC[p.s].name)} · your advisor is ${esc(p.ad)}</p></div></div>
-  <div class="su-bar"><button type="button" class="btn fill" data-su="${p.id}">✉ Send ${esc(p.fn)} a status update</button><span class="hint">Staff action. Sends a <b>sign-in notice</b> by default, or a <b>full summary with encryption</b> for someone who cannot sign in yet.${(SU_LOG[p.id] || [])[0] ? ` Last sent <b>${dt(SU_LOG[p.id][0].d)}</b>.` : ''}</span></div>
+  <div class="su-bar"><button type="button" class="btn fill" data-su="${p.id}">✉ Send ${esc(p.fn)} a status update</button><a class="btn" href="${stuLink(p.id)}" target="_blank" rel="noopener">Open their HIO page ↗</a><span class="hint">Staff action. Sends a <b>link to their own HIO page</b>, with a chatbot that answers from their record, or a <b>PDF summary</b> for someone who cannot sign in yet.${(SU_LOG[p.id] || [])[0] ? ` Last sent <b>${dt(SU_LOG[p.id][0].d)}</b>.` : ''}</span></div>
   <h3 id="mi-todo">What you need to do</h3>${you.length ? `<div class="box warn"><b>Send your documents</b> We need them for your ${you.map(c => esc(c.t)).join(' and ')} request. Reply to the email from HIO or upload them in the form you used.</div>` : '<div class="box ok"><b>Nothing right now.</b> We will email you if we need anything.</div>'}
   <h3 id="mi-req">Your requests</h3>${op.length ? op.map(c => `<div class="mreq"><b>${esc(c.t)}</b><span class="hint">Request ${c.id} · next update by ${dt(stageDates(c)[c.sg] < RAW.today ? addBD(RAW.today, 2) : stageDates(c)[c.sg])} · expected by ${dt(c.du)}</span><span class="mini">${ST.slice(0, 5).map((n, i) => `<i class="${i < c.sg ? 'd' : i === c.sg ? 'c' : ''}"></i>`).join('')}</span><span>${plain[c.sg]}.</span></div>`).join('') : '<p class="hint">No open requests.</p>'}
   <h3 id="mi-dates">Dates to watch</h3><div class="tiles"><div class="${de >= 0 && de <= 60 ? 'warn' : ''}"><b>${dt(p.en)}</b><span>your program end date (${de < 0 ? 'passed' : de + ' days'})</span></div><div><b>${/F-1|J-1/.test(p.v) ? '12 months' : '—'}</b><span>${/F-1|J-1/.test(p.v) ? 'how long a travel signature usually lasts' : 'no travel signature for your visa'}</span></div><div><b>10 days</b><span>to report a new U.S. address</span></div><div><b>30 days</b><span>before your end date to ask for more time</span></div></div>
@@ -2223,7 +2223,7 @@ document.addEventListener('click', async e => {
 const SU_KEY = 'hio-trk-status-sent';
 let SU_LOG = {}; try { SU_LOG = JSON.parse(localStorage.getItem(SU_KEY) || '{}') || {}; } catch (e) { SU_LOG = {}; }
 const suSave = () => { try { localStorage.setItem(SU_KEY, JSON.stringify(SU_LOG)); } catch (e) {} };
-const SU_KIND = {n: 'Sign-in notice, no details', s: 'Full summary, encrypted'};
+const SU_KIND = {n: 'Link to their HIO page', s: 'PDF summary, encrypted email'};
 function suMail(p, kind) {
   const op = C.filter(c => c.p === p.id && c.sg < 5).sort((a, b) => a.du.localeCompare(b.du)), todayL = longDate(RAW.today);
   if (kind === 'n') return {to: ibMail(p), toName: name(p), subj: 'There is an update on your HIO request', body:
@@ -2231,7 +2231,8 @@ function suMail(p, kind) {
 
 There is an update on your request with the Harvard International Office.
 
-Please sign in with your HarvardKey to see it: [HIO portal link]
+Please sign in with your HarvardKey to see it on your HIO page:
+${stuLink(p.id)}
 
 For your privacy, this email does not include the details.
 
@@ -2264,8 +2265,8 @@ function suHtml(p, kind, subj) {
   const foot = `<tr><td style="padding:16px 24px 20px;border-top:1px solid #e1e7ee;${F}font-size:13px;color:#5d6970">${kind === 's' ? '<b style="color:#a51c30">This email includes your student record details. Please do not forward it.</b><br><br>' : ''}Harvard International Office · Smith Campus Center, Suite 864 · 617-495-2789<br>Questions? Reply to this email or contact your advisor, <b style="color:#13243b">${esc(p.ad)}</b>.</td></tr>`;
   const wrap = body => `<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${esc(subj)}</title></head><body style="margin:0;padding:0;background:#eef1f4"><table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="background:#eef1f4"><tr><td align="center" style="padding:24px 12px"><table role="presentation" width="600" cellpadding="0" cellspacing="0" border="0" style="width:100%;max-width:600px;background:#ffffff;border:1px solid #d5dde7;border-radius:10px;${F}color:#1f2a30">${head}${body}${foot}</table></td></tr></table></body></html>`;
   const hi = t => `<b style="color:#13243b">${t}</b>`;
-  if (kind === 'n') return wrap(`<tr><td style="padding:24px;${F}font-size:16px;line-height:1.55">Dear ${esc(p.fn)},<br><br>There is ${hi('an update on your request')} with the Harvard International Office.<br><br>Please sign in with your ${hi('HarvardKey')} to see it.</td></tr>
-  <tr><td align="left" style="padding:0 24px 22px"><table role="presentation" cellpadding="0" cellspacing="0" border="0"><tr><td style="background:#a51c30;border-radius:6px"><a href="#" style="display:inline-block;padding:11px 22px;${F}font-size:16px;font-weight:bold;color:#ffffff;text-decoration:none">Sign in to see your update</a></td></tr></table><div style="${F}font-size:13px;color:#5d6970;margin-top:10px">For your privacy, this email does not include the details.</div></td></tr>`);
+  if (kind === 'n') return wrap(`<tr><td style="padding:24px;${F}font-size:16px;line-height:1.55">Dear ${esc(p.fn)},<br><br>There is ${hi('an update on your request')} with the Harvard International Office.<br><br>Your HIO page shows ${hi('where each request is')}, ${hi('what you need to do')} and ${hi('your key dates')}, and it answers questions about your own record. Sign in with your ${hi('HarvardKey')}.</td></tr>
+  <tr><td align="left" style="padding:0 24px 22px"><table role="presentation" cellpadding="0" cellspacing="0" border="0"><tr><td style="background:#a51c30;border-radius:6px"><a href="${stuLink(p.id)}" style="display:inline-block;padding:11px 22px;${F}font-size:16px;font-weight:bold;color:#ffffff;text-decoration:none">Open your HIO page</a></td></tr></table><div style="${F}font-size:13px;color:#5d6970;margin-top:10px">For your privacy, this email does not include the details.</div></td></tr>`);
   const steps = c => `<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="margin:10px 0 4px"><tr>${PSHORT.map((n, i) => `<td width="20%" style="padding:0 2px;vertical-align:top"><div style="height:6px;border-radius:3px;background:${i < c.sg ? '#2f7d6d' : i === c.sg ? '#a51c30' : '#d5dde7'}"></div><div style="${F}font-size:11px;margin-top:4px;text-align:center;color:${i < c.sg ? '#2f7d6d' : i === c.sg ? '#a51c30' : '#8a96a3'};${i === c.sg ? 'font-weight:bold;' : ''}">${n}</div></td>`).join('')}</tr></table>`;
   const cell = (lab, val, hot) => `<td width="33%" style="padding:4px;vertical-align:top"><div style="background:${hot ? '#fbeef0' : '#f5f8fb'};border:1px solid ${hot ? '#e9b9c3' : '#e1e7ee'};border-radius:6px;padding:8px 10px;${F}"><div style="font-size:12px;color:#5d6970">${lab}</div><div style="font-size:15px;font-weight:bold;color:${hot ? '#a51c30' : '#13243b'};margin-top:2px">${val}</div></div></td>`;
   const card = c => `<tr><td style="padding:6px 24px"><table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="border:1px solid #d5dde7;border-left:5px solid ${late(c) || c.sg === 0 ? '#a51c30' : '#13243b'};border-radius:8px"><tr><td style="padding:12px 14px;${F}">
@@ -2279,31 +2280,91 @@ function suHtml(p, kind, subj) {
   <tr><td style="padding:8px 24px 18px;${F}font-size:15px">Your program end date on file: ${hi(esc(longDate(p.en)))}</td></tr>`);
 }
 
-function suPop(pid, kind) {
-  const p = PI[pid]; kind = kind || 'n';
-  const m = suMail(p, kind), id = 'su' + (++MAILN), last = (SU_LOG[pid] || [])[0];
-  m.rich = suHtml(p, kind, m.subj);
+function suPop(pid) {
+  const p = PI[pid], last = (SU_LOG[pid] || [])[0], link = stuLink(pid);
+  const n = suMail(p, 'n'); n.rich = suHtml(p, 'n', n.subj); const nid = 'su' + (++MAILN); MX_STORE[nid] = {to: n.to, cc: '', subj: n.subj, body: n.body, rich: n.rich};
+  const fs = {to: n.to, subj: `Your HIO summary of ${dt(RAW.today)}`, body: `Dear ${p.fn},\n\nYour summary from the Harvard International Office is attached as a PDF. It shows where each of your requests stands today, ${longDate(RAW.today)}.\n\nYou can also see it, and ask questions about your own record, on your HIO page:\n${link}\n\nIf you have a question, reply to this email or contact your advisor, ${p.ad}.\n\nHarvard International Office`};
   openDlg('Send a status update', `${name(p)} · ${p.v} · ${SC[p.s].code}`, `<div class="xl-pop">
-  <fieldset class="xl-sc"><legend>Which email</legend>
-   <label><input type="radio" name="su-k" value="n"${kind === 'n' ? ' checked' : ''}> <b>Sign-in notice</b> · no details, safe for normal email. <span class="hint">Use this when the person can sign in with HarvardKey.</span></label>
-   <label><input type="radio" name="su-k" value="s"${kind === 's' ? ' checked' : ''}> <b>Full summary</b> · request, step, expected date, what to do. <span class="hint">Only for someone who cannot sign in yet.</span></label></fieldset>
-  ${kind === 's' ? '<p class="xl-sec"><b>Turn on Encrypt before sending.</b> In Outlook: Options, then Encrypt. This email holds student record details, which are Level 3 data.</p>' : '<p class="xl-ok" style="margin:0"><b>No private details.</b> <span>The person signs in to see their status, so nothing sensitive sits in their inbox.</span></p>'}
-  <div class="ib-inbox"><div class="ib-mh"><span><small>From</small><b>Harvard International Office</b></span><span><small>To</small>${esc(m.toName)} &lt;${esc(m.to)}&gt;</span><span><small>Subject</small><b>${mailHi(esc(m.subj))}</b></span></div>
-  <iframe class="su-frame" title="The email as the person will see it" sandbox="allow-same-origin" srcdoc="${esc(m.rich)}"></iframe>
-  <div class="ib-mf">${mxButtons(m, id)}</div></div>
-  <p class="hint su-how"><b>How to send it.</b> <b>Outlook draft, as designed</b> opens a ready-to-send email in Outlook for Windows. On a Mac or Outlook on the web, use <b>Copy designed email</b> and paste it into a new email. <b>HTML email file</b> keeps a copy you can reuse.${kind === 'n' ? ' Before sending, point the button at the HIO portal address.' : ''}</p>
-  <div class="ca-move"><button type="button" class="btn" data-su-sent="${pid}" data-su-k="${kind}">Mark as sent</button><span class="hint">${last ? `Last update sent <b>${dt(last.d)}</b>: ${esc(SU_KIND[last.k])}, by ${esc(last.by)}` : 'No update sent yet.'}</span></div></div>`);
-  const fr = document.querySelector('#dlg .su-frame'); if (fr) fr.onload = () => { try { fr.style.height = (fr.contentDocument.documentElement.scrollHeight + 4) + 'px'; } catch (e) {} };
-  document.querySelectorAll('[name="su-k"]').forEach(r => r.onchange = () => { DCUR = () => suPop(pid, r.value); suPop(pid, r.value); });
+  <p class="xl-lead">Email cannot run a chatbot, and Outlook drops much of a pasted design. So the email stays short, and the rich part lives on <b>their own HIO page</b> or in a <b>PDF</b>.</p>
+  <div class="su-opt rec"><div class="su-h"><span class="su-tag">Recommended</span><b>1 · Send a link to their own HIO page</b></div>
+   <p>Short email with <b>no private details</b> and a link. After HarvardKey sign-in, ${esc(p.fn)} sees <b>their requests</b>, <b>their dates</b> and a <b>chatbot that answers from their own record</b>. Always current.</p>
+   <div class="su-mini"><b>${mailHi(esc(n.subj))}</b><span>${esc(n.body.split('\n\n').slice(1, 3).join(' ')).replace(/\n/g, ' ')}</span></div>
+   <div class="ca-move"><a class="btn fill xl-mail" href="${mailtoHref(n.to, n.subj, n.body)}">${XL_ENV} Open in email</a><button type="button" class="btn" data-mx-eml="${nid}">⬇ Outlook draft, designed</button><a class="btn" href="${link}" target="_blank" rel="noopener">Preview their page ↗</a></div></div>
+  <div class="su-opt"><div class="su-h"><b>2 · For someone who cannot sign in yet: a PDF summary</b></div>
+   <p>The same design as their page, as a PDF that looks right on any device. <b>Attach it to an encrypted email.</b> It is a snapshot of today.</p>
+   <div class="ca-move"><button type="button" class="btn fill" data-su-pdf="${pid}">⬇ Make the PDF</button><a class="btn xl-mail" href="${mailtoHref(fs.to, fs.subj, fs.body)}">${XL_ENV} Email to attach it to</a></div>
+   <p class="hint">Make the PDF opens the print window. Choose <b>Save as PDF</b>. The file is named <b>HIO status - ${esc(name(p))} - ${RAW.today}</b>. Then <b>turn on Encrypt</b> in Outlook before sending.</p></div>
+  <div class="ca-move"><button type="button" class="btn" data-su-sent="${pid}" data-su-k="n">Mark link email as sent</button><button type="button" class="btn" data-su-sent="${pid}" data-su-k="s">Mark PDF email as sent</button><span class="hint">${last ? `Last update sent <b>${dt(last.d)}</b>: ${esc(SU_KIND[last.k])}, by ${esc(last.by)}` : 'No update sent yet.'}</span></div></div>`);
 }
 document.addEventListener('click', e => {
-  const b = e.target.closest('[data-su]'); if (b) return pushDlg(() => suPop(b.dataset.su, 'n'));
+  const b = e.target.closest('[data-su]'); if (b) return pushDlg(() => suPop(b.dataset.su));
+  const pf = e.target.closest('[data-su-pdf]'); if (pf) { if (!stuPdf(pf.dataset.suPdf)) pf.textContent = 'Allow pop-ups to make the PDF'; return; }
   const s = e.target.closest('[data-su-sent]'); if (!s) return;
   const pid = s.dataset.suSent, k = s.dataset.suK, by = (typeof CA_ME !== 'undefined' && CA_ME) || 'Associate Director (me)';
   (SU_LOG[pid] = SU_LOG[pid] || []).unshift({d: RAW.today, k, by}); suSave();
   C.filter(c => c.p === pid && c.sg < 5).forEach(c => caLog(c, `Status update sent to the person: ${SU_KIND[k].toLowerCase()}`, '', by)); caSave(); CA_DIRTY = true;
-  suPop(pid, k);
+  suPop(pid);
 });
+
+/* ---------- The student or scholar's own page: status, tailored questions, PDF. Behind HarvardKey at HIO ---------- */
+const STU_ID = (() => { try { return new URLSearchParams(location.search).get('me') || ''; } catch (e) { return ''; } })();
+const stuLink = pid => { const u = location.href.split('#')[0].split('?')[0]; return `${u}?me=${encodeURIComponent(pid)}`; };
+let STU_TAB = 'req';
+function stuPdf(pid) {
+  const p = PI[pid], w = window.open('', '_blank'); if (!w) return false;
+  const title = `HIO status - ${name(p)} - ${RAW.today}`;
+  w.document.open(); w.document.write(suHtml(p, 's', title).replace('</head>', `<style>@page{size:letter;margin:0.4in}@media print{body{background:#fff!important}td[align=center]{padding:0!important}}</style></head>`).replace(/<title>[^<]*<\/title>/, `<title>${esc(title)}</title>`)); w.document.close();
+  w.onload = () => setTimeout(() => { try { w.focus(); w.print(); } catch (e) {} }, 300);
+  setTimeout(() => { try { w.focus(); w.print(); } catch (e) {} }, 900);
+  return true;
+}
+function stuBoot() {
+  const p = PI[STU_ID]; document.body.classList.add('stu-mode');
+  const root = document.createElement('div'); root.id = 'stu'; document.body.prepend(root);
+  if (!p) { root.innerHTML = `<div class="stu-top"><b>Harvard International Office</b></div><main class="stu-main"><div class="stu-card"><h1>We could not find this page</h1><p>Please use the link in your latest email from HIO, or contact HIO.</p></div></main>`; return; }
+  let signed = false; try { signed = sessionStorage.getItem('stu-in') === p.id; } catch (e) {}
+  const draw = () => {
+    if (!signed) { root.innerHTML = `<div class="stu-top"><b>Harvard International Office</b><span>Your HIO page</span></div><main class="stu-main"><div class="stu-card stu-sign"><h1>Sign in to see your requests</h1><p>Your page shows <b>where each request is</b>, <b>what you need to do</b> and <b>your key dates</b>, and answers questions about <b>your own</b> record.</p><button type="button" class="stu-btn" id="stu-in">Sign in with HarvardKey</button><p class="stu-note">Work sample: this button only shows the step. At HIO it is the real HarvardKey sign-in, and you see only your own record.</p></div></main>`;
+      root.querySelector('#stu-in').onclick = () => { signed = true; try { sessionStorage.setItem('stu-in', p.id); } catch (e) {} draw(); }; return; }
+    const op = C.filter(c => c.p === p.id && c.sg < 5), todo = op.filter(c => c.sg === 0).length;
+    const tabs = [['req', `My requests (${op.length})`], ['ask', 'Ask a question'], ['dates', 'My dates'], ['help', 'Contact']];
+    root.innerHTML = `<div class="stu-top"><b>Harvard International Office</b><span>Your HIO page</span><span class="stu-who">${esc(name(p))} · ${p.v}<button type="button" class="stu-out" id="stu-out">Sign out</button></span></div>
+    <main class="stu-main"><div class="stu-hello"><h1>Hello, ${esc(p.fn)}</h1><p>${todo ? `<b class="stu-act">You have ${todo} thing${todo > 1 ? 's' : ''} to do.</b> See My requests.` : '<b>Nothing to do right now.</b> We will email you if we need anything.'}</p></div>
+    <nav class="stu-tabs" aria-label="Your page">${tabs.map(t => `<button type="button" data-stu-t="${t[0]}" class="${STU_TAB === t[0] ? 'on' : ''}">${t[1]}</button>`).join('')}</nav>
+    <section id="stu-body" class="stu-body"></section>
+    <p class="stu-note">Work sample by Narissara Khomkhai with invented data. At HIO this page sits behind HarvardKey and reads the live record.</p></main>`;
+    root.querySelector('#stu-out').onclick = () => { signed = false; try { sessionStorage.removeItem('stu-in'); } catch (e) {} draw(); };
+    root.querySelectorAll('[data-stu-t]').forEach(b => b.onclick = () => { if (STU_TAB === b.dataset.stuT) return; STU_TAB = b.dataset.stuT; root.querySelectorAll('[data-stu-t]').forEach(x => x.classList.toggle('on', x === b)); const body = root.querySelector('#stu-body'); body.classList.add('fade'); setTimeout(() => { stuTab(p, body); body.classList.remove('fade'); }, 160); });
+    stuTab(p, root.querySelector('#stu-body'));
+  };
+  draw();
+}
+function stuTab(p, el) {
+  if (STU_TAB === 'req') {
+    el.innerHTML = `<div class="stu-bar"><button type="button" class="stu-btn ghost" id="stu-pdf">⬇ Save my summary as PDF</button><span>For your records, or if an office asks for proof of where your request stands.</span></div><iframe class="stu-frame" title="Your requests" sandbox="allow-same-origin" srcdoc="${esc(suHtml(p, 's', 'Your requests'))}"></iframe>`;
+    const fr = el.querySelector('.stu-frame'); fr.onload = () => { try { const d = fr.contentDocument; d.body.style.background = '#fff'; fr.style.height = (d.documentElement.scrollHeight + 4) + 'px'; } catch (e) {} };
+    el.querySelector('#stu-pdf').onclick = () => stuPdf(p.id);
+  } else if (STU_TAB === 'ask') {
+    const ids = FAQ.filter(x => !['hdisp', 'xfer'].includes(x.id) || (x.id === 'xfer' && p.k === 'S')).filter(x => x.id !== 'h1b' || p.k !== 'S');
+    const gs = [...new Set(ids.map(x => x.g))].filter(g => g !== 'Billing and contact');
+    el.innerHTML = `<div class="stu-chat"><div id="stu-log" class="stu-log" aria-live="polite"><div class="msg bot hello"><b>Hello ${esc(p.fn)}.</b> These answers use <b>your own record</b>: your dates, your School and your advisor. Pick a question or type your own.</div></div>
+    <form id="stu-f" class="chatin"><input id="stu-in2" autocomplete="off" placeholder="e.g. I’m flying home in January" aria-label="Your question"><button class="btn fill" type="submit">Ask</button></form></div>
+    <div class="stu-faq">${gs.map(g => `<h3>${esc(g)}</h3><div class="faqs">${ids.filter(x => x.g === g).map(x => `<button type="button" class="faq${x.id === 'spring' ? ' hot' : ''}" data-stu-q="${x.id}">${esc(x.q)}</button>`).join('')}</div>`).join('')}</div>`;
+    const log = el.querySelector('#stu-log');
+    const say = (q, x) => { const m = document.createElement('div'); m.className = 'msg me'; m.textContent = q; log.appendChild(m); log.insertAdjacentHTML('beforeend', `<div class="msg bot">${ansCard(x, p, q)}</div>`); log.scrollTop = m.offsetTop - 6; };
+    el.querySelector('#stu-f').onsubmit = e => { e.preventDefault(); const i = el.querySelector('#stu-in2'); if (!i.value.trim()) return; say(i.value, ansFor(i.value, p)); i.value = ''; };
+    el.onclick = e => { const b = e.target.closest('[data-stu-q],[data-faq]'); if (b) { const x = FQ[b.dataset.stuQ || b.dataset.faq]; if (x) say(x.q, x); return; }
+      const ib = e.target.closest('[data-ibask]'); if (ib) { const k = mxContact(p.ad); location.href = mailtoHref(k ? k.email : '', `Question from ${name(p)}`, `Dear ${p.ad},\n\n${ib.dataset.ibask || ''}\n\n${name(p)}`); } };
+  } else if (STU_TAB === 'dates') {
+    const de = days(p.en), op = C.filter(c => c.p === p.id && c.sg < 5);
+    const rows = [[p.en, 'Your program end date', de >= 0 && de <= 60]].concat(p.k === 'S' && isFJ(p) ? [['2027-02-24', 'Spring SEVIS registration due', true], ['2027-01-25', 'Spring classes start', false]] : []).concat(op.map(c => [c.du, `${c.t}: expected by`, late(c)])).sort((a, b) => a[0].localeCompare(b[0]));
+    el.innerHTML = `<ol class="stu-dates">${rows.map(r => `<li class="${r[2] ? 'hot' : ''}"><b>${wd(r[0])}</b><span>${esc(r[1])}</span><small>${dleft(r[0])}</small></li>`).join('')}</ol>
+    <div class="stu-rules"><div><b>10 days</b><span>to report a new U.S. address</span></div>${isFJ(p) ? '<div><b>12 months</b><span>how long a travel signature lasts (6 months on OPT)</span></div>' : ''}<div><b>30 days</b><span>before your end date to ask for more time</span></div></div>`;
+  } else {
+    const k = mxContact(p.ad);
+    el.innerHTML = `<div class="stu-rules"><div><b>${esc(p.ad)}</b><span>Your advisor, for anything with a decision in it</span><a class="stu-btn ghost" href="${mailtoHref(k ? k.email : '', `Question from ${name(p)}`, `Dear ${p.ad},\n\n\n\n${name(p)}`)}">${XL_ENV} Email your advisor</a></div><div><b>617-495-2789</b><span>HIO main line</span></div><div><b>Smith Campus Center, Suite 864</b><span>Walk-in for travel signatures, Monday to Friday, 12 to 2 p.m.</span></div></div>`;
+  }
+}
 
 const GROUPS = [
  {id: 'exec', t: 'Executive view', d: 'For the HIO Director: the whole picture on one screen'},
@@ -2515,8 +2576,8 @@ function nmWire(inp,pick){if(!inp)return;var box=document.getElementById(inp.id+
 })();
 
 
-const start = (location.hash || '#exec').slice(1);
-CUR = PG[start] ? start : 'exec'; navTabs(PG[CUR].g); document.getElementById('v-' + CUR).classList.add('on'); RENDER[CUR]();
+if (STU_ID) { stuBoot(); } else { const start = (location.hash || '#exec').slice(1);
+CUR = PG[start] ? start : 'exec'; navTabs(PG[CUR].g); document.getElementById('v-' + CUR).classList.add('on'); RENDER[CUR](); }
 </script><style id="trk-b">.ban{background:#fbf3e4;font-size:12.5px;padding:5px 14px}
 .brand{background:#13243b!important;border-bottom:3px solid #a51c30!important}
 .brand-in{min-height:62px!important;padding-top:6px;padding-bottom:6px}
@@ -2768,6 +2829,42 @@ b.mk{font-weight:700;color:#13243b}
 .pg-sop button b{background:#13243b;color:#fff;border-radius:999px;font-size:11.5px;padding:2px 8px}
 .pg-sop button:hover{background:#e8edf3}.pg-sop span b{color:#13243b}
 @media print{.pg-sop{display:none}}
+/* the student's own page */
+body.stu-mode > :not(#stu):not(dialog):not(script):not(style){display:none!important}
+body.stu-mode{background:#eef1f4}
+#stu{font-family:Cambria,Georgia,serif;color:#1f2a30;min-height:100vh}
+.stu-top{display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center;background:#13243b;color:#fff;padding:12px 20px;border-bottom:4px solid #a51c30}
+.stu-top>b{font-size:19px}.stu-top>span{color:#c9d3df;font-size:14px}
+.stu-who{margin-left:auto;display:flex;gap:10px;align-items:center}
+.stu-out{font:inherit;font-size:13px;background:transparent;color:#fff;border:1px solid #6b7d95;border-radius:6px;padding:3px 10px;cursor:pointer}
+.stu-main{max-width:860px;margin:0 auto;padding:18px 16px 30px;display:flex;flex-direction:column;gap:12px}
+.stu-card{background:#fff;border:1px solid #d5dde7;border-radius:12px;padding:22px}
+.stu-sign{max-width:520px;margin:30px auto;text-align:left}.stu-sign h1{margin:0 0 8px;color:#13243b;font-size:24px}
+.stu-btn{font:inherit;font-size:16px;font-weight:700;display:inline-flex;align-items:center;gap:8px;background:#a51c30;color:#fff;border:0;border-radius:8px;padding:10px 18px;cursor:pointer;text-decoration:none}
+.stu-btn.ghost{background:#fff;color:#13243b;border:1px solid #cdd6e1;font-size:14.5px;padding:7px 14px}
+.stu-note{font-size:13px;color:#5d6970;margin:8px 0 0}
+.stu-hello h1{margin:4px 0 2px;color:#13243b;font-size:26px}.stu-hello p{margin:0;font-size:16px}.stu-act{color:#a51c30}
+.stu-tabs{display:flex;flex-wrap:wrap;gap:6px;border-bottom:2px solid #d5dde7}
+.stu-tabs button{font:inherit;font-size:15px;background:none;border:0;border-bottom:3px solid transparent;margin-bottom:-2px;padding:8px 12px;cursor:pointer;color:#5d6970}
+.stu-tabs button.on{color:#13243b;font-weight:700;border-bottom-color:#a51c30}
+.stu-body{transition:opacity .16s}.stu-body.fade{opacity:0}
+.stu-bar{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;margin-bottom:8px;font-size:14px;color:#5d6970}
+.stu-frame{display:block;width:100%;height:700px;border:0;background:#fff;border-radius:10px}
+.stu-chat{background:#fff;border:1px solid #d5dde7;border-radius:12px;padding:10px}
+.stu-log{height:460px;overflow:auto;display:flex;flex-direction:column;gap:10px;padding:6px}
+.stu-faq h3{font-size:13.5px;color:#5d6970;margin:12px 0 5px}
+.stu-mode [data-sc-k],.stu-mode .ans .ib-act .btn:not(.fill)[data-ibask]{display:none!important}
+.stu-dates{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:6px}
+.stu-dates li{display:grid;grid-template-columns:200px 1fr auto;gap:10px;align-items:center;background:#fff;border:1px solid #d5dde7;border-left:5px solid #13243b;border-radius:8px;padding:9px 12px}
+.stu-dates li.hot{border-left-color:#a51c30}.stu-dates li.hot b{color:#a51c30}.stu-dates b{color:#13243b}.stu-dates small{color:#5d6970}
+.stu-rules{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:8px;margin-top:10px}
+.stu-rules>div{background:#fff;border:1px solid #d5dde7;border-radius:10px;padding:10px 12px;display:flex;flex-direction:column;gap:4px;align-items:flex-start}.stu-rules b{color:#13243b;font-size:17px}
+@media(max-width:600px){.stu-dates li{grid-template-columns:1fr}.stu-who{margin-left:0}.stu-log{height:60vh}}
+/* status popup */
+.su-opt{border:1px solid #d5dde7;border-radius:10px;padding:10px 12px;display:flex;flex-direction:column;gap:7px}.su-opt.rec{border-color:#c8e2db;border-left:5px solid #2f7d6d;background:#f7fbf9}
+.su-opt p{margin:0}.su-h{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.su-h b{color:#13243b;font-size:16px}
+.su-tag{font-size:12px;font-weight:700;background:#2f7d6d;color:#fff;border-radius:999px;padding:2px 10px}
+.su-mini{background:#fff;border:1px dashed #c9d3df;border-radius:8px;padding:7px 10px;display:flex;flex-direction:column;gap:2px;font-size:14px}
 </style><script>(() => {
   const n = document.getElementById('cdn-n');
   if (n) n.textContent = Math.max(0, Math.ceil((new Date('2027-02-24T23:59:00') - new Date()) / 864e5));
