@@ -2,15 +2,15 @@
 
 Work sample by Narissara Khomkhai for the Harvard International Office **Associate Director of Operations & Administration** application (Requisition 004436SR).
 
-- `index.html` interactive work sample organized by eight work areas, with SMARTER inside each area popup and seven sample reports
-- Navigation organized around the eight work areas; SMARTER is the checklist inside each area, not a top-level section
+- `index.html` interactive work sample organized by the posting’s twelve responsibilities, in its headings and order, with SMARTER inside each plan popup and seven sample reports
+- Navigation follows the twelve responsibilities (Overview first, First 90 days last); SMARTER is the checklist inside each plan, not a top-level section. “The role at a glance” on the Overview shows the same twelve, each with one headline figure that matches the tracker
 - Geography atlas: published OIRA country-by-School data for 2016–2025 plus the limited historical HIO China/India series for 2004–2010; filters for series, year and School, an actual country map and country ranking
 - `atlas-data.js` and `atlas.js` contain the atlas data, map geometry and interaction logic
 - `career-profile.html` HIO career profile built on the original full career-profile layout: portrait, interactive timeline, role-mix chart, conversion flows, DataHub/Advancement graphics, career artifacts, HIO fit, credentials and the 120-hour automation roadmap
 - Section-by-section paging: scroll-snap stops at each section, with a fixed previous/next pager and section count
 - `application/` contains the tailored HIO resume and cover letter in DOCX and PDF, plus the reusable generator script
-- Work areas include a 12-to-8 crosswalk showing where each role responsibility lives, plus a process-improvement backlog
-- First 90 days includes a detailed 13-week calendar, an eight-area gate register and daily/weekly/monthly/gate reporting cadence
+- Each responsibility opens its plan; Process improvement holds the improvement backlog
+- First 90 days includes a detailed 13-week calendar, a gate register and daily/weekly/monthly/gate reporting cadence
 - Common issues redesigned as an issue register: summary counts, category index, status, problem, repeatable response, decision owner and closure evidence
 - Scope section includes a proposed decision-rights table: what the Associate Director owns, what is recommended to the Director, and what stays with HUIT, Finance, OGC or ITCRB
 - Program and project management section: 12-month three-tranche portfolio, benefits register, program board, capacity/dependency rules, then the 90-day project charter, WBS, critical path, RAID log, change control, stakeholder cadence and closure

@@ -1345,7 +1345,7 @@ body.rp-print .ig-pr{grid-template-columns:200px 1fr 50px!important}body.rp-prin
       <div class="pm-meta">
         <div><span>Sponsor</span><b>HIO Director</b></div>
         <div><span>Delivery owner</span><b>Associate Director, Operations &amp; Administration</b></div>
-        <div><span>Scope</span><b>Eight work areas; controls and operations, not case advice</b></div>
+        <div><span>Scope</span><b>All twelve responsibilities; controls and operations, not case advice</b></div>
         <div><span>Out of scope</span><b>Case-specific advice; procurement before the options memo</b></div>
         <div><span>Success</span><b>Ten measures baselined; gates passed; no missed federal deadline</b></div>
         <div><span>Budget</span><b>No capital budget yet; options memo, ITCRB/MYTP and vendor quote</b></div>
@@ -1643,14 +1643,14 @@ body.rp-print .ig-pr{grid-template-columns:200px 1fr 50px!important}body.rp-prin
 
   const R = [
     ['r1', 'Regulatory compliance and data integrity', 'Compliance', 'Keep every student and scholar record accurate for SEVIS, review the data each term, and sign as a DSO and ARO for systems and travel.'],
-    ['r2', 'Business system ownership', 'Systems', 'Own ISSM and ISD and the tools around them, and lead testing with the vendor and HUIT for every upgrade and patch.'],
-    ['r3', 'Data exchange with Schools', 'School data', 'Run the data flow between HIO, SEVIS and each School’s student system, and keep the School templates current.'],
+    ['r2', 'Business system ownership', 'Systems', 'Own ISSM and ISD and the tools around them, track vendor and SEVIS releases, and lead upgrade testing with the vendor and HUIT.'],
+    ['r3', 'Data exchange with Schools', 'School data', 'Run the data flow between HIO, SEVIS and School systems such as Slate, keep the School templates current, and support admissions data entry.'],
     ['r4', 'Systems and processes modernization', 'Modernization', 'Lead requirements, evaluation and business ownership for system replacements and integrations, and automate rule-based work.'],
-    ['r5', 'Data analytics and reporting', 'Analytics', 'Build dashboards and reports, keep one program data repository, and answer data requests from leadership and outside bodies.'],
-    ['r6', 'Legal and compliance inquiries', 'Legal', 'Pull and analyze HIO data, including with SQL, for legal, compliance and institutional questions.'],
-    ['r7', 'Revenue and fee processes', 'Revenue', 'Design and run visa, OPT and affiliated-hospital billing with Campus Services Finance.'],
-    ['r8', 'Dispute resolution', 'Disputes', 'Settle billing disputes with affiliated hospitals and assess credit card disputes.'],
-    ['r9', 'Process improvement', 'Process', 'Review and improve HIO processes, bring in new technology, and build training tools.'],
+    ['r5', 'Data analytics and reporting', 'Analytics', 'Build dashboards and leadership reports, keep one program data repository, and answer data requests, including from the President’s Office.'],
+    ['r6', 'Legal and compliance inquiries', 'Legal', 'Pull and analyze HIO data, including with SQL, for legal and compliance questions that standard reports don’t answer.'],
+    ['r7', 'Revenue and fee processes', 'Revenue', 'Design how and when visa, OPT and affiliated-hospital fees are collected, confirm charges with hospitals before invoicing, and give Campus Services Finance billing status for quarterly accruals.'],
+    ['r8', 'Dispute resolution', 'Disputes', 'Settle billing disputes with affiliated hospitals after reviewing contracts and billing history, and assess credit card disputes with documents for the bank.'],
+    ['r9', 'Process improvement', 'Process', 'Review and improve HIO processes, bring in new technology, and build training tools for staff and School contacts.'],
     ['r10', 'Team leadership', 'Team', 'Lead and develop the three-to-five person operations team, and hire and guide term, temporary and student staff.'],
     ['r11', 'Office operations', 'Office', 'Run onboarding and offboarding, technology refresh, records retention, scheduling and invoice processing.'],
     ['r12', 'Data security', 'Security', 'Serve as HIO’s data security lead with the Security Insiders group, and train staff on secure practice.']
@@ -1790,7 +1790,7 @@ WHERE  s.school = 'GSAS'
       f: ['Source', 'Definition', 'Saved query', 'Second check', 'Publish']},
     r6: {ic: 'scale', k: [['6', 'steps from question to release'], ['2', 'approvers, Director and OGC'], ['100%', 'releases logged']],
       ch: {t: 'Data requests this term, by source (synthetic)', ty: 'donut', center: '31', d: [['University leadership', 12, S], ['OGC and compliance', 9, A], ['External bodies', 6, G], ['Audit', 4, T]]}},
-    r7: {ic: 'coin', k: [['$424K', 'hospital billing a year, inside the posting’s $300K to $500K'], ['$57.3K', 'hospital invoices open'], ['$8.7K', 'in hospital review, for the accrual']],
+    r7: {ic: 'coin', k: [['3', 'ways fees come in: card, journal, hospital invoice'], ['$424K', 'hospital billing a year, inside the posting’s range'], ['$57.3K', 'hospital invoices open']],
       ch: {t: 'Billed in the last 115 days, by channel', ty: 'donut', center: '$420K', fmt: money, d: [['Students, by card', 180050, T], ['Harvard departments', 106900, S], ['Affiliated hospitals', 133500, A]]}},
     r8: {ic: 'hand', k: [['9', 'hospital statement disputes'], ['6', 'card disputes'], ['10 days', 'decision target']],
       ch: {t: 'Hospital disputes by status', ty: 'bars', lw: 118, d: [['Evidence gathered', 3, S], ['Credit issued', 2, T], ['Escalated', 2, G], ['Decision due', 1, A], ['Hold upheld', 1, N]]},
