@@ -280,9 +280,9 @@ const NEXT = ['Request the missing documents from the person or School', 'Valida
 function casePop(id) {
   const c = C.find(x => x.id === id), p = PI[c.p], inv = INV.filter(i => i.c === id);
   openDlg(`Case ${c.id} · ${c.g}`, `${c.t} · ${name(p)}`, `<div class="prof"><div><span>School</span>${esc(SC[c.s].name)}${c.h ? '<br>' + esc(c.h) : ''}</div><div><span>Visa and level</span>${p.v} · ${esc(p.l)}</div><div><span>Opened · due</span>${dt(c.o)} · ${dt(c.du)}${c.sg < 5 ? ` <span class="hint">(${days(c.du) >= 0 ? days(c.du) + ' days left' : -days(c.du) + ' days late'})</span>` : ''}</div><div><span>Owner · advisor</span>${esc(c.ow)} · ${esc(c.ad)}</div></div>
-  <h3>Progress and target dates</h3><div class="flow">${ST.map((n, i) => { const sd = stageDates(c), d = i < 5 ? sd[i] : c.du, done = i < c.sg || c.sg === 5, cur = !done && i === c.sg, lt = cur && d < RAW.today; return `<div class="${done ? 'done' : cur ? 'cur' + (lt ? ' late' : '') : ''}"><b>${done ? '✓' : cur ? 'Now' : i + 1}</b>${n}<span class="fd">${i === 5 ? (c.sg === 5 && c.cl ? 'closed ' + dt(c.cl) : 'target ' + dt(c.du)) : done ? '' : (lt ? 'was due ' : 'by ') + dt(d)}</span></div>`; }).join('')}</div>
+  <h3>Progress and target dates</h3><div class="flow">${ST.map((n, i) => { const sd = stageDates(c), d = i < 5 ? sd[i] : c.du, done = i < c.sg || c.sg === 5, cur = !done && i === c.sg, lt = cur && d < RAW.today; return `<div class="${done ? 'done' : cur ? 'cur' + (lt ? ' late' : '') : ''}"><b>${done ? '✓' : cur ? (lt ? 'Late' : 'Now') : i + 1}</b>${n}<span class="fd">${i === 5 ? (c.sg === 5 && c.cl ? 'closed ' + dt(c.cl) : 'target ' + dt(c.du)) : done ? '' : (lt ? 'was due ' : 'by ') + dt(d)}</span></div>`; }).join('')}</div>
   ${c.f.length ? `<p>${c.f.map(f => `<span class="pill flag">${esc(f)}</span>`).join(' ')}</p>` : ''}
-  <div class="note">${(() => { const n = nextStep(c); return n ? `<b>Next step, by ${dt(n.d)}${n.d < RAW.today ? ' (overdue)' : ''}:</b> ${esc(n.txt)}. The steps below have a draft email where a message is needed.` : `<b>Next step:</b> ${NEXT[c.sg]}${c.sg === 5 && c.cl ? ` on ${dt(c.cl)}, ${c.cl <= c.du ? 'within' : 'after'} the target.` : '.'}`; })()}</div>
+  ${lateBlock(c)}<div class="note"${late(c) ? ' hidden' : ''}>${(() => { const n = nextStep(c); return n ? `<b>Next step, by ${dt(n.d)}${n.d < RAW.today ? ' (overdue)' : ''}:</b> ${esc(n.txt)}. The steps below have a draft email where a message is needed.` : `<b>Next step:</b> ${NEXT[c.sg]}${c.sg === 5 && c.cl ? ` on ${dt(c.cl)}, ${c.cl <= c.du ? 'within' : 'after'} the target.` : '.'}`; })()}</div>
   ${inv.length ? `<p class="hint">Billing: ${inv.map(i => `${i.id} · ${money(i.amt)} to ${esc(i.payer)} · ${i.paid ? 'paid' : 'unpaid, ' + i.age + ' days'}`).join('; ')}</p>` : ''}
   ${actBlock(c)}
   <p class="hint">Advisors decide eligibility, and a designated official signs. The tracker records who did what and when.</p>
@@ -557,7 +557,7 @@ const SCEN = [
  {k: 'xfer', t: 'Transfer out', g: 'Status and enrollment', who: 'S', data: 'Transfer out',
   trig: 'A student moves to another U.S. school and asks HIO to release the SEVIS record.', sla: 'Release on the date agreed with the student',
   track: [['Received', 'Transfer request with the new school’s admission'], ['Documents complete', 'Release date chosen'], ['Data validated', 'Last enrolled term'], ['Advisor review', 'Timing'], ['DSO/ARO action', 'Record released in SEVIS']],
-  resp: ['Confirm the release date in writing', 'Release on that date, not before', 'Close any open requests for the student'],
+  resp: ['Confirm the release date in writing', 'Enter the release date in SEVIS. The record moves to the new school on that date', 'After the release, close any other open HIO requests for the student'],
   raci: {P: 'R', S: 'C', O: 'R', V: 'A', AD: 'I', DR: ''}, x: 'The new school', link: ['stu']},
  {k: 'addr', t: 'Change of address', g: 'Status and enrollment', who: 'B', data: '',
   trig: 'A student or scholar moves. F and J visa holders must report a new U.S. address within 10 days.', sla: 'Person reports within 10 days; HIO updates SEVIS in the next batch',
@@ -973,7 +973,7 @@ let MAILN = 0;
 function mailCard(m) {
   const id = 'ml' + (++MAILN), txt = `To: ${m.to}${m.cc ? '\nCc: ' + m.cc : ''}\nSubject: ${m.subj}\n\n${m.body}`;
   return `<details class="mail"><summary>✉ Draft email</summary><div class="mailc"><div class="mh"><span><small>To</small>${esc(m.to)}</span>${m.cc ? `<span><small>Cc</small>${esc(m.cc)}</span>` : ''}<span><small>Subject</small><b>${esc(m.subj)}</b></span></div>
-  <pre id="${id}">${esc(m.body)}</pre><div class="mact"><button type="button" class="btn fill" data-copy="${id}" data-full="${esc(txt)}">Copy email</button><span class="hint">Text in [brackets] is filled in before sending.</span></div>
+  <pre id="${id}">${mailHi(esc(m.body))}</pre><div class="mact"><button type="button" class="btn fill" data-copy="${id}" data-full="${esc(txt)}">Copy email</button><span class="hint">Text in [brackets] is filled in before sending.</span></div>
   <div class="mhow"><b>How to send it</b><ol>${m.how.map(h => `<li>${esc(h)}</li>`).join('')}</ol></div></div></details>`;
 }
 function nextStep(c) {
@@ -985,8 +985,9 @@ function nextStep(c) {
 function actBlock(c) {
   const s = SBT[c.t]; if (!s) return '';
   const sd = stageDates(c), plan = (STEPS[s.k] || []).map((a, i) => ({i, sg: a[0], mk: a[1], txt: s.resp[i]})).filter(x => x.txt).sort((a, b) => a.sg - b.sg || a.i - b.i);
-  return `<h3>What to do, step by step</h3><div class="acts">${plan.map(x => { const d = sd[Math.min(x.sg, 4)], done = c.sg === 5 || x.sg < c.sg, now = !done && x.sg === c.sg, lt = !done && d < RAW.today;
-   return `<div class="act${done ? ' done' : ''}${now ? ' now' : ''}${lt ? ' late' : ''}"><span class="ad">${done ? '✓ Done' : lt ? 'Overdue · ' + dt(d) : now ? 'Now · by ' + dt(d) : 'By ' + dt(d)}</span><div><b>${esc(x.txt)}</b><span class="hint">Stage: ${esc(ST[x.sg])}</span>${x.mk && !done ? mailCard(mailFor(x.mk, c, s, d)) : ''}</div></div>`; }).join('')}</div>
+  const fi = plan.findIndex(x => !(c.sg === 5 || x.sg < c.sg));
+  return `<h3>What to do, step by step</h3><div class="acts">${plan.map((x, xi) => { const d = sd[Math.min(x.sg, 4)], done = c.sg === 5 || x.sg < c.sg, now = !done && xi === fi, lt = now && d < RAW.today;
+   return `<div class="act${done ? ' done' : ''}${now ? ' now' : ''}${lt ? ' late' : ''}"><span class="ad">${done ? '✓ Done' : now ? (lt ? 'Late · was due ' : 'Now · by ') + dt(d) : d < RAW.today ? 'After that' : 'By ' + dt(d)}</span><div><b>${esc(x.txt)}</b><span class="hint">Stage: ${esc(ST[x.sg])}</span>${x.mk && !done ? mailCard(mailFor(x.mk, c, s, d)) : ''}</div></div>`; }).join('')}</div>
   ${raciTable(s)}<p class="hint">${esc(s.sla)} · ${s.link.map(lk).join(' · ')} · <button type="button" class="lnk" data-sc-k="${s.k}" data-sc-s="${c.s}">Full playbook for ${esc(c.s)}</button></p>`;
 }
 /* steps with timing and template emails for a scenario (no case) */
@@ -1050,7 +1051,7 @@ function rWeek() {
   const W = [['Monday', 'Queue huddle with operations', 'Overdue list, owner balance, what moves today'], ['Tuesday', 'School data checks', 'Feeds validated, rejects back to each School'], ['Wednesday', 'Billing and disputes', 'Invoices from closed cases, dispute decisions inside the limit'], ['Thursday', 'Advisor handoffs', 'Cases waiting on a decision, nothing stuck at review'], ['Friday', 'Report to the Director', 'One page: numbers, risks, decisions needed']];
   document.getElementById('v-week').innerHTML = `<p class="kick">This role · Associate Director of Operations &amp; Administration</p><h1>My week</h1>
   <p class="lede">What comes to me, and the rhythm I host so the team never waits on a decision.</p>
-  <h2 id="wk-esc">Escalated to me (${big.length})</h2><p class="hint">Cases more than 14 days past their service target, oldest first.</p>
+  <h2 id="wk-esc">Escalated to me (${big.length})</h2><p class="hint">Cases more than <b>14 days</b> past their service target, oldest first. Past <b>30 days</b>, the HIO Director is told in the Friday report. Each case shows who does the step, who answers for it, and how to fix it today.</p>
   ${big.length ? caseTable(big.slice(0, 15)) + (big.length > 15 ? `<p class="hint">${big.length - 15} more. <button type="button" class="lnk" data-qlate="1">Open all overdue cases in the queue</button></p>` : '') : '<p class="hint">Nothing past 14 days.</p>'}
   <h2 id="wk-rh">Weekly rhythm</h2><div class="wkg">${W.map(w => `<div><span>${w[0]}</span><b>${w[1]}</b><em>${w[2]}</em></div>`).join('')}</div>
   <h2 id="wk-term">Term calendar</h2><div class="stuck">${[['Jan', 'Spring registration', 'Batches in daily waves until the federal date.'], ['Feb to Apr', 'OPT season', 'Requests by graduation date, recommendation inside 5 days.'], ['Monthly', 'End-date lists', 'Extensions and departures 60 days out, sent to each School.'], ['Aug to Sep', 'Arrivals', 'Registration chased at day 15, escalated at day 25.']].map((s, i) => `<div><em>${i + 1}</em><b>${s[0]} · ${s[1]}</b><span>${s[2]}</span></div>`).join('')}</div>`;
@@ -1733,16 +1734,22 @@ const ibRank = e => [-e.r.score, e.r.by, e.rcv];
 function ibOrder(a, b) { const x = ibRank(a), y = ibRank(b); for (let i = 0; i < 3; i++) { if (x[i] < y[i]) return -1; if (x[i] > y[i]) return 1; } return 0; }
 const ibTime = s => { const [d, t] = s.split('T'); const [h, m] = t.split(':').map(Number); return (d === RAW.today ? '' : 'Yesterday ') + `${(h % 12) || 12}:${String(m).padStart(2, '0')} ${h < 12 ? 'a.m.' : 'p.m.'}`; };
 const ibLvl = r => `<span class="ib-lv ${r.lv[2]}">${r.lv[1]}</span>`;
+function ibMailView(m) {
+  const id = 'ibm' + (++MAILN), txt = `To: ${m.to}\nSubject: ${m.subj}\n\n${m.body}`;
+  return `<div class="ib-inbox"><div class="ib-mh"><span><small>From</small><b>Harvard International Office</b></span><span><small>To</small>${esc(m.to)}</span><span><small>Subject</small><b>${mailHi(esc(m.subj))}</b></span></div>
+  <div class="ib-mb" id="${id}">${mailHi(esc(m.body)).split('\n\n').map(x => `<p>${x.replace(/\n/g, '<br>')}</p>`).join('')}</div>
+  <div class="ib-mf"><button type="button" class="btn" data-copy="${id}" data-full="${esc(txt)}">Copy email</button><span class="hint">Sent automatically within minutes. It confirms receipt and the reply date only, never an eligibility answer.</span></div></div>`;
+}
 function ibResult(e, r, inQueue) {
-  return `<div class="ans t-${r.lv[2] === 'u' ? 'act' : r.sure ? 'info' : 'no'} ib-res"><div class="ans-h"><span class="ans-ic" aria-hidden="true">${r.lv[2] === 'u' ? '!' : r.sure ? '✓' : '?'}</span><div><small>Sorted in under a second</small><p>${ibLvl(r)} <b>${esc(r.tname)}</b> <span class="ib-to">to</span> <b>${esc(r.team.t)}</b>${r.who ? ` · ${esc(r.who)}` : ''}</p></div></div>
+  return `<div class="ib-who staff"><span class="ib-badge staff">HIO staff see</span><span>The sorting, the owner and the reply date. The sender never sees this part.</span></div><div class="ans t-${r.lv[2] === 'u' ? 'act' : r.sure ? 'info' : 'no'} ib-res"><div class="ans-h"><span class="ans-ic" aria-hidden="true">${r.lv[2] === 'u' ? '!' : r.sure ? '✓' : '?'}</span><div><small>Sorted in under a second</small><p>${ibLvl(r)} <b>${esc(r.tname)}</b> <span class="ib-to">to</span> <b>${esc(r.team.t)}</b>${r.who ? ` · ${esc(r.who)}` : ''}</p></div></div>
   <div class="ans-k"><div class="${r.lv[2] === 'u' ? 'hot' : ''}"><span>Reply by</span><b>${wd(r.by)}</b><small>${r.lv[3]} business day${r.lv[3] > 1 ? 's' : ''} · ${r.lv[1].toLowerCase()}</small></div>
   <div><span>Person</span>${r.p ? `<b>${esc(name(r.p))}</b><small>${r.p.v} · ${esc(r.p.s)} · advisor ${esc(r.p.ad)}</small>` : '<b>Not matched</b><small>a person confirms who wrote</small>'}</div>
   <div><span>Queue number</span><b>HIO-${e.id}</b><small>${r.cs ? `linked to case <b>${r.cs.id}</b>` : r.inv ? `invoice <b>${esc(r.inv)}</b>` : 'new thread'}</small></div></div>
   <div class="ans-2"><div><h4>Why this level</h4>${r.pts.length ? `<ul class="ans-ck ib-why">${r.pts.map(x => `<li><em>${x[0] ? '+' + x[0] : '★'}</em> ${x[1]}</li>`).join('')}</ul><p class="ib-sum">Score <b>${r.score}</b>: Urgent at 5, Soon at 2.</p>` : '<p class="ib-sum">No urgent signs. <b>Routine</b>, reply in 3 business days.</p>'}</div>
   <div><h4>Found in the email</h4><div class="ib-found">${r.words.slice(0, 4).map(w => `<span>${esc(w)}</span>`).join('')}${r.dts.map(d => `<span class="d">${esc(d[0])}: ${wd(d[1])}</span>`).join('')}${r.cs ? `<button type="button" class="d" data-case="${r.cs.id}">${r.cs.id}</button>` : ''}${!r.words.length && !r.dts.length && !r.cs ? '<span class="n">Nothing the rules could use</span>' : ''}</div>
   ${r.sure ? '' : '<p class="ib-sum"><b>Not sure of the topic</b>, so a person sorts it. Nothing is guessed.</p>'}</div></div>
-  ${mailCard(ibAck(e, r)).replace('✉ Draft email', '✉ Receipt sent to the sender')}
-  ${inQueue ? '' : `<div class="ib-act"><button type="button" class="btn fill" data-ib-add="1">Add to the queue</button>${r.p ? `<button type="button" class="btn" data-person="${r.p.id}">Open ${esc(r.p.fn)}’s record</button>` : ''}</div>`}</div>`;
+  ${inQueue ? '' : `<div class="ib-act"><button type="button" class="btn fill" data-ib-add="1">Add to the queue</button>${r.p ? `<button type="button" class="btn" data-person="${r.p.id}">Open ${esc(r.p.fn)}’s record</button>` : ''}</div>`}</div>
+  <div class="ib-who send"><span class="ib-badge send">The sender gets</span><span>This receipt in their inbox, then a real answer from <b>${esc(r.who || r.team.t)}</b> by <b>${wd(r.by)}</b>.</span></div>${ibMailView(ibAck(e, r))}`;
 }
 function ibDraw() {
   const v = document.getElementById('v-inbox'); if (!v) return;
@@ -1750,7 +1757,7 @@ function ibDraw() {
   const cnt = k => open.filter(e => e.r.key === k).length;
   v.querySelector('#ib-tiles').innerHTML = [['', 'Open in the inbox', open.length, ''], ['u', 'Urgent', open.filter(e => e.r.lv[2] === 'u').length, 'hot'], ['due', 'Reply due today', open.filter(e => e.r.by <= RAW.today).length, ''], ['hum', 'Needs a person', cnt('hum'), '']].map(t => `<button type="button" class="ib-tile ${t[3]}${IB_F === t[0] ? ' on' : ''}" data-ibf="${t[0]}"><b>${t[2]}</b><span>${t[1]}</span></button>`).join('')
     + `<div class="ib-tile plain"><b>${IB_Q.length - open.length}</b><span>Replied, still in the log</span></div>`;
-  v.querySelector('#ib-own').innerHTML = `<span>Owner</span>` + [['', 'All', open.length]].concat(Object.keys(IB_TEAM).map(k => [k, IB_TEAM[k].t, cnt(k)])).filter(x => x[2] || !x[0]).map(x => `<button type="button" class="chip${IB_F === x[0] ? ' on' : ''}" data-ibf="${x[0]}">${esc(x[1])} <b>${x[2]}</b></button>`).join('');
+  v.querySelector('#ib-own').innerHTML = `<span>View as owner</span>` + [['', 'All', open.length]].concat(Object.keys(IB_TEAM).map(k => [k, IB_TEAM[k].t, cnt(k)])).filter(x => x[2] || !x[0]).map(x => `<button type="button" class="chip${IB_F === x[0] ? ' on' : ''}" data-ibf="${x[0]}">${esc(x[1])} <b>${x[2]}</b></button>`).join('');
   const shown = IB_ALL || IB_F ? list : list.filter((e, i) => i < 12 || e.fresh);
   v.querySelector('#ib-more').innerHTML = list.length > 12 && !IB_F ? `<button type="button" class="btn" data-ibmore="1">${IB_ALL ? 'Show the top 12' : `Show all ${list.length}`}</button>` : '';
   v.querySelector('#ib-tb').innerHTML = shown.map(e => `<tr class="click${e.fresh ? ' fresh' : ''}" data-ib="${e.id}"><td class="nw">${ibTime(e.rcv)}</td><td><b>${esc(e.fromName || e.from)}</b><small>${esc(e.subj)}</small></td><td>${esc(e.r.tname)}</td><td>${ibLvl(e.r)}</td><td>${esc(e.r.team.t)}<small>${esc(e.r.who)}</small></td><td class="nw ${e.r.by <= RAW.today ? 'due' : ''}"><b>${wd(e.r.by).replace(/, \d{4}$/, '')}</b></td><td><span class="ib-st">${e.st}</span></td></tr>`).join('') || '<tr><td colspan="7">Nothing here.</td></tr>';
@@ -1760,15 +1767,19 @@ function rInbox() {
   if (!IB_Q) IB_Q = ibBuildQueue();
   const S = ibSamples();
   v.innerHTML = `<p class="kick">Email intake</p><h1>Every email to the HIO inbox, sorted and queued</h1>
-  <p class="lede">When someone writes to HIO, the rules read the email, <b>find the topic, the person and any dates</b>, score how urgent it is, <b>route it to an owner with a reply date</b>, and send a short receipt. <b>People still write every real answer.</b> Proposed design with invented emails.</p>
+  <p class="lede"><b>This is the HIO staff view.</b> Senders never see this page. When someone writes to HIO, the rules read the email, <b>find the topic, the person and any dates</b>, score how urgent it is, <b>route it to an owner with a reply date</b>, and send a short receipt. <b>People still write every real answer.</b> Proposed design with invented emails.</p>
+  <div class="ib-sees"><div class="send"><span class="ib-badge send">Sender</span><b>Student, scholar, department or hospital</b><span>Sees only <b>one receipt email</b> within minutes, with a <b>queue number</b> and a <b>reply-by date</b>. Then the real answer from a person.</span></div>
+  <div class="staff"><span class="ib-badge staff">Operations staff</span><b>The whole queue below</b><span>Every email <b>sorted, with an owner and a reply-by date</b>. They move anything sorted wrong to the right owner.</span></div>
+  <div class="staff"><span class="ib-badge staff">Owner</span><b>Advisor or team</b><span>Sees <b>only their own rows</b>, most urgent first, and writes the answer.</span></div>
+  <div class="ad"><span class="ib-badge ad">Associate Director</span><b>My role</b><span>Watches the <b>Urgent</b> and <b>Reply due today</b> tiles, and checks <b>20 sorted emails a week</b>.</span></div></div>
   <ol class="ib-flow">${[['Arrives', 'In the shared inbox'], ['Read', 'Topic, person, case number, dates'], ['Score', 'Urgent, Soon or Routine'], ['Route', 'To the owner and a person'], ['Queue', 'With a reply-by date'], ['Receipt', 'Sent within minutes']].map(s => `<li><b>${s[0]}</b><span>${s[1]}</span></li>`).join('')}</ol>
-  <h2 id="ib-try">Try it</h2>
+  <h2 id="ib-try">Try it</h2><p class="hint">Pick a sample or type an email. You will see <b>what HIO staff see</b> and <b>what the sender gets</b>.</p>
   <div class="ib-try"><div class="card"><div class="ib-samp"><span>Sample emails</span>${S.map((s, i) => `<button type="button" class="chip" data-ibs="${i}">${esc(s[0])}</button>`).join('')}</div>
    <label class="ib-l">From<input id="ib-from" autocomplete="off" placeholder="Name"></label><label class="ib-l">Subject<input id="ib-subj" autocomplete="off"></label>
    <label class="ib-l">Email<textarea id="ib-body" rows="6" placeholder="Paste or type an email"></textarea></label>
    <button type="button" class="btn fill" id="ib-go">Sort this email</button></div>
-   <div id="ib-out"><div class="ib-empty"><b>Pick a sample email</b> or type one. The result shows the topic, the urgency and why, the owner, the reply date and the receipt.</div></div></div>
-  <h2 id="ib-q">Today’s queue</h2>
+   <div id="ib-out"><div class="ib-empty"><b>Pick a sample email</b> or type one.<br>Top: <b>what HIO staff see</b> (topic, urgency, owner, reply date).<br>Below: <b>the receipt the sender gets</b>.</div></div></div>
+  <h2 id="ib-q">Today’s queue <span class="ib-badge staff">Staff view</span></h2>
   <p class="hint">Sorted by urgency, then by reply date. Select a tile or owner to filter, and a row to see the email and its receipt.</p>
   <div class="ib-tiles" id="ib-tiles"></div><div class="ib-own chips" id="ib-own"></div>
   <div class="scroll"><table class="nosort ib-t"><thead><tr><th>Received</th><th>From and subject</th><th>Topic</th><th>Level</th><th>Owner</th><th>Reply by</th><th>Status</th></tr></thead><tbody id="ib-tb"></tbody></table></div><p id="ib-more" class="ib-more"></p>
@@ -1813,6 +1824,51 @@ function svcGrid(big) {
   const col = v => { const t = Math.sqrt(v / mx); return [`rgb(${lo.map((x, i) => Math.round(x + (hi[i] - x) * t)).join(',')})`, t > .5 ? '#fff' : '#13243b']; };
   const first = C.reduce((a, c) => c.o < a ? c.o : a, '9'), mlab = m => { const d = new Date(m + '-01T12:00:00'); let s = d.toLocaleDateString('en-US', {month: 'short'}); if (!big) return s; if (m === first.slice(0, 7) && first.slice(8) !== '01') s += ' ' + (+first.slice(8)) + '+'; if (m === RAW.today.slice(0, 7)) s += ' 1–' + (+RAW.today.slice(8)); return s; };
   return `<table class="nosort svg-grid${big ? ' big' : ''}" aria-label="Requests opened by month and kind of request"><thead><tr><th></th>${ms.map(m => `<th>${mlab(m)}</th>`).join('')}${big ? '<th>Total</th>' : ''}</tr></thead><tbody>${gs.map(g => `<tr><th>${esc(g)}</th>${ms.map(m => { const v = n[g + '|' + m] || 0, c = col(v); return `<td style="background:${v ? c[0] : '#f7f8f7'};color:${c[1]}" title="${esc(g)}, ${mlab(m)}: ${fmt(v)}">${big ? (v ? fmt(v) : '·') : ''}</td>`; }).join('')}${big ? `<td class="t">${fmt(tot(g))}</td>` : ''}</tr>`).join('')}</tbody></table>`;
+}
+
+/* bold the keys a reader scans for in an email: dates, deadlines, numbers, times */
+function mailHi(t) {
+  const M = '(?:January|February|March|April|May|June|July|August|September|October|November|December)';
+  const re = new RegExp([
+    '(?:(?:Monday|Tuesday|Wednesday|Thursday|Friday|Saturday|Sunday),\\s)?' + M + '\\s\\d{1,2}(?:,\\s\\d{4})?',
+    '\\b\\d{1,2}/\\d{1,2}/\\d{2,4}\\b',
+    '\\b(?:within|in|by|at least)\\s\\d+\\s(?:business\\s)?(?:days?|months?)\\b',
+    '\\b\\d+\\sbusiness\\sdays?\\b',
+    '\\b\\d{1,2}(?::\\d\\d)?(?:\\sa\\.m\\.|\\sp\\.m\\.)?\\sto\\s\\d{1,2}(?::\\d\\d)?\\s[ap]\\.m\\.',
+    '\\bHIO-\\d+\\b', '\\bC\\d{5}\\b', '\\bH[A-Z]-\\d{3,4}\\b', '\\$[\\d,]+(?:\\.\\d\\d)?', 'Suite 864',
+    '\\b(?:by|before|within|due|on)\\s\\[[^\\]]+\\]', '\\[[^\\]]+\\]',
+    '\\b(?:today|tomorrow|overdue|urgent|deadline)\\b'
+  ].join('|'), 'gi');
+  const ph = x => x.replace(/\[[^\]]+\]/g, y => `<span class="ph">${y}</span>`);
+  return t.replace(re, x => x[0] === '[' ? ph(x) : `<b class="mk">${ph(x)}</b>`);
+}
+
+/* ---------- Overdue cases: who acts, who answers, how to fix it today ---------- */
+const LATE_FIX = {
+  'Transfer out': [
+    ['Check SEVIS first', 'If a <b>transfer release date</b> was entered, SEVIS released the record on that date by itself. Then only the tracker is behind: <b>record the date and close the case</b>.'],
+    ['If no release date was entered', 'The DSO confirms the student kept status, then enters the <b>transfer out, the new school and a release date today</b>.'],
+    ['Call the new school the same day', 'Their DSO cannot issue the new I-20 until the release date. The student must report to them <b>within 15 days of the program start date</b>.'],
+    ['Do not end the record another way', '<b>Never terminate or complete</b> the record to clear the queue. That would harm the student’s status.'],
+    ['Write it down', 'Note <b>why it was late</b> and the date it was fixed. It goes into my weekly check, and a repeat cause gets a process fix.']
+  ]
+};
+const LATE_GEN = [
+  ['Check SEVIS or ISSM first', 'If the action was already done, only the tracker is behind: <b>record the date and close the case</b>.'],
+  ['Clear the step today', 'The <b>Responsible</b> person finishes it today, or writes <b>why not and the new date</b>.'],
+  ['Tell the person', 'One short email: <b>what happened, what happens next, and by when</b>.'],
+  ['Write it down', 'Note <b>why it was late</b>. It goes into my weekly check, and a repeat cause gets a process fix.']
+];
+const ROLE_NM = {P: 'the student or scholar', S: 'the School or department', O: 'HIO operations', V: 'the HIO advisor (DSO/ARO)', AD: 'the Associate Director', DR: 'the HIO Director'};
+function lateBlock(c) {
+  if (!late(c)) return '';
+  const s = SBT[c.t], n = -days(c.du), fed = c.sg === 4;
+  const R = c.sg === 0 ? [(c.k === 'S' ? 'the student' : 'the department'), c.ow] : c.sg < 3 ? [c.ow] : [c.ad + (c.sg === 4 ? ', as DSO/ARO' : ', advisor')];
+  const lvl = n > 30 ? ['Director informed', 'Past 30 days: the HIO Director is told in the Friday report, with the fix and the date.'] : n > 14 ? ['With me', 'Past 14 days: it is on my escalation list, and I help clear it this week.'] : ['Team', 'Under 14 days: operations chases it at the Monday huddle.'];
+  return `<div class="late-box"><div class="lb-h"><b>${n} days overdue at ${esc(ST[c.sg])}</b><span>${fed ? 'A federal step: SEVIS changes are due within <b>21 days</b>, so this is fixed <b>today</b>.' : 'Fixed this week, with a new date written down.'}</span></div>
+  <div class="lb-k"><div><span>Responsible · does this step</span><b>${esc(R.join(', '))}</b></div><div><span>Accountable · answers for it</span><b>${esc(c.ad)}</b><small>the HIO advisor, as DSO/ARO</small></div><div class="hot"><span>Escalated to</span><b>${lvl[0]}</b><small>${lvl[1]}</small></div></div>
+  <h4>Fix it today</h4><ol class="lb-s">${(LATE_FIX[c.t] || LATE_GEN).map(x => `<li><b>${x[0]}</b><span>${x[1]}</span></li>`).join('')}</ol>
+  <p class="lb-n">If it stays wrong, <b>the student is hurt first</b>. The University answers to SEVP for the record, and a pattern of late reporting can lead to a remedial action plan or a review of HIO’s certification.</p></div>`;
 }
 
 const GROUPS = [
@@ -2125,6 +2181,29 @@ CUR = PG[start] ? start : 'exec'; navTabs(PG[CUR].g); document.getElementById('v
  .ib-flow{grid-template-columns:repeat(3,minmax(0,1fr));row-gap:12px}.ib-flow li:nth-child(3)::after{display:none}}
 @media(max-width:560px){.ib-t thead{display:none}.ib-t tr{display:grid;grid-template-columns:1fr auto;gap:2px 10px;padding:8px 0;border-bottom:1px solid #e1e7ee}.ib-t td{border:0!important;padding:0 4px!important}.ib-t td:nth-child(2){grid-column:1/-1;order:-1}}
 .ib-to{font-weight:400;color:#5d6970;font-size:14px}
+/* who sees what */
+.ib-badge{display:inline-block;font-size:12px;font-weight:700;border-radius:999px;padding:2px 10px;white-space:nowrap;vertical-align:middle}
+.ib-badge.send{background:#e6f1ee;color:#1f5a4e;border:1px solid #c8e2db}
+.ib-badge.staff{background:#13243b;color:#fff}
+.ib-badge.ad{background:#a51c30;color:#fff}
+h2 .ib-badge{font-family:inherit;margin-left:6px}
+.ib-sees{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:14px 0 4px}
+.ib-sees>div{background:#fff;border:1px solid #d5dde7;border-top:4px solid #13243b;border-radius:10px;padding:10px 12px;display:flex;flex-direction:column;gap:4px;align-items:flex-start}
+.ib-sees>div.send{border-top-color:#2f7d6d}.ib-sees>div.ad{border-top-color:#a51c30}
+.ib-sees b{color:#13243b}.ib-sees span:last-child{font-size:14px;line-height:1.4}
+.ib-who{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:4px 0 6px;font-size:13.5px;color:#5d6970}
+.ib-who.send{margin-top:14px}
+#ib-out{display:flex;flex-direction:column}
+.ib-inbox{background:#fff;border:1px solid #c8e2db;border-left:5px solid #2f7d6d;border-radius:10px;overflow:hidden}
+.ib-mh{display:flex;flex-direction:column;gap:2px;background:#f3f8f6;border-bottom:1px solid #dceae5;padding:8px 14px;font-size:14px}
+.ib-mh span{display:flex;gap:8px}.ib-mh small{color:#5d6970;font-size:12.5px;min-width:56px}
+.ib-mb{padding:10px 14px;font-size:15px;line-height:1.55}.ib-mb p{margin:0 0 9px}.ib-mb p:last-child{margin:0}
+.ib-mf{display:flex;gap:10px;align-items:center;flex-wrap:wrap;border-top:1px solid #eef1f4;padding:8px 14px}
+b.mk{font-weight:700;color:#13243b}
+.ib-mb b.mk{background:#fdf6e3;border-radius:3px;padding:0 2px}
+@media(max-width:900px){.ib-sees{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:560px){.ib-sees{grid-template-columns:1fr}}
+.ph{background:#fbf0d9;color:#7a5410;border-radius:3px;padding:0 2px;font-weight:400}b.mk .ph{font-weight:700}
 .svg-grid{border-collapse:separate;border-spacing:2px;width:100%;font-size:11px;table-layout:fixed}
 .svg-grid th{font-weight:600;color:#5d6970;text-align:center;padding:1px 2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .svg-grid tbody th{text-align:left;color:#13243b;width:44%;white-space:normal;line-height:1.15;font-size:11.5px}.svg-grid td{height:16px}
@@ -2135,6 +2214,16 @@ CUR = PG[start] ? start : 'exec'; navTabs(PG[CUR].g); document.getElementById('v
 .svg-grid thead th:first-child{width:40%}.svg-grid.big thead th:first-child{width:22%}
 .svg-grid th,.svg-grid td{padding-left:3px!important;padding-right:3px!important;text-overflow:clip!important}
 .svg-grid tbody th{overflow:visible!important;font-size:11px}.svg-grid.big tbody th{font-size:14px}
+.late-box{border:1px solid #e9b9c3;border-left:5px solid #a51c30;background:#fff;border-radius:10px;padding:12px 14px;margin:10px 0;display:flex;flex-direction:column;gap:9px}
+.lb-h{display:flex;flex-direction:column;gap:2px}.lb-h>b{color:#a51c30;font-size:17px}.lb-h span{font-size:14px}
+.lb-k{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.lb-k>div{background:#f5f8fb;border:1px solid #e1e7ee;border-radius:8px;padding:7px 10px;display:flex;flex-direction:column}
+.lb-k span{font-size:12px;color:#5d6970}.lb-k b{color:#13243b}.lb-k small{font-size:12.5px;color:#5d6970;line-height:1.3}
+.lb-k .hot{background:#fbeef0;border-color:#e9b9c3}.lb-k .hot b{color:#a51c30}
+.late-box h4{margin:0;font-size:13.5px;color:#5d6970}
+.lb-s{margin:0;padding-left:22px;display:flex;flex-direction:column;gap:5px}.lb-s li>b{display:block;color:#13243b}.lb-s li span b{color:#13243b}.lb-s li span{font-size:14px}
+.lb-n{margin:0;font-size:13.5px;background:#f5f6f5;border-radius:6px;padding:6px 10px}
+@media(max-width:700px){.lb-k{grid-template-columns:1fr}}
 </style><script>(() => {
   const n = document.getElementById('cdn-n');
   if (n) n.textContent = Math.max(0, Math.ceil((new Date('2027-02-24T23:59:00') - new Date()) / 864e5));
