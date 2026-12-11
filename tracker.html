@@ -668,45 +668,147 @@ function personLine(p, cs) {
   <ul class="vtl">${cs.slice(0, 6).map(c => `<li class="${c.sg === 5 ? 'd' : late(c) ? 'l' : 'o'}"><button type="button" data-case="${c.id}"><span class="hint">${dt(c.o)}</span> <b>${esc(c.t)}</b> · ${c.sg === 5 ? 'closed ' + dt(c.cl) : late(c) ? 'overdue since ' + dt(c.du) : esc(ST[c.sg]) + ', due ' + dt(c.du)}</button></li>`).join('') || '<li>No cases in the last 120 days.</li>'}</ul>
   <p class="legend"><span><i class="tl-d"></i>Closed</span><span><i class="tl-o"></i>Open</span><span><i class="tl-l"></i>Overdue</span></p>`;
 }
-/* ---------- Questions: prewritten answers, personalized ---------- */
+/* ---------- Questions: prewritten answers, personalized, shown as scannable cards ---------- */
+const SPRING = '2027-02-24', SPRING_START = '2027-01-25';
+const addDays = (s, n) => { const d = new Date(s + 'T12:00:00'); d.setDate(d.getDate() + n); return d.toISOString().slice(0, 10); };
+const wd = s => new Date(s + 'T12:00:00').toLocaleDateString('en-US', {weekday: 'short', month: 'short', day: 'numeric', year: 'numeric'});
+const dleft = s => { const n = days(s); return n > 1 ? `${n} days from today` : n === 1 ? 'tomorrow' : n === 0 ? 'today' : `${-n} days ago`; };
+const isFJ = f => /F-1|J-1/.test(f.v);
 const FAQ = [
- {q: 'Where is my case?', k: ['where', 'status', 'case', 'waiting', 'pending', 'update', 'heard'], a: f => { const op = C.filter(c => c.p === f.id && c.sg < 5); return op.length ? `${esc(f.fn)} has ${op.length} open ${op.length > 1 ? 'cases' : 'case'}: ${op.map(c => `<b>${esc(c.t)}</b> (${c.id}) is at <b>${ST[c.sg]}</b>, due ${dt(c.du)}${late(c) ? ', past its target, so it is with the Associate Director today' : ''}`).join('; ')}. Next step: ${esc(NEXT[op[0].sg])}.` : `${esc(f.fn)} has no open cases. The last request was closed; if something new is needed, start with the form for that request.`; }},
- {q: 'I am traveling. Do I need a travel signature?', k: ['travel', 'signature', 'trip', 'reentry', 're-entry', 'abroad', 'flight', 'home'], a: f => /F-1|J-1/.test(f.v) ? `Yes, for ${f.v} holders in most cases the signature on the ${f.v === 'F-1' ? 'I-20' : 'DS-2019'} should be no older than 12 months on the day you return. Request it with the ${lk('travel')}; if the trip is urgent, also email HIO and your advisor. What to carry: ${lk('travelInfo')}.` : `${f.v} status has no travel signature. Carry the documents for your category listed under ${lk('travelInfo')}, and check with your advisor (${esc(f.ad)}) before a trip if your petition is pending.`, sc: 'travel'},
- {q: 'How do I apply for OPT?', k: ['opt', 'practical', 'work after', 'graduate', 'job', 'employment'], a: f => f.v === 'F-1' ? `Two steps. First, ask HIO for an OPT recommendation I-20 through the HIO OPT Request Form, with the date verification form and, after completion, the fee. Second, file with USCIS once the new I-20 arrives, within 30 days of the recommendation. Start here: ${lk('opt')} and ${lk('optForms')}.` : `OPT is for F-1 students. For ${f.v} employment questions, ask your advisor (${esc(f.ad)}).`, sc: 'opt'},
- {q: 'Can I extend STEM OPT?', k: ['stem', '24', 'i-983', 'i983', 'extension opt'], a: f => f.v === 'F-1' ? `If your degree is on the STEM list and your employer uses E-Verify, request a STEM OPT I-20 through HIO with the Form I-983, your EAD card and I-94. HIO says to expect about 14 business days. Guide: ${lk('stem')}.` : 'STEM OPT is for F-1 students on OPT.', sc: 'stem'},
- {q: 'Can I do an internship (CPT)?', k: ['cpt', 'internship', 'curricular', 'practicum', 'intern'], a: f => f.v === 'F-1' ? `CPT depends on your School and on whether your program requires the training. At ${esc(SC[f.s].name)}, start with the School’s CPT route on ${lk('cpt')} and confirm with your advisor (${esc(f.ad)}) before you accept dates.` : 'CPT is for F-1 students.', sc: 'cpt'},
- {q: 'I need more time to finish my program.', k: ['extend', 'extension', 'more time', 'finish', 'end date', 'late', 'delay'], a: f => f.k === 'S' ? `Ask at least 30 days before your program end date (${dt(f.en)}, ${days(f.en)} days from today). Each School has its own route; ${esc(SC[f.s].name)}’s is listed on ${lk('ext')}.${SBT['Program extension'].school[f.s] ? ' ' + esc(SBT['Program extension'].school[f.s]) : ''}` : `Your department asks for the extension, not you. For a J-1 scholar the department submits the Notice of Extension at least 30 days before the DS-2019 ends (${dt(f.en)}); for H-1B and O-1, at least 6 months ahead. See ${lk('sext')}.`, sc: 'sext'},
- {q: 'My department wants to hire me on H-1B.', k: ['h-1b', 'h1b', 'petition', 'hire', 'prevailing', 'wage'], a: f => `The department starts it, at least six months before the start date, with the Prevailing Wage Request Form. HIO confirms eligibility within about 10 business days and then prepares the petition. Process: ${lk('h1b')}.`, sc: 'h1b'},
- {q: 'I moved. How do I update my address?', k: ['address', 'moved', 'move', 'apartment', 'housing'], a: f => /F-1|J-1/.test(f.v) ? `Report the new U.S. address within 10 days with the HIO Change of Address form. Details: ${lk('addr')}.` : `File Form AR-11 with USCIS and send HIO a copy so the record matches. Details: ${lk('addr')}.`, sc: 'addr'},
- {q: 'Can I drop below full time?', k: ['reduced', 'part time', 'part-time', 'drop', 'course load', 'rcl', 'medical'], a: f => f.k === 'S' ? `Only with written approval from your HIO advisor first, unless it is your final semester. Talk to ${esc(f.ad)} before you drop a course. Rules: ${lk('stu')}.` : 'This applies to students only.', sc: 'rcl'},
- {q: 'I just arrived. What do I do?', k: ['arrive', 'arrived', 'register', 'registration', 'new', 'check in', 'check-in'], a: f => `Register with HIO online after you arrive; HIO must activate your record within 30 days of the start date on your form. Instructions: ${lk('reg')}.`, sc: 'arrive'},
- {q: 'I am transferring to another school.', k: ['transfer', 'another school', 'release', 'leaving'], a: f => f.k === 'S' ? `Tell your advisor the new school and the date you want the record released. HIO releases it on that date, not before. Ask ${esc(f.ad)}.` : `Your department tells HIO the last day, and HIO closes the record. See ${lk('admin')}.`, sc: 'xfer'},
- {q: 'Our hospital disputes an invoice.', k: ['invoice', 'dispute', 'bill', 'billing', 'charge', 'credit', 'refund', 'hospital'], a: () => 'Send the invoice number and the reason to HIO operations. We check the agreement, the service log and the record, then reply within 10 business days with a credit, a revised invoice or the reason it stands. Above the delegated limit, the HIO Director and Campus Services Finance decide.', sc: 'hdisp'},
- {q: 'Who is my advisor? How do I reach HIO?', k: ['advisor', 'contact', 'who', 'email', 'phone', 'hours', 'reach', 'help'], a: f => `Your advisor in this sample is ${esc(f.ad)}. HIO also offers virtual advisor sessions for quick questions and a general inbox, internationaloffice@harvard.edu. Current hours and options: ${lk('contact')}.`}
+ {id: 'case', g: 'My case', q: 'Where is my case?', k: ['where', 'status', 'case', 'waiting', 'pending', 'update', 'heard'], a: f => {
+   const op = C.filter(c => c.p === f.id && c.sg < 5);
+   if (!op.length) return {tone: 'ok', head: `${esc(f.fn)} has <b>no open cases</b>.`, keys: [['Open cases', '<b>0</b>'], ['Next step', 'Start with the form for the new request']], rel: ['contact', 'spring']};
+   const c = op[0], lt = late(c);
+   return {tone: lt ? 'act' : 'info', head: `<b>${op.length} open ${op.length > 1 ? 'cases' : 'case'}.</b> ${esc(c.t)} is at <b>${ST[c.sg]}</b>.`,
+     keys: [['Due date', `<b>${wd(c.du)}</b><small>${dleft(c.du)}</small>`, lt ? 'hot' : ''], ['Stage', `<b>${c.sg + 1} of 5</b><small>${ST[c.sg]}</small>`], ['Next step', `<b>${esc(NEXT[c.sg])}</b>`]],
+     track: op.slice(0, 3).map(x => `<div class="ans-case"><span><b>${esc(x.t)}</b> · ${x.id}${late(x) ? ' · <em class="ov">overdue</em>' : ''}</span><ol class="stp">${ST.slice(0, 5).map((s, i) => `<li class="${i < x.sg ? 'd' : i === x.sg ? 'n' : ''}"><i></i><span>${s}</span></li>`).join('')}</ol></div>`).join(''),
+     warn: lt ? `Past its target date. <b>It is with the Associate Director today.</b>` : '', rel: ['contact']};
+ }},
+ {id: 'spring', g: 'Deadlines now', q: 'Spring 2027: what is due by Feb 24?', k: ['spring', 'feb', 'february', '24', 'registration due', 'semester', 'term', 'deadline', 'enroll'], a: f => f.k === 'S' && isFJ(f) ? {
+   tone: 'act', head: `Be <b>registered in SEVIS by ${wd(SPRING)}</b>.`,
+   keys: [['Deadline', `<b>${wd(SPRING)}</b><small>${dleft(SPRING)}</small>`, 'hot'], ['Classes start', `<b>${wd(SPRING_START)}</b><small>registration is due 30 days later</small>`], ['Who acts', '<b>You enroll.</b><small>Your School sends the file, HIO registers</small>']],
+   need: ['<b>Spring enrollment confirmed</b> at your School', '<b>Full-time course load</b>, or an approved reduced load', '<b>Current U.S. address</b> on file', 'New arrivals: <b>HIO online registration</b> done after you land'],
+   steps: [['You', 'Enroll for spring'], ['School', 'Sends the enrollment file to HIO'], ['HIO', 'Checks it and registers you in SEVIS'], ['HIO', 'Emails you the same day if anything is missing']],
+   warn: `A student not registered by <b>Feb 24</b> can lose F-1 or J-1 status. <b>Answer any HIO email the same day.</b>`, links: ['reg', 'stu'], rel: ['arrive', 'addr', 'rcl']}
+  : {tone: 'no', head: `Spring SEVIS registration is <b>for F-1 and J-1 students only</b>.`, keys: [['Your status', `<b>${f.v}</b>`], ['Your end date', `<b>${wd(f.en)}</b><small>${dleft(f.en)}</small>`]], rel: ['ext', 'contact']}},
+ {id: 'travel', g: 'Status and travel', q: 'I am traveling. Do I need a travel signature?', k: ['travel', 'signature', 'trip', 'reentry', 're-entry', 'abroad', 'flight', 'home', 'fly'], sc: 'travel', a: f => isFJ(f) ? {
+   tone: 'act', head: `<b>Yes.</b> Re-enter with a <b>current travel signature</b> on your ${f.v === 'F-1' ? 'I-20' : 'DS-2019'}.`,
+   keys: [['Signature valid for', `<b>12 months</b><small>${f.v === 'F-1' ? '6 months while on OPT' : 'on the DS-2019'}</small>`], ['Ask', '<b>After HIO registration</b><small>and before you book</small>', 'hot'], ['Walk-in', '<b>Mon to Fri, 12 to 2 p.m.</b><small>Smith Campus Center, Suite 864</small>']],
+   need: ['<b>Passport</b>, valid 6 months past your return', '<b>Visa stamp</b> for your status', `<b>${f.v === 'F-1' ? 'I-20' : 'DS-2019'}</b> with the travel signature`, '<b>Proof of enrollment</b>, or EAD and job letter on OPT'],
+   steps: [['You', 'Send the Travel Signature Request Form, or walk in'], ['HIO', 'Signs the form'], ['You', 'Carry every document in your hand luggage']], links: ['travel', 'travelInfo'], rel: ['spring', 'contact']}
+  : {tone: 'no', head: `<b>No travel signature</b> for ${f.v}.`, keys: [['Before you book', '<b>Check with your advisor</b><small>if a petition is pending</small>', 'hot'], ['Advisor', `<b>${esc(f.ad)}</b>`]],
+   need: ['<b>Passport</b>, valid 6 months past your return', `<b>${f.v} visa stamp</b>`, '<b>I-797 approval notice</b>', '<b>Employment letter</b> and recent pay statements'], links: ['travelInfo'], rel: ['contact']}},
+ {id: 'opt', g: 'Work', q: 'How do I apply for OPT?', k: ['opt', 'practical', 'work after', 'graduate', 'job', 'employment', 'ead'], sc: 'opt', a: f => f.v === 'F-1' ? {
+   tone: 'info', head: `<b>Two steps:</b> HIO recommends OPT, then <b>you file with USCIS</b>.`,
+   keys: [['Apply window', `<b>90 days before to 60 days after</b><small>your end date, ${wd(f.en)}</small>`, 'hot'], ['File with USCIS', '<b>Within 30 days</b><small>of HIO’s recommendation</small>', 'hot'], ['HIO fee', '<b>$150</b><small>post-completion OPT, paid in Touchnet</small>']],
+   need: ['<b>HIO OPT Request Form</b> in my.Harvard', '<b>Date verification form</b> from your School', '<b>Payment order number</b>', '<b>Two consecutive semesters</b> in F-1 status, and in the U.S. when you apply'],
+   steps: [['You', 'Request OPT in my.Harvard'], ['HIO', 'Issues the OPT I-20'], ['You', 'File Form I-765 with USCIS'], ['USCIS', 'Mails the EAD card']],
+   warn: '<b>Do not start work</b> until the EAD card arrives and its start date begins.', links: ['opt', 'optForms'], rel: ['stem', 'case']}
+  : {tone: 'no', head: `OPT is <b>for F-1 students</b>.`, keys: [['Ask', `<b>${esc(f.ad)}</b><small>about ${f.v} employment</small>`]], rel: ['contact']}},
+ {id: 'stem', g: 'Work', q: 'Can I extend STEM OPT?', k: ['stem', '24', 'i-983', 'i983', 'extension opt'], sc: 'stem', a: f => f.v === 'F-1' ? {
+   tone: 'info', head: `<b>Yes, up to 24 more months</b>, with a STEM degree and an E-Verify employer.`,
+   keys: [['Apply', '<b>Up to 90 days before</b><small>your OPT card ends</small>', 'hot'], ['HIO time', '<b>About 14 business days</b>'], ['HIO fee', '<b>$350</b><small>paid in Touchnet</small>']],
+   need: ['<b>Form I-983</b>, signed by your employer', '<b>EAD card</b> and <b>I-94</b>', 'Employer <b>enrolled in E-Verify</b>', 'Paid job, <b>20+ hours a week</b>, tied to your STEM degree'],
+   steps: [['You and employer', 'Complete the I-983'], ['HIO', 'Issues the STEM OPT I-20'], ['You', 'File I-765 with USCIS before the card ends'], ['You', 'Report changes within 10 days']],
+   warn: 'Unemployment limit: <b>150 days in total</b> across OPT and STEM OPT.', links: ['stem'], rel: ['opt', 'addr']}
+  : {tone: 'no', head: 'STEM OPT is <b>for F-1 students on OPT</b>.', rel: ['contact']}},
+ {id: 'cpt', g: 'Work', q: 'Can I do an internship (CPT)?', k: ['cpt', 'internship', 'curricular', 'practicum', 'intern'], sc: 'cpt', a: f => f.v === 'F-1' ? {
+   tone: 'info', head: `<b>Possibly.</b> It depends on <b>${esc(SC[f.s].name)}</b> and your program.`,
+   keys: [['Approval', '<b>Before your first day</b>', 'hot'], ['Usually after', '<b>One academic year</b><small>in F-1 status</small>'], ['Decided by', `<b>Your School and ${esc(f.ad)}</b>`]],
+   need: ['<b>Offer letter</b> with dates, hours and duties', '<b>School approval</b> on its CPT route', 'Training that is <b>part of your program</b>'],
+   steps: [['You', 'Get the offer letter'], ['School', 'Confirms the CPT route'], ['HIO', 'Adds CPT to your I-20'], ['You', 'Work only on the printed dates']],
+   warn: '<b>Do not start</b> until CPT is on your I-20.', links: ['cpt'], rel: ['opt']}
+  : {tone: 'no', head: 'CPT is <b>for F-1 students</b>.', rel: ['contact']}},
+ {id: 'ext', g: 'Status and travel', q: 'I need more time to finish my program.', k: ['extend', 'extension', 'more time', 'finish', 'end date', 'late', 'delay'], sc: 'sext', a: f => {
+   if (f.k === 'S') return {tone: 'act', head: `Ask <b>at least 30 days before</b> your end date.`,
+     keys: [['Ask by', `<b>${wd(addDays(f.en, -30))}</b><small>${dleft(addDays(f.en, -30))}</small>`, 'hot'], ['End date', `<b>${wd(f.en)}</b>`], ['Route', `<b>${esc(SC[f.s].code)}</b><small>each School has its own</small>`]],
+     need: ['<b>Academic reason</b> confirmed by your School', '<b>Proof of funding</b> for the extra time'],
+     steps: [['You', `Talk to ${esc(f.ad)}`], ['School', 'Confirms the reason'], ['HIO', 'Issues the new I-20 or DS-2019']],
+     warn: SBT['Program extension'] && SBT['Program extension'].school[f.s] ? esc(SBT['Program extension'].school[f.s]) : '', links: ['ext'], rel: ['case']};
+   const lead = f.v === 'J-1' ? 30 : 180;
+   return {tone: 'act', head: `<b>Your department</b> asks for the extension, not you.`,
+     keys: [['Department submits by', `<b>${wd(addDays(f.en, -lead))}</b><small>${dleft(addDays(f.en, -lead))}</small>`, 'hot'], ['Lead time', `<b>${f.v === 'J-1' ? '30 days' : '6 months'}</b><small>before the end date</small>`], ['End date', `<b>${wd(f.en)}</b>`]],
+     steps: [['Department', 'Sends the notice of extension in eNED'], ['HIO', 'Reviews and prepares the filing'], ['HIO', f.v === 'J-1' ? 'Issues the new DS-2019' : 'Files with USCIS']], links: ['sext'], rel: ['h1b', 'contact']};
+ }},
+ {id: 'h1b', g: 'Work', q: 'My department wants to hire me on H-1B.', k: ['h-1b', 'h1b', 'petition', 'hire', 'prevailing', 'wage'], sc: 'h1b', a: f => ({
+   tone: 'info', head: `<b>The department starts it</b>, at least six months ahead.`,
+   keys: [['Start', '<b>6 months before</b><small>the job start date</small>', 'hot'], ['HIO eligibility', '<b>About 10 business days</b>'], ['Who acts first', '<b>Your department</b>']],
+   need: ['<b>Prevailing Wage Request Form</b>', '<b>Job title, duties and salary</b>', '<b>Start date</b>', '<b>CV and degree</b>'],
+   steps: [['Department', 'Sends the Prevailing Wage Request Form'], ['HIO', 'Confirms eligibility'], ['HIO', 'Prepares the petition'], ['USCIS', 'Decides']],
+   warn: 'The <b>$100,000 H-1B payment</b> is blocked by court order as of Dec 10, 2026. HIO is watching for changes.', links: ['h1b'], rel: ['ext']})},
+ {id: 'addr', g: 'Changes', q: 'I moved. How do I update my address?', k: ['address', 'moved', 'move', 'apartment', 'housing'], sc: 'addr', a: f => isFJ(f) ? {
+   tone: 'act', head: `Report it <b>within 10 days</b> of moving.`,
+   keys: [['Deadline', `<b>${wd(addDays(RAW.today, 10))}</b><small>if you moved today</small>`, 'hot'], ['Form', '<b>HIO Change of Address</b><small>on OPT: the OPT Reporting form</small>'], ['Also tell', '<b>Term bill office and registrar</b><small>HIO cannot share it for you</small>']],
+   steps: [['You', 'Send the HIO form'], ['HIO', 'Updates SEVIS']], links: ['addr'], rel: ['spring']}
+  : {tone: 'act', head: `File <b>Form AR-11</b> with USCIS <b>within 10 days</b>.`,
+   keys: [['Deadline', '<b>Within 10 days</b>', 'hot'], ['Then', '<b>Email HIO a copy</b>']], steps: [['You', 'File AR-11 with USCIS'], ['You', 'Email the copy to HIO']], links: ['addr'], rel: ['contact']}},
+ {id: 'rcl', g: 'Changes', q: 'Can I drop below full time?', k: ['reduced', 'part time', 'part-time', 'drop', 'course load', 'rcl', 'medical'], sc: 'rcl', a: f => f.k === 'S' ? {
+   tone: 'act', head: `<b>Only with your advisor’s approval first.</b>`,
+   keys: [['When', '<b>Before you drop</b>', 'hot'], ['Advisor', `<b>${esc(f.ad)}</b>`], ['Spring add and drop', '<b>Feb 8, 2027</b><small>last day without a fee, FAS</small>']],
+   need: ['<b>The reason</b>: academic, medical or final term', '<b>Medical letter</b>, if the reason is medical', '<b>School support</b> for the reduced load'],
+   steps: [['You', `Ask ${esc(f.ad)}`], ['HIO', 'Approves in SEVIS'], ['You', 'Then drop the course']],
+   warn: 'Dropping without approval <b>can end your status</b>.', links: ['stu'], rel: ['spring']}
+  : {tone: 'no', head: 'This applies to <b>students only</b>.', rel: ['contact']}},
+ {id: 'arrive', g: 'Status and travel', q: 'I just arrived. What do I do?', k: ['arrive', 'arrived', 'register', 'registration', 'new', 'check in', 'check-in', 'landed'], sc: 'arrive', a: f => ({
+   tone: 'act', head: `<b>Register with HIO online</b>. No office visit.`,
+   keys: [['SEVIS deadline', `<b>30 days after the start date</b><small>spring start: ${wd(SPRING)}</small>`, 'hot'], ['Address', '<b>Report within 10 days</b>'], ['Then', '<b>Travel signature</b><small>available after registration</small>']],
+   need: ['<b>Passport</b> and <b>visa</b>', '<b>I-94</b> record', `<b>${f.v === 'J-1' ? 'DS-2019' : f.v === 'F-1' ? 'I-20' : 'Approval notice'}</b>`, '<b>U.S. address</b>'],
+   steps: [['You', 'Complete the HIO online registration'], ['HIO', 'Activates your SEVIS record'], ['You', 'Request a travel signature when needed']], links: ['reg'], rel: ['spring', 'addr', 'travel']})},
+ {id: 'xfer', g: 'Changes', q: 'I am transferring to another school.', k: ['transfer', 'another school', 'release', 'leaving'], sc: 'xfer', a: f => f.k === 'S' ? {
+   tone: 'info', head: `HIO releases your record <b>on the date you choose</b>, not before.`,
+   keys: [['Tell', `<b>${esc(f.ad)}</b>`, 'hot'], ['Give', '<b>New school and release date</b>']],
+   need: ['<b>Admission letter</b> from the new school', '<b>The new school’s transfer form</b>', '<b>Release date</b>'],
+   steps: [['You', 'Tell your advisor'], ['HIO', 'Releases the record on that date'], ['New school', 'Issues the new form']], rel: ['contact']}
+  : {tone: 'info', head: `<b>Your department</b> tells HIO the last day.`, keys: [['Who acts', '<b>Your department</b>', 'hot']], steps: [['Department', 'Sends the departure in eNED'], ['HIO', 'Closes the record']], links: ['admin'], rel: ['contact']}},
+ {id: 'hdisp', g: 'Billing and contact', q: 'Our hospital disputes an invoice.', k: ['invoice', 'dispute', 'bill', 'billing', 'charge', 'credit', 'refund', 'hospital'], sc: 'hdisp', a: () => ({
+   tone: 'info', head: `Send it to HIO operations. <b>Reply within 10 business days.</b>`,
+   keys: [['Reply', '<b>10 business days</b>', 'hot'], ['Send', '<b>Invoice number and reason</b>'], ['Above the limit', '<b>Director and Campus Services Finance</b>']],
+   steps: [['Hospital', 'Sends the invoice number and reason'], ['Operations', 'Checks the agreement, log and record'], ['Operations', 'Credit, revised invoice, or the reason it stands']], rel: ['contact']})},
+ {id: 'contact', g: 'Billing and contact', q: 'Who is my advisor? How do I reach HIO?', k: ['advisor', 'contact', 'who', 'email', 'phone', 'hours', 'reach', 'help'], a: f => ({
+   tone: 'info', head: `Your advisor is <b>${esc(f.ad)}</b>.`,
+   keys: [['Email', '<b>internationaloffice@<wbr>harvard.edu</b>'], ['Phone', '<b>617-495-2789</b>'], ['Office', '<b>Smith Campus Center, Suite 864</b><small>walk-in 12 to 2 p.m.</small>']],
+   steps: [['Quick question', 'Virtual advisor session'], ['Decision needed', `Email ${esc(f.ad)} with your case number`]], links: ['contact'], rel: ['case']})}
 ];
+const FQ = Object.fromEntries(FAQ.map(x => [x.id, x]));
 let ASKP = null;
 function ansFor(t, f) {
   const s = t.toLowerCase(); let best = null, bs = 0;
   FAQ.forEach(x => { const sc = x.k.reduce((a, k) => a + (s.includes(k) ? k.length : 0), 0); if (sc > bs) { bs = sc; best = x; } });
   return best;
 }
+const TONE = {act: ['!', 'Action needed'], info: ['i', 'How it works'], ok: ['✓', 'All clear'], no: ['–', 'Does not apply']};
+function ansCard(x, f, q) {
+  if (!x) return `<div class="ans t-no"><div class="ans-h"><span class="ans-ic" aria-hidden="true">?</span><div><small>No prewritten answer</small><p>Send it to HIO by email. <b>It is sorted and queued with a reply date.</b></p></div></div><div class="ib-act"><button type="button" class="btn fill" data-ibask="${esc(q || '')}">Email HIO this question</button></div><div class="ans-rel"><span>Try</span>${['spring', 'travel', 'opt', 'case'].map(k => `<button type="button" data-faq="${k}">${esc(FQ[k].q)}</button>`).join('')}</div></div>`;
+  const r = x.a(f), t = TONE[r.tone] || TONE.info;
+  return `<div class="ans t-${r.tone}"><div class="ans-h"><span class="ans-ic" aria-hidden="true">${t[0]}</span><div><small>${t[1]}</small><p>${r.head}</p></div></div>
+  ${r.keys ? `<div class="ans-k">${r.keys.map(k => `<div class="${k[2] || ''}"><span>${k[0]}</span>${k[1]}</div>`).join('')}</div>` : ''}
+  ${r.track || ''}
+  ${r.need || r.steps ? `<div class="ans-2">${r.need ? `<div><h4>What you need</h4><ul class="ans-ck">${r.need.map(n => `<li>${n}</li>`).join('')}</ul></div>` : ''}${r.steps ? `<div><h4>Who does what</h4><ol class="ans-fl">${r.steps.map(s => `<li><em>${esc(s[0])}</em><span>${esc(s[1])}</span></li>`).join('')}</ol></div>` : ''}</div>` : ''}
+  ${r.warn ? `<p class="ans-w"><b aria-hidden="true">!</b><span>${r.warn}</span></p>` : ''}
+  ${(r.links || []).length || x.sc ? `<div class="ans-l">${(r.links || []).map(lk).join('')}${x.sc ? `<button type="button" class="lnk" data-sc-k="${x.sc}">How HIO handles this, step by step</button>` : ''}</div>` : ''}
+  ${x.id === 'contact' ? `<div class="ib-act"><button type="button" class="btn" data-ibask="${esc(q || '')}">Email HIO and see how it is sorted</button></div>` : ''}
+  ${(r.rel || []).length ? `<div class="ans-rel"><span>Related</span>${r.rel.map(k => `<button type="button" data-faq="${k}">${esc(FQ[k].q)}</button>`).join('')}</div>` : ''}</div>`;
+}
 function rAsk() {
   const v = document.getElementById('v-ask'), f = PI[ASKP || PF];
+  const groups = [...new Set(FAQ.map(x => x.g))];
   v.innerHTML = `<p class="kick">Questions</p><h1>Ask a question, get the route</h1>
-  <p class="lede">Prewritten answers to the questions HIO hears most, filled in from the person’s own record. This is a sample, not a live advisor: advisors and designated officials decide eligibility.</p>
+  <p class="lede">Each answer shows <b>the deadline</b>, <b>what you need</b> and <b>who acts next</b>, filled in from the person’s own record. A sample, not a live advisor: advisors and designated officials decide eligibility.</p>
   <div class="askfor"><span class="av sm" aria-hidden="true">${esc(f.fn[0] + f.ln[0])}</span><span>Answering for <b>${esc(name(f))}</b> · ${f.v} · ${esc(SC[f.s].code)} · advisor ${esc(f.ad)}</span>${nmSearchHtml('askIn', 'Answer for someone else')}</div>
-  <div class="chatg"><div class="card"><div id="chatLog" aria-live="polite"><div class="msg bot">Hello ${esc(f.fn)}. Pick a question or type your own. I will point you to the right form and tell you who acts next.</div></div>
+  <div class="chatg"><div class="card chatc"><div id="chatLog" aria-live="polite"><div class="msg bot hello"><b>Hello ${esc(f.fn)}.</b> Pick a question or type your own.<div class="ans-rel"><span>Start here</span>${['spring', 'case', 'travel'].map(k => `<button type="button" data-faq="${k}">${esc(FQ[k].q)}</button>`).join('')}</div></div></div>
    <form id="chatF" class="chatin"><input id="chatIn" autocomplete="off" placeholder="e.g. I’m flying home in January" aria-label="Your question"><button class="btn fill" type="submit">Ask</button></form></div>
-   <div><h3>Common questions</h3><div class="faqs">${FAQ.map((x, i) => `<button type="button" class="faq" data-faq="${i}">${esc(x.q)}</button>`).join('')}</div></div></div>
+   <div class="faqg">${groups.map(g => `<h3>${esc(g)}</h3><div class="faqs">${FAQ.filter(x => x.g === g).map(x => `<button type="button" class="faq${x.id === 'spring' ? ' hot' : ''}" data-faq="${x.id}">${esc(x.q)}</button>`).join('')}</div>`).join('')}</div></div>
   <h2 id="as-who">Who to contact</h2><div class="who4"><div><b>Your HIO advisor</b><span>${esc(f.ad)}: status, eligibility and anything with a decision in it.</span></div><div><b>HIO general inbox</b><span>internationaloffice@harvard.edu, when you are not sure who to ask.</span></div><div><b>Your School or department</b><span>Enrollment, appointments, funding and the School’s own forms.</span></div><div><b>HIO operations</b><span>Where a request is, missing documents, invoices and disputes.</span></div></div>
   <h2 id="as-stuck">When you are stuck</h2><div class="stuck">${[['Check', 'Read the official page for your request and the status in this record.'], ['Ask', 'Use the common questions or the virtual advisor session.'], ['Raise', 'Email your advisor with your case number and the date you need.'], ['Escalate', 'If the date is inside a week, operations brings it to the Associate Director the same day.']].map((s, i) => `<div><em>${i + 1}</em><b>${s[0]}</b><span>${s[1]}</span></div>`).join('')}</div>
-  <p class="src">Official pages linked in the answers were checked on December 10, 2026. Contact details are HIO’s published general ones; advisor names are invented.</p>`;
+  <p class="src">HIO pages linked in the answers were checked on December 10, 2026. OPT windows, the 12-month travel signature and the 10-day address rule are federal rules. Advisor names are invented.</p>`;
   const log = v.querySelector('#chatLog');
-  const say = (q, x) => { log.insertAdjacentHTML('beforeend', `<div class="msg me">${esc(q)}</div><div class="msg bot">${x ? x.a(f) + (x.sc ? `<br><button type="button" class="lnk" data-sc-k="${x.sc}">See how this request is handled, step by step</button>` : '') : `I don’t have a prewritten answer for that. Try a common question, or email your advisor (${esc(f.ad)}) with your case number.`}</div>`); log.scrollTop = log.scrollHeight; };
+  const say = (q, x) => { const m = document.createElement('div'); m.className = 'msg me'; m.textContent = q; log.appendChild(m); log.insertAdjacentHTML('beforeend', `<div class="msg bot">${ansCard(x, f, q)}</div>`); log.scrollTop = m.offsetTop - 6; };
   v.querySelector('#chatF').onsubmit = e => { e.preventDefault(); const i = v.querySelector('#chatIn'); if (!i.value.trim()) return; say(i.value, ansFor(i.value, f)); i.value = ''; };
-  v.querySelectorAll('[data-faq]').forEach(b => b.onclick = () => { const x = FAQ[+b.dataset.faq]; say(x.q, x); });
+  v._say = say; v._f = f;
+  if (!v.dataset.askw) { v.dataset.askw = '1'; v.addEventListener('click', e => { const ib = e.target.closest('[data-ibask]'); if (ib) return ibFromAsk(ib.dataset.ibask || 'I have a question.', v._f); const b = e.target.closest('[data-faq]'); if (!b) return; const x = FQ[b.dataset.faq]; if (x && v._say) v._say(x.q, x); }); }
   nmWire(v.querySelector('#askIn'), id => { ASKP = id; rAsk(); });
 }
+
 function scenBlock(c) {
   const s = SBT[c.t]; if (!s) return '';
   return `<h3>How this case type is handled</h3><ol class="steps sm">${s.resp.map(r => `<li>${esc(r)}</li>`).join('')}</ol>${raciTable(s)}<p class="hint">${esc(s.sla)} · ${s.link.map(lk).join(' · ')} · <button type="button" class="lnk" data-sc-k="${s.k}" data-sc-s="${c.s}">Full playbook for ${esc(c.s)}</button></p>`;
@@ -1489,10 +1591,211 @@ document.addEventListener('click', e => {
   const s = e.target.closest('[data-ewsc]'); if (s) return pushDlg(() => ewSchPop(s.dataset.ewsc));
 });
 
+/* ---------- Email intake: every email to the HIO inbox, sorted and queued ---------- */
+const IB_TEAM = {
+  reg: {t: 'Registration desk', who: 'Priya (Operations)', d: 'Arrivals, spring registration, travel signatures'},
+  emp: {t: 'Employment advising', who: 'Advisor on duty', d: 'OPT, STEM OPT and CPT'},
+  sch: {t: 'Scholar team', who: 'Advisor on duty', d: 'Department requests, extensions, H-1B'},
+  adv: {t: 'The person’s advisor', who: '', d: 'Anything with a decision in it'},
+  ops: {t: 'Operations', who: 'Lena (Operations)', d: 'Where a case is, records and addresses'},
+  bill: {t: 'Operations billing', who: 'Marco (Operations)', d: 'Invoices and disputes'},
+  hum: {t: 'Needs a person', who: 'Sam (Operations)', d: 'The rules were not sure, so a person sorts it'}
+};
+const IB_ROUTE = {case: 'ops', spring: 'reg', travel: 'reg', arrive: 'reg', opt: 'emp', stem: 'emp', cpt: 'emp', h1b: 'sch', ext: 'adv', rcl: 'adv', xfer: 'adv', addr: 'ops', hdisp: 'bill', contact: 'ops'};
+const IB_TOPIC = {case: 'Where is my case', spring: 'Spring registration', travel: 'Travel signature', arrive: 'New arrival', opt: 'OPT', stem: 'STEM OPT', cpt: 'CPT', h1b: 'H-1B', ext: 'Extension', rcl: 'Reduced course load', xfer: 'Transfer', addr: 'Address change', hdisp: 'Invoice dispute', contact: 'General question'};
+const IB_HOT = ['urgent', 'asap', 'emergency', 'denied', 'airport', 'port of entry', 'terminated', 'lost my status', 'stuck', 'refused', 'emergency'];
+const IB_LVL = [[5, 'Urgent', 'u', 1], [2, 'Soon', 's', 2], [0, 'Routine', 'r', 3]];
+const IB_TIP = {
+  travel: 'If you fly before then, travel signature walk-in hours are Monday to Friday, 12 to 2 p.m., Smith Campus Center, Suite 864.',
+  spring: 'Spring SEVIS registration is due February 24, 2027. Please make sure your spring enrollment is confirmed with your School.',
+  arrive: 'If you have not yet done so, please complete the HIO online registration. There is no need to visit the office.',
+  addr: 'Please also tell the term bill office and the registrar. HIO cannot share your address with them for you.',
+  opt: 'Please do not start work until your EAD card arrives and its start date begins.',
+  hdisp: 'Please keep the invoice number in the subject line so the statement and the reply stay together.'
+};
+const IB_MON = ['jan', 'feb', 'mar', 'apr', 'may', 'jun', 'jul', 'aug', 'sep', 'oct', 'nov', 'dec'];
+let IB_ALL = false, IB_NAMES = null, IB_SEQ = 4100, IB_Q = null, IB_F = '', IB_LAST = null;
+function ibFindDates(t) {
+  const s = t.toLowerCase(), out = [], base = new Date(RAW.today + 'T12:00:00');
+  const fix = (m, d) => { let y = base.getFullYear(); let x = new Date(y, m, d, 12); if (x < base - 864e5 * 30) x = new Date(y + 1, m, d, 12); return iso(x); };
+  for (const r of s.matchAll(/\b(jan|feb|mar|apr|may|jun|jul|aug|sep|oct|nov|dec)[a-z]*\.?\s+(\d{1,2})\b/g)) out.push([r[0], fix(IB_MON.indexOf(r[1]), +r[2])]);
+  for (const r of s.matchAll(/\b(\d{1,2})\/(\d{1,2})(?:\/\d{2,4})?\b/g)) if (+r[1] <= 12 && +r[2] <= 31) out.push([r[0], fix(+r[1] - 1, +r[2])]);
+  if (/\btomorrow\b/.test(s)) out.push(['tomorrow', addDays(RAW.today, 1)]);
+  if (/\btoday\b|\btonight\b/.test(s)) out.push(['today', RAW.today]);
+  if (/\bnext week\b/.test(s)) out.push(['next week', addDays(RAW.today, 7)]);
+  const n = s.match(/\bin (\d{1,2}) days\b/); if (n) out.push([n[0], addDays(RAW.today, +n[1])]);
+  return out;
+}
+function ibMatchPerson(t, fromName) {
+  if (!IB_NAMES) IB_NAMES = P.map(p => [p.id, (p.fn + ' ' + p.ln).toLowerCase()]);
+  const s = (fromName + ' ' + t).toLowerCase();
+  const hit = IB_NAMES.find(x => s.includes(x[1]));
+  return hit ? PI[hit[0]] : null;
+}
+function ibSort(e) {
+  const text = e.subj + ' ' + e.body, low = text.toLowerCase();
+  let best = null, bs = 0;
+  FAQ.forEach(x => { const sc = x.k.reduce((a, k) => a + (low.includes(k) ? k.length : 0), 0); if (sc > bs) { bs = sc; best = x; } });
+  const cm = text.match(/\bC\d{5}\b/i), cs = cm ? C.find(c => c.id === cm[0].toUpperCase()) : null;
+  const im = text.match(/\bH[A-Z]-\d{4}\b/);
+  const p = cs ? PI[cs.p] : ibMatchPerson(text, e.fromName || '');
+  const dts = ibFindDates(text), pts = [], add = (n, why) => pts.push([n, why]);
+  const hot = IB_HOT.filter(w => low.includes(w));
+  if (hot.length) add(3, `Says <b>${esc(hot.slice(0, 2).join(', '))}</b>`);
+  const near = dts.map(d => [d[0], days(d[1])]).filter(d => d[1] >= 0).sort((a, b) => a[1] - b[1])[0];
+  if (near && near[1] <= 7) add(3, `Date <b>${esc(near[0])}</b> is <b>${near[1] === 0 ? 'today' : near[1] + ' days away'}</b>`);
+  else if (near && near[1] <= 14) add(1, `Date <b>${esc(near[0])}</b> is ${near[1]} days away`);
+  if (p && C.some(c => c.p === p.id && late(c))) add(2, `${esc(p.fn)} already has <b>an overdue case</b>`);
+  if (best && best.id === 'spring') add(1, 'Spring registration, <b>due Feb 24</b>');
+  if (e.rep >= 2) add(2, `<b>${e.rep + 1}th email</b> from this sender`);
+  const score = pts.reduce((a, b) => a + b[0], 0), lv = IB_LVL.find(l => score >= l[0]);
+  const sure = bs >= 4, key = !sure ? 'hum' : IB_ROUTE[best.id] === 'adv' && (!p || p.k !== 'S') && best.id !== 'rcl' ? 'sch' : IB_ROUTE[best.id];
+  const team = IB_TEAM[key], who = key === 'adv' ? (p ? p.ad : 'Advisor on duty') : team.who;
+  const emg = /airport|port of entry|denied entry|terminated|lost my status/.test(low);
+  const day = e.rcv.slice(0, 10), by = addBD(day, lv[3]);
+  if (emg) { const k2 = p && p.k !== 'S' ? 'sch' : 'adv'; return {topic: null, tname: 'Status emergency', sure: true, words: IB_HOT.filter(w => low.includes(w)), p, cs, inv: '', dts, pts: pts.concat([[0, '<b>Status emergency</b>: always Urgent']]), score, lv: IB_LVL[0], key: k2, team: IB_TEAM[k2], who: k2 === 'adv' && p ? p.ad : 'Advisor on duty', by: addBD(day, 1)}; }
+  return {topic: sure ? best : null, tname: sure ? IB_TOPIC[best.id] : 'Not sure', sure, words: best ? best.k.filter(k => low.includes(k)) : [], p, cs, inv: im ? im[0] : '', dts, pts, score, lv, key, team, who, by};
+}
+function ibAck(e, r) {
+  const n = 'HIO-' + e.id, hi = r.p ? r.p.fn : (e.fromName ? e.fromName.split(' ')[0] : 'there');
+  const tip = r.topic && IB_TIP[r.topic.id] ? '\n\n' + IB_TIP[r.topic.id] : '';
+  return {to: e.from, subj: `We received your email: ${r.tname === 'Not sure' ? 'your question' : r.tname} [${n}]`, body:
+`Dear ${hi},
+
+Thank you for writing to the Harvard International Office. We received your email on ${longDate(e.rcv.slice(0, 10))}. It is in our queue as ${n}.
+
+${r.lv[1] === 'Urgent' ? 'Because your date is close, a person will review it today. ' : ''}You will hear from us by ${longDate(r.by)}.${tip}
+
+If you write again, please keep ${n} in the subject line so your messages stay together.
+
+Harvard International Office`, how: ['Sent from the shared inbox within minutes of arrival', 'It only confirms receipt and the reply date. It never answers an eligibility question', 'The owner’s real reply follows by the date given']};
+}
+function ibRand(seed) { let a = seed; return () => { a |= 0; a = a + 0x6D2B79F5 | 0; let t = Math.imul(a ^ a >>> 15, 1 | a); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; }
+function ibMail(p) { return (p.fn + '.' + p.ln).toLowerCase().replace(/[^a-z.]/g, '') + '@example.edu'; }
+function ibSamples() {
+  const fs = P.filter(p => p.k === 'S' && p.v === 'F-1'), js = P.filter(p => p.k !== 'S' && p.v === 'J-1');
+  const lateC = C.find(c => late(c) && PI[c.p].k === 'S') || C.find(c => c.sg < 5), lp = PI[lateC.p];
+  const a = fs[7], b = fs[19], j = js[3], d = fs[31];
+  const md = s => { const x = new Date(s + 'T12:00:00'); return x.toLocaleDateString('en-US', {month: 'long', day: 'numeric'}); };
+  return [
+    ['Flying in 5 days', {fromName: name(a), from: ibMail(a), subj: 'Urgent: travel signature before my flight', body: `Hello, I fly home to see my family on ${md(addDays(RAW.today, 5))}. My I-20 signature is from last year. Is it still OK? This is urgent. Thank you, ${name(a)}`}],
+    ['Where is my case', {fromName: name(lp), from: ibMail(lp), subj: `Any update on ${lateC.id}?`, body: `Hi HIO, I have not heard back about my request ${lateC.id}. It has been pending for a while. Could you tell me the status? Best, ${name(lp)}`}],
+    ['Department extension', {fromName: 'Department administrator', from: 'dept.admin@example.edu', subj: `J-1 extension for ${name(j)}`, body: `Dear HIO, our department would like to extend the J-1 program for ${name(j)}, whose DS-2019 ends ${md(j.en)}. What do you need from us? Thank you.`}],
+    ['Hospital invoice', {fromName: 'Hospital accounts payable', from: 'ap@example-hospital.org', subj: 'Dispute on invoice HA-1126', body: 'Hello, we dispute one line on invoice HA-1126. The service date does not match our records and the rate looks wrong. Please send a revised invoice or a credit.'}],
+    ['New address', {fromName: name(b), from: ibMail(b), subj: 'I moved', body: `Hi, I moved to a new apartment in Somerville last weekend. How do I update my address? ${name(b)}`}],
+    ['Spring, arriving late', {fromName: name(d), from: ibMail(d), subj: 'Spring term question', body: `Hello, my visa appointment was delayed and I will arrive on January 30 for the spring semester. Will I still be registered by the deadline? ${name(d)}`}],
+    ['Not clear', {fromName: 'Visitor', from: 'someone@example.com', subj: 'Hello', body: 'Hello, can someone call me back please? Thanks.'}]
+  ];
+}
+function ibBuildQueue() {
+  const R = ibRand(20261210), pick = a => a[Math.floor(R() * a.length)];
+  const fs = P.filter(p => p.k === 'S' && /F-1|J-1/.test(p.v)), sc = P.filter(p => p.k !== 'S');
+  const md = s => new Date(s + 'T12:00:00').toLocaleDateString('en-US', {month: 'long', day: 'numeric'});
+  const T = [
+    () => { const p = pick(fs); return [p, 'Travel signature', `I travel on ${md(addDays(RAW.today, 1 + Math.floor(R() * 20)))}. Do I need a new travel signature?`]; },
+    () => { const c = pick(C.filter(c => c.sg < 5)), p = PI[c.p]; return [p, `Status of ${c.id}`, `Could you tell me where my case ${c.id} is? I have been waiting.`]; },
+    () => { const p = pick(fs); return [p, 'OPT question', 'I graduate in May. When should I apply for OPT and what is the fee?']; },
+    () => { const p = pick(fs); return [p, 'STEM extension', 'My OPT card ends soon. Can I extend with STEM OPT? My employer uses E-Verify.']; },
+    () => { const p = pick(fs); return [p, 'Spring registration', 'Is there anything I need to do for spring registration before the February deadline?']; },
+    () => { const p = pick(fs); return [p, 'New address', 'I moved last week. Where do I report my new address?']; },
+    () => { const p = pick(fs); return [p, 'Dropping a course', 'I want to drop a course and go part time this spring. Is that allowed?']; },
+    () => { const p = pick(sc); return [{fn: 'Department', ln: 'administrator', id: '', ad: ''}, `H-1B for ${name(p)}`, `We plan to hire ${name(p)} on H-1B in the summer. How do we start the petition and prevailing wage?`]; },
+    () => { const p = pick(sc); return [{fn: 'Department', ln: 'administrator', id: '', ad: ''}, `Extension for ${name(p)}`, `We need to extend ${name(p)}, who ends ${md(p.en)}. What is the process?`]; },
+    () => [{fn: 'Hospital', ln: 'accounts payable', id: '', ad: ''}, `Invoice dispute HB-${1000 + Math.floor(R() * 200)}`, 'We dispute a charge on this invoice. Please send a credit or a revised invoice.'],
+    () => { const p = pick(fs); return [p, 'URGENT: stuck at the airport', `I was stopped at the airport today and they asked about my status. Please help, this is urgent.`]; },
+    () => [{fn: 'Visitor', ln: '', id: '', ad: ''}, 'Question', 'Hello, please call me back when you can.']
+  ];
+  const W = [3, 4, 2, 1, 3, 2, 1, 1, 1, 1, 1, 1], bag = W.flatMap((w, i) => Array(w).fill(i));
+  const q = [], seen = {};
+  for (let i = 0; i < 34; i++) {
+    const FIX = [10, 0, 10, 1, 0, 1, 4, 2], [p, subj, body] = T[i < FIX.length ? FIX[i] : pick(bag)](), yday = i < 8, h = yday ? 9 + Math.floor(R() * 8) : 7 + Math.floor(R() * 10), mi = Math.floor(R() * 60);
+    const fromName = (p.fn + ' ' + p.ln).trim(), from = p.id ? ibMail(p) : fromName.toLowerCase().replace(/[^a-z]+/g, '.') + '@example.edu';
+    seen[from] = (seen[from] || 0); const rep = seen[from]++;
+    const day = yday ? addDays(RAW.today, -1) : RAW.today;
+    const e = {id: String(++IB_SEQ), rcv: `${day}T${String(h).padStart(2, '0')}:${String(mi).padStart(2, '0')}`, from, fromName, subj, body: body + (p.id ? `\n\n${fromName}` : ''), rep};
+    e.r = ibSort(e); e.st = yday && e.r.lv[2] !== 'u' && R() < .6 ? 'Replied' : R() < .25 ? 'Waiting on person' : R() < .5 ? 'Acknowledged' : 'New';
+    q.push(e);
+  }
+  return q;
+}
+const ibRank = e => [-e.r.score, e.r.by, e.rcv];
+function ibOrder(a, b) { const x = ibRank(a), y = ibRank(b); for (let i = 0; i < 3; i++) { if (x[i] < y[i]) return -1; if (x[i] > y[i]) return 1; } return 0; }
+const ibTime = s => { const [d, t] = s.split('T'); const [h, m] = t.split(':').map(Number); return (d === RAW.today ? '' : 'Yesterday ') + `${(h % 12) || 12}:${String(m).padStart(2, '0')} ${h < 12 ? 'a.m.' : 'p.m.'}`; };
+const ibLvl = r => `<span class="ib-lv ${r.lv[2]}">${r.lv[1]}</span>`;
+function ibResult(e, r, inQueue) {
+  return `<div class="ans t-${r.lv[2] === 'u' ? 'act' : r.sure ? 'info' : 'no'} ib-res"><div class="ans-h"><span class="ans-ic" aria-hidden="true">${r.lv[2] === 'u' ? '!' : r.sure ? '✓' : '?'}</span><div><small>Sorted in under a second</small><p>${ibLvl(r)} <b>${esc(r.tname)}</b> <span class="ib-to">to</span> <b>${esc(r.team.t)}</b>${r.who ? ` · ${esc(r.who)}` : ''}</p></div></div>
+  <div class="ans-k"><div class="${r.lv[2] === 'u' ? 'hot' : ''}"><span>Reply by</span><b>${wd(r.by)}</b><small>${r.lv[3]} business day${r.lv[3] > 1 ? 's' : ''} · ${r.lv[1].toLowerCase()}</small></div>
+  <div><span>Person</span>${r.p ? `<b>${esc(name(r.p))}</b><small>${r.p.v} · ${esc(r.p.s)} · advisor ${esc(r.p.ad)}</small>` : '<b>Not matched</b><small>a person confirms who wrote</small>'}</div>
+  <div><span>Queue number</span><b>HIO-${e.id}</b><small>${r.cs ? `linked to case <b>${r.cs.id}</b>` : r.inv ? `invoice <b>${esc(r.inv)}</b>` : 'new thread'}</small></div></div>
+  <div class="ans-2"><div><h4>Why this level</h4>${r.pts.length ? `<ul class="ans-ck ib-why">${r.pts.map(x => `<li><em>${x[0] ? '+' + x[0] : '★'}</em> ${x[1]}</li>`).join('')}</ul><p class="ib-sum">Score <b>${r.score}</b>: Urgent at 5, Soon at 2.</p>` : '<p class="ib-sum">No urgent signs. <b>Routine</b>, reply in 3 business days.</p>'}</div>
+  <div><h4>Found in the email</h4><div class="ib-found">${r.words.slice(0, 4).map(w => `<span>${esc(w)}</span>`).join('')}${r.dts.map(d => `<span class="d">${esc(d[0])}: ${wd(d[1])}</span>`).join('')}${r.cs ? `<button type="button" class="d" data-case="${r.cs.id}">${r.cs.id}</button>` : ''}${!r.words.length && !r.dts.length && !r.cs ? '<span class="n">Nothing the rules could use</span>' : ''}</div>
+  ${r.sure ? '' : '<p class="ib-sum"><b>Not sure of the topic</b>, so a person sorts it. Nothing is guessed.</p>'}</div></div>
+  ${mailCard(ibAck(e, r)).replace('✉ Draft email', '✉ Receipt sent to the sender')}
+  ${inQueue ? '' : `<div class="ib-act"><button type="button" class="btn fill" data-ib-add="1">Add to the queue</button>${r.p ? `<button type="button" class="btn" data-person="${r.p.id}">Open ${esc(r.p.fn)}’s record</button>` : ''}</div>`}</div>`;
+}
+function ibDraw() {
+  const v = document.getElementById('v-inbox'); if (!v) return;
+  const open = IB_Q.filter(e => e.st !== 'Replied'), list = open.filter(e => !IB_F || (IB_F === 'u' ? e.r.lv[2] === 'u' : IB_F === 'due' ? e.r.by <= RAW.today : e.r.key === IB_F)).sort(ibOrder);
+  const cnt = k => open.filter(e => e.r.key === k).length;
+  v.querySelector('#ib-tiles').innerHTML = [['', 'Open in the inbox', open.length, ''], ['u', 'Urgent', open.filter(e => e.r.lv[2] === 'u').length, 'hot'], ['due', 'Reply due today', open.filter(e => e.r.by <= RAW.today).length, ''], ['hum', 'Needs a person', cnt('hum'), '']].map(t => `<button type="button" class="ib-tile ${t[3]}${IB_F === t[0] ? ' on' : ''}" data-ibf="${t[0]}"><b>${t[2]}</b><span>${t[1]}</span></button>`).join('')
+    + `<div class="ib-tile plain"><b>${IB_Q.length - open.length}</b><span>Replied, still in the log</span></div>`;
+  v.querySelector('#ib-own').innerHTML = `<span>Owner</span>` + [['', 'All', open.length]].concat(Object.keys(IB_TEAM).map(k => [k, IB_TEAM[k].t, cnt(k)])).filter(x => x[2] || !x[0]).map(x => `<button type="button" class="chip${IB_F === x[0] ? ' on' : ''}" data-ibf="${x[0]}">${esc(x[1])} <b>${x[2]}</b></button>`).join('');
+  const shown = IB_ALL || IB_F ? list : list.filter((e, i) => i < 12 || e.fresh);
+  v.querySelector('#ib-more').innerHTML = list.length > 12 && !IB_F ? `<button type="button" class="btn" data-ibmore="1">${IB_ALL ? 'Show the top 12' : `Show all ${list.length}`}</button>` : '';
+  v.querySelector('#ib-tb').innerHTML = shown.map(e => `<tr class="click${e.fresh ? ' fresh' : ''}" data-ib="${e.id}"><td class="nw">${ibTime(e.rcv)}</td><td><b>${esc(e.fromName || e.from)}</b><small>${esc(e.subj)}</small></td><td>${esc(e.r.tname)}</td><td>${ibLvl(e.r)}</td><td>${esc(e.r.team.t)}<small>${esc(e.r.who)}</small></td><td class="nw ${e.r.by <= RAW.today ? 'due' : ''}"><b>${wd(e.r.by).replace(/, \d{4}$/, '')}</b></td><td><span class="ib-st">${e.st}</span></td></tr>`).join('') || '<tr><td colspan="7">Nothing here.</td></tr>';
+}
+function rInbox() {
+  const v = document.getElementById('v-inbox');
+  if (!IB_Q) IB_Q = ibBuildQueue();
+  const S = ibSamples();
+  v.innerHTML = `<p class="kick">Email intake</p><h1>Every email to the HIO inbox, sorted and queued</h1>
+  <p class="lede">When someone writes to HIO, the rules read the email, <b>find the topic, the person and any dates</b>, score how urgent it is, <b>route it to an owner with a reply date</b>, and send a short receipt. <b>People still write every real answer.</b> Proposed design with invented emails.</p>
+  <ol class="ib-flow">${[['Arrives', 'In the shared inbox'], ['Read', 'Topic, person, case number, dates'], ['Score', 'Urgent, Soon or Routine'], ['Route', 'To the owner and a person'], ['Queue', 'With a reply-by date'], ['Receipt', 'Sent within minutes']].map(s => `<li><b>${s[0]}</b><span>${s[1]}</span></li>`).join('')}</ol>
+  <h2 id="ib-try">Try it</h2>
+  <div class="ib-try"><div class="card"><div class="ib-samp"><span>Sample emails</span>${S.map((s, i) => `<button type="button" class="chip" data-ibs="${i}">${esc(s[0])}</button>`).join('')}</div>
+   <label class="ib-l">From<input id="ib-from" autocomplete="off" placeholder="Name"></label><label class="ib-l">Subject<input id="ib-subj" autocomplete="off"></label>
+   <label class="ib-l">Email<textarea id="ib-body" rows="6" placeholder="Paste or type an email"></textarea></label>
+   <button type="button" class="btn fill" id="ib-go">Sort this email</button></div>
+   <div id="ib-out"><div class="ib-empty"><b>Pick a sample email</b> or type one. The result shows the topic, the urgency and why, the owner, the reply date and the receipt.</div></div></div>
+  <h2 id="ib-q">Today’s queue</h2>
+  <p class="hint">Sorted by urgency, then by reply date. Select a tile or owner to filter, and a row to see the email and its receipt.</p>
+  <div class="ib-tiles" id="ib-tiles"></div><div class="ib-own chips" id="ib-own"></div>
+  <div class="scroll"><table class="nosort ib-t"><thead><tr><th>Received</th><th>From and subject</th><th>Topic</th><th>Level</th><th>Owner</th><th>Reply by</th><th>Status</th></tr></thead><tbody id="ib-tb"></tbody></table></div><p id="ib-more" class="ib-more"></p>
+  <h2 id="ib-rules">The rules</h2>
+  <div class="ib-rules"><div class="card"><h3>Topic and owner</h3><table class="nosort ib-rt"><thead><tr><th>Topic</th><th>Owner</th></tr></thead><tbody>${Object.keys(IB_TOPIC).map(k => `<tr><td><b>${IB_TOPIC[k]}</b><small>${esc(FQ[k].k.slice(0, 4).join(', '))}</small></td><td>${IB_TEAM[IB_ROUTE[k]].t}${IB_ROUTE[k] === 'adv' && k !== 'rcl' ? '<small>scholar team when a department writes</small>' : ''}</td></tr>`).join('')}<tr><td><b>Status emergency</b><small>airport, port of entry, denied, terminated</small></td><td>The person’s advisor<small>always Urgent, a person looks today</small></td></tr><tr><td><b>No clear topic</b><small>no word scores high enough</small></td><td>Needs a person</td></tr></tbody></table></div>
+   <div class="card"><h3>Urgency score</h3><ul class="ib-pts"><li><em>+3</em>Words like <b>urgent, emergency, airport, denied, terminated</b></li><li><em>+3</em>A date in the email <b>within 7 days</b> (+1 within 14)</li><li><em>+2</em>The person already has <b>an overdue case</b></li><li><em>+2</em><b>Third email</b> or more from the same sender</li><li><em>+1</em><b>Spring registration</b> before Feb 24</li></ul>
+   <div class="ib-lvls"><div class="u"><b>Urgent · 5+</b><span>Reply in <b>1 business day</b>, a person looks today</span></div><div class="s"><b>Soon · 2 to 4</b><span>Reply in <b>2 business days</b></span></div><div class="r"><b>Routine · 0 to 1</b><span>Reply in <b>3 business days</b></span></div></div>
+   <p class="hint">Reply targets are proposed, to set with the HIO Director.</p></div></div>
+  <h2 id="ib-safe">Safeguards</h2>
+  <div class="who4"><div><b>People decide</b><span>The receipt only confirms the email arrived and the reply date. It never answers an eligibility question.</span></div><div><b>Not sure, not guessed</b><span>A weak topic match goes to <b>Needs a person</b>. Nothing is routed on a guess.</span></div><div><b>Private by default</b><span>Receipts go only to the sender. No SEVIS, passport or case details in a subject line.</span></div><div><b>Checked every week</b><span>20 sorted emails are re-checked by hand. Target: <b>95% routed right</b>. Misses become new rules.</span></div></div>
+  <h2 id="ib-tools">How HIO could run it</h2>
+  <div class="ib-opt"><div><em>1</em><b>Start with what exists</b><span>Rules on the shared inbox move each email to an owner folder, and a flow tool such as Microsoft Power Automate adds a row to a shared queue list and sends the receipt.</span></div><div><em>2</em><b>Connect the case record</b><span>When an email names a case number, the queue row links to that case, so the owner sees its stage and due date.</span></div><div><em>3</em><b>Add suggestions later</b><span>An AI model may suggest the topic and a draft reply. A person approves every one, and the weekly check covers it too.</span></div></div>
+  <p class="src">Proposed design, to confirm with the HIO Director and Harvard IT. Every email, name and address here is invented.</p>`;
+  const put = s => { v.querySelector('#ib-from').value = s.fromName; v.querySelector('#ib-subj').value = s.subj; v.querySelector('#ib-body').value = s.body; IB_LAST = s; };
+  const run = () => { const b = v.querySelector('#ib-body').value.trim(); if (!b) return; const fn = v.querySelector('#ib-from').value.trim(), s = IB_LAST && IB_LAST.body === b ? IB_LAST : {fromName: fn, from: fn ? fn.toLowerCase().replace(/[^a-z]+/g, '.') + '@example.edu' : 'sender@example.edu'};
+    const e = {id: String(IB_SEQ + 1), rcv: RAW.today + 'T' + new Date().toTimeString().slice(0, 5), from: s.from, fromName: fn || s.fromName || '', subj: v.querySelector('#ib-subj').value, body: b, rep: IB_Q.filter(x => x.from === s.from).length};
+    e.r = ibSort(e); v._ib = e; v.querySelector('#ib-out').innerHTML = ibResult(e, e.r, false); };
+  v.querySelectorAll('[data-ibs]').forEach(b => b.onclick = () => { put(S[+b.dataset.ibs][1]); run(); });
+  v.querySelector('#ib-go').onclick = run;
+  if (v._pre) { put(v._pre); run(); v._pre = null; }
+  if (!v.dataset.ibw) { v.dataset.ibw = '1'; v.addEventListener('click', e => {
+    if (e.target.closest('[data-ibmore]')) { IB_ALL = !IB_ALL; return ibDraw(); }
+    const f = e.target.closest('[data-ibf]'); if (f) { IB_F = IB_F === f.dataset.ibf ? '' : f.dataset.ibf; return ibDraw(); }
+    const a = e.target.closest('[data-ib-add]'); if (a && v._ib) { const x = v._ib; IB_SEQ++; x.st = 'New'; x.fresh = true; IB_Q.forEach(y => y.fresh = false); x.fresh = true; IB_Q.push(x); v._ib = null; a.textContent = `Added as HIO-${x.id} ✓`; a.disabled = true; IB_F = ''; ibDraw(); return; }
+    const r = e.target.closest('tr[data-ib]'); if (r) { const x = IB_Q.find(y => y.id === r.dataset.ib); if (x) pushDlg(() => openDlg(`Email intake · HIO-${x.id}`, x.subj, `<div class="ib-mail"><p class="hint">From <b>${esc(x.fromName || x.from)}</b> &lt;${esc(x.from)}&gt; · ${ibTime(x.rcv)} · ${x.st}</p><pre>${esc(x.body)}</pre></div>${ibResult(x, x.r, true)}`)); }
+  }); }
+  ibDraw();
+}
+function ibFromAsk(q, f) {
+  const v = document.getElementById('v-inbox');
+  v._pre = {fromName: name(f), from: ibMail(f), subj: q.length > 60 ? q.slice(0, 57) + '…' : q, body: `${q}\n\n${name(f)}`};
+  go('inbox', 1);
+}
+
 const GROUPS = [
  {id: 'exec', t: 'Executive view', d: 'For the HIO Director: the whole picture on one screen'},
  {id: 'role', t: 'This role', d: 'Associate Director: my week, early warning, playbook, RACI and billing'},
- {id: 'team', t: 'Team view', d: 'Operations staff: queue, workload and procedures'},
+ {id: 'team', t: 'Team view', d: 'Operations staff: case queue, email intake, workload and procedures'},
  {id: 'client', t: 'Client profile', d: 'One page per student or scholar, and what they see'}
 ];
 const PAGES = [
@@ -1507,6 +1810,7 @@ const PAGES = [
  {id: 'raci', g: 'role', t: 'RACI', r: rRaci, subs: [['Every scenario', 'h1'], ['Where I am accountable', '#rc-me']]},
  {id: 'billing', g: 'role', t: 'Billing and disputes', r: rBilling, subs: [['Three channels', 'h1'], ['What an invoice carries', '#bi-what'], ['Hospital statements', '#bi-stm'], ['Latest lines', '#bi-reg'], ['By payer', '#bi-pay'], ['Card fees', '#bi-card'], ['Disputes', '#bi-dis'], ['Never on an invoice', '#bi-gov']]},
  {id: 'queue', g: 'team', t: 'Case queue', r: rQueue, subs: [['Owners', 'h1'], ['Every open case', '#qt']]},
+ {id: 'inbox', g: 'team', t: 'Email intake', r: rInbox, subs: [['How it sorts', 'h1'], ['Try it', '#ib-try'], ['Today’s queue', '#ib-q'], ['The rules', '#ib-rules'], ['Safeguards', '#ib-safe'], ['How HIO could run it', '#ib-tools']]},
  {id: 'team', g: 'team', t: 'Workload', r: rTeam, subs: [['By person', 'h1'], ['Balance', '#tm-bal'], ['Advisor handoffs', '#tm-adv'], ['Overdue by type', '#tm-late']]},
  {id: 'sops', g: 'team', t: 'Procedures', r: rSops, subs: [...new Set(SCEN.map(s => s.g))].map((g, i) => [g, '#sp-' + i])},
  {id: 'person', g: 'client', t: 'Profile', r: rPerson, subs: [['Summary', 'h1'], ['Open cases', '#pf-open'], ['All cases', '#pf-all']]},
@@ -1698,6 +2002,106 @@ CUR = PG[start] ? start : 'exec'; navTabs(PG[CUR].g); document.getElementById('v
 @media(max-width:620px){.brand .mh-txt small{display:none}.cdn b{font-size:20px}}
 @media print{.brand,.viewbar{background:#fff!important}.vhero::before{display:none}.vhero h1{color:#1f2a30!important}.vhero .lede{color:#1f2a30!important}.vhero .kick{color:#8e263e!important}}
 @media(max-width:900px){.views4{padding-top:10px!important}}
+
+/* ---- Ask: scannable answer cards ---- */
+@media(min-width:901px){.chatg{grid-template-columns:minmax(0,7fr) minmax(0,3fr)!important}}
+.msg.bot .ans{min-width:0}.chatc{min-width:0}
+#chatLog{height:560px!important;gap:10px!important;padding:6px!important;scroll-behavior:auto}
+.msg.me{background:#13243b!important;max-width:80%!important;font-size:14.5px}
+.msg.bot{max-width:100%!important;width:100%;background:transparent!important;border:0!important;padding:0!important}
+.msg.bot.hello{background:#f5f8fb!important;border:1px solid #d5dde7!important;padding:10px 12px!important;width:auto}
+.ans{background:#fff;border:1px solid #d5dde7;border-left:5px solid #13243b;border-radius:10px;padding:12px 14px;display:flex;flex-direction:column;gap:10px;font-size:14.5px;line-height:1.45}
+.ans.t-act{border-left-color:#a51c30}.ans.t-ok{border-left-color:#2f7d6d}.ans.t-no{border-left-color:#8a96a3}
+.ans-h{display:flex;gap:10px;align-items:flex-start}
+.ans-ic{flex:none;width:28px;height:28px;border-radius:50%;display:grid;place-items:center;font-weight:700;font-size:15px;color:#fff;background:#13243b;margin-top:2px}
+.t-act .ans-ic{background:#a51c30}.t-ok .ans-ic{background:#2f7d6d}.t-no .ans-ic{background:#8a96a3}
+.ans-h small{display:block;font-size:12px;color:#5d6970;letter-spacing:.02em}
+.ans-h p{margin:1px 0 0;font-size:17px;line-height:1.35;color:#13243b}
+.ans-k{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px}
+.ans-k>div{background:#f5f8fb;border:1px solid #e1e7ee;border-radius:8px;padding:7px 10px;display:flex;flex-direction:column;gap:1px;min-width:0}
+.ans-k>div>span{font-size:12px;color:#5d6970}
+.ans-k>div b{color:#13243b;font-size:15px;line-height:1.3;overflow-wrap:anywhere}
+.ans-k>div small{font-size:12.5px;color:#5d6970;line-height:1.3}
+.ans-k>div.hot{background:#fbeef0;border-color:#e9b9c3}.ans-k>div.hot b{color:#a51c30}
+.ans-2{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:12px}
+.ans-2 h4{margin:0 0 5px;font-size:13px;color:#5d6970;font-weight:600}
+.ans-ck{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:4px}
+.ans-ck li{position:relative;padding-left:24px}
+.ans-ck li::before{content:'✓';position:absolute;left:0;top:2px;width:16px;height:16px;border-radius:4px;background:#e6f1ee;color:#2f7d6d;font-size:11px;font-weight:700;display:grid;place-items:center}
+.ans-fl{list-style:none;margin:0;padding:0;counter-reset:fl;display:flex;flex-direction:column}
+.ans-fl li{counter-increment:fl;position:relative;padding:0 0 8px 30px;display:flex;flex-direction:column}
+.ans-fl li::before{content:counter(fl);position:absolute;left:0;top:1px;width:20px;height:20px;border-radius:50%;background:#13243b;color:#fff;font-size:11.5px;font-weight:700;display:grid;place-items:center}
+.ans-fl li:not(:last-child)::after{content:'';position:absolute;left:9.5px;top:23px;bottom:1px;width:1px;background:#c9d3df}
+.ans-fl em{font-style:normal;font-weight:700;color:#13243b;font-size:13px}
+.ans-fl span{font-size:14px}
+.ans-w{display:flex;gap:9px;align-items:flex-start;margin:0;background:#fbeef0;border:1px solid #e9b9c3;border-radius:8px;padding:7px 10px}
+.ans-w>b{flex:none;width:18px;height:18px;border-radius:50%;background:#a51c30;color:#fff;font-size:12px;display:grid;place-items:center;margin-top:2px}
+.ans-l{display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center;font-size:13.5px;border-top:1px solid #eef1f4;padding-top:8px}
+.ans-l a{color:#13243b;font-weight:600}.ans-l a::after{content:' ↗';font-weight:400}
+.ans-rel{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-top:2px}
+.ans-rel>span{font-size:12px;color:#5d6970;margin-right:2px}
+.ans-rel button{border:1px solid #cdd6e1;background:#fff;color:#13243b;border-radius:999px;padding:3px 10px;font:inherit;font-size:13px;cursor:pointer}
+.ans-rel button:hover{background:#e8edf3}
+.hello .ans-rel{margin-top:8px}
+.ans-case{border:1px solid #e1e7ee;border-radius:8px;padding:7px 10px}
+.ans-case>span{font-size:13.5px}.ans-case .ov{font-style:normal;color:#a51c30;font-weight:700}
+.stp{list-style:none;margin:6px 0 0;padding:0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr))}
+.stp li{position:relative;display:flex;flex-direction:column;align-items:center;text-align:center;gap:3px;font-size:11.5px;color:#8a96a3}
+.stp li i{width:14px;height:14px;border-radius:50%;background:#fff;border:2px solid #c9d3df;z-index:1}
+.stp li:not(:last-child)::after{content:'';position:absolute;top:6px;left:50%;width:100%;height:2px;background:#c9d3df}
+.stp li.d i{background:#2f7d6d;border-color:#2f7d6d}.stp li.d::after{background:#2f7d6d}.stp li.d{color:#2f7d6d}
+.stp li.n i{background:#a51c30;border-color:#a51c30;box-shadow:0 0 0 3px #f3d3da}.stp li.n{color:#a51c30;font-weight:700}
+.faqg h3{font-size:13px;color:#5d6970;font-weight:600;margin:12px 0 5px}.faqg h3:first-child{margin-top:0}
+.faq.hot{border-color:#e9b9c3!important;background:#fbeef0!important;color:#a51c30;font-weight:700}
+@media(max-width:900px){#chatLog{height:68vh!important}.ans-h p{font-size:16px}}
+@media print{#chatLog{height:auto!important;overflow:visible!important}}
+
+/* ---- Email intake ---- */
+.ib-flow{list-style:none;margin:14px 0 6px;padding:0;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:0;counter-reset:ib}
+.ib-flow li{counter-increment:ib;position:relative;padding:0 8px;display:flex;flex-direction:column;align-items:center;text-align:center;gap:2px}
+.ib-flow li::before{content:counter(ib);width:30px;height:30px;border-radius:50%;background:#13243b;color:#fff;font-weight:700;display:grid;place-items:center;z-index:1;margin-bottom:4px}
+.ib-flow li:not(:last-child)::after{content:'';position:absolute;top:15px;left:50%;width:100%;height:2px;background:#c9d3df}
+.ib-flow li:last-child::before{background:#2f7d6d}
+.ib-flow b{color:#13243b;font-size:15px}.ib-flow span{font-size:12.5px;color:#5d6970;line-height:1.3}
+.ib-try{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:14px;align-items:start}
+.ib-samp{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-bottom:10px}.ib-samp>span{font-size:12.5px;color:#5d6970;margin-right:2px}
+.ib-l{display:flex;flex-direction:column;gap:3px;font-size:12.5px;color:#5d6970;margin-bottom:8px}
+.ib-l input,.ib-l textarea{font:inherit;font-size:14.5px;color:#1f2a30;padding:7px 10px;border:1px solid #c9ceca;border-radius:6px;resize:vertical}
+.ib-empty{border:1px dashed #c9d3df;border-radius:10px;padding:18px;color:#5d6970;background:#f5f8fb}
+.ib-res .ans-h p{font-size:16px}
+.ib-lv{display:inline-block;font-size:12.5px;font-weight:700;border-radius:999px;padding:1px 9px;vertical-align:1px;white-space:nowrap}
+.ib-lv.u{background:#a51c30;color:#fff}.ib-lv.s{background:#fbf0d9;color:#7a5410;border:1px solid #ead8b5}.ib-lv.r{background:#e8edf3;color:#13243b}
+.ib-why li::before{display:none}.ib-why li{padding-left:0}.ib-why em{font-style:normal;font-weight:700;color:#a51c30;display:inline-block;min-width:26px}
+.ib-sum{margin:6px 0 0;font-size:13.5px;color:#5d6970}
+.ib-found{display:flex;flex-wrap:wrap;gap:5px}
+.ib-found span,.ib-found button{font:inherit;font-size:12.5px;border-radius:6px;padding:2px 8px;background:#e8edf3;color:#13243b;border:0}
+.ib-found .d{background:#fbeef0;color:#a51c30;font-weight:700}.ib-found button.d{cursor:pointer;text-decoration:underline}.ib-found .n{background:#f5f6f5;color:#5d6970}
+.ib-act{display:flex;flex-wrap:wrap;gap:8px}
+.ib-tiles{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;margin:8px 0}
+.ib-tile{font:inherit;text-align:left;background:#fff;border:1px solid #d5dde7;border-radius:10px;padding:8px 12px;display:flex;flex-direction:column;cursor:pointer;color:#13243b}
+.ib-tile b{font-size:26px;line-height:1.1}.ib-tile span{font-size:13px;color:#5d6970}
+.ib-tile.hot b{color:#a51c30}.ib-tile.on{border-color:#13243b;box-shadow:inset 0 0 0 1px #13243b;background:#f5f8fb}
+.ib-tile.plain{cursor:default;background:#f5f6f5}
+.ib-own{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:4px 0 8px}.ib-own>span{font-size:12.5px;color:#5d6970}
+.ib-t td{vertical-align:top}.ib-t td small{display:block;color:#5d6970;font-size:12.5px}.ib-t .nw{white-space:nowrap}.ib-t td.due b{color:#a51c30}
+.ib-t tr.fresh td{background:#fdf6e3}
+.ib-st{font-size:12.5px;color:#5d6970;white-space:nowrap}
+.ib-rules{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;align-items:start}
+.ib-rules h3{margin-top:0}
+.ib-rt td small{display:block;color:#5d6970;font-size:12px}
+.ib-pts{list-style:none;margin:0 0 10px;padding:0;display:flex;flex-direction:column;gap:6px}.ib-pts em{font-style:normal;font-weight:700;color:#a51c30;display:inline-block;min-width:30px}
+.ib-lvls{display:flex;flex-direction:column;gap:6px}
+.ib-lvls div{border-radius:8px;padding:6px 10px;display:flex;flex-direction:column}.ib-lvls span{font-size:13.5px}
+.ib-lvls .u{background:#fbeef0;border:1px solid #e9b9c3}.ib-lvls .u b{color:#a51c30}.ib-lvls .s{background:#fdf6e3;border:1px solid #ead8b5}.ib-lvls .r{background:#f5f8fb;border:1px solid #d5dde7}
+.ib-opt{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.ib-opt div{background:#fff;border:1px solid #d5dde7;border-radius:10px;padding:10px 12px;display:flex;flex-direction:column;gap:3px}
+.ib-opt em{font-style:normal;width:24px;height:24px;border-radius:50%;background:#13243b;color:#fff;font-weight:700;display:grid;place-items:center;font-size:13px}
+.ib-opt b{color:#13243b}.ib-opt span{font-size:14px}
+.ib-mail pre{white-space:pre-wrap;font:inherit;background:#f5f8fb;border:1px solid #d5dde7;border-radius:8px;padding:10px 12px;margin:0 0 10px}
+@media(max-width:900px){.ib-try,.ib-rules{grid-template-columns:1fr}.ib-tiles{grid-template-columns:repeat(2,minmax(0,1fr))}.ib-opt{grid-template-columns:1fr}
+ .ib-flow{grid-template-columns:repeat(3,minmax(0,1fr));row-gap:12px}.ib-flow li:nth-child(3)::after{display:none}}
+@media(max-width:560px){.ib-t thead{display:none}.ib-t tr{display:grid;grid-template-columns:1fr auto;gap:2px 10px;padding:8px 0;border-bottom:1px solid #e1e7ee}.ib-t td{border:0!important;padding:0 4px!important}.ib-t td:nth-child(2){grid-column:1/-1;order:-1}}
+.ib-to{font-weight:400;color:#5d6970;font-size:14px}
 </style><script>(() => {
   const n = document.getElementById('cdn-n');
   if (n) n.textContent = Math.max(0, Math.ceil((new Date('2027-02-24T23:59:00') - new Date()) / 864e5));
