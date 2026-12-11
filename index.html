@@ -3616,5 +3616,67 @@ html.paged main>section[data-s].pg-on{display:block;min-height:auto}
   bar.appendChild(tools);
 })();
 </script>
+<style id="masthead-v3">
+.top{background:#13243b!important;border-bottom:3px solid #a51c30!important;box-shadow:none}
+.top::before{display:none}
+.mh-txt b{color:#fff!important}.mh-txt small{color:#b9c6d6!important}
+.mh-mark{background:#a51c30!important;color:#fff!important;box-shadow:none!important}
+.top .idx{border-top:1px solid rgba(255,255,255,.10)!important}
+.top .idx a{color:#d5dde7!important;border-bottom-color:transparent}
+.top .idx a:hover{color:#fff!important}
+.top .idx a.on{color:#fff!important;border-bottom:2px solid #e9c46a!important}
+.top .idx a b{background:rgba(255,255,255,.12)!important;color:#fff!important}
+.top .idx a.on b{background:#e9c46a!important;color:#3d2c05!important}
+.top .idx .ni-c{color:#9fb0c4!important;background:none!important;border:0!important}
+.top .fx-btn{background:#a51c30!important;color:#fff!important;border-color:#a51c30!important}
+.top .fx-btn:hover{background:#8e1828!important}
+.top .scanbar{border-color:rgba(255,255,255,.25)!important;background:#1d3250!important}
+.top .scanbar button{color:#d5dde7!important;background:transparent!important}
+.top .scanbar button[aria-pressed="true"],.top .scanbar button.on{background:#fff!important;color:#13243b!important}
+.mh-due{display:none!important}
+.sh-row{background:#e8edf3;border-bottom:1px solid #d5dde7}
+.sh-in{display:flex;flex-wrap:wrap;align-items:center;gap:8px;padding:8px 0}
+.sh-in>b{font-size:11.5px;letter-spacing:.08em;color:#13243b;margin-right:4px;white-space:nowrap}
+.sh-in a{display:inline-flex;align-items:center;gap:6px;background:#fff;color:#13243b;border:1px solid #cdd6e1;border-radius:18px;padding:4px 13px;font-size:13.5px;text-decoration:none}
+.sh-in a:hover{border-color:#13243b}
+.sh-in a.hot{background:#13243b;color:#fff;border-color:#13243b}
+.hero-b{position:relative;isolation:isolate;text-align:center;padding:34px 0 28px;margin:-28px 0 26px;color:#c9d3df}
+.hero-b::before{content:"";position:absolute;top:0;bottom:0;left:calc(50% - 50vw);right:calc(50% - 50vw);background:#13243b;z-index:-1}
+.hero-b .kick{color:#e9a3b2!important}
+.hero-b h1{color:#e9c46a!important;max-width:24ch;margin:6px auto 10px!important}
+.hero-b .lede{color:#c9d3df!important;max-width:68ch;margin:0 auto!important}
+.hero-b .lede .tm{color:#fff!important;border-bottom-color:#7f93ad!important}
+.hb-pills{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin-top:18px}
+.hb-pills span{border:1px solid #4b6280;color:#fff;border-radius:18px;padding:5px 14px;font-size:14px}
+.hb-pills span b{color:#fff;font-size:16px;margin-right:4px}
+.hb-pills a{background:#e9c46a;color:#3d2c05;border-radius:18px;padding:5px 14px;font-size:14px;text-decoration:none}
+.hb-pills a b{font-size:16px;margin:0 3px}
+.hero-b .dl,.hero-b .facts{display:none!important}
+@media(max-width:620px){.hero-b{padding:24px 0 20px}.hero-b h1{font-size:26px!important}.sh-in{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}.sh-in::-webkit-scrollbar{display:none}.sh-in a{white-space:nowrap}}
+@media print{.top,.sh-row{display:none}.hero-b{color:#1f2a30;margin-top:0!important;padding-top:8px}.hb-pills{display:none!important}.hero-b .lede .tm{color:#1f2a30!important}.hero-b .kick{color:#8e263e!important}.hero-b::before{display:none}.hero-b h1{color:#1f2a30!important}.hero-b .lede{color:#1f2a30!important}.hb-pills span,.hb-pills a{color:#1f2a30;border-color:#999;background:none}.hero-b .facts{display:grid!important}}
+</style>
+<script>
+(() => {
+  const top = document.querySelector('.top'); if (!top || document.querySelector('.sh-row')) return;
+  const sh = document.createElement('div'); sh.className = 'sh-row';
+  sh.innerHTML = '<div class="wrap sh-in"><b>START HERE</b><a class="hot" href="#sx-spring">Spring readiness · Feb 24</a><a href="tracker.html">Operations tracker ↗</a><a href="HIO_Sample_Reports.pdf" target="_blank" rel="noopener">Seven reports · PDF</a><a href="career-profile.html">Career profile ↗</a></div>';
+  top.after(sh);
+  const via = href => { const tmp = document.createElement('a'); tmp.href = href; tmp.style.display = 'none'; top.appendChild(tmp); tmp.click(); tmp.remove(); };
+  sh.addEventListener('click', e => { const a = e.target.closest('a[href^="#"]'); if (!a) return; e.preventDefault(); e.stopPropagation(); via(a.getAttribute('href')); });
+  const ov = document.getElementById('overview'); if (!ov) return;
+  const kick = ov.querySelector(':scope > .kick'), h1 = ov.querySelector(':scope > h1'), lede = ov.querySelector(':scope > .lede'), dl = ov.querySelector(':scope > .dl'), facts = ov.querySelector(':scope > .facts');
+  if (!h1) return;
+  const hb = document.createElement('div'); hb.className = 'hero-b'; h1.before(hb);
+  [kick, h1, lede, dl, facts].forEach(n => n && hb.appendChild(n));
+  const days = Math.max(0, Math.ceil((new Date('2027-02-24T23:59:00') - new Date()) / 864e5));
+  const pills = document.createElement('div'); pills.className = 'hb-pills';
+  pills.innerHTML = '<span><b>10,158</b>students and scholars</span><span><b>5,627</b>students</span><span><b>4,531</b>scholars</span><span><b>150</b>countries</span><a href="#sx-spring" class="hb-due">SEVIS registration due Feb 24 ·<b>' + days + '</b>days</a>';
+  hb.appendChild(pills);
+  const tin = top.querySelector('.top-in'), shi = sh.querySelector('.sh-in');
+  const fit = () => { if (tin) { const cs = getComputedStyle(tin); shi.style.maxWidth = cs.maxWidth; shi.style.paddingLeft = cs.paddingLeft; shi.style.paddingRight = cs.paddingRight; shi.style.width = cs.width; } if (!ov.classList.contains('pg-on') && document.documentElement.classList.contains('paged')) return; hb.style.marginTop = '0px'; const gap = hb.getBoundingClientRect().top - sh.getBoundingClientRect().bottom; hb.style.marginTop = (-gap) + 'px'; };
+  fit(); addEventListener('resize', fit); addEventListener('load', fit); setTimeout(fit, 400);
+  pills.querySelector('.hb-due').addEventListener('click', e => { e.preventDefault(); e.stopPropagation(); via('#sx-spring'); });
+})();
+</script>
 </body>
 </html>
