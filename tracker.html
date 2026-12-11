@@ -2196,25 +2196,27 @@ const mxShow = (label, k) => k ? `${esc(k.name || label.replace(/^\[|\]$/g, ''))
 function mxHtmlBody(body) {
   return mailHi(esc(body)).split('\n\n').map(x => `<p style="margin:0 0 12px">${x.replace(/\n/g, '<br>')}</p>`).join('').replace(/<b class="mk">/g, '<b>').replace(/<span class="ph">/g, '<span style="background:#fff2cc">');
 }
-function mxEml(to, cc, subj, body) {
+function mxEml(to, cc, subj, body, rich) {
   const b64 = s => btoa(unescape(encodeURIComponent(s)));
-  const html = `<html><body style="font-family:Calibri,Arial,sans-serif;font-size:11pt">${mxHtmlBody(body)}</body></html>`;
+  const html = rich || `<html><body style="font-family:Calibri,Arial,sans-serif;font-size:11pt">${mxHtmlBody(body)}</body></html>`;
   const lines = ['X-Unsent: 1', to ? `To: ${to}` : '', cc ? `Cc: ${cc}` : '', `Subject: =?UTF-8?B?${b64(subj)}?=`, 'MIME-Version: 1.0', 'Content-Type: text/html; charset=UTF-8', 'Content-Transfer-Encoding: base64', '', b64(html).replace(/.{76}/g, '$&\r\n')].filter((l, i) => l !== '' || i === 7);
   return new Blob([lines.join('\r\n')], {type: 'message/rfc822'});
 }
 function mxButtons(m, id) {
   const tk = mxContact(m.to, m._c), ck = m.cc ? mxContact(m.cc, m._c) : null, to = tk ? tk.email : '', cc = ck ? ck.email : '';
-  MX_STORE[id] = {to, cc, subj: m.subj, body: m.body};
-  return `<a class="btn fill xl-mail" href="${mailtoHref(to, m.subj, m.body, cc)}">${XL_ENV} Open in email</a><button type="button" class="btn" data-mx-eml="${id}">⬇ Outlook draft, bold kept</button><button type="button" class="lnk" data-mx-copy="${id}">Copy with bold</button>`;
+  MX_STORE[id] = {to, cc, subj: m.subj, body: m.body, rich: m.rich || ''};
+  return m.rich ? `<button type="button" class="btn fill" data-mx-eml="${id}">${XL_ENV} Outlook draft, as designed</button><button type="button" class="btn" data-mx-html="${id}">⬇ HTML email file</button><button type="button" class="btn" data-mx-copy="${id}">Copy designed email</button><a class="lnk" href="${mailtoHref(to, m.subj, m.body, cc)}">Plain-text email instead</a>` : `<a class="btn fill xl-mail" href="${mailtoHref(to, m.subj, m.body, cc)}">${XL_ENV} Open in email</a><button type="button" class="btn" data-mx-eml="${id}">⬇ Outlook draft, bold kept</button><button type="button" class="lnk" data-mx-copy="${id}">Copy with bold</button>`;
 }
 const MX_STORE = {};
 document.addEventListener('click', async e => {
+  const hb = e.target.closest('[data-mx-html]');
+  if (hb) { const x = MX_STORE[hb.dataset.mxHtml]; if (!x) return; const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([x.rich], {type: 'text/html'})); a.download = `${x.subj.replace(/[^\w .-]+/g, ' ').replace(/\s+/g, ' ').trim().slice(0, 60).trim()}.html`; document.body.appendChild(a); a.click(); setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 1500); hb.textContent = 'Downloaded ✓'; return; }
   const d = e.target.closest('[data-mx-eml]'), c = e.target.closest('[data-mx-copy]'); if (!d && !c) return;
   const x = MX_STORE[(d || c).dataset.mxEml || (d || c).dataset.mxCopy]; if (!x) return;
-  if (d) { const a = document.createElement('a'); a.href = URL.createObjectURL(mxEml(x.to, x.cc, x.subj, x.body)); a.download = `Draft - ${x.subj.replace(/[^\w .-]+/g, ' ').replace(/\s+/g, ' ').trim().slice(0, 60).trim()}.eml`; document.body.appendChild(a); a.click(); setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 1500); d.textContent = 'Downloaded ✓ open it in Outlook'; return; }
-  const html = mxHtmlBody(x.body); let ok = false;
+  if (d) { const a = document.createElement('a'); a.href = URL.createObjectURL(mxEml(x.to, x.cc, x.subj, x.body, x.rich)); a.download = `Draft - ${x.subj.replace(/[^\w .-]+/g, ' ').replace(/\s+/g, ' ').trim().slice(0, 60).trim()}.eml`; document.body.appendChild(a); a.click(); setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 1500); d.textContent = 'Downloaded ✓ open it in Outlook'; return; }
+  const html = x.rich ? x.rich.replace(/^[\s\S]*<body[^>]*>|<\/body>[\s\S]*$/g, '') : mxHtmlBody(x.body); let ok = false;
   try { await navigator.clipboard.write([new ClipboardItem({'text/html': new Blob([html], {type: 'text/html'}), 'text/plain': new Blob([x.body], {type: 'text/plain'})})]); ok = true; } catch (err) { try { ok = await copyText(x.body); } catch (e2) {} }
-  const o = c.textContent; c.textContent = ok ? 'Copied with bold ✓ paste into the email' : 'Select and copy'; setTimeout(() => c.textContent = o, 2500);
+  const o = c.textContent; c.textContent = ok ? (x.rich ? 'Copied ✓ paste into a new email' : 'Copied with bold ✓ paste into the email') : 'Select and copy'; setTimeout(() => c.textContent = o, 2500);
 });
 
 /* ---------- Send a status update to the student or scholar ---------- */
@@ -2254,18 +2256,44 @@ If you have a question, reply to this email or contact your advisor, ${p.ad}.
 
 Harvard International Office`};
 }
+
+/* designed HTML email: table layout and inline styles, so it looks the same in Outlook, Gmail and Apple Mail */
+function suHtml(p, kind, subj) {
+  const F = "font-family:Cambria,Georgia,'Times New Roman',serif;", op = C.filter(c => c.p === p.id && c.sg < 5).sort((a, b) => a.du.localeCompare(b.du));
+  const head = `<tr><td style="background:#13243b;padding:18px 24px;border-bottom:4px solid #a51c30;${F}"><div style="color:#ffffff;font-size:20px;font-weight:bold">Harvard International Office</div><div style="color:#c9d3df;font-size:13px;margin-top:2px">${kind === 'n' ? 'Request update' : 'Your request update'} · ${esc(longDate(RAW.today))}</div></td></tr>`;
+  const foot = `<tr><td style="padding:16px 24px 20px;border-top:1px solid #e1e7ee;${F}font-size:13px;color:#5d6970">${kind === 's' ? '<b style="color:#a51c30">This email includes your student record details. Please do not forward it.</b><br><br>' : ''}Harvard International Office · Smith Campus Center, Suite 864 · 617-495-2789<br>Questions? Reply to this email or contact your advisor, <b style="color:#13243b">${esc(p.ad)}</b>.</td></tr>`;
+  const wrap = body => `<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${esc(subj)}</title></head><body style="margin:0;padding:0;background:#eef1f4"><table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="background:#eef1f4"><tr><td align="center" style="padding:24px 12px"><table role="presentation" width="600" cellpadding="0" cellspacing="0" border="0" style="width:100%;max-width:600px;background:#ffffff;border:1px solid #d5dde7;border-radius:10px;${F}color:#1f2a30">${head}${body}${foot}</table></td></tr></table></body></html>`;
+  const hi = t => `<b style="color:#13243b">${t}</b>`;
+  if (kind === 'n') return wrap(`<tr><td style="padding:24px;${F}font-size:16px;line-height:1.55">Dear ${esc(p.fn)},<br><br>There is ${hi('an update on your request')} with the Harvard International Office.<br><br>Please sign in with your ${hi('HarvardKey')} to see it.</td></tr>
+  <tr><td align="left" style="padding:0 24px 22px"><table role="presentation" cellpadding="0" cellspacing="0" border="0"><tr><td style="background:#a51c30;border-radius:6px"><a href="#" style="display:inline-block;padding:11px 22px;${F}font-size:16px;font-weight:bold;color:#ffffff;text-decoration:none">Sign in to see your update</a></td></tr></table><div style="${F}font-size:13px;color:#5d6970;margin-top:10px">For your privacy, this email does not include the details.</div></td></tr>`);
+  const steps = c => `<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="margin:10px 0 4px"><tr>${PSHORT.map((n, i) => `<td width="20%" style="padding:0 2px;vertical-align:top"><div style="height:6px;border-radius:3px;background:${i < c.sg ? '#2f7d6d' : i === c.sg ? '#a51c30' : '#d5dde7'}"></div><div style="${F}font-size:11px;margin-top:4px;text-align:center;color:${i < c.sg ? '#2f7d6d' : i === c.sg ? '#a51c30' : '#8a96a3'};${i === c.sg ? 'font-weight:bold;' : ''}">${n}</div></td>`).join('')}</tr></table>`;
+  const cell = (lab, val, hot) => `<td width="33%" style="padding:4px;vertical-align:top"><div style="background:${hot ? '#fbeef0' : '#f5f8fb'};border:1px solid ${hot ? '#e9b9c3' : '#e1e7ee'};border-radius:6px;padding:8px 10px;${F}"><div style="font-size:12px;color:#5d6970">${lab}</div><div style="font-size:15px;font-weight:bold;color:${hot ? '#a51c30' : '#13243b'};margin-top:2px">${val}</div></div></td>`;
+  const card = c => `<tr><td style="padding:6px 24px"><table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="border:1px solid #d5dde7;border-left:5px solid ${late(c) || c.sg === 0 ? '#a51c30' : '#13243b'};border-radius:8px"><tr><td style="padding:12px 14px;${F}">
+   <div style="font-size:17px;font-weight:bold;color:#13243b">${esc(c.t)}</div><div style="font-size:13px;color:#5d6970">Request ${c.id} · ${esc(PST[c.sg])}</div>${steps(c)}
+   <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0"><tr>${cell('Where it is', `Step ${c.sg + 1} of 5`)}${cell(late(c) ? 'Planned for' : 'Expected by', esc(wd(c.du)), late(c))}${cell('What you need to do', c.sg === 0 ? 'Send the missing documents' : 'Nothing right now', c.sg === 0)}</tr></table>
+   ${late(c) ? `<div style="margin-top:8px;background:#fdf6e3;border:1px solid #ead8b5;border-radius:6px;padding:8px 10px;font-size:14px">This is ${hi('taking longer than planned')}. We have flagged it for a quicker review. You do not need to do anything unless we email you.</div>` : ''}
+   </td></tr></table></td></tr>`;
+  const spring = p.k === 'S' && /F-1|J-1/.test(p.v) ? `<tr><td style="padding:6px 24px"><div style="background:#fbeef0;border:1px solid #e9b9c3;border-radius:8px;padding:10px 14px;${F}font-size:15px;line-height:1.5"><b style="color:#a51c30">Spring SEVIS registration is due February 24, 2027.</b><br>Please make sure your spring enrollment is confirmed with your School.</div></td></tr>` : '';
+  return wrap(`<tr><td style="padding:22px 24px 8px;${F}font-size:16px;line-height:1.55">Dear ${esc(p.fn)},<br><br>Here is where your requests with the Harvard International Office stand today. You have ${hi(op.length ? op.length + ' open request' + (op.length > 1 ? 's' : '') : 'no open requests')}.</td></tr>
+  ${op.map(card).join('')}${spring}
+  <tr><td style="padding:8px 24px 18px;${F}font-size:15px">Your program end date on file: ${hi(esc(longDate(p.en)))}</td></tr>`);
+}
+
 function suPop(pid, kind) {
   const p = PI[pid]; kind = kind || 'n';
   const m = suMail(p, kind), id = 'su' + (++MAILN), last = (SU_LOG[pid] || [])[0];
+  m.rich = suHtml(p, kind, m.subj);
   openDlg('Send a status update', `${name(p)} · ${p.v} · ${SC[p.s].code}`, `<div class="xl-pop">
   <fieldset class="xl-sc"><legend>Which email</legend>
    <label><input type="radio" name="su-k" value="n"${kind === 'n' ? ' checked' : ''}> <b>Sign-in notice</b> · no details, safe for normal email. <span class="hint">Use this when the person can sign in with HarvardKey.</span></label>
    <label><input type="radio" name="su-k" value="s"${kind === 's' ? ' checked' : ''}> <b>Full summary</b> · request, step, expected date, what to do. <span class="hint">Only for someone who cannot sign in yet.</span></label></fieldset>
   ${kind === 's' ? '<p class="xl-sec"><b>Turn on Encrypt before sending.</b> In Outlook: Options, then Encrypt. This email holds student record details, which are Level 3 data.</p>' : '<p class="xl-ok" style="margin:0"><b>No private details.</b> <span>The person signs in to see their status, so nothing sensitive sits in their inbox.</span></p>'}
   <div class="ib-inbox"><div class="ib-mh"><span><small>From</small><b>Harvard International Office</b></span><span><small>To</small>${esc(m.toName)} &lt;${esc(m.to)}&gt;</span><span><small>Subject</small><b>${mailHi(esc(m.subj))}</b></span></div>
-  <div class="ib-mb">${mailHi(esc(m.body)).split('\n\n').map(x => `<p>${x.replace(/\n/g, '<br>')}</p>`).join('')}</div>
+  <iframe class="su-frame" title="The email as the person will see it" sandbox="allow-same-origin" srcdoc="${esc(m.rich)}"></iframe>
   <div class="ib-mf">${mxButtons(m, id)}</div></div>
+  <p class="hint su-how"><b>How to send it.</b> <b>Outlook draft, as designed</b> opens a ready-to-send email in Outlook for Windows. On a Mac or Outlook on the web, use <b>Copy designed email</b> and paste it into a new email. <b>HTML email file</b> keeps a copy you can reuse.${kind === 'n' ? ' Before sending, point the button at the HIO portal address.' : ''}</p>
   <div class="ca-move"><button type="button" class="btn" data-su-sent="${pid}" data-su-k="${kind}">Mark as sent</button><span class="hint">${last ? `Last update sent <b>${dt(last.d)}</b>: ${esc(SU_KIND[last.k])}, by ${esc(last.by)}` : 'No update sent yet.'}</span></div></div>`);
+  const fr = document.querySelector('#dlg .su-frame'); if (fr) fr.onload = () => { try { fr.style.height = (fr.contentDocument.documentElement.scrollHeight + 4) + 'px'; } catch (e) {} };
   document.querySelectorAll('[name="su-k"]').forEach(r => r.onchange = () => { DCUR = () => suPop(pid, r.value); suPop(pid, r.value); });
 }
 document.addEventListener('click', e => {
@@ -2705,6 +2733,7 @@ b.mk{font-weight:700;color:#13243b}
 .mx-a{color:#5d6970;font-size:13px}.mx-q{font-style:italic}
 .mact{display:flex;flex-wrap:wrap;gap:8px;align-items:center}.mact .hint{flex-basis:100%}
 .su-bar{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;margin:12px 0;padding:9px 12px;border:1px solid #c8e2db;border-left:5px solid #2f7d6d;border-radius:10px;background:#f3f8f6}.su-bar .hint{flex:1 1 280px;margin:0}
+.su-frame{display:block;width:100%;height:560px;border:0;background:#eef1f4}.su-how{margin:0}
 
 .std-bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:18px 0 6px;padding:10px 12px;border:1px solid #d5dde7;border-left:5px solid #13243b;border-radius:10px;background:#f7f9fb}
 .std-bar>span{font-size:13.5px;color:#5d6970;margin-right:4px}
