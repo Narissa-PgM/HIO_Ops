@@ -682,11 +682,11 @@ const FAQ = [
  {id: 'case', g: 'My case', q: 'Where is my request?', k: ['where', 'status', 'case', 'request', 'waiting', 'pending', 'update', 'heard'], a: f => {
    const op = C.filter(c => c.p === f.id && c.sg < 5);
    if (!op.length) return {tone: 'ok', head: `You have <b>no open requests</b> with HIO.`, keys: [['Open requests', '<b>0</b>'], ['Need something new?', '<b>Start with the form</b><small>for that request</small>']], rel: ['contact', 'spring']};
-   const c = op[0], lt = late(c), mine = c.sg === 0;
+   const c = op.find(x => x.sg === 0 && docsMine(x).length) || op[0], lt = late(c), nd = c.sg === 0 ? docsMine(c).length : 0, mine = nd > 0;
    return {tone: lt || mine ? 'act' : 'info', label: 'Your requests', head: `You have <b>${op.length} open request${op.length > 1 ? 's' : ''}</b>. Your <b>${esc(c.t.toLowerCase())}</b>: ${PST[c.sg].toLowerCase()}.`,
-     keys: [[lt ? 'Planned for' : 'Expected by', `<b>${wd(c.du)}</b><small>${lt ? 'taking longer than planned' : dleft(c.du)}</small>`, lt ? 'hot' : ''], ['Where it is', `<b>Step ${c.sg + 1} of 5</b><small>${PST[c.sg]}</small>`], ['What you need to do', mine ? '<b>Send the missing documents</b><small>we emailed you the list</small>' : '<b>Nothing right now</b><small>we will email you</small>', mine ? 'hot' : '']],
-     track: op.slice(0, 3).map(x => `<div class="ans-case"><span><b>${esc(x.t)}</b> · request ${x.id}${late(x) ? ' · <em class="ov">taking longer than planned</em>' : ''}</span><ol class="stp">${PSHORT.map((s, i) => `<li class="${i < x.sg ? 'd' : i === x.sg ? 'n' : ''}"><i></i><span>${s}</span></li>`).join('')}</ol></div>`).join(''),
-     needT: 'What happens next', need: [`<b>${PNEXT[c.sg]}</b>`, `You get an <b>email</b> when it is done`],
+     keys: [[lt ? 'Planned for' : 'Expected by', `<b>${wd(c.du)}</b><small>${lt ? 'taking longer than planned' : dleft(c.du)}</small>`, lt ? 'hot' : ''], ['Where it is', `<b>Step ${c.sg + 1} of 5</b><small>${PST[c.sg]}</small>`], ['What you need to do', mine ? `<b>Send ${nd} document${nd > 1 ? 's' : ''}</b><small>listed below</small>` : c.sg === 0 ? '<b>Nothing right now</b><small>we are waiting for your School</small>' : '<b>Nothing right now</b><small>we will email you</small>', mine ? 'hot' : '']],
+     track: op.slice(0, 3).map(x => `<div class="ans-case"><span><b>${esc(x.t)}</b> · request ${x.id}${late(x) ? ' · <em class="ov">taking longer than planned</em>' : ''}</span><ol class="stp">${PSHORT.map((s, i) => `<li class="${i < x.sg ? 'd' : i === x.sg ? 'n' : ''}"><i></i><span>${s}</span></li>`).join('')}</ol></div>`).join('') + op.filter(x => x.sg === 0).map(x => `<div class="dl-for">${esc(x.t)}</div>${docsListHtml(x)}`).join(''),
+     needT: 'What happens next', need: [mine ? `<b>Send the documents marked Missing</b>, then ${PNEXT[c.sg].toLowerCase()}` : `<b>${PNEXT[c.sg]}</b>`, `You get an <b>email</b> when it is done`],
      warn: lt ? `This is taking longer than planned. <b>We have flagged it for a quicker review.</b> You do not need to do anything unless we email you.` : '', rel: ['contact']};
  }},
  {id: 'spring', g: 'Deadlines now', q: 'Spring 2027: what is due by Feb 24?', k: ['spring', 'feb', 'february', '24', 'registration due', 'semester', 'term', 'deadline', 'enroll'], a: f => f.k === 'S' && isFJ(f) ? {
@@ -1133,7 +1133,7 @@ function rMine() {
   <p class="lede">The same record, in plain words, for the student or scholar. No staff notes, no other people. <button type="button" class="lnk" data-goto="roster">Choose someone else</button></p>
   <div class="mine"><div class="phead"><div class="av" aria-hidden="true">${esc(p.fn[0] + p.ln[0])}</div><div><h2>Hello, ${esc(p.fn)}</h2><p class="hint">${p.v} · ${esc(SC[p.s].name)} · your advisor is ${esc(p.ad)}</p></div></div>
   <div class="su-bar"><button type="button" class="btn fill" data-su="${p.id}">✉ Send ${esc(p.fn)} a status update</button><a class="btn" href="${stuLink(p.id)}" target="_blank" rel="noopener">Open their HIO page ↗</a><span class="hint">Staff action. Sends a <b>link to their own HIO page</b>, with a chatbot that answers from their record, or a <b>PDF summary</b> for someone who cannot sign in yet.${(SU_LOG[p.id] || [])[0] ? ` Last sent <b>${dt(SU_LOG[p.id][0].d)}</b>.` : ''}</span></div>
-  <h3 id="mi-todo">What you need to do</h3>${you.length ? `<div class="box warn"><b>Send your documents</b> We need them for your ${you.map(c => esc(c.t)).join(' and ')} request. Reply to the email from HIO or upload them in the form you used.</div>` : '<div class="box ok"><b>Nothing right now.</b> We will email you if we need anything.</div>'}
+  <h3 id="mi-todo">What you need to do</h3>${op.some(c => c.sg === 0 && docsMine(c).length) ? op.filter(c => c.sg === 0).map(c => `<div class="dl-for">${esc(c.t)}</div>${docsListHtml(c)}`).join('') : '<div class="box ok"><b>Nothing right now.</b> We will email you if we need anything.</div>'}
   <h3 id="mi-req">Your requests</h3>${op.length ? op.map(c => `<div class="mreq"><b>${esc(c.t)}</b><span class="hint">Request ${c.id} · next update by ${dt(stageDates(c)[c.sg] < RAW.today ? addBD(RAW.today, 2) : stageDates(c)[c.sg])} · expected by ${dt(c.du)}</span><span class="mini">${ST.slice(0, 5).map((n, i) => `<i class="${i < c.sg ? 'd' : i === c.sg ? 'c' : ''}"></i>`).join('')}</span><span>${plain[c.sg]}.</span></div>`).join('') : '<p class="hint">No open requests.</p>'}
   <h3 id="mi-dates">Dates to watch</h3><div class="tiles"><div class="${de >= 0 && de <= 60 ? 'warn' : ''}"><b>${dt(p.en)}</b><span>your program end date (${de < 0 ? 'passed' : de + ' days'})</span></div><div><b>${/F-1|J-1/.test(p.v) ? '12 months' : '—'}</b><span>${/F-1|J-1/.test(p.v) ? 'how long a travel signature usually lasts' : 'no travel signature for your visa'}</span></div><div><b>10 days</b><span>to report a new U.S. address</span></div><div><b>30 days</b><span>before your end date to ask for more time</span></div></div>
   <p><button type="button" class="btn fill" data-ask-for="${p.id}">Ask a question</button></p></div>
@@ -1927,7 +1927,7 @@ function actBlock(c) {
      ${c.sg < 5 && !done ? `<div class="ca-btns"><button type="button" class="btn" data-ca-open="${x.i}">${x.mk ? 'Mark sent and done' : isFu ? 'Set the follow-up and mark done' : 'Mark done'}</button></div>${form}` : ''}
      ${m && c.sg < 5 ? `<button type="button" class="lnk ca-undo" data-ca-undo="${x.i}">Undo</button>` : ''}</div></div>`;
   }).join('');
-  return `<h3>What to do, step by step</h3><div class="acts">${steps}</div>${caPanel(c)}
+  return `${c.sg === 0 && DOCS[c.t] ? docsListHtml(c, {staff: true}) : ''}<h3>What to do, step by step</h3><div class="acts">${steps}</div>${caPanel(c)}
   ${raciTable(s)}<p class="hint">${esc(s.sla)} · ${s.link.map(lk).join(' · ')} · <button type="button" class="lnk" data-sc-k="${s.k}" data-sc-s="${c.s}">Full playbook for ${esc(c.s)}</button></p>`;
 }
 function caPanel(c) {
@@ -2242,7 +2242,7 @@ Harvard International Office`};
   const lines = op.length ? op.map(c => `• ${c.t} (request ${c.id})
   Where it is: ${PST[c.sg]}. Step ${c.sg + 1} of 5.
   Expected by: ${longDate(c.du)}.${late(c) ? '\n  This is taking longer than planned. We have flagged it for a quicker review.' : ''}
-  What you need to do: ${c.sg === 0 ? 'Please send the missing documents we asked for.' : 'Nothing right now.'}`).join('\n\n') : 'You have no open requests with HIO right now.';
+  What you need to do: ${c.sg === 0 && docsMine(c).length ? 'Please send these documents ' + (stageDates(c)[0] < RAW.today ? 'as soon as you can' : 'by ' + longDate(stageDates(c)[0])) + ':\n' + docsMine(c).map(d => '    - ' + d.d).join('\n') + '\n  ' + DOC_HOW : 'Nothing right now.'}`).join('\n\n') : 'You have no open requests with HIO right now.';
   const spring = p.k === 'S' && /F-1|J-1/.test(p.v) ? `\n\nA reminder: spring SEVIS registration is due February 24, 2027. Please make sure your spring enrollment is confirmed with your School.` : '';
   return {to: ibMail(p), toName: name(p), subj: `Your HIO requests: update of ${dt(RAW.today)}`, body:
 `Dear ${p.fn},
@@ -2258,12 +2258,16 @@ If you have a question, reply to this email or contact your advisor, ${p.ad}.
 Harvard International Office`};
 }
 
+function suDocs(c, F) {
+  const L = caseDocs(c), sd = stageDates(c)[0], by = sd < RAW.today ? 'as soon as you can' : 'by ' + wd(sd);
+  return `<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="margin-top:8px;border:1px solid #e1e7ee;border-radius:6px"><tr><td colspan="2" style="padding:8px 10px;${F}font-size:14px;font-weight:bold;color:#13243b;background:#f5f8fb">What we need from you · ${L.filter(x => x.got).length} of ${L.length} received</td></tr>${L.map(x => `<tr><td width="26" style="padding:6px 0 6px 10px;vertical-align:top"><div style="width:18px;height:18px;line-height:18px;text-align:center;border-radius:9px;font-size:12px;font-weight:bold;color:#ffffff;background:${x.got ? '#2f7d6d' : x.who === 'you' ? '#a51c30' : '#8a96a3'}">${x.got ? '&#10003;' : x.who === 'you' ? '!' : '&hellip;'}</div></td><td style="padding:6px 10px 6px 6px;${F}font-size:14px;line-height:1.4;color:#1f2a30">${x.got ? esc(x.d) : `<b style="color:${x.who === 'you' ? '#a51c30' : '#13243b'}">${esc(x.d)}</b>`}<br><span style="font-size:12.5px;color:#5d6970">${x.got ? 'Received ' + dt(x.on) : x.who === 'you' ? '<b style="color:#a51c30">Missing</b> · please send it ' + by : 'Missing · we asked ' + DOC_WHO[x.who].toLowerCase()}</span></td></tr>`).join('')}<tr><td colspan="2" style="padding:6px 10px 9px;${F}font-size:13px;color:#5d6970">${DOC_HOW}</td></tr></table>`;
+}
 /* designed HTML email: table layout and inline styles, so it looks the same in Outlook, Gmail and Apple Mail */
-function suHtml(p, kind, subj) {
+function suHtml(p, kind, subj, page) {
   const F = "font-family:Cambria,Georgia,'Times New Roman',serif;", op = C.filter(c => c.p === p.id && c.sg < 5).sort((a, b) => a.du.localeCompare(b.du));
   const head = `<tr><td style="background:#13243b;padding:18px 24px;border-bottom:4px solid #a51c30;${F}"><div style="color:#ffffff;font-size:20px;font-weight:bold">Harvard International Office</div><div style="color:#c9d3df;font-size:13px;margin-top:2px">${kind === 'n' ? 'Request update' : 'Your request update'} · ${esc(longDate(RAW.today))}</div></td></tr>`;
-  const foot = `<tr><td style="padding:16px 24px 20px;border-top:1px solid #e1e7ee;${F}font-size:13px;color:#5d6970">${kind === 's' ? '<b style="color:#a51c30">This email includes your student record details. Please do not forward it.</b><br><br>' : ''}Harvard International Office · Smith Campus Center, Suite 864 · 617-495-2789<br>Questions? Reply to this email or contact your advisor, <b style="color:#13243b">${esc(p.ad)}</b>.</td></tr>`;
-  const wrap = body => `<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${esc(subj)}</title></head><body style="margin:0;padding:0;background:#eef1f4"><table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="background:#eef1f4"><tr><td align="center" style="padding:24px 12px"><table role="presentation" width="600" cellpadding="0" cellspacing="0" border="0" style="width:100%;max-width:600px;background:#ffffff;border:1px solid #d5dde7;border-radius:10px;${F}color:#1f2a30">${head}${body}${foot}</table></td></tr></table></body></html>`;
+  const foot = `<tr><td style="padding:16px 24px 20px;border-top:1px solid #e1e7ee;${F}font-size:13px;color:#5d6970">${kind === 's' && !page ? '<b style="color:#a51c30">This email includes your student record details. Please do not forward it.</b><br><br>' : ''}Harvard International Office · Smith Campus Center, Suite 864 · 617-495-2789<br>Questions? Reply to this email or contact your advisor, <b style="color:#13243b">${esc(p.ad)}</b>.</td></tr>`;
+  const wrap = body => `<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${esc(subj)}</title></head><body style="margin:0;padding:0;background:#eef1f4"><table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="background:#eef1f4"><tr><td align="center" style="padding:24px 12px"><table role="presentation" width="600" cellpadding="0" cellspacing="0" border="0" style="width:100%;max-width:600px;background:#ffffff;border:1px solid #d5dde7;border-radius:10px;${F}color:#1f2a30">${page ? '' : head}${body}${foot}</table></td></tr></table></body></html>`;
   const hi = t => `<b style="color:#13243b">${t}</b>`;
   if (kind === 'n') return wrap(`<tr><td style="padding:24px;${F}font-size:16px;line-height:1.55">Dear ${esc(p.fn)},<br><br>There is ${hi('an update on your request')} with the Harvard International Office.<br><br>Your HIO page shows ${hi('where each request is')}, ${hi('what you need to do')} and ${hi('your key dates')}, and it answers questions about your own record. Sign in with your ${hi('HarvardKey')}.</td></tr>
   <tr><td align="left" style="padding:0 24px 22px"><table role="presentation" cellpadding="0" cellspacing="0" border="0"><tr><td style="background:#a51c30;border-radius:6px"><a href="${stuLink(p.id)}" style="display:inline-block;padding:11px 22px;${F}font-size:16px;font-weight:bold;color:#ffffff;text-decoration:none">Open your HIO page</a></td></tr></table><div style="${F}font-size:13px;color:#5d6970;margin-top:10px">For your privacy, this email does not include the details.</div></td></tr>`);
@@ -2271,11 +2275,11 @@ function suHtml(p, kind, subj) {
   const cell = (lab, val, hot) => `<td width="33%" style="padding:4px;vertical-align:top"><div style="background:${hot ? '#fbeef0' : '#f5f8fb'};border:1px solid ${hot ? '#e9b9c3' : '#e1e7ee'};border-radius:6px;padding:8px 10px;${F}"><div style="font-size:12px;color:#5d6970">${lab}</div><div style="font-size:15px;font-weight:bold;color:${hot ? '#a51c30' : '#13243b'};margin-top:2px">${val}</div></div></td>`;
   const card = c => `<tr><td style="padding:6px 24px"><table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="border:1px solid #d5dde7;border-left:5px solid ${late(c) || c.sg === 0 ? '#a51c30' : '#13243b'};border-radius:8px"><tr><td style="padding:12px 14px;${F}">
    <div style="font-size:17px;font-weight:bold;color:#13243b">${esc(c.t)}</div><div style="font-size:13px;color:#5d6970">Request ${c.id} · ${esc(PST[c.sg])}</div>${steps(c)}
-   <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0"><tr>${cell('Where it is', `Step ${c.sg + 1} of 5`)}${cell(late(c) ? 'Planned for' : 'Expected by', esc(wd(c.du)), late(c))}${cell('What you need to do', c.sg === 0 ? 'Send the missing documents' : 'Nothing right now', c.sg === 0)}</tr></table>
+   <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0"><tr>${cell('Where it is', `Step ${c.sg + 1} of 5`)}${cell(late(c) ? 'Planned for' : 'Expected by', esc(wd(c.du)), late(c))}${cell('What you need to do', c.sg === 0 && docsMine(c).length ? `Send ${docsMine(c).length} document${docsMine(c).length > 1 ? 's' : ''}` : 'Nothing right now', c.sg === 0 && docsMine(c).length)}</tr></table>${c.sg === 0 ? suDocs(c, F) : ''}
    ${late(c) ? `<div style="margin-top:8px;background:#fdf6e3;border:1px solid #ead8b5;border-radius:6px;padding:8px 10px;font-size:14px">This is ${hi('taking longer than planned')}. We have flagged it for a quicker review. You do not need to do anything unless we email you.</div>` : ''}
    </td></tr></table></td></tr>`;
   const spring = p.k === 'S' && /F-1|J-1/.test(p.v) ? `<tr><td style="padding:6px 24px"><div style="background:#fbeef0;border:1px solid #e9b9c3;border-radius:8px;padding:10px 14px;${F}font-size:15px;line-height:1.5"><b style="color:#a51c30">Spring SEVIS registration is due February 24, 2027.</b><br>Please make sure your spring enrollment is confirmed with your School.</div></td></tr>` : '';
-  return wrap(`<tr><td style="padding:22px 24px 8px;${F}font-size:16px;line-height:1.55">Dear ${esc(p.fn)},<br><br>Here is where your requests with the Harvard International Office stand today. You have ${hi(op.length ? op.length + ' open request' + (op.length > 1 ? 's' : '') : 'no open requests')}.</td></tr>
+  return wrap(`<tr><td style="padding:22px 24px 8px;${F}font-size:16px;line-height:1.55">${page ? `As of <b style="color:#13243b">${esc(longDate(RAW.today))}</b>.` : `Dear ${esc(p.fn)},<br><br>Here is where your requests with the Harvard International Office stand today.`} You have ${hi(op.length ? op.length + ' open request' + (op.length > 1 ? 's' : '') : 'no open requests')}.</td></tr>
   ${op.map(card).join('')}${spring}
   <tr><td style="padding:8px 24px 18px;${F}font-size:15px">Your program end date on file: ${hi(esc(longDate(p.en)))}</td></tr>`);
 }
@@ -2326,10 +2330,10 @@ function stuBoot() {
   const draw = () => {
     if (!signed) { root.innerHTML = `<div class="stu-top"><b>Harvard International Office</b><span>Your HIO page</span></div><main class="stu-main"><div class="stu-card stu-sign"><h1>Sign in to see your requests</h1><p>Your page shows <b>where each request is</b>, <b>what you need to do</b> and <b>your key dates</b>, and answers questions about <b>your own</b> record.</p><button type="button" class="stu-btn" id="stu-in">Sign in with HarvardKey</button><p class="stu-note">Work sample: this button only shows the step. At HIO it is the real HarvardKey sign-in, and you see only your own record.</p></div></main>`;
       root.querySelector('#stu-in').onclick = () => { signed = true; try { sessionStorage.setItem('stu-in', p.id); } catch (e) {} draw(); }; return; }
-    const op = C.filter(c => c.p === p.id && c.sg < 5), todo = op.filter(c => c.sg === 0).length;
+    const op = C.filter(c => c.p === p.id && c.sg < 5), todoL = op.flatMap(c => c.sg === 0 ? docsMine(c).map(d => d.d) : []), todo = todoL.length;
     const tabs = [['req', `My requests (${op.length})`], ['ask', 'Ask a question'], ['dates', 'My dates'], ['help', 'Contact']];
     root.innerHTML = `<div class="stu-top"><b>Harvard International Office</b><span>Your HIO page</span><span class="stu-who">${esc(name(p))} · ${p.v}<button type="button" class="stu-out" id="stu-out">Sign out</button></span></div>
-    <main class="stu-main"><div class="stu-hello"><h1>Hello, ${esc(p.fn)}</h1><p>${todo ? `<b class="stu-act">You have ${todo} thing${todo > 1 ? 's' : ''} to do.</b> See My requests.` : '<b>Nothing to do right now.</b> We will email you if we need anything.'}</p></div>
+    <main class="stu-main"><div class="stu-hello"><h1>Hello, ${esc(p.fn)}</h1><p>${todo ? `<b class="stu-act">Please send ${todo} document${todo > 1 ? 's' : ''}:</b> ${todoL.map(d => `<b>${esc(d)}</b>`).join(', ')}. The full list is in My requests.` : '<b>Nothing to do right now.</b> We will email you if we need anything.'}</p></div>
     <nav class="stu-tabs" aria-label="Your page">${tabs.map(t => `<button type="button" data-stu-t="${t[0]}" class="${STU_TAB === t[0] ? 'on' : ''}">${t[1]}</button>`).join('')}</nav>
     <section id="stu-body" class="stu-body"></section>
     <p class="stu-note">Work sample by Narissara Khomkhai with invented data. At HIO this page sits behind HarvardKey and reads the live record.</p></main>`;
@@ -2341,7 +2345,7 @@ function stuBoot() {
 }
 function stuTab(p, el) {
   if (STU_TAB === 'req') {
-    el.innerHTML = `<div class="stu-bar"><button type="button" class="stu-btn ghost" id="stu-pdf">⬇ Save my summary as PDF</button><span>For your records, or if an office asks for proof of where your request stands.</span></div><iframe class="stu-frame" title="Your requests" sandbox="allow-same-origin" srcdoc="${esc(suHtml(p, 's', 'Your requests'))}"></iframe>`;
+    el.innerHTML = `<div class="stu-bar"><button type="button" class="stu-btn ghost" id="stu-pdf">⬇ Save my summary as PDF</button><span>For your records, or if an office asks for proof of where your request stands.</span></div><iframe class="stu-frame" title="Your requests" sandbox="allow-same-origin" srcdoc="${esc(suHtml(p, 's', 'Your requests', true))}"></iframe>`;
     const fr = el.querySelector('.stu-frame'); fr.onload = () => { try { const d = fr.contentDocument; d.body.style.background = '#fff'; fr.style.height = (d.documentElement.scrollHeight + 4) + 'px'; } catch (e) {} };
     el.querySelector('#stu-pdf').onclick = () => stuPdf(p.id);
   } else if (STU_TAB === 'ask') {
@@ -2364,6 +2368,42 @@ function stuTab(p, el) {
     const k = mxContact(p.ad);
     el.innerHTML = `<div class="stu-rules"><div><b>${esc(p.ad)}</b><span>Your advisor, for anything with a decision in it</span><a class="stu-btn ghost" href="${mailtoHref(k ? k.email : '', `Question from ${name(p)}`, `Dear ${p.ad},\n\n\n\n${name(p)}`)}">${XL_ENV} Email your advisor</a></div><div><b>617-495-2789</b><span>HIO main line</span></div><div><b>Smith Campus Center, Suite 864</b><span>Walk-in for travel signatures, Monday to Friday, 12 to 2 p.m.</span></div></div>`;
   }
+}
+
+/* ---------- Documents each request needs, and which are still missing ---------- */
+const DOCS = {
+  'SEVIS registration': [['Passport photo page', 'you'], ['Visa stamp', 'you'], ['I-94 arrival record (from the CBP website)', 'you'], ['U.S. home address, in the HIO form', 'you'], ['Spring enrollment confirmed', 'school']],
+  'SEVIS validation': [['Passport photo page', 'you'], ['Visa stamp', 'you'], ['I-94 arrival record (from the CBP website)', 'you'], ['U.S. home address, in the HIO form', 'you']],
+  'I-20 issuance': [['Passport photo page', 'you'], ['Proof of funding for the first year, such as a recent bank letter', 'you'], ['Sponsor letter, if someone else pays', 'you'], ['Admission confirmed', 'school']],
+  'DS-2019 issuance': [['Passport photo page', 'you'], ['Proof of funding for the whole stay', 'you'], ['Proof of English ability', 'you'], ['Appointment details', 'department']],
+  'Travel signature': [['Your current I-20 or DS-2019', 'you'], ['Travel Signature Request Form', 'you'], ['Proof of enrollment, or EAD and job letter on OPT', 'you']],
+  'J-1 extension': [['Extension request in eNED', 'department'], ['Proof of funding through the new end date', 'you'], ['Health insurance through the new end date', 'you'], ['Passport valid past the new end date', 'you']],
+  'STEM OPT extension': [['Form I-983, signed by you and your employer', 'you'], ['Copy of your EAD card', 'you'], ['I-94 arrival record', 'you'], ['Employer’s E-Verify number', 'employer']],
+  'Program extension': [['Academic reason, confirmed by your School', 'school'], ['Proof of funding for the extra time', 'you'], ['Passport valid past the new end date', 'you']],
+  'CPT authorization': [['Offer letter with dates, hours, address and duties', 'you'], ['School approval for CPT', 'school'], ['CPT course registration', 'you']],
+  'OPT recommendation': [['HIO OPT Request Form', 'you'], ['Date verification form', 'school'], ['Payment order number ($150)', 'you'], ['I-94 arrival record', 'you']],
+  'H-1B petition': [['Prevailing Wage Request Form', 'department'], ['CV and degree certificate', 'you'], ['Passport photo page and I-94', 'you'], ['Job title, duties and salary', 'department']],
+  'End of program': [['Your plan after the program: depart, OPT, new school or new status', 'you'], ['Departure date, if you are leaving the U.S.', 'you']],
+  'Transfer out': [['Admission letter from the new school', 'you'], ['The new school’s transfer form', 'you'], ['The release date you want', 'you']],
+  'Reduced course load': [['A short statement of the reason', 'you'], ['Medical letter, if the reason is medical', 'you'], ['Support from your School', 'school']]
+};
+const DOC_WHO = {you: 'You', school: 'Your School', department: 'Your department', employer: 'Your employer'};
+const docHash = s => [...s].reduce((a, ch) => (a * 31 + ch.charCodeAt(0)) >>> 0, 7);
+/* which documents are in: before the documents stage is done, one or two are still missing */
+function caseDocs(c) {
+  const L = DOCS[c.t] || [], h = docHash(c.id), sd = stageDates(c);
+  const miss = c.sg > 0 ? [] : [h % L.length].concat(L.length > 2 && h % 3 === 0 ? [(h >> 3) % L.length] : []);
+  return L.map((d, i) => ({d: d[0], who: d[1], got: !miss.includes(i), on: miss.includes(i) ? '' : (c.o > RAW.today ? RAW.today : addDays(c.o, i % 3))})).map(x => ({...x, by: sd[0] < RAW.today ? '' : sd[0]}));
+}
+const docsMissing = c => caseDocs(c).filter(x => !x.got);
+const docsMine = c => docsMissing(c).filter(x => x.who === 'you');
+/* how to send them: never passport copies by plain email */
+const DOC_HOW = 'Upload them in the HIO request form you used. Please do not send passport copies by plain email.';
+function docsListHtml(c, o = {}) {
+  const L = caseDocs(c), sd = stageDates(c)[0], by = sd < RAW.today ? 'as soon as you can' : `by ${wd(sd)}`;
+  return `<div class="dl-box"><div class="dl-h"><b>${o.staff ? 'Documents for this request' : 'What we need from you'}</b><span>${L.filter(x => x.got).length} of ${L.length} received</span></div>
+  <ul class="dl-list">${L.map(x => `<li class="${x.got ? 'ok' : x.who === 'you' ? 'miss' : 'wait'}"><i aria-hidden="true">${x.got ? '✓' : x.who === 'you' ? '!' : '…'}</i><span><b>${esc(x.d)}</b><small>${x.got ? `Received ${dt(x.on)}` : x.who === 'you' ? `<b>Missing</b> · ${o.staff ? 'the person sends it' : 'please send it'} ${by}` : `Missing · ${o.staff ? DOC_WHO[x.who].replace('Your', 'their') + ' sends it' : `we asked ${DOC_WHO[x.who].toLowerCase()}`}`}</small></span></li>`).join('')}</ul>
+  ${o.staff ? '' : `<p class="dl-how">${DOC_HOW}</p>`}</div>`;
 }
 
 const GROUPS = [
@@ -2795,6 +2835,16 @@ b.mk{font-weight:700;color:#13243b}
 .mact{display:flex;flex-wrap:wrap;gap:8px;align-items:center}.mact .hint{flex-basis:100%}
 .su-bar{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;margin:12px 0;padding:9px 12px;border:1px solid #c8e2db;border-left:5px solid #2f7d6d;border-radius:10px;background:#f3f8f6}.su-bar .hint{flex:1 1 280px;margin:0}
 .su-frame{display:block;width:100%;height:560px;border:0;background:#eef1f4}.su-how{margin:0}
+.dl-for{font-size:13px;color:#5d6970;margin:8px 0 3px;font-weight:600}
+.dl-box{border:1px solid #d5dde7;border-radius:10px;background:#fff;padding:9px 12px;margin:6px 0}
+.dl-h{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-bottom:6px}.dl-h b{color:#13243b}.dl-h span{font-size:13px;color:#5d6970}
+.dl-list{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:5px}
+.dl-list li{display:flex;gap:9px;align-items:flex-start}
+.dl-list i{flex:none;width:20px;height:20px;border-radius:50%;display:grid;place-items:center;font-style:normal;font-weight:700;font-size:12px;color:#fff;background:#2f7d6d;margin-top:1px}
+.dl-list li.miss i{background:#a51c30}.dl-list li.wait i{background:#8a96a3}
+.dl-list span{display:flex;flex-direction:column}.dl-list small{font-size:12.5px;color:#5d6970}
+.dl-list li.miss>span>b{color:#a51c30}.dl-list li.ok>span>b{font-weight:400}
+.dl-how{margin:8px 0 0;font-size:13px;color:#5d6970;background:#f5f8fb;border-radius:6px;padding:6px 9px}
 
 .std-bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:18px 0 6px;padding:10px 12px;border:1px solid #d5dde7;border-left:5px solid #13243b;border-radius:10px;background:#f7f9fb}
 .std-bar>span{font-size:13.5px;color:#5d6970;margin-right:4px}
