@@ -305,7 +305,7 @@ function rQueue() {
   if (!v.dataset.built) {
     const groups = [...new Set(C.map(c => c.g))].sort();
     v.innerHTML = `<p class="kick">Case queue</p><h1>Every open case, one queue</h1><p class="lede">Filter by School, type, stage or owner, or search by name. Names that sound alike are found too. Select a column heading to sort, and a case to see its steps.</p>
-    <div class="owners" id="owners"></div>
+    <div class="xl-bar"><button type="button" class="btn" data-xl-export="1">⬇ Export to Excel</button><button type="button" class="btn" data-xl-upload="1">⬆ Upload a team update</button><span class="hint">The team works in Excel and emails the file back. Each file carries <b>who exported it, the date and time</b>, and a <b>File ID</b>.</span></div><div class="owners" id="owners"></div>
     <div class="filters"><select id="qs" aria-label="School"><option value="">All Schools</option>${SCH.map(s => `<option value="${s.code}">${esc(s.name)}</option>`).join('')}</select>
     <select id="qg" aria-label="Case group"><option value="">All case groups</option>${groups.map(g => `<option>${esc(g)}</option>`).join('')}</select>
     <select id="qt2" aria-label="Case type"><option value="">All case types</option>${L.ty.map(x => `<option>${esc(x)}</option>`).join('')}</select>
@@ -973,7 +973,7 @@ let MAILN = 0;
 function mailCard(m) {
   const id = 'ml' + (++MAILN), txt = `To: ${m.to}${m.cc ? '\nCc: ' + m.cc : ''}\nSubject: ${m.subj}\n\n${m.body}`;
   return `<details class="mail"><summary>✉ Draft email</summary><div class="mailc"><div class="mh"><span><small>To</small>${esc(m.to)}</span>${m.cc ? `<span><small>Cc</small>${esc(m.cc)}</span>` : ''}<span><small>Subject</small><b>${esc(m.subj)}</b></span></div>
-  <pre id="${id}">${mailHi(esc(m.body))}</pre><div class="mact"><button type="button" class="btn fill" data-copy="${id}" data-full="${esc(txt)}">Copy email</button><span class="hint">Text in [brackets] is filled in before sending.</span></div>
+  <pre id="${id}">${mailHi(esc(m.body))}</pre><div class="mact"><a class="btn fill xl-mail" href="${mailtoHref(m.to, m.subj, m.body, m.cc)}">${XL_ENV} Open in email</a><button type="button" class="lnk" data-copy="${id}" data-full="${esc(txt)}">or copy the text</button><span class="hint">Text in [brackets] is filled in before sending.</span></div>
   <div class="mhow"><b>How to send it</b><ol>${m.how.map(h => `<li>${esc(h)}</li>`).join('')}</ol></div></div></details>`;
 }
 function nextStep(c) {
@@ -1738,7 +1738,7 @@ function ibMailView(m) {
   const id = 'ibm' + (++MAILN), txt = `To: ${m.to}\nSubject: ${m.subj}\n\n${m.body}`;
   return `<div class="ib-inbox"><div class="ib-mh"><span><small>From</small><b>Harvard International Office</b></span><span><small>To</small>${esc(m.to)}</span><span><small>Subject</small><b>${mailHi(esc(m.subj))}</b></span></div>
   <div class="ib-mb" id="${id}">${mailHi(esc(m.body)).split('\n\n').map(x => `<p>${x.replace(/\n/g, '<br>')}</p>`).join('')}</div>
-  <div class="ib-mf"><button type="button" class="btn" data-copy="${id}" data-full="${esc(txt)}">Copy email</button><span class="hint">Sent automatically within minutes. It confirms receipt and the reply date only, never an eligibility answer.</span></div></div>`;
+  <div class="ib-mf"><a class="btn fill xl-mail" href="${mailtoHref(m.to, m.subj, m.body)}">${XL_ENV} Open in email</a><button type="button" class="lnk" data-copy="${id}" data-full="${esc(txt)}">or copy the text</button><span class="hint">Sent automatically within minutes. It confirms receipt and the reply date only, never an eligibility answer.</span></div></div>`;
 }
 function ibResult(e, r, inQueue) {
   return `<div class="ib-who staff"><span class="ib-badge staff">HIO staff see</span><span>The sorting, the owner and the reply date. The sender never sees this part.</span></div><div class="ans t-${r.lv[2] === 'u' ? 'act' : r.sure ? 'info' : 'no'} ib-res"><div class="ans-h"><span class="ans-ic" aria-hidden="true">${r.lv[2] === 'u' ? '!' : r.sure ? '✓' : '?'}</span><div><small>Sorted in under a second</small><p>${ibLvl(r)} <b>${esc(r.tname)}</b> <span class="ib-to">to</span> <b>${esc(r.team.t)}</b>${r.who ? ` · ${esc(r.who)}` : ''}</p></div></div>
@@ -1901,7 +1901,7 @@ function caGate(c) {
   const {plan} = caPlan(c);
   return plan.filter(x => x.sg <= c.sg && !caDone(c, x));
 }
-function caLog(c, what, why, by) { const a = caGet(c.id); a.log.unshift({d: RAW.today, by, what, why: why || ''}); }
+function caLog(c, what, why, by) { const a = caGet(c.id); a.log.unshift({d: RAW.today, t: new Date().toISOString(), by, what, why: why || ''}); }
 function actBlock(c) {
   const {s, plan} = caPlan(c); if (!s) return '';
   const sd = stageDates(c), a = CA[c.id] || {st: {}, log: []}, fi = plan.findIndex(x => !caDone(c, x)), fu = CA_FOLLOW[s.k];
@@ -1968,6 +1968,198 @@ function caFollowList() {
   return `<h2 id="wk-fu">Follow-ups set (${L.length})</h2>${L.length ? `<div class="scroll"><table class="nosort"><thead><tr><th>Date</th><th>Case</th><th>Person</th><th>What to check</th></tr></thead><tbody>${L.map(x => `<tr class="click" data-case="${x.c.id}"><td class="nw"><b>${wd(x.f.d)}</b></td><td>${x.c.id} · ${esc(x.c.t)}</td><td>${esc(name(PI[x.c.p]))}</td><td>${x.f.html}</td></tr>`).join('')}</tbody></table></div>` : '<p class="hint">None yet. When a step happens later, such as a return to full time, marking it done sets a dated follow-up that appears here.</p>'}`;
 }
 
+/* ---------- Excel export and upload: team works offline, the Associate Director updates central data ---------- */
+const XL_ME_KEY = 'hio-trk-me', XL_FILES_KEY = 'hio-trk-files';
+const XL_ROLES = ['Operations staff', 'HIO advisor', 'Associate Director', 'Other HIO staff'];
+const XL_PASS_SHA = 'b5b80b2413148a3cdccdc3d5e3660e094129def372a5823b83e192a713948cf9'; /* SHA-256 of the sample passcode */
+let XL_ME = {name: '', role: XL_ROLES[0]}; try { XL_ME = Object.assign(XL_ME, JSON.parse(localStorage.getItem(XL_ME_KEY) || '{}')); } catch (e) {}
+let XL_FILES = []; try { XL_FILES = JSON.parse(localStorage.getItem(XL_FILES_KEY) || '[]'); } catch (e) {}
+let XL_UNLOCK = false, XL_READ = null;
+const xlSaveMe = () => { try { localStorage.setItem(XL_ME_KEY, JSON.stringify(XL_ME)); } catch (e) {} };
+const xlSaveFiles = () => { try { localStorage.setItem(XL_FILES_KEY, JSON.stringify(XL_FILES)); } catch (e) {} };
+/* ---- tiny zip (store) and crc ---- */
+const XL_CRC = (() => { const t = new Uint32Array(256); for (let n = 0; n < 256; n++) { let c = n; for (let k = 0; k < 8; k++) c = c & 1 ? 0xEDB88320 ^ (c >>> 1) : c >>> 1; t[n] = c >>> 0; } return t; })();
+const xlCrc = b => { let c = 0xFFFFFFFF; for (let i = 0; i < b.length; i++) c = XL_CRC[(c ^ b[i]) & 255] ^ (c >>> 8); return (c ^ 0xFFFFFFFF) >>> 0; };
+function xlZip(files) {
+  const enc = new TextEncoder(), parts = [], cen = []; let off = 0;
+  const d = new Date(), dt16 = ((d.getHours() << 11) | (d.getMinutes() << 5) | (d.getSeconds() >> 1)), dd16 = (((d.getFullYear() - 1980) << 9) | ((d.getMonth() + 1) << 5) | d.getDate());
+  files.forEach(f => {
+    const nm = enc.encode(f.name), data = typeof f.data === 'string' ? enc.encode(f.data) : f.data, crc = xlCrc(data);
+    const h = new DataView(new ArrayBuffer(30)); h.setUint32(0, 0x04034b50, true); h.setUint16(4, 20, true); h.setUint16(6, 0x0800, true); h.setUint16(8, 0, true); h.setUint16(10, dt16, true); h.setUint16(12, dd16, true); h.setUint32(14, crc, true); h.setUint32(18, data.length, true); h.setUint32(22, data.length, true); h.setUint16(26, nm.length, true); h.setUint16(28, 0, true);
+    parts.push(new Uint8Array(h.buffer), nm, data);
+    const c = new DataView(new ArrayBuffer(46)); c.setUint32(0, 0x02014b50, true); c.setUint16(4, 20, true); c.setUint16(6, 20, true); c.setUint16(8, 0x0800, true); c.setUint16(10, 0, true); c.setUint16(12, dt16, true); c.setUint16(14, dd16, true); c.setUint32(16, crc, true); c.setUint32(20, data.length, true); c.setUint32(24, data.length, true); c.setUint16(28, nm.length, true); c.setUint32(42, off, true);
+    cen.push(new Uint8Array(c.buffer), nm); off += 30 + nm.length + data.length;
+  });
+  const csz = cen.reduce((a, b) => a + b.length, 0), e = new DataView(new ArrayBuffer(22));
+  e.setUint32(0, 0x06054b50, true); e.setUint16(8, files.length, true); e.setUint16(10, files.length, true); e.setUint32(12, csz, true); e.setUint32(16, off, true);
+  return new Blob([...parts, ...cen, new Uint8Array(e.buffer)], {type: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'});
+}
+/* ---- xlsx writer ---- */
+const xe = s => String(s == null ? '' : s).replace(/[&<>"]/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;'}[c])).replace(/[\u0000-\u0008\u000B\u000C\u000E-\u001F]/g, '');
+const xcol = i => { let s = ''; i++; while (i) { const m = (i - 1) % 26; s = String.fromCharCode(65 + m) + s; i = Math.floor((i - 1) / 26); } return s; };
+const xserial = iso => (Date.UTC(+iso.slice(0, 4), +iso.slice(5, 7) - 1, +iso.slice(8, 10)) - Date.UTC(1899, 11, 30)) / 864e5;
+function xlSheet(rows, o = {}) {
+  const body = rows.map((r, ri) => `<row r="${ri + 1}"${o.hRow && o.hRow[ri] ? ` ht="${o.hRow[ri]}" customHeight="1"` : ''}>${r.map((c, ci) => { if (c == null) return ''; const x = typeof c === 'object' ? c : {v: c}, ref = xcol(ci) + (ri + 1), st = x.s ? ` s="${x.s}"` : '';
+    if (x.d) return `<c r="${ref}" s="${x.s || 2}"><v>${xserial(x.d)}</v></c>`;
+    if (typeof x.v === 'number') return `<c r="${ref}"${st}><v>${x.v}</v></c>`;
+    return `<c r="${ref}" t="inlineStr"${st}><is><t xml:space="preserve">${xe(x.v)}</t></is></c>`; }).join('')}</row>`).join('');
+  return `<?xml version="1.0" encoding="UTF-8" standalone="yes"?><worksheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships">${o.freeze ? `<sheetViews><sheetView workbookViewId="0"><pane ySplit="${o.freeze}" topLeftCell="A${o.freeze + 1}" activePane="bottomLeft" state="frozen"/></sheetView></sheetViews>` : '<sheetViews><sheetView workbookViewId="0"/></sheetViews>'}<sheetFormatPr defaultRowHeight="15"/>${o.cols ? `<cols>${o.cols.map((w, i) => `<col min="${i + 1}" max="${i + 1}" width="${w}" customWidth="1"/>`).join('')}</cols>` : ''}<sheetData>${body}</sheetData>${o.protect ? '<sheetProtection sheet="1" objects="1" scenarios="1" formatColumns="0" formatRows="0" autoFilter="0" sort="0"/>' : ''}${o.filter ? `<autoFilter ref="${o.filter}"/>` : ''}${o.dv ? `<dataValidations count="${o.dv.length}">${o.dv.map(d => `<dataValidation type="list" allowBlank="1" showErrorMessage="1" errorTitle="Not on the list" error="Pick a value from the list." sqref="${d[0]}"><formula1>"${xe(d[1].join(','))}"</formula1></dataValidation>`).join('')}</dataValidations>` : ''}</worksheet>`;
+}
+const XL_STYLES = `<?xml version="1.0" encoding="UTF-8" standalone="yes"?><styleSheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main"><fonts count="5"><font><sz val="11"/><name val="Arial"/></font><font><b/><sz val="11"/><name val="Arial"/></font><font><b/><sz val="14"/><color rgb="FF13243B"/><name val="Arial"/></font><font><b/><sz val="11"/><color rgb="FFFFFFFF"/><name val="Arial"/></font><font><b/><sz val="11"/><color rgb="FFA51C30"/><name val="Arial"/></font></fonts><fills count="5"><fill><patternFill patternType="none"/></fill><fill><patternFill patternType="gray125"/></fill><fill><patternFill patternType="solid"><fgColor rgb="FFFFF2CC"/><bgColor indexed="64"/></patternFill></fill><fill><patternFill patternType="solid"><fgColor rgb="FF13243B"/><bgColor indexed="64"/></patternFill></fill><fill><patternFill patternType="solid"><fgColor rgb="FFFBEEF0"/><bgColor indexed="64"/></patternFill></fill></fills><borders count="2"><border/><border><left style="thin"><color rgb="FFD5DDE7"/></left><right style="thin"><color rgb="FFD5DDE7"/></right><top style="thin"><color rgb="FFD5DDE7"/></top><bottom style="thin"><color rgb="FFD5DDE7"/></bottom></border></borders><cellStyleXfs count="1"><xf numFmtId="0" fontId="0" fillId="0" borderId="0"/></cellStyleXfs><cellXfs count="10"><xf/><xf fontId="3" fillId="3" borderId="1" applyFont="1" applyFill="1" applyBorder="1" applyAlignment="1"><alignment wrapText="1" vertical="center"/></xf><xf numFmtId="15" applyNumberFormat="1"/><xf fillId="2" borderId="1" applyFill="1" applyBorder="1" applyProtection="1"><protection locked="0"/></xf><xf fontId="2" applyFont="1"/><xf fontId="1" applyFont="1" applyAlignment="1"><alignment vertical="top"/></xf><xf applyAlignment="1"><alignment wrapText="1" vertical="top"/></xf><xf fontId="1" fillId="2" borderId="1" applyFont="1" applyFill="1" applyBorder="1" applyAlignment="1"><alignment wrapText="1" vertical="center"/></xf><xf fontId="4" fillId="4" applyFont="1" applyFill="1" applyAlignment="1"><alignment wrapText="1" vertical="top"/></xf><xf fontId="4" applyFont="1"/></cellXfs><cellStyles count="1"><cellStyle name="Normal" xfId="0" builtinId="0"/></cellStyles></styleSheet>`;
+function xlBook(sheets) {
+  const f = [{name: '[Content_Types].xml', data: `<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Override PartName="/xl/workbook.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet.main+xml"/><Override PartName="/xl/styles.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.styles+xml"/>${sheets.map((s, i) => `<Override PartName="/xl/worksheets/sheet${i + 1}.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.worksheet+xml"/>`).join('')}<Override PartName="/docProps/core.xml" ContentType="application/vnd.openxmlformats-package.core-properties+xml"/></Types>`},
+    {name: '_rels/.rels', data: `<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument" Target="xl/workbook.xml"/><Relationship Id="rId2" Type="http://schemas.openxmlformats.org/package/2006/relationships/metadata/core-properties" Target="docProps/core.xml"/></Relationships>`},
+    {name: 'docProps/core.xml', data: `<?xml version="1.0" encoding="UTF-8" standalone="yes"?><cp:coreProperties xmlns:cp="http://schemas.openxmlformats.org/package/2006/metadata/core-properties" xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:dcterms="http://purl.org/dc/terms/" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"><dc:title>${xe(sheets.title || 'HIO tracker export')}</dc:title><dc:creator>${xe(sheets.by || '')}</dc:creator><dcterms:created xsi:type="dcterms:W3CDTF">${new Date().toISOString().slice(0, 19)}Z</dcterms:created></cp:coreProperties>`},
+    {name: 'xl/workbook.xml', data: `<?xml version="1.0" encoding="UTF-8" standalone="yes"?><workbook xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships"><sheets>${sheets.map((s, i) => `<sheet name="${xe(s.name)}" sheetId="${i + 1}" r:id="rId${i + 1}"/>`).join('')}</sheets>${sheets.some(s => s.filterName) ? `<definedNames>${sheets.map((s, i) => s.filterName ? `<definedName name="_xlnm._FilterDatabase" localSheetId="${i}" hidden="1">'${xe(s.name)}'!${s.filterName}</definedName>` : '').join('')}</definedNames>` : ''}</workbook>`},
+    {name: 'xl/_rels/workbook.xml.rels', data: `<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">${sheets.map((s, i) => `<Relationship Id="rId${i + 1}" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/worksheet" Target="worksheets/sheet${i + 1}.xml"/>`).join('')}<Relationship Id="rId${sheets.length + 1}" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/styles" Target="styles.xml"/></Relationships>`},
+    {name: 'xl/styles.xml', data: XL_STYLES}];
+  sheets.forEach((s, i) => f.push({name: `xl/worksheets/sheet${i + 1}.xml`, data: s.xml}));
+  return xlZip(f);
+}
+/* ---- xlsx reader (Excel saves compressed, so inflate with the browser) ---- */
+async function xlUnzip(buf) {
+  const u = new Uint8Array(buf), dv = new DataView(buf); let e = -1;
+  for (let i = u.length - 22; i >= Math.max(0, u.length - 66000); i--) if (dv.getUint32(i, true) === 0x06054b50) { e = i; break; }
+  if (e < 0) throw new Error('This is not an Excel (.xlsx) file.');
+  const n = dv.getUint16(e + 10, true); let p = dv.getUint32(e + 16, true); const out = {}, dec = new TextDecoder();
+  for (let k = 0; k < n; k++) {
+    if (dv.getUint32(p, true) !== 0x02014b50) break;
+    const m = dv.getUint16(p + 10, true), cs = dv.getUint32(p + 20, true), nl = dv.getUint16(p + 28, true), xl = dv.getUint16(p + 30, true), cl = dv.getUint16(p + 32, true), lo = dv.getUint32(p + 42, true);
+    const name = dec.decode(u.subarray(p + 46, p + 46 + nl)); p += 46 + nl + xl + cl;
+    const ds = lo + 30 + dv.getUint16(lo + 26, true) + dv.getUint16(lo + 28, true), raw = u.subarray(ds, ds + cs);
+    if (!/\.xml$|\.rels$/.test(name)) continue;
+    if (m === 0) out[name] = dec.decode(raw);
+    else if (m === 8) { if (typeof DecompressionStream === 'undefined') throw new Error('This browser cannot read compressed Excel files. Please use a current Chrome, Edge, Safari or Firefox.'); out[name] = await new Response(new Blob([raw]).stream().pipeThrough(new DecompressionStream('deflate-raw'))).text(); }
+  }
+  return out;
+}
+async function xlRead(file) {
+  const z = await xlUnzip(await file.arrayBuffer()), P = new DOMParser(), X = s => P.parseFromString(s, 'application/xml'), T = (d, t) => [...d.getElementsByTagNameNS('*', t)];
+  const wb = X(z['xl/workbook.xml'] || ''), rel = X(z['xl/_rels/workbook.xml.rels'] || ''), tg = {};
+  T(rel, 'Relationship').forEach(r => { let t = r.getAttribute('Target'); t = t.replace(/^\//, ''); tg[r.getAttribute('Id')] = t.startsWith('xl/') ? t : 'xl/' + t; });
+  const ss = z['xl/sharedStrings.xml'] ? T(X(z['xl/sharedStrings.xml']), 'si').map(si => T(si, 't').map(t => t.textContent).join('')) : [];
+  const out = {};
+  T(wb, 'sheet').forEach(sh => { const id = sh.getAttribute('r:id') || sh.getAttributeNS('http://schemas.openxmlformats.org/officeDocument/2006/relationships', 'id'), x = z[tg[id]]; if (!x) return;
+    const rows = []; T(X(x), 'row').forEach(r => { const ri = +r.getAttribute('r') - 1, row = rows[ri] = []; T(r, 'c').forEach(c => { const ref = c.getAttribute('r'), col = ref.replace(/\d+/g, '').split('').reduce((a, ch) => a * 26 + ch.charCodeAt(0) - 64, 0) - 1, t = c.getAttribute('t'), v = T(c, 'v')[0];
+      row[col] = t === 's' ? ss[+(v && v.textContent)] : t === 'inlineStr' ? T(c, 't').map(x => x.textContent).join('') : v ? (t === 'str' || t === 'b' ? v.textContent : +v.textContent) : ''; }); });
+    out[sh.getAttribute('name')] = rows; });
+  return out;
+}
+/* ---- export ---- */
+const xlStamp = d => `${d.getFullYear()}${String(d.getMonth() + 1).padStart(2, '0')}${String(d.getDate()).padStart(2, '0')}-${String(d.getHours()).padStart(2, '0')}${String(d.getMinutes()).padStart(2, '0')}`;
+const xlInit = n => n.trim().split(/\s+/).map(w => w[0]).join('').toUpperCase().slice(0, 3) || 'XX';
+const xlLong = d => d.toLocaleDateString('en-US', {weekday: 'long', month: 'long', day: 'numeric', year: 'numeric'}) + ' at ' + d.toLocaleTimeString('en-US', {hour: 'numeric', minute: '2-digit'}).replace('AM', 'a.m.').replace('PM', 'p.m.');
+const XL_COLS = ['Case ID', 'Person', 'School', 'Case type', 'Stage now', 'Opened', 'Due', 'Days late', 'Owner', 'Advisor', 'Priority now', 'Next step', 'New stage', 'New priority', 'What was done', 'Note'];
+function xlScope(k) { return k === 'view' ? qRows().L2 : k === 'late' ? OPEN.filter(late) : OPEN.slice(); }
+function xlExport(scope) {
+  const L = xlScope(scope).slice().sort((a, b) => a.du.localeCompare(b.du)), now = new Date(), fid = `EXP-${xlStamp(now)}-${xlInit(XL_ME.name)}`;
+  const pri = c => ({n: 'Normal', h: 'High', u: 'Urgent'})[(CA[c.id] && CA[c.id].pr) || 'n'];
+  const head = XL_COLS.map((h, i) => ({v: h, s: i >= 12 ? 7 : 1}));
+  const rows = [head].concat(L.map(c => { const n = nextStep(c); return [c.id, name(PI[c.p]), c.s, c.t, ST[c.sg], {d: c.o}, {d: c.du}, late(c) ? -days(c.du) : 0, c.ow, c.ad, pri(c), n ? n.txt : NEXT[c.sg], {v: '', s: 3}, {v: '', s: 3}, {v: '', s: 3}, {v: '', s: 3}]; }));
+  const scopeTxt = {view: 'The cases in my current queue view', late: 'Overdue cases only', all: 'All open cases'}[scope];
+  const about = [[{v: 'HIO operations tracker · case export', s: 4}], [], [{v: 'File ID', s: 5}, {v: fid, s: 9}], [{v: 'Exported on', s: 5}, xlLong(now)], [{v: 'Exported by', s: 5}, `${XL_ME.name} · ${XL_ME.role}`], [{v: 'Cases in this file', s: 5}, L.length], [{v: 'Which cases', s: 5}, scopeTxt], [{v: 'Exported at (system)', s: 5}, now.toISOString()], [],
+    [{v: 'Data level', s: 5}, {v: 'Harvard confidential, Level 3 (student records). Keep it in the HIO SharePoint folder, or send it only with Outlook message encryption. Never use personal email.', s: 8}],
+    [{v: 'How to update', s: 5}, {v: '1. Fill in only the yellow columns: New stage, New priority, What was done, Note.  2. Do not change Case ID or this sheet.  3. Save, then email the file back to the Associate Director with encryption.', s: 6}],
+    [{v: 'What happens next', s: 5}, {v: 'The Associate Director uploads the file. The tracker checks every row, shows the changes, and records who exported and who uploaded it.', s: 6}],
+    [], [{v: 'Sample', s: 5}, 'Work sample by Narissara Khomkhai. Every name and case is invented.']];
+  const blob = xlBook(Object.assign([
+    {name: 'About this file', xml: xlSheet(about, {cols: [24, 110], protect: true, hRow: {9: 32, 10: 32}})},
+    {name: 'Cases', filterName: `$A$1:$P$${L.length + 1}`, xml: xlSheet(rows, {cols: [11, 22, 8, 24, 18, 11, 11, 9, 20, 20, 12, 46, 20, 14, 36, 36], freeze: 1, protect: true, filter: `A1:P${L.length + 1}`, hRow: {0: 32}, dv: [[`M2:M${L.length + 1}`, ST], [`N2:N${L.length + 1}`, ['Normal', 'High', 'Urgent']]]})}
+  ], {title: 'HIO tracker case export ' + fid, by: XL_ME.name}));
+  const fn = `HIO_cases_${xlStamp(now)}_${XL_ME.name.trim().replace(/[^A-Za-z0-9]+/g, '-') || 'staff'}.xlsx`;
+  const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = fn; document.body.appendChild(a); a.click(); setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 1500);
+  return {fid, fn, n: L.length, at: now};
+}
+/* ---- popups ---- */
+const XL_ENV = '<svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path fill="currentColor" d="M3 5h18a1 1 0 0 1 1 1v12a1 1 0 0 1-1 1H3a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1zm1.4 2 7.6 5.3L19.6 7H4.4zM20 8.6l-7.4 5.2a1 1 0 0 1-1.2 0L4 8.6V17h16V8.6z"/></svg>';
+function mailtoHref(to, subj, body, cc) { const isMail = s => /^[^\s@\[\]]+@[^\s@]+$/.test(s || ''); const q = [`subject=${encodeURIComponent(subj)}`, `body=${encodeURIComponent(body.replace(/\r?\n/g, '\r\n'))}`]; if (cc && isMail(cc)) q.unshift(`cc=${encodeURIComponent(cc)}`); return `mailto:${isMail(to) ? encodeURIComponent(to) : ''}?${q.join('&')}`; }
+function xlExportPop() {
+  const nv = qRows().L2.length;
+  openDlg('Export to Excel', 'Download cases to work on, then email the file back', `<div class="xl-pop">
+  <p class="xl-lead">The file shows <b>who exported it, the date and the time</b>, and a <b>File ID</b>. Only the <b>yellow columns</b> can be edited.</p>
+  <div class="xl-f"><label>Your name<input id="xl-nm" value="${esc(XL_ME.name)}" placeholder="First and last name" autocomplete="name"></label><label>Your role<select id="xl-rl">${XL_ROLES.map(r => `<option${r === XL_ME.role ? ' selected' : ''}>${r}</option>`).join('')}</select></label></div>
+  <fieldset class="xl-sc"><legend>Which cases</legend><label><input type="radio" name="xl-sc" value="view" checked> <b>My current queue view</b> · ${fmt(nv)} cases</label><label><input type="radio" name="xl-sc" value="late"> <b>Overdue only</b> · ${fmt(OPEN.filter(late).length)} cases</label><label><input type="radio" name="xl-sc" value="all"> <b>All open cases</b> · ${fmt(OPEN.length)} cases</label></fieldset>
+  <p class="xl-sec"><b>Level 3 data.</b> Keep the file in the HIO SharePoint folder, or send it only with <b>Outlook message encryption</b>. No personal email.</p>
+  <p class="xl-err" id="xl-e" hidden></p><button type="button" class="btn fill" id="xl-go">⬇ Download the Excel file</button><div id="xl-done"></div></div>`);
+  document.getElementById('xl-go').onclick = () => {
+    const nm = document.getElementById('xl-nm').value.trim(), er = document.getElementById('xl-e');
+    if (nm.split(/\s+/).length < 2) { er.hidden = false; er.textContent = 'Please type your first and last name. It goes into the file so everyone knows who exported it.'; return; }
+    er.hidden = true; XL_ME = {name: nm, role: document.getElementById('xl-rl').value}; xlSaveMe();
+    const r = xlExport(document.querySelector('[name="xl-sc"]:checked').value);
+    const body = `Hello,\n\nAttached is my tracker update.\n\nFile ID: ${r.fid}\nFile name: ${r.fn}\nExported on: ${xlLong(r.at)}\nExported by: ${XL_ME.name} (${XL_ME.role})\nCases in the file: ${r.n}\n\nI filled in the yellow columns only.\n\n${XL_ME.name}`;
+    document.getElementById('xl-done').innerHTML = `<div class="xl-ok"><b>Downloaded: ${esc(r.fn)}</b><span>File ID <b>${r.fid}</b> · exported <b>${xlLong(r.at)}</b> by <b>${esc(XL_ME.name)}</b> · <b>${fmt(r.n)}</b> cases</span>
+     <span>When your updates are in, email it back. <b>Attach the file and turn on Encrypt</b> in Outlook before sending.</span>
+     <a class="btn fill xl-mail" href="${mailtoHref('', `Tracker update ${r.fid} from ${XL_ME.name}`, body)}">${XL_ENV} Email it to the Associate Director</a></div>`;
+  };
+}
+async function xlSha(s) { try { const h = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(s)); return [...new Uint8Array(h)].map(b => b.toString(16).padStart(2, '0')).join(''); } catch (e) { return ''; } }
+function xlFilesHtml() { return XL_FILES.length ? `<ol class="ca-log">${XL_FILES.map(f => `<li><em>${esc(f.upAt)}</em><b>${esc(f.fid)}</b> · ${f.applied} applied, ${f.skipped} not applied<span>exported by ${esc(f.expBy)} on ${esc(f.expAt)} · uploaded by ${esc(f.upBy)}</span></li>`).join('')}</ol>` : '<p class="hint">No files uploaded yet.</p>'; }
+function xlUploadPop() {
+  openDlg('Upload a team update', 'Check the file, see every change, then update the central data', `<div class="xl-pop">
+  <div class="xl-steps"><span class="${XL_UNLOCK ? 'd' : 'n'}">1 · Sign in</span><span class="${XL_READ ? 'd' : XL_UNLOCK ? 'n' : ''}">2 · Choose the file</span><span class="${XL_READ ? 'n' : ''}">3 · Check and apply</span></div>
+  ${XL_UNLOCK ? '' : `<div class="xl-lock"><p><b>Only staff with upload rights can update central data.</b> At HIO this is a <b>HarvardKey sign-in</b>, and the system checks the person is in the tracker’s upload group.</p>
+   <div class="xl-f"><label>Your name<input id="xl-unm" value="${esc(XL_ME.name)}" autocomplete="name"></label><label>Upload passcode<input id="xl-pw" type="password" autocomplete="off"></label></div>
+   <p class="hint">Sample passcode for reviewers: <b>HIO-2027</b>. A passcode in a web page only shows the step. Real protection is HarvardKey plus the upload group on the server.</p>
+   <p class="xl-err" id="xl-ue" hidden></p><button type="button" class="btn fill" id="xl-un">Sign in</button></div>`}
+  ${XL_UNLOCK && !XL_READ ? `<div class="xl-drop"><p>Signed in as <b>${esc(XL_ME.name)}</b>. Choose the Excel file the team sent you.</p><input type="file" id="xl-file" accept=".xlsx,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"><p class="xl-err" id="xl-fe" hidden></p></div>` : ''}
+  ${XL_READ ? xlPreview(XL_READ) : ''}
+  <h4>Files received</h4>${xlFilesHtml()}</div>`);
+  const un = document.getElementById('xl-un');
+  if (un) un.onclick = async () => { const nm = document.getElementById('xl-unm').value.trim(), pw = document.getElementById('xl-pw').value, e = document.getElementById('xl-ue');
+    if (nm.split(/\s+/).length < 2) { e.hidden = false; e.textContent = 'Please type your first and last name.'; return; }
+    if ((await xlSha(pw)) !== XL_PASS_SHA) { e.hidden = false; e.textContent = 'That passcode is not right. Nothing was uploaded.'; return; }
+    XL_UNLOCK = true; XL_ME.name = nm; xlSaveMe(); xlUploadPop(); };
+  const fi = document.getElementById('xl-file');
+  if (fi) fi.onchange = async () => { const f = fi.files[0], e = document.getElementById('xl-fe'); if (!f) return;
+    try { XL_READ = xlCheck(await xlRead(f), f.name); xlUploadPop(); } catch (err) { e.hidden = false; e.textContent = err.message || 'The file could not be read.'; } };
+  const ap = document.getElementById('xl-apply'); if (ap) ap.onclick = xlApply;
+  const ca = document.getElementById('xl-cancel'); if (ca) ca.onclick = () => { XL_READ = null; xlUploadPop(); };
+}
+function xlCheck(book, fname) {
+  const ab = book['About this file'], cs = book['Cases'];
+  if (!ab || !cs) throw new Error('This file did not come from the tracker. It needs the sheets “About this file” and “Cases”. Please export a new file.');
+  const meta = {}; ab.forEach(r => { if (r && r[0]) meta[String(r[0]).trim()] = r[1]; });
+  if (!/^EXP-\d{8}-\d{4}-[A-Z]{1,3}$/.test(String(meta['File ID'] || ''))) throw new Error('The File ID is missing or was changed. Please export a new file.');
+  const h = (cs[0] || []).map(x => String(x || '').trim()), ix = k => h.indexOf(k);
+  if (['Case ID', 'New stage', 'New priority', 'What was done', 'Note'].some(k => ix(k) < 0)) throw new Error('The Cases sheet is missing a column. Please export a new file.');
+  const expISO = String(meta['Exported at (system)'] || ''), rows = [], errs = [];
+  cs.slice(1).forEach((r, i) => { if (!r) return; const id = String(r[ix('Case ID')] || '').trim(); if (!id) return;
+    const ns = String(r[ix('New stage')] || '').trim(), np = String(r[ix('New priority')] || '').trim(), dn = String(r[ix('What was done')] || '').trim(), nt = String(r[ix('Note')] || '').trim();
+    if (!ns && !np && !dn && !nt) return;
+    const c = C.find(x => x.id === id), line = i + 2;
+    if (!c) { errs.push(`Row ${line}: case ${id} is not in the tracker.`); return; }
+    const to = ns ? ST.indexOf(ns) : c.sg; if (ns && to < 0) { errs.push(`Row ${line}: “${ns}” is not a stage name.`); return; }
+    const pr = np ? ({Normal: 'n', High: 'h', Urgent: 'u'})[np] : null; if (np && !pr) { errs.push(`Row ${line}: “${np}” is not a priority.`); return; }
+    const log = (CA[id] && CA[id].log) || [], changed = expISO && log.some(l => l.t && l.t > expISO), jump = to - c.sg > 1;
+    const flag = changed ? 'Changed in the tracker after this file was exported' : jump ? `Skips ${to - c.sg - 1} stage${to - c.sg > 2 ? 's' : ''}` : '';
+    rows.push({id, c, from: c.sg, to, pr, dn, nt, flag, on: !flag}); });
+  return {fname, fid: meta['File ID'], expBy: String(meta['Exported by'] || ''), expAt: String(meta['Exported on'] || ''), rows, errs};
+}
+function xlPreview(R) {
+  const P = {n: 'Normal', h: 'High', u: 'Urgent'};
+  return `<div class="xl-pv"><div class="xl-meta"><div><span>File ID</span><b>${esc(R.fid)}</b></div><div><span>Exported by</span><b>${esc(R.expBy)}</b></div><div><span>Exported on</span><b>${esc(R.expAt)}</b></div><div><span>Changes found</span><b>${R.rows.length}</b>${R.errs.length ? `<small>${R.errs.length} rows not readable</small>` : ''}</div></div>
+  ${R.errs.length ? `<div class="xl-errs"><b>Not applied</b><ul>${R.errs.map(e => `<li>${esc(e)}</li>`).join('')}</ul></div>` : ''}
+  ${R.rows.length ? `<div class="scroll"><table class="nosort xl-t"><thead><tr><th>Apply</th><th>Case</th><th>Stage</th><th>Priority</th><th>What was done · note</th><th>Check</th></tr></thead><tbody>${R.rows.map((r, i) => `<tr${r.flag ? ' class="fl"' : ''}><td><input type="checkbox" data-xl-on="${i}"${r.on ? ' checked' : ''} aria-label="Apply ${r.id}"></td><td><b>${r.id}</b><small>${esc(name(PI[r.c.p]))} · ${esc(r.c.t)}</small></td><td>${r.to !== r.from ? `${ST[r.from]} <span class="xl-to">to</span> <b>${ST[r.to]}</b>` : '<span class="hint">no change</span>'}</td><td>${r.pr ? `<b>${P[r.pr]}</b>` : '<span class="hint">no change</span>'}</td><td>${esc([r.dn, r.nt].filter(Boolean).join(' · ')) || '<span class="hint">none</span>'}</td><td>${r.flag ? `<b class="xl-flag">${esc(r.flag)}</b><small>Not ticked. Tick only after you check it.</small>` : '<span class="xl-okc">✓ Ready</span>'}</td></tr>`).join('')}</tbody></table></div>` : '<p class="hint">No rows with changes were found in the yellow columns.</p>'}
+  <div class="ca-move"><button type="button" class="btn fill" id="xl-apply"${R.rows.length ? '' : ' disabled'}>Update central data</button><button type="button" class="btn" id="xl-cancel">Choose another file</button></div></div>`;
+}
+function xlApply() {
+  const R = XL_READ; if (!R) return;
+  document.querySelectorAll('[data-xl-on]').forEach(b => { R.rows[+b.dataset.xlOn].on = b.checked; });
+  const P = {n: 'Normal', h: 'High', u: 'Urgent'}, by = XL_ME.name + ' (upload)'; let n = 0;
+  R.rows.filter(r => r.on).forEach(r => { const c = r.c, a = caGet(c.id), why = `from ${R.fid}, exported by ${R.expBy}`;
+    if (r.to !== c.sg) { const f = ST[c.sg]; c.sg = r.to; c.cl = r.to === 5 ? RAW.today : ''; a.sg = c.sg; a.cl = c.cl; caLog(c, `Stage updated: ${f} to ${ST[c.sg]}`, why, by); }
+    if (r.pr && r.pr !== (a.pr || 'n')) { caLog(c, `Priority: ${P[a.pr || 'n']} to ${P[r.pr]}`, why, by); a.pr = r.pr; }
+    if (r.dn || r.nt) caLog(c, `Team update: ${[r.dn, r.nt].filter(Boolean).join(' · ')}`, why, by);
+    n++; });
+  const now = new Date(); XL_FILES.unshift({fid: R.fid, expBy: R.expBy, expAt: R.expAt, upBy: XL_ME.name, upAt: xlLong(now), applied: n, skipped: R.rows.length - n + R.errs.length}); xlSaveFiles();
+  caSave(); caSyncOpen(); CA_DIRTY = true; XL_READ = null; xlUploadPop();
+  const b = document.getElementById('dlg-b'); b.insertAdjacentHTML('afterbegin', `<div class="xl-ok"><b>Central data updated: ${n} case${n === 1 ? '' : 's'}</b><span>Each case’s history now shows the file ID, who exported it and who uploaded it.</span></div>`);
+}
+document.addEventListener('click', e => {
+  if (e.target.closest('[data-xl-export]')) return pushDlg(xlExportPop);
+  if (e.target.closest('[data-xl-upload]')) { XL_READ = null; return pushDlg(xlUploadPop); }
+});
+
 const GROUPS = [
  {id: 'exec', t: 'Executive view', d: 'For the HIO Director: the whole picture on one screen'},
  {id: 'role', t: 'This role', d: 'Associate Director: my week, early warning, playbook, RACI and billing'},
@@ -1985,7 +2177,7 @@ const PAGES = [
  {id: 'play', g: 'role', t: 'Case playbook', r: rPlay, subs: [['By School', 'h1']].concat([...new Set(SCEN.map(s => s.g))].map((g, i) => [g, '#pg-' + i]))},
  {id: 'raci', g: 'role', t: 'RACI', r: rRaci, subs: [['Every scenario', 'h1'], ['Where I am accountable', '#rc-me']]},
  {id: 'billing', g: 'role', t: 'Billing and disputes', r: rBilling, subs: [['Three channels', 'h1'], ['What an invoice carries', '#bi-what'], ['Hospital statements', '#bi-stm'], ['Latest lines', '#bi-reg'], ['By payer', '#bi-pay'], ['Card fees', '#bi-card'], ['Disputes', '#bi-dis'], ['Never on an invoice', '#bi-gov']]},
- {id: 'queue', g: 'team', t: 'Case queue', r: rQueue, subs: [['Owners', 'h1'], ['Every open case', '#qt']]},
+ {id: 'queue', g: 'team', t: 'Case queue', r: rQueue, subs: [['Owners', 'h1'], ['Every open case', '#qt'], ['Export and upload', '.xl-bar']]},
  {id: 'inbox', g: 'team', t: 'Email intake', r: rInbox, subs: [['How it sorts', 'h1'], ['Try it', '#ib-try'], ['Today’s queue', '#ib-q'], ['The rules', '#ib-rules'], ['Safeguards', '#ib-safe'], ['How HIO could run it', '#ib-tools']]},
  {id: 'team', g: 'team', t: 'Workload', r: rTeam, subs: [['By person', 'h1'], ['Balance', '#tm-bal'], ['Advisor handoffs', '#tm-adv'], ['Overdue by type', '#tm-late']]},
  {id: 'sops', g: 'team', t: 'Procedures', r: rSops, subs: [...new Set(SCEN.map(s => s.g))].map((g, i) => [g, '#sp-' + i])},
@@ -2341,6 +2533,31 @@ b.mk{font-weight:700;color:#13243b}
 .ca-log{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:4px;font-size:14px}
 .ca-log li{border-left:3px solid #c9d3df;padding-left:8px}.ca-log em{font-style:normal;color:#5d6970;margin-right:6px}.ca-log span{display:block;font-size:12.5px;color:#5d6970}
 @media(max-width:600px){.ca-top{grid-template-columns:1fr 1fr}}
+/* excel export and upload, email buttons */
+.xl-mail{display:inline-flex;align-items:center;gap:7px;text-decoration:none}
+.mact .lnk,.ib-mf .lnk{font-size:13px}
+.xl-bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:8px 0 10px;padding:8px 10px;background:#f5f8fb;border:1px solid #d5dde7;border-radius:10px}
+.xl-bar .hint{flex:1 1 260px;margin:0}
+.xl-pop{display:flex;flex-direction:column;gap:10px;font-size:15px}
+.xl-lead{margin:0}
+.xl-f{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.xl-f label{display:flex;flex-direction:column;gap:3px;font-size:13px;color:#5d6970}
+.xl-f input,.xl-f select{font:inherit;font-size:15px;padding:6px 9px;border:1px solid #c9ceca;border-radius:6px;color:#1f2a30}
+.xl-sc{border:1px solid #d5dde7;border-radius:8px;padding:6px 12px 10px;display:flex;flex-direction:column;gap:5px}.xl-sc legend{font-size:13px;color:#5d6970;padding:0 4px}
+.xl-sec{margin:0;background:#fbeef0;border:1px solid #e9b9c3;border-radius:8px;padding:7px 10px;font-size:14px}
+.xl-err{margin:0;color:#a51c30;font-weight:700}
+.xl-ok{display:flex;flex-direction:column;gap:5px;align-items:flex-start;background:#e6f1ee;border:1px solid #c8e2db;border-radius:8px;padding:9px 12px;margin-bottom:6px}.xl-ok>b{color:#1f5a4e}
+.xl-steps{display:flex;gap:6px;flex-wrap:wrap}.xl-steps span{font-size:13px;border-radius:999px;padding:3px 11px;background:#eef1f4;color:#5d6970}
+.xl-steps span.n{background:#13243b;color:#fff;font-weight:700}.xl-steps span.d{background:#e6f1ee;color:#1f5a4e}
+.xl-lock,.xl-drop{border:1px solid #d5dde7;border-radius:10px;padding:10px 12px;display:flex;flex-direction:column;gap:8px}.xl-lock p,.xl-drop p{margin:0}
+.xl-meta{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.xl-meta>div{background:#f5f8fb;border:1px solid #e1e7ee;border-radius:8px;padding:6px 10px;display:flex;flex-direction:column;min-width:0}.xl-meta span{font-size:12px;color:#5d6970}.xl-meta b{color:#13243b;overflow-wrap:anywhere}.xl-meta small{color:#a51c30}
+.xl-errs{background:#fbeef0;border:1px solid #e9b9c3;border-radius:8px;padding:7px 10px;font-size:14px}.xl-errs ul{margin:4px 0 0;padding-left:18px}
+.xl-t td{vertical-align:top}.xl-t td small{display:block;color:#5d6970;font-size:12.5px}.xl-t tr.fl td{background:#fdf6e3}
+.xl-flag{color:#a51c30}.xl-okc{color:#2f7d6d;font-weight:700}.xl-to{color:#5d6970}
+.xl-pv{display:flex;flex-direction:column;gap:10px}
+@media(max-width:700px){.xl-f{grid-template-columns:1fr}.xl-meta{grid-template-columns:1fr 1fr}}
+.xl-f label{min-width:0}.xl-f input,.xl-f select{width:100%;min-width:0;box-sizing:border-box}
 </style><script>(() => {
   const n = document.getElementById('cdn-n');
   if (n) n.textContent = Math.max(0, Math.ceil((new Date('2027-02-24T23:59:00') - new Date()) / 864e5));
