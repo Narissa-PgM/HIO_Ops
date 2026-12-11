@@ -3649,8 +3649,8 @@ html.paged main>section[data-s].pg-on{display:block;min-height:auto}
 .hb-pills{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin-top:18px}
 .hb-pills span{border:1px solid #4b6280;color:#fff;border-radius:18px;padding:5px 14px;font-size:14px}
 .hb-pills span b{color:#fff;font-size:16px;margin-right:4px}
-.hb-pills a{background:#e9c46a;color:#3d2c05;border-radius:18px;padding:5px 14px;font-size:14px;text-decoration:none}
-.hb-pills a b{font-size:16px;margin:0 3px}
+.hb-pills{align-items:center}.hb-pills a.cdn{display:inline-flex;align-items:center;gap:8px;background:#a51c30;color:#fff;border-radius:8px;padding:5px 12px;text-decoration:none;line-height:1.05}.hb-pills a.cdn b{font-size:26px;font-weight:700;margin:0}.hb-pills a.cdn span{font-size:12px;line-height:1.2;text-align:left;border:0!important;padding:0!important;border-radius:0!important;color:#fff}.hb-pills a.cdn:hover{background:#8e1828}
+
 .hero-b .dl,.hero-b .facts{display:none!important}
 @media(max-width:620px){.hero-b{padding:24px 0 20px}.hero-b h1{font-size:26px!important}.sh-in{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}.sh-in::-webkit-scrollbar{display:none}.sh-in a{white-space:nowrap}}
 @media print{.top,.sh-row{display:none}.hero-b{color:#1f2a30;margin-top:0!important;padding-top:8px}.hb-pills{display:none!important}.hero-b .lede .tm{color:#1f2a30!important}.hero-b .kick{color:#8e263e!important}.hero-b::before{display:none}.hero-b h1{color:#1f2a30!important}.hero-b .lede{color:#1f2a30!important}.hb-pills span,.hb-pills a{color:#1f2a30;border-color:#999;background:none}.hero-b .facts{display:grid!important}}
@@ -3670,7 +3670,7 @@ html.paged main>section[data-s].pg-on{display:block;min-height:auto}
   [kick, h1, lede, dl, facts].forEach(n => n && hb.appendChild(n));
   const days = Math.max(0, Math.ceil((new Date('2027-02-24T23:59:00') - new Date()) / 864e5));
   const pills = document.createElement('div'); pills.className = 'hb-pills';
-  pills.innerHTML = '<span><b>10,158</b>students and scholars</span><span><b>5,627</b>students</span><span><b>4,531</b>scholars</span><span><b>150</b>countries</span><a href="#sx-spring" class="hb-due">SEVIS registration due Feb 24 ·<b>' + days + '</b>days</a>';
+  pills.innerHTML = '<span><b>10,158</b>students and scholars</span><span><b>5,627</b>students</span><span><b>4,531</b>scholars</span><span><b>150</b>countries</span><a href="#sx-spring" class="hb-due cdn" title="Spring 2027 readiness"><b>' + days + '</b><span>days to<br>Feb 24</span></a>';
   hb.appendChild(pills);
   const tin = top.querySelector('.top-in'), shi = sh.querySelector('.sh-in');
   const fit = () => { if (tin) { const cs = getComputedStyle(tin); shi.style.maxWidth = cs.maxWidth; shi.style.paddingLeft = cs.paddingLeft; shi.style.paddingRight = cs.paddingRight; shi.style.width = cs.width; } if (!ov.classList.contains('pg-on') && document.documentElement.classList.contains('paged')) return; hb.style.marginTop = '0px'; const gap = hb.getBoundingClientRect().top - sh.getBoundingClientRect().bottom; hb.style.marginTop = (-gap) + 'px'; };
