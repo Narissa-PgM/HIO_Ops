@@ -674,16 +674,20 @@ const SPRING = '2027-02-24', SPRING_START = '2027-01-25';
 const addDays = (s, n) => { const d = new Date(s + 'T12:00:00'); d.setDate(d.getDate() + n); return d.toISOString().slice(0, 10); };
 const wd = s => new Date(s + 'T12:00:00').toLocaleDateString('en-US', {weekday: 'short', month: 'short', day: 'numeric', year: 'numeric'});
 const dleft = s => { const n = days(s); return n > 1 ? `${n} days from today` : n === 1 ? 'tomorrow' : n === 0 ? 'today' : `${-n} days ago`; };
+const PST = ['We received your request', 'We have your documents', 'We checked your record', 'Your advisor is reviewing it', 'Your advisor is finishing it in SEVIS', 'Done'];
+const PSHORT = ['Received', 'Documents', 'Checked', 'Advisor review', 'In SEVIS'];
+const PNEXT = ['We check your documents', 'We check your record with your School', 'Your advisor reviews it', 'Your advisor finishes it in SEVIS', 'You get your document'];
 const isFJ = f => /F-1|J-1/.test(f.v);
 const FAQ = [
- {id: 'case', g: 'My case', q: 'Where is my case?', k: ['where', 'status', 'case', 'waiting', 'pending', 'update', 'heard'], a: f => {
+ {id: 'case', g: 'My case', q: 'Where is my request?', k: ['where', 'status', 'case', 'request', 'waiting', 'pending', 'update', 'heard'], a: f => {
    const op = C.filter(c => c.p === f.id && c.sg < 5);
-   if (!op.length) return {tone: 'ok', head: `${esc(f.fn)} has <b>no open cases</b>.`, keys: [['Open cases', '<b>0</b>'], ['Next step', 'Start with the form for the new request']], rel: ['contact', 'spring']};
-   const c = op[0], lt = late(c);
-   return {tone: lt ? 'act' : 'info', head: `<b>${op.length} open ${op.length > 1 ? 'cases' : 'case'}.</b> ${esc(c.t)} is at <b>${ST[c.sg]}</b>.`,
-     keys: [['Due date', `<b>${wd(c.du)}</b><small>${dleft(c.du)}</small>`, lt ? 'hot' : ''], ['Stage', `<b>${c.sg + 1} of 5</b><small>${ST[c.sg]}</small>`], ['Next step', `<b>${esc(NEXT[c.sg])}</b>`]],
-     track: op.slice(0, 3).map(x => `<div class="ans-case"><span><b>${esc(x.t)}</b> · ${x.id}${late(x) ? ' · <em class="ov">overdue</em>' : ''}</span><ol class="stp">${ST.slice(0, 5).map((s, i) => `<li class="${i < x.sg ? 'd' : i === x.sg ? 'n' : ''}"><i></i><span>${s}</span></li>`).join('')}</ol></div>`).join(''),
-     warn: lt ? `Past its target date. <b>It is with the Associate Director today.</b>` : '', rel: ['contact']};
+   if (!op.length) return {tone: 'ok', head: `You have <b>no open requests</b> with HIO.`, keys: [['Open requests', '<b>0</b>'], ['Need something new?', '<b>Start with the form</b><small>for that request</small>']], rel: ['contact', 'spring']};
+   const c = op[0], lt = late(c), mine = c.sg === 0;
+   return {tone: lt || mine ? 'act' : 'info', label: 'Your requests', head: `You have <b>${op.length} open request${op.length > 1 ? 's' : ''}</b>. Your <b>${esc(c.t.toLowerCase())}</b>: ${PST[c.sg].toLowerCase()}.`,
+     keys: [[lt ? 'Planned for' : 'Expected by', `<b>${wd(c.du)}</b><small>${lt ? 'taking longer than planned' : dleft(c.du)}</small>`, lt ? 'hot' : ''], ['Where it is', `<b>Step ${c.sg + 1} of 5</b><small>${PST[c.sg]}</small>`], ['What you need to do', mine ? '<b>Send the missing documents</b><small>we emailed you the list</small>' : '<b>Nothing right now</b><small>we will email you</small>', mine ? 'hot' : '']],
+     track: op.slice(0, 3).map(x => `<div class="ans-case"><span><b>${esc(x.t)}</b> · request ${x.id}${late(x) ? ' · <em class="ov">taking longer than planned</em>' : ''}</span><ol class="stp">${PSHORT.map((s, i) => `<li class="${i < x.sg ? 'd' : i === x.sg ? 'n' : ''}"><i></i><span>${s}</span></li>`).join('')}</ol></div>`).join(''),
+     needT: 'What happens next', need: [`<b>${PNEXT[c.sg]}</b>`, `You get an <b>email</b> when it is done`],
+     warn: lt ? `This is taking longer than planned. <b>We have flagged it for a quicker review.</b> You do not need to do anything unless we email you.` : '', rel: ['contact']};
  }},
  {id: 'spring', g: 'Deadlines now', q: 'Spring 2027: what is due by Feb 24?', k: ['spring', 'feb', 'february', '24', 'registration due', 'semester', 'term', 'deadline', 'enroll'], a: f => f.k === 'S' && isFJ(f) ? {
    tone: 'act', head: `Be <b>registered in SEVIS by ${wd(SPRING)}</b>.`,
@@ -788,7 +792,7 @@ const TONE = {act: ['!', 'Action needed'], info: ['i', 'How it works'], ok: ['�
 function ansCard(x, f, q) {
   if (!x) return `<div class="ans t-no"><div class="ans-h"><span class="ans-ic" aria-hidden="true">?</span><div><small>No prewritten answer</small><p>Send it to HIO by email. <b>It is sorted and queued with a reply date.</b></p></div></div><div class="ib-act"><button type="button" class="btn fill" data-ibask="${esc(q || '')}">Email HIO this question</button></div><div class="ans-rel"><span>Try</span>${['spring', 'travel', 'opt', 'case'].map(k => `<button type="button" data-faq="${k}">${esc(FQ[k].q)}</button>`).join('')}</div></div>`;
   const r = x.a(f), t = TONE[r.tone] || TONE.info;
-  return `<div class="ans t-${r.tone}"><div class="ans-h"><span class="ans-ic" aria-hidden="true">${t[0]}</span><div><small>${t[1]}</small><p>${r.head}</p></div></div>
+  return `<div class="ans t-${r.tone}"><div class="ans-h"><span class="ans-ic" aria-hidden="true">${t[0]}</span><div><small>${r.label || t[1]}</small><p>${r.head}</p></div></div>
   ${r.keys ? `<div class="ans-k">${r.keys.map(k => `<div class="${k[2] || ''}"><span>${k[0]}</span>${k[1]}</div>`).join('')}</div>` : ''}
   ${r.track || ''}
   ${r.need || r.steps ? `<div class="ans-2">${r.need ? `<div><h4>${r.needT || 'What you need'}</h4><ul class="ans-ck">${r.need.map(n => `<li>${n}</li>`).join('')}</ul></div>` : ''}${r.steps ? `<div><h4>${r.stepsT || 'Who does what'}</h4><ol class="ans-fl">${r.steps.map(s => `<li><em>${esc(s[0])}</em><span>${esc(s[1])}</span></li>`).join('')}</ol></div>` : ''}</div>` : ''}
@@ -800,9 +804,9 @@ function ansCard(x, f, q) {
 function rAsk() {
   const v = document.getElementById('v-ask'), f = PI[ASKP || PF];
   const groups = [...new Set(FAQ.map(x => x.g))];
-  v.innerHTML = `<p class="kick">Questions</p><h1>Ask a question, get the route</h1>
+  v.innerHTML = `<p class="kick">Student and scholar view</p><h1>Ask a question, get the route</h1>
   <p class="lede">Each answer shows <b>the deadline</b>, <b>what you need</b> and <b>who acts next</b>, filled in from the person’s own record. A sample, not a live advisor: advisors and designated officials decide eligibility.</p>
-  <div class="askfor"><span class="av sm" aria-hidden="true">${esc(f.fn[0] + f.ln[0])}</span><span>Answering for <b>${esc(name(f))}</b> · ${f.v} · ${esc(SC[f.s].code)} · advisor ${esc(f.ad)}</span>${nmSearchHtml('askIn', 'Answer for someone else')}</div>
+  ${clientBanner(f)}<div class="askfor"><span class="av sm" aria-hidden="true">${esc(f.fn[0] + f.ln[0])}</span><span>Previewing as <b>${esc(name(f))}</b> · ${f.v} · ${esc(SC[f.s].code)} · advisor ${esc(f.ad)}</span>${nmSearchHtml('askIn', 'Answer for someone else')}</div>
   <div class="chatg"><div class="card chatc"><div id="chatLog" aria-live="polite"><div class="msg bot hello"><b>Hello ${esc(f.fn)}.</b> Pick a question or type your own.<div class="ans-rel"><span>Start here</span>${['spring', 'case', 'travel'].map(k => `<button type="button" data-faq="${k}">${esc(FQ[k].q)}</button>`).join('')}</div></div></div>
    <form id="chatF" class="chatin"><input id="chatIn" autocomplete="off" placeholder="e.g. I’m flying home in January" aria-label="Your question"><button class="btn fill" type="submit">Ask</button></form></div>
    <div class="faqg">${groups.map(g => `<h3>${esc(g)}</h3><div class="faqs">${FAQ.filter(x => x.g === g).map(x => `<button type="button" class="faq${x.id === 'spring' ? ' hot' : ''}" data-faq="${x.id}">${esc(x.q)}</button>`).join('')}</div>`).join('')}</div></div>
@@ -815,6 +819,10 @@ function rAsk() {
   v._say = say; v._f = f;
   if (!v.dataset.askw) { v.dataset.askw = '1'; v.addEventListener('click', e => { const ib = e.target.closest('[data-ibask]'); if (ib) return ibFromAsk(ib.dataset.ibask || 'I have a question.', v._f); const b = e.target.closest('[data-faq]'); if (!b) return; const x = FQ[b.dataset.faq]; if (x && v._say) v._say(x.q, x); }); }
   nmWire(v.querySelector('#askIn'), id => { ASKP = id; rAsk(); });
+}
+
+function clientBanner(f) {
+  return `<div class="cv-ban"><span class="cv-b">Student and scholar view</span><span>This is <b>what ${esc(f.fn)} sees</b>, written to them as “you”. Staff use it to preview answers. To work a case, use the <button type="button" class="lnk" data-go="queue">Case queue</button> in Team view.</span></div>`;
 }
 
 function scenBlock(c) {
@@ -967,13 +975,13 @@ function mailFor(key, c, sc, stepDate) {
   x.reply = c ? dt(addBD(stepDate, 2) < c.du ? addBD(stepDate, 2) : c.du) : '[date]';
   x.replyL = c ? longDate(addBD(stepDate, 2) < c.du ? addBD(stepDate, 2) : c.du) : '[reply date]';
   x.opt = c ? addBD(c.du, 22) : RAW.today; x.optL = c ? longDate(x.opt) : '[30 days after the recommendation]';
-  return MAIL[key](x);
+  const mm = MAIL[key](x); mm._c = c; return mm;
 }
 let MAILN = 0;
 function mailCard(m) {
   const id = 'ml' + (++MAILN), txt = `To: ${m.to}${m.cc ? '\nCc: ' + m.cc : ''}\nSubject: ${m.subj}\n\n${m.body}`;
-  return `<details class="mail"><summary>✉ Draft email</summary><div class="mailc"><div class="mh"><span><small>To</small>${esc(m.to)}</span>${m.cc ? `<span><small>Cc</small>${esc(m.cc)}</span>` : ''}<span><small>Subject</small><b>${esc(m.subj)}</b></span></div>
-  <pre id="${id}">${mailHi(esc(m.body))}</pre><div class="mact"><a class="btn fill xl-mail" href="${mailtoHref(m.to, m.subj, m.body, m.cc)}">${XL_ENV} Open in email</a><button type="button" class="lnk" data-copy="${id}" data-full="${esc(txt)}">or copy the text</button><span class="hint">Text in [brackets] is filled in before sending.</span></div>
+  return `<details class="mail"><summary>✉ Draft email</summary><div class="mailc"><div class="mh"><span><small>To</small>${mxShow(m.to, mxContact(m.to, m._c))}</span>${m.cc ? `<span><small>Cc</small>${mxShow(m.cc, mxContact(m.cc, m._c))}</span>` : ''}<span><small>Subject</small><b>${esc(m.subj)}</b></span></div>
+  <pre id="${id}">${mailHi(esc(m.body))}</pre><div class="mact">${mxButtons(m, id)}<span class="hint">Open in email sends plain text, because email links cannot carry bold. For bold, use the Outlook draft or Copy with bold. Text in [brackets] is filled in before sending.</span></div>
   <div class="mhow"><b>How to send it</b><ol>${m.how.map(h => `<li>${esc(h)}</li>`).join('')}</ol></div></div></details>`;
 }
 function nextStep(c) {
@@ -1612,7 +1620,7 @@ const IB_TEAM = {
   hum: {t: 'Needs a person', who: 'Sam (Operations)', d: 'The rules were not sure, so a person sorts it'}
 };
 const IB_ROUTE = {case: 'ops', spring: 'reg', travel: 'reg', arrive: 'reg', opt: 'emp', stem: 'emp', cpt: 'emp', h1b: 'sch', ext: 'adv', rcl: 'adv', xfer: 'adv', addr: 'ops', hdisp: 'bill', contact: 'ops', ds: 'ops'};
-const IB_TOPIC = {case: 'Where is my case', spring: 'Spring registration', travel: 'Travel signature', arrive: 'New arrival', opt: 'OPT', stem: 'STEM OPT', cpt: 'CPT', h1b: 'H-1B', ext: 'Extension', rcl: 'Reduced course load', xfer: 'Transfer', addr: 'Address change', hdisp: 'Invoice dispute', contact: 'General question', ds: 'D/S rule question'};
+const IB_TOPIC = {case: 'Case status', spring: 'Spring registration', travel: 'Travel signature', arrive: 'New arrival', opt: 'OPT', stem: 'STEM OPT', cpt: 'CPT', h1b: 'H-1B', ext: 'Extension', rcl: 'Reduced course load', xfer: 'Transfer', addr: 'Address change', hdisp: 'Invoice dispute', contact: 'General question', ds: 'D/S rule question'};
 const IB_HOT = ['urgent', 'asap', 'emergency', 'denied', 'airport', 'port of entry', 'terminated', 'lost my status', 'stuck', 'refused', 'emergency'];
 const IB_LVL = [[5, 'Urgent', 'u', 1], [2, 'Soon', 's', 2], [0, 'Routine', 'r', 3]];
 const IB_TIP = {
@@ -1670,7 +1678,7 @@ function ibSort(e) {
 function ibAck(e, r) {
   const n = 'HIO-' + e.id, hi = r.p ? r.p.fn : (e.fromName ? e.fromName.split(' ')[0] : 'there');
   const tip = r.topic && IB_TIP[r.topic.id] ? '\n\n' + IB_TIP[r.topic.id] : '';
-  return {to: e.from, subj: `We received your email: ${r.tname === 'Not sure' ? 'your question' : r.tname} [${n}]`, body:
+  return {to: e.from, toName: e.fromName || '', subj: `We received your email: ${r.tname === 'Not sure' ? 'your question' : r.tname} [${n}]`, body:
 `Dear ${hi},
 
 Thank you for writing to the Harvard International Office. We received your email on ${longDate(e.rcv.slice(0, 10))}. It is in our queue as ${n}.
@@ -1736,9 +1744,9 @@ const ibTime = s => { const [d, t] = s.split('T'); const [h, m] = t.split(':').m
 const ibLvl = r => `<span class="ib-lv ${r.lv[2]}">${r.lv[1]}</span>`;
 function ibMailView(m) {
   const id = 'ibm' + (++MAILN), txt = `To: ${m.to}\nSubject: ${m.subj}\n\n${m.body}`;
-  return `<div class="ib-inbox"><div class="ib-mh"><span><small>From</small><b>Harvard International Office</b></span><span><small>To</small>${esc(m.to)}</span><span><small>Subject</small><b>${mailHi(esc(m.subj))}</b></span></div>
+  return `<div class="ib-inbox"><div class="ib-mh"><span><small>From</small><b>Harvard International Office</b></span><span><small>To</small>${esc(m.toName || '')} &lt;${esc(m.to)}&gt;</span><span><small>Subject</small><b>${mailHi(esc(m.subj))}</b></span></div>
   <div class="ib-mb" id="${id}">${mailHi(esc(m.body)).split('\n\n').map(x => `<p>${x.replace(/\n/g, '<br>')}</p>`).join('')}</div>
-  <div class="ib-mf"><a class="btn fill xl-mail" href="${mailtoHref(m.to, m.subj, m.body)}">${XL_ENV} Open in email</a><button type="button" class="lnk" data-copy="${id}" data-full="${esc(txt)}">or copy the text</button><span class="hint">Sent automatically within minutes. It confirms receipt and the reply date only, never an eligibility answer.</span></div></div>`;
+  <div class="ib-mf">${mxButtons(m, id)}<span class="hint">Sent automatically within minutes. It confirms receipt and the reply date only, never an eligibility answer.</span></div></div>`;
 }
 function ibResult(e, r, inQueue) {
   return `<div class="ib-who staff"><span class="ib-badge staff">HIO staff see</span><span>The sorting, the owner and the reply date. The sender never sees this part.</span></div><div class="ans t-${r.lv[2] === 'u' ? 'act' : r.sure ? 'info' : 'no'} ib-res"><div class="ans-h"><span class="ans-ic" aria-hidden="true">${r.lv[2] === 'u' ? '!' : r.sure ? '✓' : '?'}</span><div><small>Sorted in under a second</small><p>${ibLvl(r)} <b>${esc(r.tname)}</b> <span class="ib-to">to</span> <b>${esc(r.team.t)}</b>${r.who ? ` · ${esc(r.who)}` : ''}</p></div></div>
@@ -2160,6 +2168,53 @@ document.addEventListener('click', e => {
   if (e.target.closest('[data-xl-upload]')) { XL_READ = null; return pushDlg(xlUploadPop); }
 });
 
+/* ---------- Email recipients from the contact list, and drafts that keep bold ---------- */
+const MX_DOM = 'example.edu';
+const mxSlug = t => String(t || '').toLowerCase().replace(/&/g, 'and').replace(/[^a-z0-9]+/g, '.').replace(/^\.|\.$/g, '');
+const mxCode = n => { const s = SCH.find(x => x.name === n || x.code === n); return s ? s.code.toLowerCase() : mxSlug(n); };
+const MX_ROLE = {'HIO Director': 'hio.director', 'Associate Director of Operations': 'associate.director', 'Associate Director': 'associate.director', 'Campus Services Finance': 'cs.finance', 'Office of the General Counsel': 'general.counsel', 'Operations team': 'hio.operations', 'Advising lead': 'advising.lead', 'Advising leads': 'advising.leads', 'University privacy office': 'privacy.office', 'HIO finance': 'hio.finance', 'HIO billing contact': 'hio.billing', 'School registrar contact': 'registrar.contacts', 'System vendor support': 'vendor.support'};
+/* returns {name, email} or null when the person depends on the case */
+function mxContact(label, c) {
+  if (!label) return null;
+  const raw = String(label).trim(), t = raw.replace(/^\[|\]$/g, '').trim();
+  if (/^[^\s@]+@[^\s@]+$/.test(t)) return {name: '', email: t};
+  const p = c ? PI[c.p] : null;
+  if (p && t === name(p)) return {name: t, email: ibMail(p)};
+  let m;
+  if ((m = t.match(/^(Student|Scholar) advisor (\d+)$/))) return {name: t, email: `${m[1].toLowerCase()}.advisor${m[2]}@${MX_DOM}`};
+  if ((m = t.match(/^(Registrar contact|Admissions contact|Department administrator|Contact), (.+)$/))) return {name: t, email: `${({'Registrar contact': 'registrar', 'Admissions contact': 'admissions', 'Department administrator': 'dept.admin', Contact: 'hio.liaison'})[m[1]]}.${mxCode(m[2])}@${MX_DOM}`};
+  if ((m = t.match(/^(\w+) \(Operations\)$/))) return {name: t, email: `${m[1].toLowerCase()}.ops@${MX_DOM}`};
+  if ((m = t.match(/^(.+) department administrator$/))) return {name: t, email: `dept.admin.${mxSlug(m[1])}@${MX_DOM}`};
+  if (/^Accounts payable/.test(t) && c && c.h) return {name: `Accounts payable, ${c.h}`, email: `ap.${mxSlug(c.h)}@example.org`};
+  if (MX_ROLE[t]) return {name: t, email: `${MX_ROLE[t]}@${MX_DOM}`};
+  if (t === 'Advisor' && p) return {name: p.ad, email: mxContact(p.ad).email};
+  return null;
+}
+const mxShow = (label, k) => k ? `${esc(k.name || label.replace(/^\[|\]$/g, ''))} <span class="mx-a">&lt;${esc(k.email)}&gt;</span>` : `${esc(label)} <span class="mx-a mx-q">picked when sending</span>`;
+function mxHtmlBody(body) {
+  return mailHi(esc(body)).split('\n\n').map(x => `<p style="margin:0 0 12px">${x.replace(/\n/g, '<br>')}</p>`).join('').replace(/<b class="mk">/g, '<b>').replace(/<span class="ph">/g, '<span style="background:#fff2cc">');
+}
+function mxEml(to, cc, subj, body) {
+  const b64 = s => btoa(unescape(encodeURIComponent(s)));
+  const html = `<html><body style="font-family:Calibri,Arial,sans-serif;font-size:11pt">${mxHtmlBody(body)}</body></html>`;
+  const lines = ['X-Unsent: 1', to ? `To: ${to}` : '', cc ? `Cc: ${cc}` : '', `Subject: =?UTF-8?B?${b64(subj)}?=`, 'MIME-Version: 1.0', 'Content-Type: text/html; charset=UTF-8', 'Content-Transfer-Encoding: base64', '', b64(html).replace(/.{76}/g, '$&\r\n')].filter((l, i) => l !== '' || i === 7);
+  return new Blob([lines.join('\r\n')], {type: 'message/rfc822'});
+}
+function mxButtons(m, id) {
+  const tk = mxContact(m.to, m._c), ck = m.cc ? mxContact(m.cc, m._c) : null, to = tk ? tk.email : '', cc = ck ? ck.email : '';
+  MX_STORE[id] = {to, cc, subj: m.subj, body: m.body};
+  return `<a class="btn fill xl-mail" href="${mailtoHref(to, m.subj, m.body, cc)}">${XL_ENV} Open in email</a><button type="button" class="btn" data-mx-eml="${id}">⬇ Outlook draft, bold kept</button><button type="button" class="lnk" data-mx-copy="${id}">Copy with bold</button>`;
+}
+const MX_STORE = {};
+document.addEventListener('click', async e => {
+  const d = e.target.closest('[data-mx-eml]'), c = e.target.closest('[data-mx-copy]'); if (!d && !c) return;
+  const x = MX_STORE[(d || c).dataset.mxEml || (d || c).dataset.mxCopy]; if (!x) return;
+  if (d) { const a = document.createElement('a'); a.href = URL.createObjectURL(mxEml(x.to, x.cc, x.subj, x.body)); a.download = `Draft - ${x.subj.replace(/[^\w .-]+/g, ' ').replace(/\s+/g, ' ').trim().slice(0, 60).trim()}.eml`; document.body.appendChild(a); a.click(); setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 1500); d.textContent = 'Downloaded ✓ open it in Outlook'; return; }
+  const html = mxHtmlBody(x.body); let ok = false;
+  try { await navigator.clipboard.write([new ClipboardItem({'text/html': new Blob([html], {type: 'text/html'}), 'text/plain': new Blob([x.body], {type: 'text/plain'})})]); ok = true; } catch (err) { try { ok = await copyText(x.body); } catch (e2) {} }
+  const o = c.textContent; c.textContent = ok ? 'Copied with bold ✓ paste into the email' : 'Select and copy'; setTimeout(() => c.textContent = o, 2500);
+});
+
 const GROUPS = [
  {id: 'exec', t: 'Executive view', d: 'For the HIO Director: the whole picture on one screen'},
  {id: 'role', t: 'This role', d: 'Associate Director: my week, early warning, playbook, RACI and billing'},
@@ -2448,6 +2503,9 @@ CUR = PG[start] ? start : 'exec'; navTabs(PG[CUR].g); document.getElementById('v
 @media(max-width:900px){#chatLog{height:68vh!important}.ans-h p{font-size:16px}}
 @media print{#chatLog{height:auto!important;overflow:visible!important}}
 
+.cv-ban{display:flex;flex-wrap:wrap;gap:6px 10px;align-items:center;background:#e6f1ee;border:1px solid #c8e2db;border-left:5px solid #2f7d6d;border-radius:10px;padding:8px 12px;margin:10px 0;font-size:14px}
+.cv-b{font-size:12.5px;font-weight:700;background:#2f7d6d;color:#fff;border-radius:999px;padding:2px 10px;white-space:nowrap}
+
 /* ---- Email intake ---- */
 .ib-flow{list-style:none;margin:14px 0 6px;padding:0;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:0;counter-reset:ib}
 .ib-flow li{counter-increment:ib;position:relative;padding:0 8px;display:flex;flex-direction:column;align-items:center;text-align:center;gap:2px}
@@ -2582,6 +2640,8 @@ b.mk{font-weight:700;color:#13243b}
 .xl-pv{display:flex;flex-direction:column;gap:10px}
 @media(max-width:700px){.xl-f{grid-template-columns:1fr}.xl-meta{grid-template-columns:1fr 1fr}}
 .xl-f label{min-width:0}.xl-f input,.xl-f select{width:100%;min-width:0;box-sizing:border-box}
+.mx-a{color:#5d6970;font-size:13px}.mx-q{font-style:italic}
+.mact{display:flex;flex-wrap:wrap;gap:8px;align-items:center}.mact .hint{flex-basis:100%}
 
 .std-bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:18px 0 6px;padding:10px 12px;border:1px solid #d5dde7;border-left:5px solid #13243b;border-radius:10px;background:#f7f9fb}
 .std-bar>span{font-size:13.5px;color:#5d6970;margin-right:4px}
