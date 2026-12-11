@@ -1132,6 +1132,7 @@ function rMine() {
   document.getElementById('v-mine').innerHTML = `<p class="kick">Client profile · their view</p><h1>What ${esc(p.fn)} sees</h1>
   <p class="lede">The same record, in plain words, for the student or scholar. No staff notes, no other people. <button type="button" class="lnk" data-goto="roster">Choose someone else</button></p>
   <div class="mine"><div class="phead"><div class="av" aria-hidden="true">${esc(p.fn[0] + p.ln[0])}</div><div><h2>Hello, ${esc(p.fn)}</h2><p class="hint">${p.v} · ${esc(SC[p.s].name)} · your advisor is ${esc(p.ad)}</p></div></div>
+  <div class="su-bar"><button type="button" class="btn fill" data-su="${p.id}">✉ Send ${esc(p.fn)} a status update</button><span class="hint">Staff action. Sends a <b>sign-in notice</b> by default, or a <b>full summary with encryption</b> for someone who cannot sign in yet.${(SU_LOG[p.id] || [])[0] ? ` Last sent <b>${dt(SU_LOG[p.id][0].d)}</b>.` : ''}</span></div>
   <h3 id="mi-todo">What you need to do</h3>${you.length ? `<div class="box warn"><b>Send your documents</b> We need them for your ${you.map(c => esc(c.t)).join(' and ')} request. Reply to the email from HIO or upload them in the form you used.</div>` : '<div class="box ok"><b>Nothing right now.</b> We will email you if we need anything.</div>'}
   <h3 id="mi-req">Your requests</h3>${op.length ? op.map(c => `<div class="mreq"><b>${esc(c.t)}</b><span class="hint">Request ${c.id} · next update by ${dt(stageDates(c)[c.sg] < RAW.today ? addBD(RAW.today, 2) : stageDates(c)[c.sg])} · expected by ${dt(c.du)}</span><span class="mini">${ST.slice(0, 5).map((n, i) => `<i class="${i < c.sg ? 'd' : i === c.sg ? 'c' : ''}"></i>`).join('')}</span><span>${plain[c.sg]}.</span></div>`).join('') : '<p class="hint">No open requests.</p>'}
   <h3 id="mi-dates">Dates to watch</h3><div class="tiles"><div class="${de >= 0 && de <= 60 ? 'warn' : ''}"><b>${dt(p.en)}</b><span>your program end date (${de < 0 ? 'passed' : de + ' days'})</span></div><div><b>${/F-1|J-1/.test(p.v) ? '12 months' : '—'}</b><span>${/F-1|J-1/.test(p.v) ? 'how long a travel signature usually lasts' : 'no travel signature for your visa'}</span></div><div><b>10 days</b><span>to report a new U.S. address</span></div><div><b>30 days</b><span>before your end date to ask for more time</span></div></div>
@@ -1845,6 +1846,7 @@ function mailHi(t) {
     '\\b\\d{1,2}(?::\\d\\d)?(?:\\sa\\.m\\.|\\sp\\.m\\.)?\\sto\\s\\d{1,2}(?::\\d\\d)?\\s[ap]\\.m\\.',
     '\\bHIO-\\d+\\b', '\\bC\\d{5}\\b', '\\bH[A-Z]-\\d{3,4}\\b', '\\$[\\d,]+(?:\\.\\d\\d)?', 'Suite 864',
     '\\b(?:by|before|within|due|on)\\s\\[[^\\]]+\\]', '\\[[^\\]]+\\]',
+    '\\b(?:Where it is|Expected by|What you need to do)\\b', 'Nothing right now', 'taking longer than planned', 'HarvardKey',
     '\\b(?:today|tomorrow|overdue|urgent|deadline)\\b'
   ].join('|'), 'gi');
   const ph = x => x.replace(/\[[^\]]+\]/g, y => `<span class="ph">${y}</span>`);
@@ -2213,6 +2215,66 @@ document.addEventListener('click', async e => {
   const html = mxHtmlBody(x.body); let ok = false;
   try { await navigator.clipboard.write([new ClipboardItem({'text/html': new Blob([html], {type: 'text/html'}), 'text/plain': new Blob([x.body], {type: 'text/plain'})})]); ok = true; } catch (err) { try { ok = await copyText(x.body); } catch (e2) {} }
   const o = c.textContent; c.textContent = ok ? 'Copied with bold ✓ paste into the email' : 'Select and copy'; setTimeout(() => c.textContent = o, 2500);
+});
+
+/* ---------- Send a status update to the student or scholar ---------- */
+const SU_KEY = 'hio-trk-status-sent';
+let SU_LOG = {}; try { SU_LOG = JSON.parse(localStorage.getItem(SU_KEY) || '{}') || {}; } catch (e) { SU_LOG = {}; }
+const suSave = () => { try { localStorage.setItem(SU_KEY, JSON.stringify(SU_LOG)); } catch (e) {} };
+const SU_KIND = {n: 'Sign-in notice, no details', s: 'Full summary, encrypted'};
+function suMail(p, kind) {
+  const op = C.filter(c => c.p === p.id && c.sg < 5).sort((a, b) => a.du.localeCompare(b.du)), todayL = longDate(RAW.today);
+  if (kind === 'n') return {to: ibMail(p), toName: name(p), subj: 'There is an update on your HIO request', body:
+`Dear ${p.fn},
+
+There is an update on your request with the Harvard International Office.
+
+Please sign in with your HarvardKey to see it: [HIO portal link]
+
+For your privacy, this email does not include the details.
+
+If you have a question, reply to this email or contact your advisor, ${p.ad}.
+
+Harvard International Office`};
+  const lines = op.length ? op.map(c => `• ${c.t} (request ${c.id})
+  Where it is: ${PST[c.sg]}. Step ${c.sg + 1} of 5.
+  Expected by: ${longDate(c.du)}.${late(c) ? '\n  This is taking longer than planned. We have flagged it for a quicker review.' : ''}
+  What you need to do: ${c.sg === 0 ? 'Please send the missing documents we asked for.' : 'Nothing right now.'}`).join('\n\n') : 'You have no open requests with HIO right now.';
+  const spring = p.k === 'S' && /F-1|J-1/.test(p.v) ? `\n\nA reminder: spring SEVIS registration is due February 24, 2027. Please make sure your spring enrollment is confirmed with your School.` : '';
+  return {to: ibMail(p), toName: name(p), subj: `Your HIO requests: update of ${dt(RAW.today)}`, body:
+`Dear ${p.fn},
+
+Here is where your requests with the Harvard International Office stand today, ${todayL}.
+
+${lines}
+
+Your program end date on file is ${longDate(p.en)}.${spring}
+
+If you have a question, reply to this email or contact your advisor, ${p.ad}.
+
+Harvard International Office`};
+}
+function suPop(pid, kind) {
+  const p = PI[pid]; kind = kind || 'n';
+  const m = suMail(p, kind), id = 'su' + (++MAILN), last = (SU_LOG[pid] || [])[0];
+  openDlg('Send a status update', `${name(p)} · ${p.v} · ${SC[p.s].code}`, `<div class="xl-pop">
+  <fieldset class="xl-sc"><legend>Which email</legend>
+   <label><input type="radio" name="su-k" value="n"${kind === 'n' ? ' checked' : ''}> <b>Sign-in notice</b> · no details, safe for normal email. <span class="hint">Use this when the person can sign in with HarvardKey.</span></label>
+   <label><input type="radio" name="su-k" value="s"${kind === 's' ? ' checked' : ''}> <b>Full summary</b> · request, step, expected date, what to do. <span class="hint">Only for someone who cannot sign in yet.</span></label></fieldset>
+  ${kind === 's' ? '<p class="xl-sec"><b>Turn on Encrypt before sending.</b> In Outlook: Options, then Encrypt. This email holds student record details, which are Level 3 data.</p>' : '<p class="xl-ok" style="margin:0"><b>No private details.</b> <span>The person signs in to see their status, so nothing sensitive sits in their inbox.</span></p>'}
+  <div class="ib-inbox"><div class="ib-mh"><span><small>From</small><b>Harvard International Office</b></span><span><small>To</small>${esc(m.toName)} &lt;${esc(m.to)}&gt;</span><span><small>Subject</small><b>${mailHi(esc(m.subj))}</b></span></div>
+  <div class="ib-mb">${mailHi(esc(m.body)).split('\n\n').map(x => `<p>${x.replace(/\n/g, '<br>')}</p>`).join('')}</div>
+  <div class="ib-mf">${mxButtons(m, id)}</div></div>
+  <div class="ca-move"><button type="button" class="btn" data-su-sent="${pid}" data-su-k="${kind}">Mark as sent</button><span class="hint">${last ? `Last update sent <b>${dt(last.d)}</b>: ${esc(SU_KIND[last.k])}, by ${esc(last.by)}` : 'No update sent yet.'}</span></div></div>`);
+  document.querySelectorAll('[name="su-k"]').forEach(r => r.onchange = () => { DCUR = () => suPop(pid, r.value); suPop(pid, r.value); });
+}
+document.addEventListener('click', e => {
+  const b = e.target.closest('[data-su]'); if (b) return pushDlg(() => suPop(b.dataset.su, 'n'));
+  const s = e.target.closest('[data-su-sent]'); if (!s) return;
+  const pid = s.dataset.suSent, k = s.dataset.suK, by = (typeof CA_ME !== 'undefined' && CA_ME) || 'Associate Director (me)';
+  (SU_LOG[pid] = SU_LOG[pid] || []).unshift({d: RAW.today, k, by}); suSave();
+  C.filter(c => c.p === pid && c.sg < 5).forEach(c => caLog(c, `Status update sent to the person: ${SU_KIND[k].toLowerCase()}`, '', by)); caSave(); CA_DIRTY = true;
+  suPop(pid, k);
 });
 
 const GROUPS = [
@@ -2642,6 +2704,7 @@ b.mk{font-weight:700;color:#13243b}
 .xl-f label{min-width:0}.xl-f input,.xl-f select{width:100%;min-width:0;box-sizing:border-box}
 .mx-a{color:#5d6970;font-size:13px}.mx-q{font-style:italic}
 .mact{display:flex;flex-wrap:wrap;gap:8px;align-items:center}.mact .hint{flex-basis:100%}
+.su-bar{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;margin:12px 0;padding:9px 12px;border:1px solid #c8e2db;border-left:5px solid #2f7d6d;border-radius:10px;background:#f3f8f6}.su-bar .hint{flex:1 1 280px;margin:0}
 
 .std-bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:18px 0 6px;padding:10px 12px;border:1px solid #d5dde7;border-left:5px solid #13243b;border-radius:10px;background:#f7f9fb}
 .std-bar>span{font-size:13.5px;color:#5d6970;margin-right:4px}
