@@ -525,7 +525,7 @@ const SCEN = [
  {k: 'rcl', t: 'Reduced course load', g: 'Status and enrollment', who: 'S', data: 'Reduced course load',
   trig: 'A student asks to drop below full time. Prior written authorization from an HIO advisor is required, unless it is the final semester.', sla: 'Target: 5 business days, before the drop takes effect',
   track: [['Received', 'Student request with the reason'], ['Documents complete', 'School or clinician letter where needed'], ['Data validated', 'Term and course load from the School'], ['Advisor review', 'Reason allowed under the rules'], ['DSO/ARO action', 'Reduced load entered in SEVIS']],
-  resp: ['Advisor decides first, before any SEVIS change', 'Confirm the term with the School', 'Diary the return to full time and update SEVIS when it happens'],
+  resp: ['Advisor decides first, before any SEVIS change', 'Confirm the term with the School', 'Set a follow-up for the return to full time, then update SEVIS within 21 days of it'],
   raci: {P: 'R', S: 'C', O: 'C', V: 'A', AD: 'I', DR: ''}, x: '', link: ['stu']},
  {k: 'sext', t: 'Student program extension', g: 'Extensions', who: 'S', data: 'Program extension',
   trig: 'A student will not finish by the end date on the I-20 or DS-2019.', sla: 'Request at least 30 days before the program end date',
@@ -982,7 +982,7 @@ function nextStep(c) {
   return x ? {txt: x.txt, d: sd[Math.min(x.sg, 4)]} : null;
 }
 /* dated steps for one case */
-function actBlock(c) {
+function actBlock0(c) {
   const s = SBT[c.t]; if (!s) return '';
   const sd = stageDates(c), plan = (STEPS[s.k] || []).map((a, i) => ({i, sg: a[0], mk: a[1], txt: s.resp[i]})).filter(x => x.txt).sort((a, b) => a.sg - b.sg || a.i - b.i);
   const fi = plan.findIndex(x => !(c.sg === 5 || x.sg < c.sg));
@@ -1053,7 +1053,7 @@ function rWeek() {
   <p class="lede">What comes to me, and the rhythm I host so the team never waits on a decision.</p>
   <h2 id="wk-esc">Escalated to me (${big.length})</h2><p class="hint">Cases more than <b>14 days</b> past their service target, oldest first. Past <b>30 days</b>, the HIO Director is told in the Friday report. Each case shows who does the step, who answers for it, and how to fix it today.</p>
   ${big.length ? caseTable(big.slice(0, 15)) + (big.length > 15 ? `<p class="hint">${big.length - 15} more. <button type="button" class="lnk" data-qlate="1">Open all overdue cases in the queue</button></p>` : '') : '<p class="hint">Nothing past 14 days.</p>'}
-  <h2 id="wk-rh">Weekly rhythm</h2><div class="wkg">${W.map(w => `<div><span>${w[0]}</span><b>${w[1]}</b><em>${w[2]}</em></div>`).join('')}</div>
+  ${caFollowList()}<h2 id="wk-rh">Weekly rhythm</h2><div class="wkg">${W.map(w => `<div><span>${w[0]}</span><b>${w[1]}</b><em>${w[2]}</em></div>`).join('')}</div>
   <h2 id="wk-term">Term calendar</h2><div class="stuck">${[['Jan', 'Spring registration', 'Batches in daily waves until the federal date.'], ['Feb to Apr', 'OPT season', 'Requests by graduation date, recommendation inside 5 days.'], ['Monthly', 'End-date lists', 'Extensions and departures 60 days out, sent to each School.'], ['Aug to Sep', 'Arrivals', 'Registration chased at day 15, escalated at day 25.']].map((s, i) => `<div><em>${i + 1}</em><b>${s[0]} · ${s[1]}</b><span>${s[2]}</span></div>`).join('')}</div>`;
 }
 
@@ -1871,6 +1871,103 @@ function lateBlock(c) {
   <p class="lb-n">If it stays wrong, <b>the student is hurt first</b>. The University answers to SEVP for the record, and a pattern of late reporting can lead to a remedial action plan or a review of HIO’s certification.</p></div>`;
 }
 
+/* ---------- Case actions: mark steps done, move a case forward or back, priority, history ---------- */
+const CA_KEY = 'hio-trk-case-actions';
+let CA = {};
+try { CA = JSON.parse(localStorage.getItem(CA_KEY) || '{}') || {}; } catch (e) { CA = {}; }
+const caSave = () => { try { localStorage.setItem(CA_KEY, JSON.stringify(CA)); } catch (e) {} };
+const caGet = id => CA[id] || (CA[id] = {st: {}, log: []});
+const CA_ORIG = {};
+C.forEach(c => { CA_ORIG[c.id] = {sg: c.sg, cl: c.cl}; const a = CA[c.id]; if (a && a.sg != null) { c.sg = a.sg; c.cl = a.cl || ''; } });
+function caSyncOpen() { OPEN.length = 0; C.forEach(c => { if (c.sg < 5) OPEN.push(c); }); }
+caSyncOpen();
+let CA_DIRTY = false, CA_ME = '';
+dlg.addEventListener('close', () => { if (CA_DIRTY) { CA_DIRTY = false; const q = document.getElementById('v-queue'); if (q) q.dataset.built = ''; try { RENDER[CUR](); } catch (e) {} } });
+const CA_WHO = c => [['ops', `${c.ow}`], ['adv', `${c.ad} (advisor)`], ['ad', 'Associate Director (me)']];
+const CA_BACK = ['A document is missing or wrong', 'School data does not match', 'The advisor needs more information', 'The person changed the request'];
+const CA_PRI = [['n', 'Normal'], ['h', 'High'], ['u', 'Urgent']];
+const NEXT_TERM = '2027-01-25';
+/* the follow-up rule for steps that happen later, not now */
+const CA_FOLLOW = {
+  rcl: {i: 2, lab: 'Return to full time on', def: NEXT_TERM, what: d => `Check that the student is registered <b>full time</b> on <b>${wd(d)}</b>, then update SEVIS registration <b>by ${wd(addDays(d, 21))}</b> (within 21 days of the return).`}
+};
+function caPlan(c) {
+  const s = SBT[c.t]; if (!s) return {s: null, plan: []};
+  const plan = (STEPS[s.k] || []).map((a, i) => ({i, sg: a[0], mk: a[1], txt: s.resp[i]})).filter(x => x.txt).sort((a, b) => a.sg - b.sg || a.i - b.i);
+  return {s, plan};
+}
+const caDone = (c, x) => c.sg === 5 || x.sg < c.sg || !!(CA[c.id] && CA[c.id].st[x.i]);
+function caGate(c) {
+  const {plan} = caPlan(c);
+  return plan.filter(x => x.sg <= c.sg && !caDone(c, x));
+}
+function caLog(c, what, why, by) { const a = caGet(c.id); a.log.unshift({d: RAW.today, by, what, why: why || ''}); }
+function actBlock(c) {
+  const {s, plan} = caPlan(c); if (!s) return '';
+  const sd = stageDates(c), a = CA[c.id] || {st: {}, log: []}, fi = plan.findIndex(x => !caDone(c, x)), fu = CA_FOLLOW[s.k];
+  const who = CA_WHO(c), whoSel = n => `<select data-ca-who="${n}" aria-label="Done by">${who.map(w => `<option value="${esc(w[1])}">${esc(w[1])}</option>`).join('')}</select>`;
+  const steps = plan.map((x, xi) => {
+    const d = sd[Math.min(x.sg, 4)], m = a.st[x.i], done = caDone(c, x), now = !done && xi === fi, lt = now && d < RAW.today && c.sg < 5;
+    const isFu = fu && fu.i === x.i;
+    const stat = m ? `✓ Done ${dt(m.d)}` : done ? '✓ Done' : now ? (lt ? 'Late · was due ' : 'Now · by ') + dt(d) : x.sg > c.sg ? `At ${ST[x.sg]}` : d < RAW.today ? 'After that' : 'By ' + dt(d);
+    const form = done ? '' : `<div class="ca-form" hidden data-ca-form="${x.i}"><label>Done by ${whoSel(x.i)}</label>${isFu ? `<label>${fu.lab} <input type="date" data-ca-ret="${x.i}" value="${fu.def}"></label>` : ''}<label class="w">Note <input type="text" data-ca-note="${x.i}" placeholder="optional, e.g. email sent to the School"></label><button type="button" class="btn fill" data-ca-save="${x.i}">Save</button><button type="button" class="lnk" data-ca-cancel="${x.i}">Cancel</button></div>`;
+    return `<div class="act${done ? ' done' : ''}${now ? ' now' : ''}${lt ? ' late' : ''}"><span class="ad">${stat}</span><div><b>${esc(x.txt)}</b><span class="hint">Stage: ${esc(ST[x.sg])}${m ? ` · by <b>${esc(m.by)}</b>${m.note ? ` · ${esc(m.note)}` : ''}` : ''}</span>
+     ${m && m.ret && fu ? `<div class="ca-fu"><b>Follow-up set</b><span>${fu.what(m.ret)}</span></div>` : ''}
+     ${x.mk && !done ? mailCard(mailFor(x.mk, c, s, d)) : ''}
+     ${c.sg < 5 && !done ? `<div class="ca-btns"><button type="button" class="btn" data-ca-open="${x.i}">${x.mk ? 'Mark sent and done' : isFu ? 'Set the follow-up and mark done' : 'Mark done'}</button></div>${form}` : ''}
+     ${m && c.sg < 5 ? `<button type="button" class="lnk ca-undo" data-ca-undo="${x.i}">Undo</button>` : ''}</div></div>`;
+  }).join('');
+  return `<h3>What to do, step by step</h3><div class="acts">${steps}</div>${caPanel(c)}
+  ${raciTable(s)}<p class="hint">${esc(s.sla)} · ${s.link.map(lk).join(' · ')} · <button type="button" class="lnk" data-sc-k="${s.k}" data-sc-s="${c.s}">Full playbook for ${esc(c.s)}</button></p>`;
+}
+function caPanel(c) {
+  const a = CA[c.id] || {log: []}, gate = caGate(c), pr = a.pr || 'n', who = CA_WHO(c);
+  const canNext = c.sg < 4 && !gate.length, canClose = c.sg === 4 && !gate.length;
+  const fwd = c.sg < 5 ? `<button type="button" class="btn fill" data-ca-mv="1" ${canNext || canClose ? '' : 'disabled'}>${c.sg === 4 ? 'Close the case ✓' : `Move to ${ST[c.sg + 1]}`}</button>` : `<button type="button" class="btn" data-ca-reopen="1">Reopen the case</button>`;
+  const why = gate.length ? `<p class="ca-gate">To move on, first mark done: ${gate.map(x => `<b>${esc(x.txt)}</b>`).join(', ')}.</p>` : c.sg < 5 ? `<p class="ca-ok">All steps for <b>${ST[c.sg]}</b> are done. ${c.sg === 4 ? 'The case can close.' : 'The case can move on.'}</p>` : '';
+  return `<div class="ca-panel"><div class="ca-top"><div><small>Stage now</small><b>${ST[c.sg]}</b></div><div><small>Priority</small><select data-ca-pri="1" aria-label="Priority">${CA_PRI.map(p => `<option value="${p[0]}"${p[0] === pr ? ' selected' : ''}>${p[1]}</option>`).join('')}</select></div><div><small>Acting as</small><select data-ca-me="1" aria-label="Acting as">${who.map((w, k) => `<option${(CA_ME ? CA_ME === w[1] : k === 2) ? ' selected' : ''}>${esc(w[1])}</option>`).join('')}</select></div></div>
+  ${why}${caFollows(c).map(f => `<div class="ca-fu"><b>Follow-up open · ${wd(f.d)}</b><span>${f.html}</span></div>`).join('')}<div class="ca-move">${fwd}${c.sg > 0 && c.sg < 5 ? `<button type="button" class="btn" data-ca-back="1">‹ Send back to ${ST[c.sg - 1]}</button>` : ''}</div>
+  <div class="ca-form" hidden data-ca-backform="1"><label class="w">Why it goes back <select data-ca-bwhy="1">${CA_BACK.map(r => `<option>${r}</option>`).join('')}</select></label>${c.sg === 4 ? '<p class="ca-warn">If SEVIS was already updated, the SEVIS record must be corrected too. Sending the case back does not change SEVIS.</p>' : ''}<button type="button" class="btn fill" data-ca-backgo="1">Send back</button><button type="button" class="lnk" data-ca-backx="1">Cancel</button></div>
+  <h4>History</h4>${a.log.length ? `<ol class="ca-log">${a.log.map(l => `<li><em>${dt(l.d)}</em><b>${esc(l.what)}</b>${l.why ? ` · ${esc(l.why)}` : ''}<span>by ${esc(l.by)}</span></li>`).join('')}</ol>` : '<p class="hint">No changes yet. Every step marked, stage moved and priority changed is logged here with the date and who did it.</p>'}
+  ${a.log.length ? `<p><button type="button" class="lnk" data-ca-reset="1">Reset this sample case</button></p>` : ''}
+  <p class="hint">Sample only: changes are kept in this browser. In HIO’s case system the same moves would be logged for audit.</p></div>`;
+}
+document.addEventListener('click', e => {
+  const b = e.target.closest('[data-ca-open],[data-ca-cancel],[data-ca-save],[data-ca-undo],[data-ca-mv],[data-ca-back],[data-ca-backx],[data-ca-backgo],[data-ca-reopen],[data-ca-reset]');
+  if (!b || !b.closest('#dlg')) return;
+  const id = (DCUR && DCUR.caseId) || (document.getElementById('dlg-k').textContent.match(/C\d{5}/) || [])[0]; const c = C.find(x => x.id === id); if (!c) return;
+  const box = document.getElementById('dlg-b'), me = () => (box.querySelector('[data-ca-me]') || {}).value || 'Associate Director (me)';
+  const redo = () => { caSave(); CA_DIRTY = true; const y = box.scrollTop; casePop(c.id); box.scrollTop = y; };
+  if (b.dataset.caOpen) { box.querySelectorAll('[data-ca-form]').forEach(f => f.hidden = f.dataset.caForm !== b.dataset.caOpen); const f = box.querySelector(`[data-ca-form="${b.dataset.caOpen}"]`); const w = f.querySelector('select'); if (w) w.value = me(); return; }
+  if (b.dataset.caCancel) { box.querySelector(`[data-ca-form="${b.dataset.caCancel}"]`).hidden = true; return; }
+  if (b.dataset.caSave) { const i = b.dataset.caSave, a = caGet(c.id), {plan} = caPlan(c), x = plan.find(y => String(y.i) === i);
+    const by = box.querySelector(`[data-ca-who="${i}"]`).value, note = box.querySelector(`[data-ca-note="${i}"]`).value.trim(), r = box.querySelector(`[data-ca-ret="${i}"]`);
+    a.st[i] = {d: RAW.today, by, note, ret: r ? r.value : ''}; caLog(c, `Step done: ${x.txt}`, [r ? 'follow-up on ' + dt(r.value) : '', note].filter(Boolean).join(' · '), by); return redo(); }
+  if (b.dataset.caUndo) { const a = caGet(c.id), {plan} = caPlan(c), x = plan.find(y => String(y.i) === b.dataset.caUndo); delete a.st[b.dataset.caUndo]; caLog(c, `Step undone: ${x.txt}`, '', me()); return redo(); }
+  if (b.dataset.caMv) { if (caGate(c).length) return; const a = caGet(c.id), from = ST[c.sg]; if (c.sg === 4) { c.sg = 5; c.cl = RAW.today; caLog(c, 'Case closed', c.cl <= c.du ? 'within the target' : `${-days(c.du)} days after the target`, me()); } else { c.sg++; caLog(c, `Moved forward: ${from} to ${ST[c.sg]}`, '', me()); } a.sg = c.sg; a.cl = c.cl; caSyncOpen(); return redo(); }
+  if (b.dataset.caBack) { box.querySelector('[data-ca-backform]').hidden = false; return; }
+  if (b.dataset.caBackx) { box.querySelector('[data-ca-backform]').hidden = true; return; }
+  if (b.dataset.caBackgo) { const a = caGet(c.id), from = ST[c.sg], why = box.querySelector('[data-ca-bwhy]').value; c.sg--; a.sg = c.sg; a.cl = ''; const {plan} = caPlan(c); plan.filter(x => x.sg >= c.sg).forEach(x => delete a.st[x.i]); caLog(c, `Sent back: ${from} to ${ST[c.sg]}`, why, me()); caSyncOpen(); return redo(); }
+  if (b.dataset.caReopen) { const a = caGet(c.id); c.sg = 4; c.cl = ''; a.sg = 4; a.cl = ''; caLog(c, 'Case reopened at DSO/ARO action', '', me()); caSyncOpen(); return redo(); }
+  if (b.dataset.caReset) { const o = CA_ORIG[c.id]; c.sg = o.sg; c.cl = o.cl; delete CA[c.id]; caSyncOpen(); return redo(); }
+});
+document.addEventListener('change', e => {
+  const mm = e.target.closest('[data-ca-me]'); if (mm) { CA_ME = mm.value; return; }
+  const s = e.target.closest('[data-ca-pri]'); if (!s || !s.closest('#dlg')) return;
+  const id = (document.getElementById('dlg-k').textContent.match(/C\d{5}/) || [])[0], c = C.find(x => x.id === id); if (!c) return;
+  const a = caGet(c.id), box = document.getElementById('dlg-b'), me = (box.querySelector('[data-ca-me]') || {}).value || 'Associate Director (me)';
+  const old = CA_PRI.find(p => p[0] === (a.pr || 'n'))[1]; a.pr = s.value; caLog(c, `Priority: ${old} to ${CA_PRI.find(p => p[0] === s.value)[1]}`, '', me); caSave(); CA_DIRTY = true; const y = box.scrollTop; casePop(c.id); box.scrollTop = y;
+});
+
+function caFollows(c) {
+  const a = CA[c.id], s = SBT[c.t]; if (!a || !s) return [];
+  const fu = CA_FOLLOW[s.k], m = fu && a.st[fu.i]; return m && m.ret ? [{d: m.ret, html: fu.what(m.ret)}] : [];
+}
+function caFollowList() {
+  const L = C.map(c => caFollows(c).map(f => ({c, f}))).flat().sort((x, y) => x.f.d.localeCompare(y.f.d));
+  return `<h2 id="wk-fu">Follow-ups set (${L.length})</h2>${L.length ? `<div class="scroll"><table class="nosort"><thead><tr><th>Date</th><th>Case</th><th>Person</th><th>What to check</th></tr></thead><tbody>${L.map(x => `<tr class="click" data-case="${x.c.id}"><td class="nw"><b>${wd(x.f.d)}</b></td><td>${x.c.id} · ${esc(x.c.t)}</td><td>${esc(name(PI[x.c.p]))}</td><td>${x.f.html}</td></tr>`).join('')}</tbody></table></div>` : '<p class="hint">None yet. When a step happens later, such as a return to full time, marking it done sets a dated follow-up that appears here.</p>'}`;
+}
+
 const GROUPS = [
  {id: 'exec', t: 'Executive view', d: 'For the HIO Director: the whole picture on one screen'},
  {id: 'role', t: 'This role', d: 'Associate Director: my week, early warning, playbook, RACI and billing'},
@@ -1883,7 +1980,7 @@ const PAGES = [
  {id: 'schools', g: 'exec', t: 'Schools scorecard', r: rSchools, subs: [['Every School', 'h1'], ['School table', '#t-schools']]},
  {id: 'deadlines', g: 'exec', t: 'Federal deadlines', r: rDeadlines, subs: [['Rules by date', 'h1']]},
  {id: 'risks', g: 'exec', t: 'Risks and decisions', r: rRisks, subs: [['Decisions waiting', '#rk-dec'], ['Federal dates at risk', '#rk-dates'], ['Schools falling behind', '#rk-sch']]},
- {id: 'week', g: 'role', t: 'My week', r: rWeek, subs: [['Escalated to me', '#wk-esc'], ['Weekly rhythm', '#wk-rh'], ['Term calendar', '#wk-term']]},
+ {id: 'week', g: 'role', t: 'My week', r: rWeek, subs: [['Escalated to me', '#wk-esc'], ['Follow-ups set', '#wk-fu'], ['Weekly rhythm', '#wk-rh'], ['Term calendar', '#wk-term']]},
  {id: 'warn', g: 'role', t: 'Early warning', r: rWarn, subs: [['Warning signs', 'h1'], ['Cases to look at', '#ew-cases'], ['Turnaround chart', '#ew-ctl'], ['Schools', '#ew-sch'], ['96 scenarios', '#ew-96'], ['How it works', '#ew-how']]},
  {id: 'play', g: 'role', t: 'Case playbook', r: rPlay, subs: [['By School', 'h1']].concat([...new Set(SCEN.map(s => s.g))].map((g, i) => [g, '#pg-' + i]))},
  {id: 'raci', g: 'role', t: 'RACI', r: rRaci, subs: [['Every scenario', 'h1'], ['Where I am accountable', '#rc-me']]},
@@ -2224,6 +2321,26 @@ b.mk{font-weight:700;color:#13243b}
 .lb-s{margin:0;padding-left:22px;display:flex;flex-direction:column;gap:5px}.lb-s li>b{display:block;color:#13243b}.lb-s li span b{color:#13243b}.lb-s li span{font-size:14px}
 .lb-n{margin:0;font-size:13.5px;background:#f5f6f5;border-radius:6px;padding:6px 10px}
 @media(max-width:700px){.lb-k{grid-template-columns:1fr}}
+/* case actions */
+.ca-btns{margin-top:6px}
+.ca-form{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:flex-end;background:#f5f8fb;border:1px solid #d5dde7;border-radius:8px;padding:8px 10px;margin-top:6px;font-size:13px}
+.ca-form[hidden]{display:none}
+.ca-form label{display:flex;flex-direction:column;gap:2px;color:#5d6970}.ca-form label.w{flex:1 1 220px}
+.ca-form select,.ca-form input{font:inherit;font-size:14px;padding:5px 8px;border:1px solid #c9ceca;border-radius:6px;color:#1f2a30}
+.ca-undo{font-size:13px;margin-top:4px}
+.ca-fu{margin-top:6px;background:#e6f1ee;border:1px solid #c8e2db;border-radius:8px;padding:6px 10px;display:flex;flex-direction:column;font-size:14px}.ca-fu>b{color:#1f5a4e}
+.ca-panel{border:1px solid #d5dde7;border-top:4px solid #13243b;border-radius:10px;padding:10px 14px;margin:12px 0;background:#fff}
+.ca-top{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-bottom:8px}
+.ca-top>div{display:flex;flex-direction:column;gap:2px}.ca-top small{font-size:12px;color:#5d6970}.ca-top b{color:#13243b;font-size:16px}
+.ca-top select{width:100%;max-width:100%;min-width:0;font:inherit;font-size:14px;padding:4px 8px;border:1px solid #c9ceca;border-radius:6px}
+.ca-gate{margin:4px 0 8px;font-size:14px;background:#fdf6e3;border:1px solid #ead8b5;border-radius:6px;padding:6px 10px}
+.ca-ok{margin:4px 0 8px;font-size:14px;background:#e6f1ee;border:1px solid #c8e2db;border-radius:6px;padding:6px 10px}
+.ca-move{display:flex;flex-wrap:wrap;gap:8px}.ca-move .btn[disabled]{opacity:.45;cursor:not-allowed}
+.ca-warn{margin:0;flex-basis:100%;color:#a51c30;font-size:13.5px}
+.ca-panel h4{margin:12px 0 4px;font-size:13.5px;color:#5d6970}
+.ca-log{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:4px;font-size:14px}
+.ca-log li{border-left:3px solid #c9d3df;padding-left:8px}.ca-log em{font-style:normal;color:#5d6970;margin-right:6px}.ca-log span{display:block;font-size:12.5px;color:#5d6970}
+@media(max-width:600px){.ca-top{grid-template-columns:1fr 1fr}}
 </style><script>(() => {
   const n = document.getElementById('cdn-n');
   if (n) n.textContent = Math.max(0, Math.ceil((new Date('2027-02-24T23:59:00') - new Date()) / 864e5));
