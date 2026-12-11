@@ -1539,7 +1539,7 @@ body.rp-print .ig-pr{grid-template-columns:200px 1fr 50px!important}body.rp-prin
     <div class="ci-list">
       <article class="ci-item"><div class="ci-item-top"><h4>CPT guidance</h4><span class="ci-status st-hold">Stayed nationwide · Nov 17, 2026</span></div><p class="ci-problem">SEVP’s August 2026 guidance would limit CPT to training required for all students in a program. A federal judge stayed it nationwide on November 17, 2026, so it cannot be enforced while litigation continues.</p><div class="ci-body"><div class="ci-response"><h5>Repeatable response</h5><ol><li>Day 1 · pull every active and pending CPT from ISSM, by School and program, so the exposure is known.</li><li>Week 1 · tag each program meets, unclear or does not meet, with the School.</li><li>Hold · keep the check in the test environment; do not deny CPT or send student notices under the stayed guidance.</li></ol></div><div class="ci-owner"><p><i>Decides</i>Director, with the Office of the General Counsel</p><p><i>Done when</i>the check can switch on within 5 business days of a ruling, and no CPT is denied under the stay</p></div></div></article>
       <article class="ci-item"><div class="ci-item-top"><h4>Proposed OPT fee</h4><span class="ci-status st-prop">Proposed · not in effect</span></div><p class="ci-problem">DHS proposed on October 8, 2026 that the school pay $70,000 before a first OPT recommendation and $30,000 for later ones. Comments closed November 9, 2026; no final rule has been issued.</p><div class="ci-body"><div class="ci-response"><h5>Repeatable response</h5><ol><li>Week 1 · count OPT recommendations by School and degree for the last three years.</li><li>Week 2 · model who pays and when with Campus Services Finance, because the fee would come before the recommendation.</li><li>Ready plan · an ISSM “fee paid” step, payment workflow, student notices and a start-date checklist, held until a final rule.</li></ol></div><div class="ci-owner"><p><i>Decides</i>University leadership, on who pays</p><p><i>Done when</i>the plan can switch on within 10 business days of a final rule, with no fee collected before then</p></div></div></article>
-      <article class="ci-item"><div class="ci-item-top"><h4>Duration of status rule</h4><span class="ci-status st-hold">Set aside · Nov 16, 2026</span></div><p class="ci-problem">The rule that would have replaced duration of status with fixed admission periods was set aside on November 16, 2026. Duration of status remains in effect while litigation continues.</p><div class="ci-body"><div class="ci-response"><h5>Repeatable response</h5><ol><li>Query program end dates against the four-year limit to size who would need an extension if the rule is revived.</li><li>Draft the ISSM fields for admit-until dates and extension reminders in the test system.</li><li>Check the docket weekly; notices drafted but not sent.</li></ol></div><div class="ci-owner"><p><i>Decides</i>Director</p><p><i>Done when</i>the change can go live within 5 business days if the rule is revived, and no premature notices go out</p></div></div></article>
+      <article class="ci-item"><div class="ci-item-top"><h4>Duration of status rule</h4><span class="ci-status st-hold">Set aside · Nov 16, 2026</span></div><p class="ci-problem">The rule that would have replaced duration of status with fixed admission periods was set aside on November 16, 2026. Duration of status remains in effect while litigation continues.</p><p class="dsx-open"><button type="button" class="btn ghost" data-pop="p-ds">The rule in plain English</button></p><div class="ci-body"><div class="ci-response"><h5>Repeatable response</h5><ol><li>Query program end dates against the four-year limit to size who would need an extension if the rule is revived.</li><li>Draft the ISSM fields for admit-until dates and extension reminders in the test system.</li><li>Check the docket weekly; notices drafted but not sent.</li></ol></div><div class="ci-owner"><p><i>Decides</i>Director</p><p><i>Done when</i>the change can go live within 5 business days if the rule is revived, and no premature notices go out</p></div></div></article>
       <article class="ci-item"><div class="ci-item-top"><h4>Visa delays</h4><span class="ci-status st-live">Each intake</span></div><p class="ci-problem">Admitted students cannot arrive by the program start date.</p><div class="ci-body"><div class="ci-response"><h5>Repeatable response</h5><ol><li>From June, compare forms issued with arrivals each week, by School.</li><li>Agree options with each School before June 30: deferral, a late-arrival date or a spring start.</li><li>Update SEVIS start dates or defer records before the registration window.</li></ol></div><div class="ci-owner"><p><i>Decides</i>Schools on academic options; advisors on SEVIS</p><p><i>Done when</i>no record ends for a no-show when the School agreed a deferral</p></div></div></article>
     </div>
   </section>
@@ -2600,6 +2600,28 @@ LEFT   JOIN cost_estimate c
   <h4>Why it is built this way</h4>
   <ul><li>The crosswalk has valid-from and valid-to dates, so a renamed program never breaks older records.</li><li>Cost estimates come from one table per School and year, with dependents counted, so funding checks match the published costs.</li><li>The first failed check is the reason the School sees, in plain words.</li></ul>
 </template>
+<template id="p-ds" data-title="The duration of status rule, in plain English">
+  <div class="dsx">
+  <p class="dsx-now"><b>No change today.</b> Students and scholars stay for the length of their program, as before, unless an appeals court revives the rule.</p>
+  <div class="dsx-k"><div><span>The rule</span><b>Vacated Nov 16, 2026</b><small>federal court, Boston</small></div><div><span>Today</span><b>Duration of status</b><small>no fixed four-year limit</small></div><div class="hot"><span>Watch for</span><b>A government appeal</b><small>the rule could return</small></div></div>
+  <div class="dsx-2"><div><h4>What the rule would have done</h4><ul>
+   <li><b>A fixed stay:</b> four years or the program length, whichever is shorter, plus a 30-day grace period (60 days today for F-1)</li>
+   <li><b>More time only through USCIS:</b> an extension of stay with a compelling reason</li>
+   <li><b>No changing course:</b> graduate students could not change level or major</li>
+   <li><b>Travel risk:</b> re-entering the U.S. after the start date would bring a current student under the new rule</li></ul></div>
+  <div><h4>What happened</h4><ol class="dsx-tl">
+   <li><em>Jul 17</em>DHS publishes the final rule</li><li><em>Aug 18</em>Higher education groups sue in Boston</li><li><em>Sep 14</em>The court blocks it, a day before it starts</li><li><em>Sep 30</em>The government appeals the block</li><li class="k"><em>Nov 16</em>The court vacates the rule</li><li><em>Next</em>A further appeal is possible</li></ol></div></div>
+  <div class="dsx-2"><div><h4>How HIO is handling it</h4><ul>
+   <li>Its D/S page, updated <b>November 17</b>, says there is <b>no immediate impact</b> unless the ruling is reversed</li>
+   <li>Advice kept ready if the rule returns: be in the U.S. on the start date, and Schools follow up on dual and joint degrees</li>
+   <li>Calls and email are heavy, so replies may be slow</li></ul></div>
+  <div><h4>How I would support the team</h4><ul>
+   <li><b>One short answer</b> for students, in the tracker’s questions page and as the email receipt for D/S questions</li>
+   <li><b>The four-year list kept ready:</b> who would need an extension if the rule returns, by School</li>
+   <li><b>A weekly check</b> on the appeal, with a two-line note to the Director when anything moves</li></ul></div></div>
+  <p class="dsx-src">Sources: HIO, <a href="https://www.hio.harvard.edu/visas-immigration/ds-rule-change" target="_blank" rel="noopener">2026 D/S rule change</a> (updated Nov 17, 2026), and <a href="https://www.nafsa.org/legal-defense-DS" target="_blank" rel="noopener">NAFSA litigation updates</a>. Checked December 10, 2026.</p>
+  </div>
+</template>
 <template id="p-dict" data-title="Data dictionary"><div id="dict-host"></div></template>
 
 <div class="dd" id="dd" role="menu" hidden></div>
@@ -2885,7 +2907,7 @@ LEFT   JOIN cost_estimate c
     raci: ['RACI', 'A way to show who does what. Responsible does the work, Accountable owns the outcome and signs off, Consulted gives input before, Informed hears after. Each process has exactly one Accountable owner.'],
     cip: ['CIP code', 'Classification of Instructional Programs. The federal code for a field of study, used for the major on the I-20 and the field on the DS-2019, and to decide STEM OPT eligibility.'],
     cpt: ['CPT', 'Curricular Practical Training. Work or training that is an integral part of an established curriculum, authorized by a DSO in SEVIS during the program. Since August 2026, SEVP guidance limits it to training required for all students in the program.'],
-    ds: ['Duration of status', 'The long-standing rule that admits F and J students and exchange visitors for as long as they keep their status, not to a fixed date. A 2026 final rule would replace it with fixed dates, and a court order has paused it.'],
+    ds: ['Duration of status', 'The long-standing rule that admits F and J students and exchange visitors for as long as they keep their status, not to a fixed date. A 2026 final rule would have replaced it with fixed dates. A federal court vacated that rule on November 16, 2026, and an appeal is possible.'],
     uscis: ['USCIS', 'U.S. Citizenship and Immigration Services. The agency that decides applications such as OPT work authorization and extensions of stay.'],
     pdso: ['Principal DSO', 'The Designated School Official who also keeps the school’s certification record current in SEVIS.'],
     lp: ['Least privilege', 'Each account has only the access its role needs, and no more.']
@@ -3678,5 +3700,22 @@ html.paged main>section[data-s].pg-on{display:block;min-height:auto}
   pills.querySelector('.hb-due').addEventListener('click', e => { e.preventDefault(); e.stopPropagation(); via('#sx-spring'); });
 })();
 </script>
+<style id="dsx-css">
+.dsx-open{margin:8px 0 0}
+.dsx{display:flex;flex-direction:column;gap:12px;font-size:15px}
+.dsx-now{margin:0;background:#e6f1ee;border:1px solid #c8e2db;border-radius:8px;padding:9px 12px}
+.dsx-k{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.dsx-k div{background:#f5f8fb;border:1px solid #e1e7ee;border-radius:8px;padding:7px 10px;display:flex;flex-direction:column}
+.dsx-k span{font-size:12px;color:#5d6970}.dsx-k b{color:#13243b}.dsx-k small{font-size:12.5px;color:#5d6970}
+.dsx-k .hot{background:#fbeef0;border-color:#e9b9c3}.dsx-k .hot b{color:#a51c30}
+.dsx-2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.dsx h4{margin:0 0 5px;font-size:13.5px;color:#5d6970}
+.dsx ul{margin:0;padding-left:18px;display:flex;flex-direction:column;gap:4px}
+.dsx-tl{list-style:none;margin:0;padding:0;border-left:2px solid #c9d3df}
+.dsx-tl li{position:relative;padding:0 0 6px 14px}.dsx-tl li::before{content:'';position:absolute;left:-6px;top:6px;width:10px;height:10px;border-radius:50%;background:#13243b}
+.dsx-tl li.k::before{background:#a51c30}.dsx-tl em{font-style:normal;font-weight:700;color:#13243b;display:inline-block;min-width:54px}
+.dsx-src{margin:0;font-size:12.5px;color:#5d6970}
+@media(max-width:700px){.dsx-k,.dsx-2{grid-template-columns:1fr}}@media print{.dsx-open{display:none}}
+</style>
 </body>
 </html>

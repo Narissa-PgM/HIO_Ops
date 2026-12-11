@@ -477,6 +477,7 @@ const HL = {
   addr: ['HIO: Report a change of address', 'https://hio.harvard.edu/report-change-address'],
   reg: ['HIO: Registration and travel signature instructions', 'https://www.hio.harvard.edu/news/2025/08/registration-and-travel-signature-instructions'],
   admin: ['HIO: FAQ for administrators', 'https://www.hio.harvard.edu/admin-faq'],
+  ds: ['HIO: 2026 D/S rule change', 'https://www.hio.harvard.edu/visas-immigration/ds-rule-change'],
   contact: ['HIO: Contact us', 'https://www.hio.harvard.edu/resources/contact-us']
 };
 /* Roles, left to right in every RACI */
@@ -691,6 +692,13 @@ const FAQ = [
    steps: [['You', 'Enroll for spring'], ['School', 'Sends the enrollment file to HIO'], ['HIO', 'Checks it and registers you in SEVIS'], ['HIO', 'Emails you the same day if anything is missing']],
    warn: `A student not registered by <b>Feb 24</b> can lose F-1 or J-1 status. <b>Answer any HIO email the same day.</b>`, links: ['reg', 'stu'], rel: ['arrive', 'addr', 'rcl']}
   : {tone: 'no', head: `Spring SEVIS registration is <b>for F-1 and J-1 students only</b>.`, keys: [['Your status', `<b>${f.v}</b>`], ['Your end date', `<b>${wd(f.en)}</b><small>${dleft(f.en)}</small>`]], rel: ['ext', 'contact']}},
+ {id: 'ds', g: 'Deadlines now', q: 'Does the D/S rule change affect me?', k: ['d/s', 'duration of status', 'duration', 'four years', '4 years', '4-year', 'fixed admission', 'rule change', 'vacated', 'new rule'], a: f => isFJ(f) ? {
+   tone: 'ok', needT: 'What to do', stepsT: 'What happened', head: `<b>No change today.</b> You stay for the length of your program, as before.`,
+   keys: [['The rule', '<b>Vacated Nov 16, 2026</b><small>by the federal court in Boston</small>'], ['Your stay', '<b>Duration of status</b><small>no fixed four-year limit</small>'], ['Watch for', '<b>A government appeal</b><small>HIO updates its D/S page</small>', 'hot']],
+   need: ['<b>Keep your status</b> as usual: enrolled, with a valid I-20 or DS-2019', '<b>Do not file an extension</b> because of this rule', '<b>Check HIO’s D/S page</b> before a long trip abroad'],
+   steps: [['Jul 17', 'DHS publishes the rule'], ['Sep 14', 'Court blocks it, a day before it starts'], ['Nov 16', 'Court vacates it'], ['Next', 'The government may appeal']],
+   warn: 'If an appeal brings the rule back, <b>re-entering the U.S. after its start date</b> would put you under it. Talk to your advisor before travel if that happens.', links: ['ds'], rel: ['travel', 'ext']}
+  : {tone: 'no', head: `<b>It does not apply to ${f.v}.</b> The rule covered F, J and I visas.`, keys: [['The rule', '<b>Vacated Nov 16, 2026</b>']], links: ['ds'], rel: ['contact']}},
  {id: 'travel', g: 'Status and travel', q: 'I am traveling. Do I need a travel signature?', k: ['travel', 'signature', 'trip', 'reentry', 're-entry', 'abroad', 'flight', 'home', 'fly'], sc: 'travel', a: f => isFJ(f) ? {
    tone: 'act', head: `<b>Yes.</b> Re-enter with a <b>current travel signature</b> on your ${f.v === 'F-1' ? 'I-20' : 'DS-2019'}.`,
    keys: [['Signature valid for', `<b>12 months</b><small>${f.v === 'F-1' ? '6 months while on OPT' : 'on the DS-2019'}</small>`], ['Ask', '<b>After HIO registration</b><small>and before you book</small>', 'hot'], ['Walk-in', '<b>Mon to Fri, 12 to 2 p.m.</b><small>Smith Campus Center, Suite 864</small>']],
@@ -783,7 +791,7 @@ function ansCard(x, f, q) {
   return `<div class="ans t-${r.tone}"><div class="ans-h"><span class="ans-ic" aria-hidden="true">${t[0]}</span><div><small>${t[1]}</small><p>${r.head}</p></div></div>
   ${r.keys ? `<div class="ans-k">${r.keys.map(k => `<div class="${k[2] || ''}"><span>${k[0]}</span>${k[1]}</div>`).join('')}</div>` : ''}
   ${r.track || ''}
-  ${r.need || r.steps ? `<div class="ans-2">${r.need ? `<div><h4>What you need</h4><ul class="ans-ck">${r.need.map(n => `<li>${n}</li>`).join('')}</ul></div>` : ''}${r.steps ? `<div><h4>Who does what</h4><ol class="ans-fl">${r.steps.map(s => `<li><em>${esc(s[0])}</em><span>${esc(s[1])}</span></li>`).join('')}</ol></div>` : ''}</div>` : ''}
+  ${r.need || r.steps ? `<div class="ans-2">${r.need ? `<div><h4>${r.needT || 'What you need'}</h4><ul class="ans-ck">${r.need.map(n => `<li>${n}</li>`).join('')}</ul></div>` : ''}${r.steps ? `<div><h4>${r.stepsT || 'Who does what'}</h4><ol class="ans-fl">${r.steps.map(s => `<li><em>${esc(s[0])}</em><span>${esc(s[1])}</span></li>`).join('')}</ol></div>` : ''}</div>` : ''}
   ${r.warn ? `<p class="ans-w"><b aria-hidden="true">!</b><span>${r.warn}</span></p>` : ''}
   ${(r.links || []).length || x.sc ? `<div class="ans-l">${(r.links || []).map(lk).join('')}${x.sc ? `<button type="button" class="lnk" data-sc-k="${x.sc}">How HIO handles this, step by step</button>` : ''}</div>` : ''}
   ${x.id === 'contact' ? `<div class="ib-act"><button type="button" class="btn" data-ibask="${esc(q || '')}">Email HIO and see how it is sorted</button></div>` : ''}
@@ -1018,6 +1026,7 @@ function rExec() {
    ${chartTile('stage', 'Open cases by stage', hbars(byStage, {label: 'Open cases by stage', lw: 120}), 'Most open cases sit at data validation, which is the step operations controls.')}
    ${chartTile('sch', 'Closed within target, by School', hbars(bySch, {label: 'On-time rate by School', lw: 52, rh: 16, max: 100, fmt: v => v + '%'}), 'Amber bars are below 88%. Each School popup in the scorecard shows which cases are late.')}
    ${chartTile('grp', 'Open cases by kind of request', hbars(Object.entries(grp).sort((a, b) => b[1] - a[1]), {label: 'Open cases by group', lw: 120}), 'Spring registration dominates until the February deadline.')}
+   ${chartTile('svc', 'Requests opened by month, by kind', svcGrid(false), 'Invented cases since August 12. Spring registration starts in November and fills December. Other requests hold steady at roughly 100 to 370 a month.')}
    ${chartTile('age', 'Unpaid billing by age', hbars(age, {label: 'Unpaid billing by age', lw: 100, fmt: v => money(v)}), 'Over 60 days is followed up with the payer every week.')}</div>
   <p class="src">Synthetic data sized to HIO’s published totals. Select a chart to enlarge it.</p>`;
 }
@@ -1601,8 +1610,8 @@ const IB_TEAM = {
   bill: {t: 'Operations billing', who: 'Marco (Operations)', d: 'Invoices and disputes'},
   hum: {t: 'Needs a person', who: 'Sam (Operations)', d: 'The rules were not sure, so a person sorts it'}
 };
-const IB_ROUTE = {case: 'ops', spring: 'reg', travel: 'reg', arrive: 'reg', opt: 'emp', stem: 'emp', cpt: 'emp', h1b: 'sch', ext: 'adv', rcl: 'adv', xfer: 'adv', addr: 'ops', hdisp: 'bill', contact: 'ops'};
-const IB_TOPIC = {case: 'Where is my case', spring: 'Spring registration', travel: 'Travel signature', arrive: 'New arrival', opt: 'OPT', stem: 'STEM OPT', cpt: 'CPT', h1b: 'H-1B', ext: 'Extension', rcl: 'Reduced course load', xfer: 'Transfer', addr: 'Address change', hdisp: 'Invoice dispute', contact: 'General question'};
+const IB_ROUTE = {case: 'ops', spring: 'reg', travel: 'reg', arrive: 'reg', opt: 'emp', stem: 'emp', cpt: 'emp', h1b: 'sch', ext: 'adv', rcl: 'adv', xfer: 'adv', addr: 'ops', hdisp: 'bill', contact: 'ops', ds: 'ops'};
+const IB_TOPIC = {case: 'Where is my case', spring: 'Spring registration', travel: 'Travel signature', arrive: 'New arrival', opt: 'OPT', stem: 'STEM OPT', cpt: 'CPT', h1b: 'H-1B', ext: 'Extension', rcl: 'Reduced course load', xfer: 'Transfer', addr: 'Address change', hdisp: 'Invoice dispute', contact: 'General question', ds: 'D/S rule question'};
 const IB_HOT = ['urgent', 'asap', 'emergency', 'denied', 'airport', 'port of entry', 'terminated', 'lost my status', 'stuck', 'refused', 'emergency'];
 const IB_LVL = [[5, 'Urgent', 'u', 1], [2, 'Soon', 's', 2], [0, 'Routine', 'r', 3]];
 const IB_TIP = {
@@ -1611,6 +1620,7 @@ const IB_TIP = {
   arrive: 'If you have not yet done so, please complete the HIO online registration. There is no need to visit the office.',
   addr: 'Please also tell the term bill office and the registrar. HIO cannot share your address with them for you.',
   opt: 'Please do not start work until your EAD card arrives and its start date begins.',
+  ds: 'The duration of status rule was vacated on November 16, 2026, so nothing changes for you now. Please do not file an extension because of it. HIO posts any update on its D/S rule change page.',
   hdisp: 'Please keep the invoice number in the subject line so the statement and the reply stay together.'
 };
 const IB_MON = ['jan', 'feb', 'mar', 'apr', 'may', 'jun', 'jul', 'aug', 'sep', 'oct', 'nov', 'dec'];
@@ -1703,12 +1713,13 @@ function ibBuildQueue() {
     () => { const p = pick(sc); return [{fn: 'Department', ln: 'administrator', id: '', ad: ''}, `Extension for ${name(p)}`, `We need to extend ${name(p)}, who ends ${md(p.en)}. What is the process?`]; },
     () => [{fn: 'Hospital', ln: 'accounts payable', id: '', ad: ''}, `Invoice dispute HB-${1000 + Math.floor(R() * 200)}`, 'We dispute a charge on this invoice. Please send a credit or a revised invoice.'],
     () => { const p = pick(fs); return [p, 'URGENT: stuck at the airport', `I was stopped at the airport today and they asked about my status. Please help, this is urgent.`]; },
+    () => { const p = pick(fs); return [p, 'Is D/S ending?', 'I read that duration of status is ending and students get only four years. Does this rule change affect me?']; },
     () => [{fn: 'Visitor', ln: '', id: '', ad: ''}, 'Question', 'Hello, please call me back when you can.']
   ];
-  const W = [3, 4, 2, 1, 3, 2, 1, 1, 1, 1, 1, 1], bag = W.flatMap((w, i) => Array(w).fill(i));
+  const W = [3, 4, 2, 1, 3, 2, 1, 1, 1, 1, 1, 3, 1], bag = W.flatMap((w, i) => Array(w).fill(i));
   const q = [], seen = {};
   for (let i = 0; i < 34; i++) {
-    const FIX = [10, 0, 10, 1, 0, 1, 4, 2], [p, subj, body] = T[i < FIX.length ? FIX[i] : pick(bag)](), yday = i < 8, h = yday ? 9 + Math.floor(R() * 8) : 7 + Math.floor(R() * 10), mi = Math.floor(R() * 60);
+    const FIX = [10, 0, 10, 1, 0, 1, 4, 2, 11, 11], [p, subj, body] = T[i < FIX.length ? FIX[i] : pick(bag)](), yday = i < 8, h = yday ? 9 + Math.floor(R() * 8) : 7 + Math.floor(R() * 10), mi = Math.floor(R() * 60);
     const fromName = (p.fn + ' ' + p.ln).trim(), from = p.id ? ibMail(p) : fromName.toLowerCase().replace(/[^a-z]+/g, '.') + '@example.edu';
     seen[from] = (seen[from] || 0); const rep = seen[from]++;
     const day = yday ? addDays(RAW.today, -1) : RAW.today;
@@ -1792,6 +1803,18 @@ function ibFromAsk(q, f) {
   go('inbox', 1);
 }
 
+/* services by month: heat grid of requests opened, by kind of request */
+function svcGrid(big) {
+  const ms = [...new Set(C.map(c => c.o.slice(0, 7)))].sort(), gs = [...new Set(C.map(c => c.g))];
+  const n = {}; C.forEach(c => { const k = c.g + '|' + c.o.slice(0, 7); n[k] = (n[k] || 0) + 1; });
+  const tot = g => ms.reduce((a, m) => a + (n[g + '|' + m] || 0), 0);
+  gs.sort((a, b) => tot(b) - tot(a));
+  const mx = Math.max(...Object.values(n)), lo = [238, 242, 247], hi = [19, 36, 59];
+  const col = v => { const t = Math.sqrt(v / mx); return [`rgb(${lo.map((x, i) => Math.round(x + (hi[i] - x) * t)).join(',')})`, t > .5 ? '#fff' : '#13243b']; };
+  const first = C.reduce((a, c) => c.o < a ? c.o : a, '9'), mlab = m => { const d = new Date(m + '-01T12:00:00'); let s = d.toLocaleDateString('en-US', {month: 'short'}); if (!big) return s; if (m === first.slice(0, 7) && first.slice(8) !== '01') s += ' ' + (+first.slice(8)) + '+'; if (m === RAW.today.slice(0, 7)) s += ' 1–' + (+RAW.today.slice(8)); return s; };
+  return `<table class="nosort svg-grid${big ? ' big' : ''}" aria-label="Requests opened by month and kind of request"><thead><tr><th></th>${ms.map(m => `<th>${mlab(m)}</th>`).join('')}${big ? '<th>Total</th>' : ''}</tr></thead><tbody>${gs.map(g => `<tr><th>${esc(g)}</th>${ms.map(m => { const v = n[g + '|' + m] || 0, c = col(v); return `<td style="background:${v ? c[0] : '#f7f8f7'};color:${c[1]}" title="${esc(g)}, ${mlab(m)}: ${fmt(v)}">${big ? (v ? fmt(v) : '·') : ''}</td>`; }).join('')}${big ? `<td class="t">${fmt(tot(g))}</td>` : ''}</tr>`).join('')}</tbody></table>`;
+}
+
 const GROUPS = [
  {id: 'exec', t: 'Executive view', d: 'For the HIO Director: the whole picture on one screen'},
  {id: 'role', t: 'This role', d: 'Associate Director: my week, early warning, playbook, RACI and billing'},
@@ -1862,7 +1885,7 @@ const dBack = document.getElementById('dlg-back');
 function pushDlg(fn) { if (dlg.open && DCUR) DH.push(DCUR); else DH = []; DCUR = fn; fn(); dBack.hidden = !DH.length; }
 dBack.onclick = () => { DCUR = DH.pop(); if (DCUR) DCUR(); dBack.hidden = !DH.length; };
 dlg.addEventListener('close', () => { DH = []; DCUR = null; dBack.hidden = true; });
-function showChart(k) { const c = CHARTS[k]; if (c) openDlg('Chart', c.title, `<div class="chbig">${c.svg}</div>${c.note ? `<p class="hint">${esc(c.note)}</p>` : ''}`); }
+function showChart(k) { const c = CHARTS[k]; if (c) openDlg('Chart', c.title, `<div class="chbig">${k === 'svc' ? svcGrid(true) : c.svg}</div>${c.note ? `<p class="hint">${esc(c.note)}</p>` : ''}`); }
 
 document.addEventListener('click', e => {
   const vb = e.target.closest('.vbtn'); if (vb) { const first = PAGES.find(p => p.g === vb.dataset.grp); return go(first.id); }
@@ -2102,6 +2125,16 @@ CUR = PG[start] ? start : 'exec'; navTabs(PG[CUR].g); document.getElementById('v
  .ib-flow{grid-template-columns:repeat(3,minmax(0,1fr));row-gap:12px}.ib-flow li:nth-child(3)::after{display:none}}
 @media(max-width:560px){.ib-t thead{display:none}.ib-t tr{display:grid;grid-template-columns:1fr auto;gap:2px 10px;padding:8px 0;border-bottom:1px solid #e1e7ee}.ib-t td{border:0!important;padding:0 4px!important}.ib-t td:nth-child(2){grid-column:1/-1;order:-1}}
 .ib-to{font-weight:400;color:#5d6970;font-size:14px}
+.svg-grid{border-collapse:separate;border-spacing:2px;width:100%;font-size:11px;table-layout:fixed}
+.svg-grid th{font-weight:600;color:#5d6970;text-align:center;padding:1px 2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.svg-grid tbody th{text-align:left;color:#13243b;width:44%;white-space:normal;line-height:1.15;font-size:11.5px}.svg-grid td{height:16px}
+.svg-grid td{text-align:center;border-radius:3px;padding:2px 0;font-variant-numeric:tabular-nums}
+.svg-grid td.t{background:none;color:#13243b;font-weight:700}
+.svg-grid.big{font-size:14px;border-spacing:3px}.svg-grid.big td{padding:6px 0}.svg-grid.big tbody th{width:24%;font-size:14px}.svg-grid.big td{height:auto}
+.svg-grid th::after{content:none!important}.svg-grid tr:nth-child(even) th,.svg-grid tbody th{background:none!important}
+.svg-grid thead th:first-child{width:40%}.svg-grid.big thead th:first-child{width:22%}
+.svg-grid th,.svg-grid td{padding-left:3px!important;padding-right:3px!important;text-overflow:clip!important}
+.svg-grid tbody th{overflow:visible!important;font-size:11px}.svg-grid.big tbody th{font-size:14px}
 </style><script>(() => {
   const n = document.getElementById('cdn-n');
   if (n) n.textContent = Math.max(0, Math.ceil((new Date('2027-02-24T23:59:00') - new Date()) / 864e5));
