@@ -8,7 +8,7 @@ Work sample by Narissara Khomkhai for the Harvard International Office **Associa
 - `atlas-data.js` and `atlas.js` contain the atlas data, map geometry and interaction logic
 - `career-profile.html` HIO career profile built on the original full career-profile layout: portrait, interactive timeline, role-mix chart, conversion flows, DataHub/Advancement graphics, career artifacts, HIO fit, credentials and the 120-hour automation roadmap
 - Section-by-section paging: scroll-snap stops at each section, with a fixed previous/next pager and section count
-- `application/` contains the tailored HIO resume and cover letter in DOCX and PDF, plus the reusable generator script
+- The tailored résumé and cover letter are kept outside this repository and submitted through Careers@Harvard
 - Each responsibility opens its plan; Process improvement holds the improvement backlog
 - First 90 days includes a detailed 13-week calendar, a gate register and daily/weekly/monthly/gate reporting cadence
 - Common issues redesigned as an issue register: summary counts, category index, status, problem, repeatable response, decision owner and closure evidence
@@ -27,6 +27,7 @@ Work sample by Narissara Khomkhai for the Harvard International Office **Associa
 - Registration report includes a student ID / advisor follow-up queue, presented as a filtered view of ISSM/ISD rather than a second tracker
 - `tracker.html` operations tracker in four views (Executive, This role, Team, Client profile). The Early warning page under This role reads nine warning signs live from the tracker data, lists the cases to look at first using transparent points (no personal traits), shows an individuals control chart of weekly turnaround and a School grouping, and holds 96 scenarios (12 common issues × 4 seasons × one case or a batch), each with the early sign, prevention, steps, standard procedure, RACI and a draft email
 - Billing reflects HIO's published fees as of Dec 10, 2026 (post-completion OPT $150, STEM OPT $350, post-completion Academic Training $150, paid by card) and three collection channels: student card fees, internal journals to Harvard departments, and monthly hospital statements confirmed before a Central AR invoice. The tracker's Billing page opens every statement and invoice line: service date, HIO case, service, scholar, payer route, fee, who helped and the trail from service to payment. SEVIS IDs, passport or visa numbers, date of birth and citizenship never appear on an invoice. Government filing fees, including the status of the $100,000 H-1B payment, are noted as paid by the department, not billed by HIO. Department and hospital rates are sample rates
+- Overview opens with spring 2027 readiness: classes start January 25, 2027 and SEVIS registration is due February 24, 2027 (30 days later), with the rules checked as of December 10, 2026. Business system ownership maps the systems and tools HIO uses today, from the posting and HIO’s own pages
 - `HIO_Work_Sample.pdf` full print of the current site (Full detail mode, all sections), regenerated Dec 10, 2026
 - `HIO_Sample_Reports.pdf` the seven reports
 
