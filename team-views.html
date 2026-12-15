@@ -178,7 +178,7 @@ button:focus-visible,a:focus-visible,select:focus-visible,input:focus-visible{ou
 @media (prefers-reduced-motion:reduce){main{transition:none}}
 @media print{header,nav,.pills,.acts,footer{display:none}}
 </style>
-<script src="policy-register.js"></script>
+<script src="hio-data.js"></script>
 </head>
 <body>
 <header>
@@ -1026,8 +1026,10 @@ $('#asof').textContent = niceL(T).replace(/^\w+, /, '');
   const e = s => String(s).replace(/[&<>"]/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;'}[c]));
   const d = s => { const [y, m, dd] = s.split('-'); return new Date(+y, m - 1, +dd).toLocaleDateString('en-US', {month: 'short', day: 'numeric', year: 'numeric'}); };
   const html = () => `<div class="preg"><p class="preg-h">One register, used by every page and by Ask HIO. All rules verified <b>${d(P.verified)}</b>. ${e(P.cadence)}. Owner: ${e(P.owner)}.</p><div class="preg-t"><table><thead><tr><th>Area</th><th>Rule</th><th>Status</th><th>Source</th><th>Verified</th></tr></thead><tbody>${P.items.map(i => `<tr><td>${e(i.area)}</td><td>${e(i.rule)}</td><td><span class="preg-s ${/force/.test(i.status) ? 'ok' : 'warn'}">${e(i.status)}</span></td><td><a href="${i.url}" target="_blank" rel="noopener">${e(i.src)}</a></td><td>${d(i.verified)}</td></tr>`).join('')}</tbody></table></div><p class="preg-n">Operational guidance only. Whether a rule applies to a particular student or scholar is an advisor’s decision.</p></div>`;
-  const fill = () => document.querySelectorAll('[data-policy-reg]:not([data-done])').forEach(x => { x.innerHTML = html(); x.dataset.done = 1; });
-  const st = document.createElement('style'); st.textContent = '.preg{margin:8px 0}.preg-h,.preg-n{font-size:13.5px;color:#5d6970;margin:4px 0}.preg-t{overflow-x:auto}.preg table{border-collapse:collapse;width:100%;font-size:13.5px}.preg th,.preg td{border-bottom:1px solid #dfe3e1;padding:6px 8px;text-align:left;vertical-align:top}.preg th{background:#f6f7f5}.preg-s{display:inline-block;border-radius:10px;padding:1px 8px;font-size:12.5px;white-space:nowrap}.preg-s.ok{background:#e6f2ef}.preg-s.warn{background:#f7efe1}';
+  const DD = window.HIO_DATA, fd = v => /^\d{4}-/.test(v || '') ? d(v) : (v === 'rolling' ? 'Rolling' : (v || '—'));
+  const dhtml = () => !DD ? '' : `<div class="preg"><p class="preg-h">One deadline register. <b>Federal</b> dates come from regulation, <b>internal</b> dates are HIO’s own targets, and <b>planning</b> notes are assumptions to confirm. Verified <b>${d(DD.verified)}</b>; confirm each regulatory date against its source before relying on it.</p><div class="preg-t"><table><thead><tr><th>Requirement and source</th><th>Population</th><th>Federal deadline</th><th>Internal deadlines</th><th>Team</th><th>Escalation</th><th>Completion evidence</th></tr></thead><tbody>${DD.deadlines.map(x => { const r = DD.policy.find(p => p.id === x.rule); return `<tr><td><b>${e(x.req)}</b><br>${r ? `<a href="${r.url}" target="_blank" rel="noopener">${e(r.src)}</a>` : ''}</td><td>${e(x.pop)}</td><td><b>${fd(x.fed)}</b><br><span class="preg-p">${e(x.fedBasis)}</span></td><td>${x.internal.map(i => `<b>${fd(i[0])}</b> ${e(i[1])}`).join('<br>')}</td><td>${e(x.team)}</td><td>${e(x.esc)}</td><td>${e(x.evidence)}</td></tr>`; }).join('')}</tbody></table></div></div>`;
+  const fill = () => { document.querySelectorAll('[data-policy-reg]:not([data-done])').forEach(x => { x.innerHTML = html(); x.dataset.done = 1; }); document.querySelectorAll('[data-deadline-reg]:not([data-done])').forEach(x => { x.innerHTML = dhtml(); x.dataset.done = 1; }); };
+  const st = document.createElement('style'); st.textContent = '.preg{margin:8px 0}.preg-h,.preg-n{font-size:13.5px;color:#5d6970;margin:4px 0}.preg-t{overflow-x:auto}.preg table{border-collapse:collapse;width:100%;font-size:13.5px}.preg th,.preg td{border-bottom:1px solid #dfe3e1;padding:6px 8px;text-align:left;vertical-align:top}.preg th{background:#f6f7f5}.preg-s{display:inline-block;border-radius:10px;padding:1px 8px;font-size:12.5px;white-space:nowrap}.preg-s.ok{background:#e6f2ef}.preg-s.warn{background:#f7efe1}.preg-p{font-size:12.5px;color:#5d6970}';
   document.head.appendChild(st);
   fill(); new MutationObserver(fill).observe(document.body, {childList: true, subtree: true});
 })();

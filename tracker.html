@@ -210,9 +210,9 @@ table.hm td{text-align:center}table.hm .now{background:#fbf3f5}table.hm thead th
 .trl{list-style:none;margin:6px 0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:6px}.trl li{border-radius:8px;padding:7px 9px;background:var(--soft);border-left:4px solid var(--line);display:flex;flex-direction:column;font-size:13.5px}.trl li.done{border-left-color:var(--teal);background:var(--teal-pale)}.trl li.todo{color:var(--muted)}.trl small{font-size:12px;color:var(--muted)}
 .gov{background:#fffdf8;border-left:4px solid var(--gold);border-radius:0 8px 8px 0;padding:8px 14px;margin:8px 0}.gov p{margin:5px 0}
 @media(max-width:820px){.chan,.ivw,.ivh{grid-template-columns:1fr}}
-.s2cb{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;margin:8px 0}
+.s2cb{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:8px;margin:8px 0}
 .s2c{text-align:left;font:inherit;background:#fff;border:1px solid var(--line);border-left:5px solid var(--slate);border-radius:8px;padding:10px 12px;cursor:pointer;display:flex;flex-direction:column;gap:2px}
-.s2c b{font-size:20px}.s2c small{color:var(--muted);font-size:12.5px}.s2c.draft{border-left-color:var(--gold);background:var(--gold-pale)}.s2c.uncf,.s2c.accr{border-left-color:var(--gold)}.s2c.paid{border-left-color:var(--teal)}
+.s2c b{font-size:20px}.s2c small{color:var(--muted);font-size:12.5px}.s2c.draft{border-left-color:var(--gold);background:var(--gold-pale)}.s2c.await,.s2c.review,.s2c.disputed{border-left-color:var(--gold)}.s2c.disputed{background:#fbeaea}.s2c.paid{border-left-color:var(--teal)}
 .s2c:hover,.s2c:focus-visible{outline:2px solid var(--slate)}
 button.kpi{text-align:left;font:inherit;cursor:pointer}
 .s2cd{margin:6px 0 12px}.s2cd summary{cursor:pointer;font-weight:700}.s2cl{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;padding:0;list-style:none;counter-reset:s}.s2cl li{background:var(--soft);border-radius:8px;padding:8px 10px;font-size:13.5px;display:flex;flex-direction:column;counter-increment:s}.s2cl li b:before{content:counter(s) ". "}
@@ -223,7 +223,17 @@ button.kpi{text-align:left;font:inherit;cursor:pointer}
 .capchk{flex-direction:row!important;align-items:center;gap:6px!important;grid-column:span 2}
 .sens select{font:inherit;padding:3px}
 b.bad{color:var(--red)}
-</style><script src="policy-register.js"></script>
+.segs .btn[aria-pressed="true"]{background:var(--slate);color:#fff;border-color:var(--slate)}
+tr.on td{background:var(--gold-pale)}
+.capt tr.sum td{background:var(--soft)}
+.pager{display:flex;gap:8px}.pager .btn[disabled]{opacity:.45;cursor:default}
+.dpf{display:flex;flex-wrap:wrap;gap:10px;align-items:flex-end}.dpf label{display:flex;flex-direction:column;font-size:13.5px;gap:3px}.dpf select,.dpf input[type=search]{font:inherit;padding:4px}
+.decg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:10px 0}
+.dec{font:inherit;text-align:left;cursor:pointer;background:#fff;border:1px solid var(--line);border-top:5px solid var(--slate);border-radius:10px;padding:12px 14px;display:flex;flex-direction:column;gap:4px}
+.dec small{font-weight:700;color:var(--muted)}.dec b{font-size:22px}.dec span{font-size:14px;color:var(--muted)}.dec em{font-style:normal;font-size:14px;border-top:1px solid var(--line);padding-top:6px;margin-top:auto}
+.dec:hover,.dec:focus-visible{outline:2px solid var(--slate)}
+@media(max-width:760px){.decg{grid-template-columns:1fr}}
+</style><script src="hio-data.js"></script>
 </head><body>
 <div class="ban">Work sample by Narissara Khomkhai · synthetic data as of <b>December 10, 2026</b> · sized to HIO’s published 5,627 students and 4,531 scholars · views by role are simulated, not signed-in access · not an HIO or Harvard system</div>
 <header class="brand"><div class="wrap brand-in"><a class="me" href="index.html"><span class="mh-mark" aria-hidden="true">NK</span><span class="mh-txt"><b>Narissara Khomkhai</b><small>HIO operations tracker · Associate Director of Operations &amp; Administration</small></span></a><div class="bt"><a class="cdn" href="#deadlines" title="Spring SEVIS registration deadlines by School"><b id="cdn-n">76</b><span>days to<br>Feb 24</span></a><nav class="backnav" aria-label="Back to my other pages"><a class="btn" href="index.html">‹ Work sample</a><a class="btn" href="team-views.html">Team views</a><a class="btn" href="career-profile.html">Career profile</a></nav></div></div></header>
@@ -244,6 +254,8 @@ const days = s => Math.round((new Date(s + 'T12:00:00') - TODAY) / 864e5);
 const P = RAW.P.map(r => ({id: r[0], fn: L.fn[r[1]], ln: L.ln[r[2]], k: r[3], s: SCH[r[4]].code, h: r[5] >= 0 ? RAW.hospitals[r[5]] : '', v: r[6], l: L.lv[r[7]], c: L.ct[r[8]], st: r[9], en: r[10], dp: r[11], ad: L.ad[r[12]]}));
 const PI = Object.fromEntries(P.map(p => [p.id, p]));
 const C = RAW.C.map(r => { const p = PI[r[1]]; const t = L.ty[r[2]]; return {id: r[0], p: r[1], s: p.s, h: p.h, k: p.k, t, g: L.grp[t], o: r[3], du: r[4], sg: r[5], cl: r[6], ow: RAW.staff[r[7]], ad: p.ad, f: r[8]}; });
+/* deadlines come from the shared register in hio-data.js */
+const DL = id => ((window.HIO_DATA && HIO_DATA.deadlines.find(d => d.id === id)) || {fed: ''});
 const INV = RAW.invoices.map(r => { const p = PI[r[2]]; return {id: r[0], c: r[1], p: r[2], s: p.s, payer: r[3], amt: r[4], is: r[5], paid: !!r[6], age: -days(r[5])}; });
 const OPEN = C.filter(c => c.sg < 5);
 const late = c => c.sg < 5 && c.du < RAW.today;
@@ -264,14 +276,14 @@ const main = document.getElementById('main');
 document.querySelectorAll('.tabs button').forEach(b => b.onclick = () => go(b.dataset.v));
 
 /* ---------- By School ---------- */
-function schoolRows() { return SCH.map(s => { const all = C.filter(c => c.s === s.code), op = all.filter(c => c.sg < 5), lt = op.filter(late), [ok, n] = withinSLA(all); const reg = C.filter(c => c.s === s.code && c.t === 'SEVIS registration'); const bill = INV.filter(i => i.s === s.code && !i.paid).reduce((a, i) => a + i.amt, 0); return {s, op: op.length, lt: lt.length, ok, n, reg: reg.length, regd: reg.filter(c => c.sg >= 2).length, bill}; }); }
+function schoolRows() { return SCH.map(s => { const all = C.filter(c => c.s === s.code), op = all.filter(c => c.sg < 5), lt = op.filter(late), [ok, n] = withinSLA(all); const reg = C.filter(c => c.s === s.code && c.t === 'SEVIS registration'); const bf = billFor(l => l.s === s.code), bill = bf.recv; return {s, bf, op: op.length, lt: lt.length, ok, n, reg: reg.length, regd: reg.filter(c => c.sg >= 2).length, bill}; }); }
 function rSchools() {
-  const R = schoolRows(), [ok, n] = withinSLA(C), lt = OPEN.filter(late).length, reg = C.filter(c => c.t === 'SEVIS registration'), openBill = INV.filter(i => !i.paid).reduce((a, i) => a + i.amt, 0);
+  const R = schoolRows(), [ok, n] = withinSLA(C), lt = OPEN.filter(late).length, reg = C.filter(c => c.t === 'SEVIS registration'), BF = billFor(() => true), openBill = BF.recv;
   document.getElementById('v-schools').innerHTML = `<p class="kick">Operations tracker</p><h1>Every open case, by School</h1>
   <p class="lede">One row per School, from intake to the DSO or ARO action. Select a School to see its pipeline, its late cases and what is due next. Advisors and designated officials make every eligibility decision; this view tracks the work, not the judgment.</p>
-  <div class="kpis"><div class="kpi"><b>${fmt(P.length)}</b><span>students and scholars</span></div><div class="kpi"><b>${fmt(OPEN.length)}</b><span>open cases</span></div><div class="kpi ${lt ? 'warn' : 'ok'}"><b>${fmt(lt)}</b><span>past their service target</span></div><div class="kpi ok"><b>${Math.round(ok / n * 100)}%</b><span>closed within target, last 120 days</span></div><div class="kpi"><b>${Math.round(reg.filter(c => c.sg >= 2).length / reg.length * 100)}%</b><span>spring registration validated, due 2/25/27</span></div><div class="kpi"><b>${money(openBill)}</b><span>billing not yet paid</span></div></div>
-  <div class="scroll"><table id="t-schools"><thead><tr><th>School</th><th class="n">Students</th><th class="n">Scholars</th><th class="n">Open cases</th><th class="n">Overdue</th><th>Closed within target</th><th>Spring registration validated</th><th class="n">Unpaid billing</th></tr></thead><tbody>
-  ${R.map(r => `<tr class="click" data-sc="${r.s.code}"><td><b>${esc(r.s.name)}</b><br><span class="hint">${r.s.code}</span></td><td class="n">${fmt(r.s.stu)}</td><td class="n">${fmt(r.s.sch)}</td><td class="n">${fmt(r.op)}</td><td class="n" data-sort="${r.lt}">${r.lt ? `<span class="pill late">${r.lt}</span>` : '0'}</td><td data-sort="${r.n ? r.ok / r.n : 0}">${meter(r.ok, r.n)}</td><td data-sort="${r.reg ? r.regd / r.reg : -1}">${r.reg ? meter(r.regd, r.reg, 'p') + `<span class="hint">${r.regd} of ${r.reg}</span>` : '<span class="hint">No students</span>'}</td><td class="n">${r.bill ? money(r.bill) : '—'}</td></tr>`).join('')}
+  <div class="kpis"><div class="kpi"><b>${fmt(P.length)}</b><span>students and scholars</span></div><div class="kpi"><b>${fmt(OPEN.length)}</b><span>open cases</span></div><div class="kpi ${lt ? 'warn' : 'ok'}"><b>${fmt(lt)}</b><span>past their service target</span></div><div class="kpi ok"><b>${Math.round(ok / n * 100)}%</b><span>closed within target, last 120 days</span></div><div class="kpi"><b>${Math.round(reg.filter(c => c.sg >= 2).length / reg.length * 100)}%</b><span>spring registration validated, federal date ${dt(DL('reg').fed)}</span></div><div class="kpi"><b>${money(openBill)}</b><span>open receivables: invoiced or journaled, not paid. Plus ${money(BF.unbilled)} completed not yet billed and ${money(BF.draft)} in draft charges</span></div></div>
+  <div class="scroll"><table id="t-schools"><thead><tr><th>School</th><th class="n">Students</th><th class="n">Scholars</th><th class="n">Open cases</th><th class="n">Overdue</th><th>Closed within target</th><th>Spring registration validated</th><th class="n">Open receivables</th><th class="n">Draft charges</th></tr></thead><tbody>
+  ${R.map(r => `<tr class="click" data-sc="${r.s.code}"><td><b>${esc(r.s.name)}</b><br><span class="hint">${r.s.code}</span></td><td class="n">${fmt(r.s.stu)}</td><td class="n">${fmt(r.s.sch)}</td><td class="n">${fmt(r.op)}</td><td class="n" data-sort="${r.lt}">${r.lt ? `<span class="pill late">${r.lt}</span>` : '0'}</td><td data-sort="${r.n ? r.ok / r.n : 0}">${meter(r.ok, r.n)}</td><td data-sort="${r.reg ? r.regd / r.reg : -1}">${r.reg ? meter(r.regd, r.reg, 'p') + `<span class="hint">${r.regd} of ${r.reg}</span>` : '<span class="hint">No students</span>'}</td><td class="n">${r.bill ? money(r.bill) : '—'}</td><td class="n">${r.bf.draft ? money(r.bf.draft) : '—'}</td></tr>`).join('')}
   </tbody></table></div>
   <p class="src">Synthetic split of HIO’s published totals across Schools. Affiliated hospitals host scholars only and are billed for sponsorship services. Spring registration counts the continuing students whose cases are open now; the federal deadline is 30 days after the January 25 term start.</p>`;
 }
@@ -292,12 +304,12 @@ function caseTable(list, compact) { return `<div class="scroll"><table><thead><t
 /* ---------- Case pop ---------- */
 const NEXT = ['Request the missing documents from the person or School', 'Validate the record against SEVIS and the School file', 'Route to the advisor for review', 'Advisor decides; prepare the DSO or ARO action', 'Designated official signs in SEVIS; notify the person', 'Closed'];
 function casePop(id) {
-  const c = C.find(x => x.id === id), p = PI[c.p], inv = INV.filter(i => i.c === id);
+  const c = C.find(x => x.id === id), p = PI[c.p], inv = billData().lines.filter(i => i.c === id);
   openDlg(`Case ${c.id} · ${c.g}`, `${c.t} · ${name(p)}`, `<div class="prof"><div><span>School</span>${esc(SC[c.s].name)}${c.h ? '<br>' + esc(c.h) : ''}</div><div><span>Visa and level</span>${p.v} · ${esc(p.l)}</div><div><span>Opened · due</span>${dt(c.o)} · ${dt(c.du)}${c.sg < 5 ? ` <span class="hint">(${days(c.du) >= 0 ? days(c.du) + ' days left' : -days(c.du) + ' days late'})</span>` : ''}</div><div><span>Owner · advisor</span>${esc(c.ow)} · ${esc(c.ad)}</div></div>
   <h3>Progress and target dates</h3><div class="flow">${ST.map((n, i) => { const sd = stageDates(c), d = i < 5 ? sd[i] : c.du, done = i < c.sg || c.sg === 5, cur = !done && i === c.sg, lt = cur && d < RAW.today; return `<div class="${done ? 'done' : cur ? 'cur' + (lt ? ' late' : '') : ''}"><b>${done ? '✓' : cur ? (lt ? 'Late' : 'Now') : i + 1}</b>${n}<span class="fd">${i === 5 ? (c.sg === 5 && c.cl ? 'closed ' + dt(c.cl) : 'target ' + dt(c.du)) : done ? '' : (lt ? 'was due ' : 'by ') + dt(d)}</span></div>`; }).join('')}</div>
   ${c.f.length ? `<p>${c.f.map(f => `<span class="pill flag">${esc(f)}</span>`).join(' ')}</p>` : ''}
   ${lateBlock(c)}<div class="note"${late(c) ? ' hidden' : ''}>${(() => { const n = nextStep(c); return n ? `<b>Next step, by ${dt(n.d)}${n.d < RAW.today ? ' (overdue)' : ''}:</b> ${esc(n.txt)}. The steps below have a draft email where a message is needed.` : `<b>Next step:</b> ${NEXT[c.sg]}${c.sg === 5 && c.cl ? ` on ${dt(c.cl)}, ${c.cl <= c.du ? 'within' : 'after'} the target.` : '.'}`; })()}</div>
-  ${inv.length ? `<p class="hint">Billing: ${inv.map(i => `${i.id} · ${money(i.amt)} to ${esc(i.payer)} · ${i.paid ? 'paid' : 'unpaid, ' + i.age + ' days'}`).join('; ')}</p>` : ''}
+  ${inv.length ? `<p class="hint">Billing: ${inv.map(i => `<button type="button" class="lnk" data-inv="${i.id}">${i.id}</button> · ${money(i.amt)} to ${esc(i.payer)} · ${esc(lnSt(i))}${i.pay ? ' (' + i.pay.ref + ')' : ''}`).join('; ')}</p>` : ''}
   ${actBlock(c)}
   <p class="hint">Advisors decide eligibility, and a designated official signs. The tracker records who did what and when.</p>
   <p><button class="btn" type="button" data-person="${p.id}">Open ${esc(p.fn)}’s full record</button></p>`);
@@ -357,8 +369,10 @@ function rDeadlines() {
    <p class="hint" style="margin:4px 0 8px"><b>The rule:</b> ${esc(k.rule)}</p>
    <div style="max-width:420px">${meter(k.done, k.cnt, days(k.d) > 21 ? 'p' : '')}<span class="hint">${fmt(k.done)} of ${fmt(k.cnt)} started across all Schools</span></div>
    <div class="scroll"><table><thead><tr><th>School</th><th class="n">Records</th><th class="n">Started</th><th>Progress</th></tr></thead><tbody>${k.rows.map(r => `<tr class="click" data-sc="${r.s}"><td>${esc(SC[r.s].name)}</td><td class="n">${fmt(r.cnt)}</td><td class="n">${fmt(r.done)}</td><td data-sort="${r.cnt ? r.done / r.cnt : 0}">${meter(r.done, r.cnt, days(k.d) > 21 ? 'p' : '')}</td></tr>`).join('')}</tbody></table></div></div>`).join('')}
-  <p class="src">Rules are summarized in plain words for this sample. Advisors and designated officials apply the regulations to each case.</p>`;
+  <p class="src">Rules are summarized in plain words for this sample. Advisors and designated officials apply the regulations to each case.</p>
+  <h2 id="dl-reg">Deadline register</h2>${dlCheck()}<div data-deadline-reg></div>`;
 }
+function dlCheck() { const m = {}; RAW.deadlines.forEach(d => m[d.n] = d.d); const pairs = [['Spring SEVIS registration', 'reg'], ['OPT filing windows', 'opt'], ['Program end dates in the next 60 days', 'end']], bad = pairs.filter(([n, id]) => m[n] && DL(id).fed !== m[n]); return `<p class="hint">${bad.length ? `<b class="bad">Check:</b> ${bad.map(b => esc(b[0])).join(', ')} differ from the register.` : '<b>Consistency check passed:</b> every federal date on this page matches the shared deadline register.'}</p>`; }
 
 /* ---------- Billing and disputes ---------- */
 /* ===== Billing: three ways money comes in, invoice and statement detail, card fees, what never goes on an HIO invoice ===== */
@@ -376,47 +390,94 @@ const isHosp = i => /^Affiliated hospital/.test(i.payer);
 const ym = s => s.slice(0, 7), curYM = ym(RAW.today), monL = m => new Date(m + '-15T12:00:00').toLocaleString('en-US', {month: 'short', year: 'numeric'});
 const addD = (s, n) => { const d = new Date(s + 'T12:00:00'); d.setDate(d.getDate() + n); return iso(d); };
 let BL = null;
+/* ---------- One transaction ledger: every billing view reads it ----------
+   Each line carries its own events. A stage is reached only when its event exists:
+   no line becomes paid because time passed. Payments are simulated payment records with a reference. */
+const QEND1 = '2026-09-30';
+const hsh = s => { let h = 7; for (const ch of String(s)) h = (h * 31 + ch.charCodeAt(0)) % 100003; return h; };
+const STAGE = {draft: 'Draft charge, service not complete', await: 'Completed, awaiting authorization', review: 'Completed, in hospital review', issued: 'Issued, awaiting payment', disputed: 'Issued, in dispute', paid: 'Paid and reconciled'};
 function billData() {
   if (BL) return BL;
   const dis = Object.fromEntries(RAW.disputes.map(x => [x.inv.replace('Statement ', ''), x]));
-  const lines = INV.map(i0 => { const i = {...i0}, c = CI[i.c] || {}, h = isHosp(i); if (!h && !i.paid && i.age > 10) i.paid = true; const L = h ? i.payer.slice(-1) : '', m = ym(i.is); const st = h ? `H${L}-${m.slice(5, 7)}${m.slice(2, 4)}` : ''; const pre = !c.cl; if (pre) i.paid = false; return {...i, h, L, st: pre ? '' : st, cs: c, svc: c.t || 'Scholar service', sd: c.cl || i.is, rev: !pre && h && m === curYM, pre}; });
-  const S = {}; lines.filter(l => l.h && !l.pre).forEach(l => { const s = S[l.st] = S[l.st] || {id: l.st, payer: l.payer, m: ym(l.is), L: [], amt: 0}; s.L.push(l); s.amt += l.amt; });
-  Object.values(S).forEach(s => { s.inv0 = s.m === curYM ? '' : addD(s.m + '-01', 37); s.L.forEach(l => { if (s.inv0) { l.age = Math.max(0, -days(s.inv0)); if (l.age < 14) l.paid = false; } }); const pd = s.L.filter(l => l.paid).length; s.inv = s.inv0; s.due = s.inv ? addD(s.inv, 30) : ''; s.st = s.m === curYM ? 'In hospital review' : pd === s.L.length ? 'Paid' : pd ? 'Part paid' : 'Invoiced'; s.dis = dis[s.id]; s.open = s.L.filter(l => !l.paid).reduce((a, l) => a + l.amt, 0); });
+  const lines = INV.map(i0 => {
+    const c = CI[i0.c] || {}, h = isHosp(i0), pre = !c.cl, m = ym(i0.is), L = h ? i0.payer.slice(-1) : '';
+    const st = h && !pre ? `H${L}-${m.slice(5, 7)}${m.slice(2, 4)}` : '';
+    return {...i0, rawPaid: i0.paid, paid: false, h, L, st, cs: c, svc: c.t || 'Scholar service', sd: c.cl || '', pre, rev: !pre && h && m === curYM, ev: [], pay: null, age: 0};
+  });
+  const S = {};
+  lines.filter(l => l.h && !l.pre).forEach(l => { const x = S[l.st] = S[l.st] || {id: l.st, payer: l.payer, m: ym(l.is), L: [], amt: 0}; x.L.push(l); x.amt += l.amt; });
+  Object.values(S).forEach(x => { x.inv = x.m === curYM ? '' : addD(x.m + '-01', 37); x.conf = x.inv ? addD(x.m + '-01', 33) : ''; x.due = x.inv ? addD(x.inv, 30) : ''; x.dis = dis[x.id]; x.disOpen = !!(x.dis && !/Credit issued|Hold upheld/.test(x.dis.st)); });
+  lines.forEach(l => {
+    const c = l.cs, E = (k, d, ref) => l.ev.push({k, d, ref});
+    E('req', c.o, `Case ${l.c}`);
+    if (l.pre) return;
+    E('done', c.cl, 'Case closed in ISSM, SEVIS or USCIS step recorded');
+    E('fee', addD(c.cl, 1), `FY27 schedule: ${l.svc}, ${money(l.amt)}`);
+    if (l.h) {
+      const x = S[l.st];
+      if (!x.inv) return;
+      E('auth', x.conf, `Hospital confirmation on statement ${x.id}`);
+      if (c.cl <= QEND1 && x.inv > QEND1) E('accr', QEND1, 'Q1 accrual, Campus Services Finance reconciliation');
+      E('iss', x.inv, `Central AR invoice AR-${x.id}`);
+      const pd = addD(x.inv, 26 + hsh(l.id) % 10);
+      if (l.rawPaid && pd <= RAW.today && !x.disOpen) { l.pay = {ref: `PMT-${l.id.slice(4)}`, d: pd}; E('pay', pd, `Payment ${l.pay.ref} matched by Central AR`); }
+      if (x.dis && !x.disOpen) E('res', addD(x.dis.op, 10), `${x.dis.id}: ${x.dis.st}, approved`);
+    } else if (l.rawPaid) {
+      const ad = addD(l.is > c.cl ? l.is : c.cl, 2);
+      E('auth', ad, `Department account code received (ACCT-${String(hsh(l.payer)).padStart(5, '0')}, masked)`);
+      E('iss', ad, `Internal journal JE-${l.id.slice(4)}`);
+      l.pay = {ref: `JE-${l.id.slice(4)}`, d: ad}; E('pay', ad, 'Journal posted: both sides settle on posting');
+    }
+  });
+  lines.forEach(l => {
+    const has = k => l.ev.some(e => e.k === k), iss = l.ev.find(e => e.k === 'iss');
+    l.paid = has('pay'); l.age = iss && !l.paid ? Math.max(0, -days(iss.d)) : l.pre ? 0 : Math.max(0, -days(l.sd));
+    const x = l.h ? S[l.st] : null;
+    l.stage = l.pre ? 'draft' : l.paid ? 'paid' : x && x.disOpen && has('iss') ? 'disputed' : has('iss') ? 'issued' : l.h ? 'review' : 'await';
+  });
+  Object.values(S).forEach(x => { const pd = x.L.filter(l => l.paid).length; x.st = !x.inv ? 'In hospital review' : pd === x.L.length ? 'Paid' : pd ? 'Part paid' : 'Invoiced'; x.open = x.L.filter(l => !l.paid).reduce((a, l) => a + l.amt, 0); });
   const stm = Object.values(S).sort((a, b) => b.m.localeCompare(a.m) || a.payer.localeCompare(b.payer));
   const draft = lines.filter(l => l.pre), hosp = lines.filter(l => l.h && !l.pre), dept = lines.filter(l => !l.h && !l.pre), rev = hosp.filter(l => l.rev), hIss = hosp.filter(l => !l.rev);
   const first = INV.reduce((a, i) => i.is < a ? i.is : a, RAW.today), span = Math.max(1, -days(first));
   /* fees paid by card: post-completion OPT and STEM OPT, from closed cases; about 1 in 8 OPT requests is pre-completion, which has no HIO fee */
   const card = C.filter(c => c.sg === 5 && c.cl && (c.t === 'STEM OPT extension' || (c.t === 'OPT recommendation' && +c.id.slice(1) % 8 !== 0))).map(c => ({c, fee: c.t === 'STEM OPT extension' ? 350 : 150, k: c.t === 'STEM OPT extension' ? 'STEM OPT extension' : 'Post-completion OPT'}));
   const cardAmt = card.reduce((a, x) => a + x.fee, 0);
-  const sum = a => a.reduce((s, l) => s + l.amt, 0);
-  return BL = {lines, draft, stm, hosp, dept, rev, hIss, span, card, cardAmt, sum, hAnn: sum(hosp) / span * 365, dAnn: sum(dept) / span * 365, cAnn: cardAmt / span * 365};
+  const sum = a => a.reduce((t, l) => t + l.amt, 0);
+  const by = k => lines.filter(l => l.stage === k);
+  const M = {draft: by('draft'), await: by('await'), review: by('review'), issued: by('issued'), disputed: by('disputed'), paid: by('paid')};
+  M.receivable = [...M.issued, ...M.disputed]; M.unbilled = [...M.await, ...M.review];
+  return BL = {lines, draft, stm, hosp, dept, rev, hIss, span, card, cardAmt, sum, M, hAnn: sum(hosp) / span * 365, dAnn: sum(dept) / span * 365, cAnn: cardAmt / span * 365};
 }
-const ST_CLS = {'Draft charge, service not complete': 's1', 'In hospital review': 's3', 'Invoiced': 's2', 'Part paid': 's2', 'Paid': 's4', 'Journal posted': 's4', 'Waiting for account code': 's3'};
+/* the same three measures on every page: draft charges, completed but not billed, open receivables */
+function billFor(pred) { const B = billData(), L = B.lines.filter(pred), s = B.sum; return {L, draft: s(L.filter(l => l.stage === 'draft')), unbilled: s(L.filter(l => l.stage === 'await' || l.stage === 'review')), recv: s(L.filter(l => l.stage === 'issued' || l.stage === 'disputed')), paid: s(L.filter(l => l.stage === 'paid'))}; }
+const ST_CLS = {'Draft charge, service not complete': 's1', 'Completed, awaiting authorization': 's3', 'Completed, in hospital review': 's3', 'Issued, awaiting payment': 's2', 'Issued, in dispute': 's3', 'Paid and reconciled': 's4', 'In hospital review': 's3', 'Invoiced': 's2', 'Part paid': 's2', 'Paid': 's4'};
 /* ---------- Service to cash: one set of transaction records, every report computed from it ---------- */
 const S2C_STAGES = [
- ['Service requested', 'Case reference in ISSM'],
- ['Service completed', 'Completion evidence: case closed and SEVIS or USCIS step recorded'],
- ['Fee calculated', 'FY27 fee schedule line'],
- ['Charge confirmed', 'Department account code, or hospital confirmation on the statement'],
- ['Accrual recorded', 'Campus Services Finance reconciliation at quarter end'],
- ['Invoice issued', 'Central AR invoice number, or internal journal reference'],
- ['Payment received', 'Payment matched to the invoice or journal'],
- ['Dispute resolved', 'Documented resolution and approval']];
+ ['Service requested', 'Case reference'],
+ ['Service completed', 'Completion record: case closed, SEVIS or USCIS step recorded'],
+ ['Fee calculated', 'Applicable fee schedule line'],
+ ['Charge authorized', 'Department account code, or hospital confirmation on the statement'],
+ ['Accrued', 'Finance reconciliation at quarter end, when delivered in one quarter and invoiced in the next'],
+ ['Invoice or journal issued', 'Central AR invoice number or internal journal reference'],
+ ['Payment received', 'Payment matching record'],
+ ['Reconciled or disputed', 'Resolution evidence: dispute decision and approval, or none raised']];
 let QEND_; const qEnd = () => QEND_ || (QEND_ = (() => { const d = new Date(RAW.today + 'T12:00:00'), q = Math.floor(d.getMonth() / 3) * 3 + 2; return iso(new Date(d.getFullYear(), q + 1, 0, 12)); })());
 function s2cBuckets(B) {
+  const M = B.M;
   return [
-   ['draft', 'Draft charge, service not complete', B.draft, 'Held. Not billed, not accrued, not in receivables until the case closes.'],
-   ['uncf', 'Completed, charge not confirmed', B.dept.filter(l => !l.paid), 'Department account code not received yet.'],
-   ['accr', 'Completed, in hospital review', B.rev, `Delivered, not invoiced. Reported to Finance as an accrual on ${dt(qEnd())} if still in review.`],
-   ['inv', 'Invoiced, not paid', B.hIss.filter(l => !l.paid), 'In receivables. Aged from the invoice date.'],
-   ['paid', 'Paid or journal posted', B.lines.filter(l => !l.pre && l.paid), 'Closed.']];
+   ['draft', STAGE.draft, M.draft, 'Held. Not billed, not accrued, not in receivables until the case closes.'],
+   ['await', STAGE.await, M.await, 'Department account code not received, so no journal yet. No payment is assumed.'],
+   ['review', STAGE.review, M.review, `Delivered, not invoiced. Accrued at quarter end, ${dt(qEnd())}, if still in review.`],
+   ['issued', STAGE.issued, M.issued, 'In receivables. Aged from the invoice date.'],
+   ['disputed', STAGE.disputed, M.disputed, 'Invoiced on a statement with an open dispute.'],
+   ['paid', STAGE.paid, M.paid, 'Each has a payment matching record.']];
 }
 function s2cTrail(l, B) {
-  const c = l.cs || {}, st = l.h && !l.pre ? B.stm.find(x => x.id === l.st) : null, dis = st && st.dis;
-  const fee = c.cl ? addD(c.cl, 1) : '', conf = l.pre ? '' : l.h ? (l.rev ? '' : addD(st ? st.m + '-01' : l.is, 33)) : (l.paid ? addD(l.is, 2) : '');
-  const iss = l.pre ? '' : l.h ? (st && st.inv) : (l.paid ? addD(l.is, 4) : ''), paid = l.paid ? addD(iss || l.is, l.h ? 26 : 6) : '';
-  const accr = l.rev ? `Due ${dt(qEnd())}` : l.pre ? '' : 'Not needed: billed in the same quarter';
-  return [[0, c.o], [1, c.cl], [2, fee], [3, conf], [4, accr], [5, iss], [6, paid], [7, dis ? (/Credit|upheld/.test(dis.st) ? dis.op : `Open: ${dis.st}`) : (l.pre ? '' : 'No dispute')]].map(([i, v]) => [S2C_STAGES[i][0], S2C_STAGES[i][1], v]);
+  const K = ['req', 'done', 'fee', 'auth', 'accr', 'iss', 'pay', 'res'], x = l.h && !l.pre ? B.stm.find(y => y.id === l.st) : null;
+  return K.map((k, i) => { const e = l.ev.find(v => v.k === k); let v = e ? e.d : '', ref = e ? e.ref : '';
+    if (!e && k === 'accr' && !l.pre) { v = l.rev ? `Due ${dt(qEnd())}` : 'Not needed: billed in the same quarter'; }
+    if (!e && k === 'res' && !l.pre) { v = x && x.disOpen ? `Open: ${x.dis.id}, ${x.dis.st}` : 'No dispute raised'; }
+    return [S2C_STAGES[i][0], ref || S2C_STAGES[i][1], v]; });
 }
 function trail2(steps) { return `<ol class="trl">${steps.map(s => { const done = s[2] && /^\d{4}-/.test(s[2]); const note = s[2] && !done; return `<li class="${done || /^Not needed|^No dispute/.test(s[2] || '') ? 'done' : 'todo'}"><b>${esc(s[0])}</b><span>${done ? dt(s[2]) : note ? esc(s[2]) : 'Not yet'}</span><small>${esc(s[1])}</small></li>`; }).join('')}</ol>`; }
 function revMonths(B) {
@@ -431,14 +492,14 @@ function disputeAging() {
 }
 function addWk(s, n) { const d = new Date(s + 'T12:00:00'); while (n > 0) { d.setDate(d.getDate() + 1); if (d.getDay() % 6) n--; } return iso(d); }
 function s2cHTML(B) {
-  const bk = s2cBuckets(B), tot = B.sum(B.lines), R = revMonths(B), hOpen = B.hIss.filter(l => !l.paid);
+  const bk = s2cBuckets(B), tot = B.sum(B.lines), R = revMonths(B), hOpen = B.lines.filter(l => l.h && (l.stage === 'issued' || l.stage === 'disputed'));
   const ag = [[0, 30, '0 to 30 days'], [31, 60, '31 to 60'], [61, 999, 'Over 60']].map(([a, z, t], i) => [t, B.sum(hOpen.filter(l => l.age >= a && l.age <= z)), ['#2f7d6d', '#a5762a', '#a83232'][i]]);
-  const uncP = {}; bk[1][2].forEach(l => uncP[l.payer] = (uncP[l.payer] || 0) + l.amt);
-  const acc = {}; [...B.rev, ...bk[1][2]].forEach(l => acc[l.payer] = (acc[l.payer] || 0) + l.amt);
-  const ub = {}; [...B.rev, ...bk[1][2]].forEach(l => { const k = l.svc; ub[k] = (ub[k] || 0) + l.amt; });
+  const uncP = {}; B.M.await.forEach(l => uncP[l.payer] = (uncP[l.payer] || 0) + l.amt);
+  const acc = {}; B.M.unbilled.forEach(l => acc[l.payer] = (acc[l.payer] || 0) + l.amt);
+  const ub = {}; B.M.unbilled.forEach(l => { const k = l.svc; ub[k] = (ub[k] || 0) + l.amt; });
   const cbSt = {}; RAW.cards.forEach(d => { const k = /Due/.test(d.st) ? 'Open, response due' : d.st; cbSt[k] = (cbSt[k] || 0) + d.amt; });
   const DA = disputeAging();
-  return `<h2 id="bi-s2c">From service to cash</h2><p class="hint">Every line sits in exactly one stage, so the five totals add up to all ${fmt(B.lines.length)} lines (${money(tot)}). Select a stage for its records, the team, the action and the date.</p>
+  return `<h2 id="bi-s2c">From service to cash</h2><p class="hint">Every line sits in exactly one stage, so the six totals add up to all ${fmt(B.lines.length)} lines (${money(tot)}). Select a stage for its records, the team, the action and the date.</p>
   <div class="s2cb">${bk.map(([k, t, L, n]) => `<button type="button" class="s2c ${k}" data-s2c="${k}"><b>${money(B.sum(L))}</b><span>${esc(t)}</span><small>${fmt(L.length)} lines · ${esc(n)}</small></button>`).join('')}</div>
   <details class="s2cd"><summary>The eight checks each line passes, with the evidence kept</summary><ol class="s2cl">${S2C_STAGES.map(s => `<li><b>${s[0]}</b><span>${s[1]}</span></li>`).join('')}</ol><p class="hint">Open any invoice line to see its own trail through these checks.</p></details>
   <h3 id="bi-rep">Reports, computed from the same lines</h3><div class="chg">
@@ -468,16 +529,16 @@ function sensCalc() {
 document.addEventListener('input', e => { if (e.target.closest('[data-sens]')) sensCalc(); });
 function s2cPop(k) {
   const B = billData(), b = s2cBuckets(B).find(x => x[0] === k), L = b[2].slice().sort((a, c) => (a.cs.du || '').localeCompare(c.cs.du || ''));
-  const act = {draft: l => [l.cs.ow || 'Operations', `Close the case, then release the charge. ${l.cs.ad} finishes the SEVIS step.`, l.cs.du], uncf: l => ['Operations', `Ask ${l.payer} for its account code. Journal the same day it arrives.`, addWk(l.is, 5)], accr: l => ['Operations', `Hospital confirms, or the line goes on the ${dt(qEnd())} accrual list.`, qEnd()], inv: l => ['Operations', l.age > 60 ? 'Weekly follow-up with the hospital. Director informed.' : 'Follow up at 30 days past the invoice.', addD(l.is, 30)], paid: l => ['Finance', 'None. Kept for the audit trail.', '']}[k];
+  const act = {draft: l => [l.cs.ow || 'Operations', `Close the case, then release the charge. ${l.cs.ad} finishes the SEVIS step.`, l.cs.du], await: l => ['Operations', `Ask ${l.payer} for its account code. Journal the same day it arrives.${l.age > 30 ? ' Over 30 days: the Associate Director calls the department.' : ''}`, l.age > 30 ? addWk(RAW.today, 2) : addWk(l.sd, 10)], review: l => ['Operations', `Hospital confirms, or the line goes on the ${dt(qEnd())} accrual list.`, qEnd()], issued: l => ['Operations', l.age > 60 ? 'Weekly follow-up with the hospital. Director informed.' : 'Follow up at 30 days past the invoice.', l.age > 30 ? addWk(RAW.today, 2) : addD(l.ev.find(e => e.k === 'iss').d, 30)], disputed: l => ['Associate Director', 'Decide the dispute against the hospital agreement. No payment is assumed until it is resolved.', addWk(RAW.today, 3)], paid: l => ['Finance', `None. Payment ${l.pay.ref}, ${dt(l.pay.d)}.`, '']}[k];
   const show = L.slice(0, 60);
   openDlg('Service to cash', `${b[1]}: ${fmt(L.length)} lines, ${money(B.sum(L))}`, `<p>${esc(b[3])}</p><div class="scroll"><table><thead><tr><th>Line</th><th>Case</th><th>Service</th><th>Payer</th><th class="n">Amount</th><th>Team</th><th>Action</th><th>By</th></tr></thead><tbody>${show.map(l => { const [t, a, d] = act(l); return `<tr><td><button type="button" class="lnk" data-inv="${l.id}">${l.id}</button></td><td><button type="button" class="lnk" data-case="${l.c}">${l.c}</button></td><td>${esc(l.svc)}</td><td>${esc(l.payer)}</td><td class="n">${money(l.amt)}</td><td>${esc(t)}</td><td>${esc(a)}</td><td>${d ? `<b>${dt(d)}</b>` : '—'}</td></tr>`; }).join('')}</tbody></table></div>${L.length > show.length ? `<p class="hint">First ${show.length} of ${fmt(L.length)}, earliest date first.</p>` : ''}`);
 }
 
 function rBilling() {
-  const B = billData(), s = B.sum, hOpen = B.hIss.filter(l => !l.paid), dWait = B.dept.filter(l => !l.paid);
+  const B = billData(), s = B.sum, hOpen = B.lines.filter(l => l.h && (l.stage === 'issued' || l.stage === 'disputed')), dWait = B.M.await;
   const ag = [[0, 30], [31, 60], [61, 999]].map(([a, z]) => s(hOpen.filter(l => l.age >= a && l.age <= z)));
   const byFee = {}; B.card.forEach(x => { const f = byFee[x.k] = byFee[x.k] || {n: 0, a: 0}; f.n++; f.a += x.fee; });
-  const payers = {}; B.lines.forEach(i => { const x = payers[i.payer] = payers[i.payer] || {n: 0, b: 0, o: 0, old: 0, h: i.h}; x.n++; x.b += i.amt; if (!i.paid && !i.rev) { x.o += i.amt; x.old = Math.max(x.old, i.age); } });
+  const payers = {}; B.lines.forEach(i => { const x = payers[i.payer] = payers[i.payer] || {n: 0, b: 0, o: 0, old: 0, h: i.h}; x.n++; x.b += i.amt; if (i.stage === 'issued' || i.stage === 'disputed') { x.o += i.amt; x.old = Math.max(x.old, i.age); } });
   const reg = B.lines.slice().sort((a, b) => b.is.localeCompare(a.is)).slice(0, 15);
   document.getElementById('v-billing').innerHTML = `<p class="kick">Billing and disputes</p><h1>Every dollar traces to a completed case</h1>
   <p class="lede">Money reaches HIO three ways, and each has its own trail. Affiliated hospital billing runs about ${money(Math.round(B.hAnn / 1000) * 1000)} a year at this rate, inside the posting’s $300K to $500K. Fees checked against HIO’s published pages on ${BILL_AS_OF}.</p>
@@ -486,7 +547,7 @@ function rBilling() {
    <button type="button" class="chn" data-bpop="dept"><span class="hint">2 · Harvard departments</span><b>${money(s(B.dept))}</b><span>${fmt(B.dept.length)} internal bills</span><small>Internal billing by journal to the department’s 33-digit account.</small></button>
    <button type="button" class="chn" data-bpop="hosp"><span class="hint">3 · Affiliated hospitals</span><b>${money(s(B.hosp))}</b><span>${fmt(B.hosp.length)} lines on ${B.stm.length} statements</span><small>Monthly statement. The hospital confirms, then it is invoiced through Central Accounts Receivable.</small></button>
   </div><p class="src">Last ${B.span} days of services. Select a channel for its rules.</p>
-  <div class="kpis"><div class="kpi"><b>${money(s(B.rev))}</b><span>in hospital review now: delivered, not yet invoiced, for the quarter accrual</span></div><div class="kpi ok"><b>${money(ag[0])}</b><span>hospital invoices 0 to 30 days</span></div><div class="kpi"><b>${money(ag[1])}</b><span>31 to 60 days</span></div><div class="kpi ${ag[2] ? 'warn' : 'ok'}"><b>${money(ag[2])}</b><span>over 60 days</span></div><div class="kpi ${dWait.length ? 'warn' : 'ok'}"><b>${dWait.length}</b><span>department bills waiting for an account code</span></div><div class="kpi"><b>${RAW.disputes.length}</b><span>hospital statement disputes this term</span></div><button type="button" class="kpi warn" data-s2c="draft"><b>${money(s(B.draft))}</b><span>${B.draft.length} draft charges held: services not complete, kept out of every total above</span></button></div>
+  <div class="kpis"><div class="kpi"><b>${money(s(B.rev))}</b><span>in hospital review now: delivered, not yet invoiced, for the quarter accrual</span></div><div class="kpi ok"><b>${money(ag[0])}</b><span>hospital invoices 0 to 30 days</span></div><div class="kpi"><b>${money(ag[1])}</b><span>31 to 60 days</span></div><div class="kpi ${ag[2] ? 'warn' : 'ok'}"><b>${money(ag[2])}</b><span>over 60 days</span></div><div class="kpi ${dWait.length ? 'warn' : 'ok'}"><b>${dWait.length}</b><span>department charges awaiting authorization (account code), ${money(s(dWait))}</span></div><div class="kpi"><b>${RAW.disputes.length}</b><span>hospital statement disputes this term</span></div><button type="button" class="kpi warn" data-s2c="draft"><b>${money(s(B.draft))}</b><span>${B.draft.length} draft charges held: services not complete, kept out of every total above</span></button></div>
   ${s2cHTML(B)}
   <h2 id="bi-what">What every invoice line carries</h2>
   <div class="ivw"><div class="ok"><b>On the invoice</b><ul><li>Service and service date</li><li>HIO case number</li><li>Name of the scholar, as on the appointment</li><li>Department or hospital, and its contact</li><li>Fee from the current schedule, and the amount</li><li>HIO billing contact and invoice or statement number</li></ul></div>
@@ -507,15 +568,14 @@ function rBilling() {
   <p class="src">Synthetic data. The card fees are HIO’s published amounts as of ${BILL_AS_OF}. Department and hospital rates are sample rates: HIO does not publish them. Hospitals are labeled A to E on purpose. Campus Services Finance handles accounting and decides refunds and credits above the delegated limit. Billing rules: ${fl('ibt')} and ${fl('ar')}.</p>`;
   sensCalc();
 }
-function lnSt(l) { return l.pre ? 'Draft charge, service not complete' : l.h ? (l.rev ? 'In hospital review' : l.paid ? 'Paid' : 'Invoiced') : (l.paid ? 'Journal posted' : 'Waiting for account code'); }
+function lnSt(l) { return STAGE[l.stage]; }
 function trail(steps) { return `<ol class="trl">${steps.map(s => `<li class="${s[2] ? 'done' : 'todo'}"><b>${esc(s[0])}</b><span>${s[2] ? dt(s[2]) : 'Not yet'}</span><small>${esc(s[1])}</small></li>`).join('')}</ol>`; }
 function invPop(id) {
   const B = billData(), l = B.lines.find(x => x.id === id), p = PI[l.p], c = l.cs || {}, st = l.h ? B.stm.find(x => x.id === l.st) : null, r = RATES[l.svc];
-  const val = addD(l.sd, 1), conf = l.h && !l.rev ? addD(l.st && st ? st.m + '-01' : l.is, 33) : '', iss = l.h ? (st && st.inv) : l.is, post = l.h ? (st && st.inv) : (l.paid ? addD(l.is, 6) : ''), paid = l.paid ? addD(iss || l.is, l.h ? 26 : 6) : '';
   openDlg(l.h ? `Line on statement ${l.st}` : 'Internal bill', `${l.id} · ${l.svc}`, `
   <div class="ivd"><div class="ivh"><div><small>Bill to</small><b>${esc(l.payer)}</b><span>${l.h ? 'Department administrator for the scholar’s appointment' : `${esc(SC[l.s] ? SC[l.s].name : l.s)} finance contact`}</span></div>
   <div><small>Route</small><b>${l.h ? 'Statement, then Central Accounts Receivable invoice' : 'Internal journal'}</b><span>${l.h ? 'Hospital PO number on the statement if the hospital needs one' : '33-digit account on file, shown masked: •••-•••••-••••-••••••-••••••-••••-•••••'}</span></div>
-  <div><small>Status</small><span class="pill ${ST_CLS[lnSt(l)]}">${lnSt(l)}</span><span>${l.pre ? 'Held until the service is complete' : l.h && st && st.due ? `Due ${dt(st.due)}, net 30` : l.h ? 'Awaiting hospital confirmation' : l.paid ? 'Settled when the journal posts' : `${l.age} day${l.age === 1 ? '' : 's'} waiting for the department’s account code`}</span></div></div>
+  <div><small>Status</small><span class="pill ${ST_CLS[lnSt(l)]}">${lnSt(l)}</span><span>${l.pre ? 'Held until the service is complete' : l.paid ? `Payment ${l.pay.ref} matched ${dt(l.pay.d)}` : l.stage === 'disputed' ? `Open dispute ${st.dis.id}: ${esc(st.dis.st)}` : l.h && st && st.due ? `Due ${dt(st.due)}, net 30` : l.h ? 'Awaiting hospital confirmation' : `${l.age} day${l.age === 1 ? '' : 's'} since completion, waiting for the department’s account code`}</span></div></div>
   <table class="ivl"><thead><tr><th>Service date</th><th>HIO case</th><th>Service</th><th>Scholar</th><th class="n">Rate</th><th class="n">Amount</th></tr></thead><tbody><tr><td>${l.pre ? 'Not complete' : dt(l.sd)}</td><td><button type="button" class="lnk" data-case="${l.c}">${l.c}</button></td><td>${esc(l.svc)}</td><td>${esc(name(p))}<br><span class="hint">${esc(p.l)}, ${esc(p.h ? p.h + ' (HMS appointment)' : (SC[p.s] ? SC[p.s].name : p.s))}</span></td><td class="n">${money(l.amt)}</td><td class="n"><b>${money(l.amt)}</b></td></tr></tbody></table>
   <p class="hint">Rate from the FY27 schedule: ${r ? `${money(r[0])} for Harvard departments, ${money(r[1])} for affiliated hospitals` : 'current schedule'}. HIO billing contact: Operations coordinator, internationaloffice@harvard.edu.</p></div>
   <h3>Who helped, and the trail</h3><div class="ivwho"><span><small>${l.pre ? 'Case owner' : 'Case completed by'}</small><b>${esc(c.ow || 'Operations')}</b></span><span><small>${l.pre ? 'Advisor' : 'Advisor who signed'}</small><b>${esc(p.ad)}</b></span><span><small>Billing checked by</small><b>Operations coordinator</b></span>${l.h ? '<span><small>Confirmed for the hospital by</small><b>Department administrator</b></span>' : ''}</div>
@@ -739,24 +799,25 @@ function scenPop(k, code) {
 
 /* ---------- Person record, profile style ---------- */
 function rPerson() {
-  const v = document.getElementById('v-person'), p = PI[PF], cs = C.filter(c => c.p === p.id).sort((a, b) => b.o.localeCompare(a.o)), op = cs.filter(c => c.sg < 5), inv = INV.filter(i => i.p === p.id), unpaid = inv.filter(i => !i.paid).reduce((a, i) => a + i.amt, 0);
+  const v = document.getElementById('v-person'), p = PI[PF], cs = C.filter(c => c.p === p.id).sort((a, b) => b.o.localeCompare(a.o)), op = cs.filter(c => c.sg < 5), inv = billData().lines.filter(i => i.p === p.id), PB = billFor(i => i.p === p.id), unpaid = PB.recv;
   const nx = op.slice().sort((a, b) => a.du.localeCompare(b.du))[0], de = days(p.en);
   const flags = [];
   if (op.some(late)) flags.push(['bad', 'A case is past its service target']);
   if (de >= 0 && de <= 60) flags.push(['warn', `Program ends in ${de} days: extension, OPT or close-out`]);
-  if (unpaid) flags.push(['warn', `${money(unpaid)} billing not yet paid`]);
+  if (unpaid) flags.push(['warn', `${money(unpaid)} invoiced or journaled, not paid`]);
+  if (PB.draft) flags.push(['warn', `${money(PB.draft)} in draft charges, held until the case closes`]);
   if (!flags.length) flags.push(['ok', 'Nothing needs attention today']);
   v.innerHTML = `<p class="kick">Person record</p><h1>One record per student or scholar</h1>
   <div class="filters"><label for="pfIn"><b>Find a person</b></label>${nmSearchHtml('pfIn', 'Type a name, e.g. ' + name(p))}<button class="btn" type="button" data-ask-for="${p.id}">Ask a question about ${esc(p.fn)}</button></div>
   <p class="hint">Search by first or last name. Names that sound alike are found too, so spelling does not have to be exact. An ID such as ${p.id} also works.</p>
   <div class="phead"><div class="av" aria-hidden="true">${esc(p.fn[0] + p.ln[0])}</div><div><h2>${esc(name(p))} <span class="hint">${p.id}</span></h2><p class="hint">${p.k === 'S' ? 'Student' : 'Scholar'} · ${p.v} · ${esc(p.l)} · ${esc(SC[p.s].name)}${p.h ? ' · ' + esc(p.h) : ''} · ${esc(p.c)}</p>
    <p class="flags">${flags.map(f => `<span class="fl ${f[0]}">${esc(f[1])}</span>`).join('')}</p></div></div>
-  <div class="tiles"><div><b>${op.length}</b><span>open cases</span></div><div class="${op.some(late) ? 'bad' : ''}"><b>${nx ? dt(nx.du) : '—'}</b><span>${nx ? 'next due: ' + esc(nx.t) : 'nothing due'}</span></div><div class="${de >= 0 && de <= 60 ? 'warn' : ''}"><b>${de < 0 ? 'Ended' : fmt(de)}</b><span>days to program end, ${dt(p.en)}</span></div><div class="${unpaid ? 'warn' : ''}"><b>${unpaid ? money(unpaid) : '$0'}</b><span>billing unpaid</span></div></div>
+  <div class="tiles"><div><b>${op.length}</b><span>open cases</span></div><div class="${op.some(late) ? 'bad' : ''}"><b>${nx ? dt(nx.du) : '—'}</b><span>${nx ? 'next due: ' + esc(nx.t) : 'nothing due'}</span></div><div class="${de >= 0 && de <= 60 ? 'warn' : ''}"><b>${de < 0 ? 'Ended' : fmt(de)}</b><span>days to program end, ${dt(p.en)}</span></div><div class="${unpaid ? 'warn' : ''}"><b>${unpaid ? money(unpaid) : '$0'}</b><span>open receivables${PB.unbilled || PB.draft ? `, plus ${money(PB.unbilled + PB.draft)} not yet billed` : ''}</span></div></div>
   <div class="split"><div><h3>Program timeline</h3>${personLine(p, cs)}</div>
   <div><h3>Details</h3><div class="prof two"><div><span>Program start</span>${dt(p.st)}</div><div><span>Program end</span>${dt(p.en)}</div><div><span>Dependents</span>${p.dp}</div><div><span>Advisor</span>${esc(p.ad)}</div></div></div></div>
   <h3 id="pf-open">Open cases: who acts now</h3>${op.length ? `<div class="ocards">${op.map(c => { const s = SBT[c.t]; const R = s ? ROLES.filter(r => rx(s, r[0]) === 'R').map(r => r[1]) : []; const A = s ? ROLES.find(r => rx(s, r[0]) === 'A') : null; return `<button type="button" class="oc${late(c) ? ' late' : ''}" data-case="${c.id}"><span class="hint">${c.id} · due ${dt(c.du)}${late(c) ? ' · overdue' : ''}</span><b>${esc(c.t)}</b><span class="mini">${ST.slice(0, 5).map((n, i) => `<i class="${i < c.sg ? 'd' : i === c.sg ? 'c' : ''}" title="${n}"></i>`).join('')}</span>${(() => { const n = nextStep(c) || {txt: NEXT[c.sg], d: stageDates(c)[c.sg]}; return `<span>${esc(ST[c.sg])}: ${esc(n.txt)} <b class="${n.d < RAW.today ? 'lt' : ''}">by ${dt(n.d)}</b></span>`; })()}<span class="hint">Does it: ${esc(R.join(', ') || '—')} · Answers for it: ${esc(A ? A[1] : '—')}</span></button>`; }).join('')}</div>` : '<p class="hint">No open cases. Closed cases are below.</p>'}
   <h3 id="pf-all">All cases, newest first</h3>${cs.length ? caseTable(cs, true) : '<p class="hint">No cases in the last 120 days.</p>'}
-  ${inv.length ? `<h3>Billing</h3><table><thead><tr><th>Invoice</th><th>Payer</th><th class="n">Amount</th><th>Issued</th><th>Status</th></tr></thead><tbody>${inv.map(i => `<tr><td>${i.id}</td><td>${esc(i.payer)}</td><td class="n">${money(i.amt)}</td><td>${dt(i.is)}</td><td>${i.paid ? 'Paid' : `<span class="pill ${i.age > 60 ? 'late' : 's3'}">Unpaid · ${i.age} days</span>`}</td></tr>`).join('')}</tbody></table>` : ''}
+  ${inv.length ? `<h3>Billing</h3><table><thead><tr><th>Invoice</th><th>Payer</th><th class="n">Amount</th><th>Issued</th><th>Status</th></tr></thead><tbody>${inv.map(i => `<tr><td>${i.id}</td><td>${esc(i.payer)}</td><td class="n">${money(i.amt)}</td><td>${dt(i.is)}</td><td><span class="pill ${i.stage === 'issued' && i.age > 60 ? 'late' : ST_CLS[lnSt(i)]}">${esc(lnSt(i))}${i.stage === 'issued' ? ' · ' + i.age + ' days' : ''}</span>${i.pay ? ` <span class="hint">${i.pay.ref}</span>` : ''}</td></tr>`).join('')}</tbody></table>` : ''}
   <p class="src">Every name and record here is invented. At HIO this record would come from the immigration system behind the Harvard login, and each person would see only their own.</p>`;
   nmWire(v.querySelector('#pfIn'), id => { PF = id; main.classList.add('fade'); setTimeout(() => { rPerson(); scrollTo(0, 0); main.classList.remove('fade'); }, 160); });
 }
@@ -1116,7 +1177,7 @@ function chartTile(key, title, svg, note) { CHARTS[key] = {title, svg, note}; re
 
 /* Executive: summary */
 function rExec() {
-  const [ok, n] = withinSLA(C), lt = OPEN.filter(late), reg = C.filter(c => c.t === 'SEVIS registration'), BD = billData(), unpaid = BD.lines.filter(i => !i.pre && !i.paid && !i.rev && i.h), ub = BD.sum(BD.lines.filter(i => !i.pre && !i.paid));
+  const [ok, n] = withinSLA(C), lt = OPEN.filter(late), reg = C.filter(c => c.t === 'SEVIS registration'), BD = billData(), BF = billFor(() => true), unpaid = BD.lines.filter(i => i.h && (i.stage === 'issued' || i.stage === 'disputed')), ub = BF.recv;
   const byStage = ST.slice(0, 5).map((s, i) => [s, OPEN.filter(c => c.sg === i).length, ['#c9d3d9', '#8fa8b5', '#4c6876', '#a5762a', '#2f7d6d'][i]]);
   const bySch = SCH.map(s => { const [a, b] = withinSLA(C.filter(c => c.s === s.code)); return [s.code, pct(a, b)]; }).sort((a, b) => a[1] - b[1]).map(r => [r[0], r[1], r[1] < 88 ? '#a5762a' : '#2f7d6d']);
   const age = [[0, 30, '0 to 30 days'], [31, 60, '31 to 60 days'], [61, 9999, 'Over 60 days']].map(([a, z, l], i) => [l, unpaid.filter(x => x.age >= a && x.age <= z).reduce((s, x) => s + x.amt, 0), ['#2f7d6d', '#a5762a', '#a83232'][i]]);
@@ -1125,7 +1186,7 @@ function rExec() {
   const esc2 = RAW.disputes.filter(d => /Escalated|Decision/.test(d.st));
   document.getElementById('v-exec').innerHTML = `<p class="kick">Executive view</p><h1>HIO operations on one screen</h1>
   <p class="lede">For the HIO Director and leadership. The numbers that matter, what needs a decision, and small charts you can open. Every figure links back to the cases behind it.</p>
-  <div class="kpis"><div class="kpi"><b>${fmt(P.length)}</b><span>students and scholars</span></div><div class="kpi"><b>${fmt(OPEN.length)}</b><span>open cases</span></div><div class="kpi ${lt.length ? 'warn' : 'ok'}"><b>${fmt(lt.length)}</b><span>past their service target</span></div><div class="kpi ok"><b>${pct(ok, n)}%</b><span>closed within target</span></div><div class="kpi"><b>${pct(reg.filter(c => c.sg >= 2).length, reg.length)}%</b><span>spring registration validated</span></div><div class="kpi"><b>${money(ub)}</b><span>billed or due, not yet paid. ${money(BD.sum(BD.draft))} in draft charges held until services close</span></div></div>
+  <div class="kpis"><div class="kpi"><b>${fmt(P.length)}</b><span>students and scholars</span></div><div class="kpi"><b>${fmt(OPEN.length)}</b><span>open cases</span></div><div class="kpi ${lt.length ? 'warn' : 'ok'}"><b>${fmt(lt.length)}</b><span>past their service target</span></div><div class="kpi ok"><b>${pct(ok, n)}%</b><span>closed within target</span></div><div class="kpi"><b>${pct(reg.filter(c => c.sg >= 2).length, reg.length)}%</b><span>spring registration validated</span></div><div class="kpi"><b>${money(ub)}</b><span>open receivables. Plus ${money(BF.unbilled)} completed not yet billed and ${money(BF.draft)} in draft charges</span></div></div>
   <h2 id="ex-att">Needs attention this week</h2><div class="att">
    ${next.slice(0, 2).map(d => `<button type="button" class="at" data-goto="deadlines"><i class="${days(d.d) <= 21 ? 'bad' : 'warn'}">${days(d.d)}<small>days</small></i><span>Due ${dt(d.d)}: <b>${esc(d.nm)}</b>. ${pct(d.done, d.cnt)}% started across Schools.</span></button>`).join('')}
    <button type="button" class="at" data-goto="mine-week"><i class="bad">${lt.filter(c => -days(c.du) > 30).length}<small>cases</small></i><span><b>More than 30 days past target.</b> The Associate Director reviews each one this week.</span></button>
@@ -1136,7 +1197,7 @@ function rExec() {
    ${chartTile('grp', 'Open cases by kind of request', hbars(Object.entries(grp).sort((a, b) => b[1] - a[1]), {label: 'Open cases by group', lw: 120}), 'Spring registration dominates until the February deadline.')}
    ${chartTile('svc', 'Requests opened by month, by kind', svcGrid(false), 'Invented cases since August 12. Spring registration starts in November and fills December. Other requests hold steady at roughly 100 to 370 a month.')}
    ${chartTile('age', 'Unpaid hospital invoices by age', hbars(age, {label: 'Unpaid billing by age', lw: 100, fmt: v => money(v)}), 'Over 60 days is followed up with the payer every week.')}</div>
-  <p class="src">Synthetic data sized to HIO’s published totals. Select a chart to enlarge it.</p>`;
+  <p class="src">Synthetic data sized to HIO’s published totals. Select a chart to enlarge it. ${snapCheck()}</p>`;
 }
 
 /* Executive: risks and decisions */
@@ -2172,9 +2233,12 @@ function xlExport(scope) {
     [{v: 'How to update', s: 5}, {v: '1. Fill in only the yellow columns: New stage, New priority, What was done, Note.  2. Do not change Case ID or this sheet.  3. Save, then email the file back to the Associate Director with encryption.', s: 6}],
     [{v: 'What happens next', s: 5}, {v: 'The Associate Director uploads the file. The tracker checks every row, shows the changes, and records who exported and who uploaded it.', s: 6}],
     [], [{v: 'Sample', s: 5}, 'Work sample by Narissara Khomkhai. Every name and case is invented.']];
+  const ids = new Set(L.map(c => c.id)), BLn = billData().lines.filter(l => ids.has(l.c)), evd = (l, k) => { const e = l.ev.find(x => x.k === k); return e ? {d: e.d} : ''; }, evr = (l, k) => { const e = l.ev.find(x => x.k === k); return e ? e.ref : ''; };
+  const bRows = [['Line', 'Case', 'Payer', 'Service', 'Amount', 'Stage', 'Completed', 'Authorized', 'Issued', 'Issue reference', 'Paid', 'Payment record'].map(v => ({v, s: 1}))].concat(BLn.map(l => [l.id, l.c, l.payer, l.svc, l.amt, lnSt(l), evd(l, 'done'), evd(l, 'auth'), evd(l, 'iss'), evr(l, 'iss'), evd(l, 'pay'), l.pay ? l.pay.ref : '']));
   const blob = xlBook(Object.assign([
     {name: 'About this file', xml: xlSheet(about, {cols: [24, 110], protect: true, hRow: {9: 32, 10: 32}})},
-    {name: 'Cases', filterName: `$A$1:$P$${L.length + 1}`, xml: xlSheet(rows, {cols: [11, 22, 8, 24, 18, 11, 11, 9, 20, 20, 12, 46, 20, 14, 36, 36], freeze: 1, protect: true, filter: `A1:P${L.length + 1}`, hRow: {0: 32}, dv: [[`M2:M${L.length + 1}`, ST], [`N2:N${L.length + 1}`, ['Normal', 'High', 'Urgent']]]})}
+    {name: 'Cases', filterName: `$A$1:$P$${L.length + 1}`, xml: xlSheet(rows, {cols: [11, 22, 8, 24, 18, 11, 11, 9, 20, 20, 12, 46, 20, 14, 36, 36], freeze: 1, protect: true, filter: `A1:P${L.length + 1}`, hRow: {0: 32}, dv: [[`M2:M${L.length + 1}`, ST], [`N2:N${L.length + 1}`, ['Normal', 'High', 'Urgent']]]})},
+    {name: 'Billing for these cases', xml: xlSheet(bRows.length > 1 ? bRows : bRows.concat([['No billing lines for these cases']]), {cols: [11, 9, 22, 22, 9, 30, 11, 11, 11, 26, 11, 16], freeze: 1, protect: true, hRow: {0: 32}})}
   ], {title: 'HIO tracker case export ' + fid, by: XL_ME.name}));
   const fn = `HIO_cases_${xlStamp(now)}_${XL_ME.name.trim().replace(/[^A-Za-z0-9]+/g, '-') || 'staff'}.xlsx`;
   const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = fn; document.body.appendChild(a); a.click(); setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 1500);
@@ -2512,115 +2576,306 @@ const GROUPS = [
  {id: 'team', t: 'Team view', d: 'Operations staff: case queue, email intake, workload and procedures'},
  {id: 'client', t: 'Client profile', d: 'One page per student or scholar, and what they see'}
 ];
-/* ---------- Dependents: linked records with their own workflow ---------- */
+/* ---------- Dependents: their own work items, linked to a principal but tracked on their own ---------- */
 const DEP_V = {'F-1': 'F-2', 'J-1': 'J-2', 'H-1B': 'H-4', 'O-1': 'O-3', 'TN': 'TD'};
 const DEP_TRIG = {
-  'Program extension': ['Extend each F-2 or J-2 record with the principal', 'sev'],
-  'J-1 extension': ['Extend each J-2 record with the principal', 'sev'],
-  'I-20 issuance': ['Issue the dependent I-20, with funding shown for each dependent', 'sev'],
-  'DS-2019 issuance': ['Issue the dependent DS-2019, with funding shown for each dependent', 'sev'],
-  'Transfer out': ['Dependent records move with the principal’s transfer', 'sev'],
-  'End of program': ['Dependent records end with the principal', 'sev'],
-  'H-1B petition': ['Remind the family to file for H-4 status with the petition', 'all']};
+  'Program extension': 'Extend the F-2 or J-2 record to the principal’s new end date',
+  'J-1 extension': 'Extend the J-2 record to the principal’s new end date',
+  'I-20 issuance': 'Issue the dependent I-20, with funding shown for the dependent',
+  'DS-2019 issuance': 'Issue the dependent DS-2019, with funding shown for the dependent',
+  'Transfer out': 'Move the dependent record with the principal’s transfer',
+  'End of program': 'End the dependent record with the principal’s',
+  'H-1B petition': 'Family files for H-4 status with the petition'};
+const DEP_ITEM = {sevis: 'SEVIS dependent record matches the principal', docs: 'Passport and I-94 on file', fund: 'Funding proof for the dependent', ins: 'J-2 health insurance proof', h4: 'H-4 filing with the H-1B petition', age: 'Child reaches 21 before the principal’s end date'};
 let DEPS_ = null;
 function deps() {
   if (DEPS_) return DEPS_;
-  const list = [];
-  P.forEach(p => { for (let i = 0; i < p.dp; i++) { const n = +p.id.slice(1) * 7 + i * 13, rel = i === 0 && n % 5 ? 'Spouse' : 'Child', v = DEP_V[p.v]; list.push({id: `DEP-${p.id.slice(1)}-${i + 1}`, p: p.id, rel, v, sev: v === 'F-2' || v === 'J-2', en: p.en, age21: rel === 'Child' && n % 41 === 0}); } });
-  const byP = {}; list.forEach(d => (byP[d.p] = byP[d.p] || []).push(d));
-  const tasks = [];
-  OPEN.forEach(c => { const t = DEP_TRIG[c.t]; if (!t) return; (byP[c.p] || []).forEach(d => { if (t[1] === 'sev' && !d.sev) return; if (c.t === 'H-1B petition' && d.v !== 'H-4') return; const st = c.sg <= 1 ? 'Waiting on the principal’s case' : c.sg <= 3 ? 'Prepare the dependent record' : 'Issue with the principal'; tasks.push({d, c, act: t[0], st, du: c.du, ow: PI[c.p].ad}); }); });
-  list.filter(d => d.age21).forEach(d => tasks.push({d, c: null, act: 'Child reaches 21 before the principal’s end date: advisor explains the options to the family', st: 'Advisor outreach', du: addD(RAW.today, 30), ow: PI[d.p].ad}));
-  tasks.sort((a, b) => a.du.localeCompare(b.du));
-  return DEPS_ = {list, byP, tasks};
+  const list = [], items = [], byP = {}, h = x => hsh(x) % 100;
+  P.forEach(p => { for (let i = 0; i < p.dp; i++) { const n = +p.id.slice(1) * 7 + i * 13, rel = i === 0 && n % 5 ? 'Spouse' : 'Child', v = DEP_V[p.v]; const d = {id: `DEP-${p.id.slice(1)}-${i + 1}`, p: p.id, s: p.s, rel, v, sev: v === 'F-2' || v === 'J-2', en: p.en, age21: rel === 'Child' && n % 41 === 0}; list.push(d); (byP[p.id] = byP[p.id] || []).push(d); } });
+  const caseOf = {}; C.forEach(c => { if (DEP_TRIG[c.t]) (caseOf[c.p] = caseOf[c.p] || []).push(c); });
+  let k = 0; const add = (d, type, o) => items.push(Object.assign({id: `DT-${String(++k).padStart(5, '0')}`, d, type, ow: PI[d.p].ad}, o));
+  list.forEach(d => {
+    const cs = (caseOf[d.p] || []).sort((a, b) => b.o.localeCompare(a.o)), c = cs[0];
+    /* documents: every dependent, independent of any case */
+    const dm = h(d.id + 'docs');
+    add(d, 'docs', dm < 7 ? {st: 'Open', out: dm < 3 ? 'I-94 record' : 'Passport copy', due: addWk(RAW.today, 10), ev: ''} : {st: 'Done', out: '', due: '', ev: 'Passport and I-94 checked by Operations'});
+    if (d.v === 'J-2') { const im = h(d.id + 'ins'); add(d, 'ins', im < 9 ? {st: im < 3 ? 'Exception' : 'Open', out: 'Proof of insurance meeting 22 CFR 62.14', exc: im < 3 ? 'Coverage lapsed on renewal' : '', due: addWk(RAW.today, 5), ev: ''} : {st: 'Done', out: '', due: '', ev: 'Insurance certificate on file'}); }
+    if (c && DEP_TRIG[c.t] && (d.sev || (c.t === 'H-1B petition' && d.v === 'H-4'))) {
+      const type = c.t === 'H-1B petition' ? 'h4' : 'sevis', cm = h(d.id + c.id);
+      if (c.sg < 5) add(d, type, {st: 'Open', c, out: DEP_TRIG[c.t], due: c.du, ev: ''});
+      else if (days(c.cl) >= -60 && cm < 20) add(d, type, {st: 'Exception', c, out: DEP_TRIG[c.t], exc: 'Principal’s case closed, dependent step still open', due: addWk(RAW.today, 3), ev: ''});
+      else add(d, type, {st: 'Done', c, out: '', due: '', ev: type === 'h4' ? 'Family’s receipt notice on file' : `Dependent record updated with ${c.id}`});
+      if (/issuance|extension/.test(c.t) && d.sev) { const fm = h(d.id + 'fund'); add(d, 'fund', c.sg < 5 && fm < 60 ? {st: 'Open', c, out: 'Funding letter covering the dependent', due: c.du, ev: ''} : {st: 'Done', c, out: '', due: '', ev: 'Funding covers the dependent'}); }
+    }
+    if (d.age21) add(d, 'age', {st: 'Open', out: 'Advisor explains the options to the family', due: addWk(RAW.today, 20), ev: ''});
+  });
+  return DEPS_ = {list, byP, items};
 }
+const DEPF0 = {st: 'Active', type: '', v: '', s: '', late: false, pc: false, q: '', pg: 0}; let DEPF = Object.assign({}, DEPF0);
+function depRows() {
+  const D = deps(), nrm = x => String(x).toLowerCase(), q = nrm(DEPF.q || '');
+  return D.items.filter(t => (DEPF.st === 'Active' ? t.st !== 'Done' : !DEPF.st || t.st === DEPF.st) && (!DEPF.type || t.type === DEPF.type) && (!DEPF.v || t.d.v === DEPF.v) && (!DEPF.s || t.d.s === DEPF.s) && (!DEPF.late || (t.st !== 'Done' && t.due && t.due < RAW.today)) && (!DEPF.pc || (t.c && t.c.sg === 5 && t.st !== 'Done')) && (!q || nrm(t.d.id + ' ' + name(PI[t.d.p]) + ' ' + (t.c ? t.c.id : '')).includes(q))).sort((a, b) => (a.st === 'Done') - (b.st === 'Done') || (a.due || '9').localeCompare(b.due || '9'));
+}
+function depList() {
+  const R = depRows(), per = 50, pages = Math.max(1, Math.ceil(R.length / per)); DEPF.pg = Math.min(DEPF.pg, pages - 1); const show = R.slice(DEPF.pg * per, DEPF.pg * per + per);
+  const box = document.getElementById('dp-list'); if (!box) return;
+  box.innerHTML = `<p class="hint"><b>${fmt(R.length)}</b> items match. Page ${DEPF.pg + 1} of ${pages}.</p>
+  <div class="scroll"><table><thead><tr><th>Item</th><th>Dependent</th><th>Requirement</th><th>Outstanding</th><th>Status</th><th>Principal case</th><th>Owner</th><th>Due</th><th>Evidence</th></tr></thead><tbody>${show.map(t => `<tr><td>${t.id}</td><td>${esc(t.d.id)}<br><span class="hint">${t.d.rel} of ${esc(name(PI[t.d.p]))} · ${t.d.v}</span></td><td>${esc(DEP_ITEM[t.type])}</td><td>${esc(t.out || '—')}${t.exc ? `<br><b class="bad">${esc(t.exc)}</b>` : ''}</td><td><span class="pill ${t.st === 'Done' ? 's4' : t.st === 'Exception' ? 'late' : 's3'}">${t.st}</span></td><td>${t.c ? `<button type="button" class="lnk" data-case="${t.c.id}">${t.c.id}</button><br><span class="hint">${esc(ST[t.c.sg])}</span>` : '—'}</td><td>${esc(t.ow)}</td><td>${t.due ? `<b class="${t.st !== 'Done' && t.due < RAW.today ? 'bad' : ''}">${dt(t.due)}</b>` : '—'}</td><td>${esc(t.ev || '—')}</td></tr>`).join('')}</tbody></table></div>
+  <p class="pager"><button type="button" class="btn ghost" data-dpg="-1"${DEPF.pg ? '' : ' disabled'}>Previous 50</button> <button type="button" class="btn ghost" data-dpg="1"${DEPF.pg < pages - 1 ? '' : ' disabled'}>Next 50</button></p>`;
+}
+document.addEventListener('click', e => { const b = e.target.closest('[data-dpg]'); if (b) { DEPF.pg += +b.dataset.dpg; depList(); } const s = e.target.closest('[data-dpst]'); if (s) { DEPF = Object.assign({}, DEPF0, JSON.parse(s.dataset.dpst)); document.querySelectorAll('[data-dpf]').forEach(i => { const k = i.dataset.dpf; if (i.type === 'checkbox') i.checked = !!DEPF[k]; else i.value = DEPF[k] || ''; }); depList(); } });
+document.addEventListener('input', e => { const i = e.target.closest('[data-dpf]'); if (!i) return; DEPF[i.dataset.dpf] = i.type === 'checkbox' ? i.checked : i.value; DEPF.pg = 0; depList(); });
 function rDeps() {
-  const D = deps(), L = D.list, T = D.tasks, lt = T.filter(t => t.du < RAW.today), byV = {}; L.forEach(d => byV[d.v] = (byV[d.v] || 0) + 1);
-  const byA = {}; T.forEach(t => { const k = t.act; byA[k] = byA[k] || {n: 0, l: 0}; byA[k].n++; if (t.du < RAW.today) byA[k].l++; });
-  const show = T.slice(0, 80);
-  document.getElementById('v-deps').innerHTML = `<p class="kick">Team view · dependents</p><h1>Dependents, linked to each principal</h1>
-  <p class="lede">Every dependent record is tied to its principal, so a change to the principal’s case opens the matching dependent step. Nothing is left behind when a principal extends, transfers or finishes.</p>
-  <div class="kpis"><div class="kpi"><b>${fmt(L.length)}</b><span>dependents on ${fmt(Object.keys(D.byP).length)} principals</span></div><div class="kpi"><b>${fmt((byV['F-2'] || 0) + (byV['J-2'] || 0))}</b><span>F-2 and J-2, kept in SEVIS by HIO</span></div><div class="kpi"><b>${fmt(L.length - (byV['F-2'] || 0) - (byV['J-2'] || 0))}</b><span>H-4, O-3 and TD, filed outside SEVIS</span></div><div class="kpi"><b>${fmt(T.length)}</b><span>dependent steps open now</span></div><div class="kpi ${lt.length ? 'warn' : 'ok'}"><b>${fmt(lt.length)}</b><span>past the principal’s service date</span></div></div>
-  <h2 id="dp-why">What opens a dependent step</h2><div class="scroll"><table><thead><tr><th>Step</th><th class="n">Open</th><th class="n">Past date</th></tr></thead><tbody>${Object.entries(byA).sort((a, b) => b[1].n - a[1].n).map(([k, x]) => `<tr><td>${esc(k)}</td><td class="n">${fmt(x.n)}</td><td class="n">${x.l || '—'}</td></tr>`).join('')}</tbody></table></div>
-  <h2 id="dp-q">Dependent queue, earliest date first</h2><p class="hint">Dependents are listed by relationship and record number only. Names, birth dates and passport details stay in ISSM. Select a principal case to open it.</p>
-  <div class="scroll"><table><thead><tr><th>Dependent</th><th>Status type</th><th>Principal case</th><th>Step</th><th>Stage</th><th>Owner</th><th>Due</th></tr></thead><tbody>${show.map(t => `<tr><td>${esc(t.d.id)}<br><span class="hint">${t.d.rel} of ${esc(name(PI[t.d.p]))}</span></td><td>${t.d.v}${t.d.sev ? '' : ' <span class="hint">(outside SEVIS)</span>'}</td><td>${t.c ? `<button type="button" class="lnk" data-case="${t.c.id}">${t.c.id}</button><br><span class="hint">${esc(t.c.t)}</span>` : '—'}</td><td>${esc(t.act)}</td><td>${esc(t.st)}</td><td>${esc(t.ow)}</td><td><b class="${t.du < RAW.today ? 'bad' : ''}">${dt(t.du)}</b></td></tr>`).join('')}</tbody></table></div>${T.length > show.length ? `<p class="hint">First ${show.length} of ${fmt(T.length)}.</p>` : ''}
-  <p class="src">Synthetic dependents, generated from each principal’s dependent count. 2,674 in this sample (the overview rounds to about 2,700). Record numbers such as DEP-1004-1 are fictional test IDs.</p>`;
+  const D = deps(), L = D.list, T = D.items, open = T.filter(t => t.st !== 'Done'), ex = T.filter(t => t.st === 'Exception'), lt = open.filter(t => t.due && t.due < RAW.today), byV = {}; L.forEach(d => byV[d.v] = (byV[d.v] || 0) + 1);
+  const closedOpen = T.filter(t => t.c && t.c.sg === 5 && t.st !== 'Done').length;
+  const byT = {}; T.forEach(t => { const x = byT[t.type] = byT[t.type] || {o: 0, e: 0, d: 0}; t.st === 'Done' ? x.d++ : t.st === 'Exception' ? x.e++ : x.o++; });
+  document.getElementById('v-deps').innerHTML = `<p class="kick">Team view · dependents</p><h1>Dependents: their own work items</h1>
+  <p class="lede">Each dependent has its own requirements, status, owner, date and evidence. A principal’s case links to them but never closes them, so finishing the principal’s case cannot hide an open dependent step.</p>
+  <div class="kpis"><div class="kpi"><b>${fmt(L.length)}</b><span>dependents on ${fmt(Object.keys(D.byP).length)} principals: ${fmt((byV['F-2'] || 0) + (byV['J-2'] || 0))} F-2 and J-2 in SEVIS, ${fmt(L.length - (byV['F-2'] || 0) - (byV['J-2'] || 0))} H-4, O-3 and TD outside it</span></div><div class="kpi"><b>${fmt(open.length)}</b><span>open items, of ${fmt(T.length)}</span></div><button type="button" class="kpi ${ex.length ? 'warn' : 'ok'}" data-dpst='{"st":"Exception"}'><b>${fmt(ex.length)}</b><span>exceptions, each on its own</span></button><button type="button" class="kpi ${closedOpen ? 'warn' : 'ok'}" data-dpst='{"st":"Active","pc":true}'><b>${fmt(closedOpen)}</b><span>principal case closed, dependent step still open</span></button><button type="button" class="kpi ${lt.length ? 'warn' : 'ok'}" data-dpst='{"st":"Active","late":true}'><b>${fmt(lt.length)}</b><span>past their date</span></button></div>
+  <h2 id="dp-why">Requirements, one line each</h2><div class="scroll"><table><thead><tr><th>Requirement</th><th class="n">Open</th><th class="n">Exceptions</th><th class="n">Done, with evidence</th></tr></thead><tbody>${Object.entries(byT).map(([k, x]) => `<tr class="click" data-dpst='{"type":"${k}","st":"Active"}'><td>${esc(DEP_ITEM[k])}</td><td class="n">${fmt(x.o)}</td><td class="n">${x.e || '—'}</td><td class="n">${fmt(x.d)}</td></tr>`).join('')}</tbody></table></div>
+  <h2 id="dp-q">Dependent queue</h2><div class="filters dpf">
+   <label>Status <select data-dpf="st"><option value="Active">Open and exceptions</option><option value="Open">Open</option><option value="Exception">Exceptions</option><option value="Done">Done</option><option value="">All</option></select></label>
+   <label>Requirement <select data-dpf="type"><option value="">All</option>${Object.entries(DEP_ITEM).map(([k, v]) => `<option value="${k}">${esc(v)}</option>`).join('')}</select></label>
+   <label>Status type <select data-dpf="v"><option value="">All</option>${['F-2', 'J-2', 'H-4', 'O-3', 'TD'].map(v => `<option>${v}</option>`).join('')}</select></label>
+   <label>School <select data-dpf="s"><option value="">All</option>${SCH.map(x => `<option value="${x.code}">${esc(x.name)}</option>`).join('')}</select></label>
+   <label class="capchk"><input type="checkbox" data-dpf="late"> Past date only</label>
+   <label>Find <input type="search" data-dpf="q" placeholder="Dependent, principal or case"></label></div>
+  <div id="dp-list"></div>
+  <p class="src">Synthetic dependents and requirements, generated from each principal’s dependent count. Names, birth dates and passport details stay in ISSM; record numbers such as DEP-1004-1 are fictional test IDs.</p>`;
+  document.querySelectorAll('[data-dpf]').forEach(i => { const k = i.dataset.dpf; if (i.type === 'checkbox') i.checked = !!DEPF[k]; else i.value = DEPF[k] || ''; });
+  depList();
 }
 /* ---------- Seasonal demand forecast (operational factors only) ---------- */
 const SEASON = {'01': [1.10, 'Return from recess: travel signatures, extensions and address updates'], '02': [1.05, 'Registration close and spring program changes'], '03': [1.25, 'OPT season opens 90 days before May graduation']};
 function fcast() {
   const nr = C.filter(c => c.t !== 'SEVIS registration'), m = {}; nr.forEach(c => { const k = c.o.slice(0, 7); m[k] = m[k] || {}; m[k][c.g] = (m[k][c.g] || 0) + 1; });
-  const full = Object.keys(m).sort().filter(k => k < curYM && k > Object.keys(m).sort()[0]).slice(-3);
+  const ks = Object.keys(m).sort(), full = ks.filter(k => k < curYM && k > ks[0]).slice(-3);
   const grp = [...new Set(nr.map(c => c.g))], base = Object.fromEntries(grp.map(g => [g, full.reduce((a, k) => a + (m[k][g] || 0), 0) / full.length]));
   const months = ['2027-01', '2027-02', '2027-03'].map(k => { const f = SEASON[k.slice(5)]; const by = Object.fromEntries(grp.map(g => [g, Math.round(base[g] * f[0])])); return {k, f: f[0], why: f[1], by, tot: Object.values(by).reduce((a, b) => a + b, 0)}; });
   return {m, full, grp, base, months, baseTot: Math.round(Object.values(base).reduce((a, b) => a + b, 0))};
 }
-/* ---------- Registration completion probability, by School ---------- */
+/* ---------- Registration: risk score, queue simulation, Monte Carlo, control chart, scenarios ---------- */
 const REG_W = {stage: [0.80, 0.86, 0.95, 0.99], flag: {'School data mismatch': 0.06, 'Missing document': 0.08, 'Address not reported': 0.04}};
-function regProb() {
-  return SCH.map(s => { const r = C.filter(c => c.t === 'SEVIS registration' && c.s === s.code); if (!r.length) return null; const ps = r.map(c => Math.max(0.05, Math.min(1, REG_W.stage[Math.min(3, c.sg)] - c.f.reduce((a, f) => a + (REG_W.flag[f] || 0), 0)))); const e = ps.reduce((a, b) => a + b, 0) / ps.length; return {s, n: r.length, val: r.filter(c => c.sg >= 2).length, fl: r.filter(c => c.f.length).length, e, risk: ps.filter(p => p < 0.85).length}; }).filter(Boolean).sort((a, b) => a.e - b.e);
+const REG_STEP_H = [0.04, 0.04, 0.03, 0.02]; /* Operations hours to move a record out of stages 0 to 3 */
+const REG_FLAG_H = 0.25;
+const REG_SCEN = {base: ['Plan as it stands', 1, 0], short: ['One fewer Operations person', 0.75, 0], late: ['School files a week late', 1, 1], both: ['Both', 0.75, 1]};
+let REGS = 'base';
+const regRecs = () => C.filter(c => c.t === 'SEVIS registration' && c.sg < 5);
+const regScore = c => Math.max(0.05, Math.min(1, REG_W.stage[Math.min(3, c.sg)] - c.f.reduce((a, f) => a + (REG_W.flag[f] || 0), 0)));
+function regWeeks() { const out = []; let d = new Date('2026-12-14T12:00:00'); while (iso(d) <= DL('reg').fed) { const s = iso(d), wd = [0, 1, 2, 3, 4].map(i => addD(s, i)).filter(x => !CAP_HOL.includes(x) && !(x >= '2026-12-21' && x <= '2027-01-01')).length; out.push({s, wd}); d.setDate(d.getDate() + 7); } return out; }
+function regQueue(capF, delay) {
+  /* registration has first call on Operations time (a federal date): 25% of hours before the School files, 60% after. Other work absorbs the shortfall, which shows on the Capacity page */
+  const recs = regRecs(), W = regWeeks(), files = addD('2027-01-25', delay * 7), F = fcast(), fixed = CAP_FIXED.reduce((a, f) => a + f[1], 0);
+  const backH = OPEN.filter(c => c.t !== 'SEVIS registration').reduce((a, c) => a + (5 - c.sg) * CAP_STEP, 0);
+  const monthOther = k => { const m = F.months.find(x => x.k === k); return (m ? m.tot : F.baseTot) * 0.18 + fixed + (k === '2027-01' ? backH : 0); };
+  const hrs = c => REG_STEP_H.slice(Math.min(3, c.sg)).reduce((x, y) => x + y, 0) + (c.f.length ? REG_FLAG_H : 0);
+  const preOf = c => REG_STEP_H.slice(Math.min(2, c.sg), 2).reduce((x, y) => x + y, 0) + (c.f.length ? REG_FLAG_H : 0);
+  const hrsNeed = recs.reduce((a, c) => a + hrs(c), 0), pre = recs.reduce((a, c) => a + preOf(c), 0);
+  let preLeft = pre, postLeft = hrsNeed - pre;
+  const rows = W.map(w => { const k = w.s.slice(0, 7), mwd = capWorkDays(k) || 1, cap = 4 * capF * w.wd * 7.5 * 0.85 * 0.92, avail = cap * (w.s >= files ? 0.6 : 0.25);
+    let u = Math.min(avail, preLeft); preLeft -= u; if (w.s >= files) { const v = Math.min(avail - u, postLeft); postLeft -= v; }
+    return {s: w.s, cap: avail, left: preLeft + postLeft}; });
+  const left = rows[rows.length - 1].left, postWeeks = W.filter(w => w.s >= files && w.s <= DL('reg').internal[2][0]).length || 1;
+  return {rows, hrsNeed, left, unproc: Math.round(left / (hrsNeed / recs.length)), cover: Math.min(1, (hrsNeed - left) / hrsNeed), needWk: (hrsNeed - pre) / postWeeks};
 }
+function regMC(scen, runs) {
+  const [, capF, delay] = REG_SCEN[scen], Q = regQueue(capF, delay), recs = regRecs(), bySch = {}, idx = {};
+  recs.forEach((c, i) => { (bySch[c.s] = bySch[c.s] || []).push(c); (idx[c.s] = idx[c.s] || []).push(i); });
+  /* records the queue cannot reach by the deadline: lowest stages first; most stay outstanding even with a last-week push */
+  const order = recs.map((c, i) => i).sort((a, b) => recs[a].sg - recs[b].sg || recs[b].f.length - recs[a].f.length), notReached = new Set(order.slice(0, Q.unproc));
+  const ps = recs.map((c, i) => notReached.has(i) ? 0.1 : regScore(c) - (delay && c.sg < 2 ? 0.05 : 0));
+  let seed = 12345; const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
+  const outs = [], allOk = {}; Object.keys(idx).forEach(s => allOk[s] = 0);
+  for (let r = 0; r < runs; r++) {
+    let out = 0; Object.keys(idx).forEach(s => { const shock = rnd() < (delay ? 0.5 : 0.15) ? 0.93 : 1; let o = 0; idx[s].forEach(i => { if (rnd() > ps[i] * shock) o++; }); out += o; if (!o) allOk[s]++; });
+    outs.push(out);
+  }
+  outs.sort((a, b) => a - b);
+  const mean = outs.reduce((a, b) => a + b, 0) / runs;
+  return {n: recs.length, mean, lo: outs[Math.floor(runs * 0.05)], hi: outs[Math.floor(runs * 0.95)], pAll: outs.filter(o => o === 0).length / runs, pct: 1 - mean / recs.length, sch: Object.keys(bySch).map(s => ({s, n: bySch[s].length, pAll: allOk[s] / runs, exp: idx[s].reduce((a, i) => a + ps[i], 0)})), Q};
+}
+function spc() {
+  const cl = C.filter(c => c.sg === 5 && c.cl && c.t !== 'SEVIS registration'), wk = {};
+  cl.forEach(c => { const d = new Date(c.cl + 'T12:00:00'); d.setDate(d.getDate() - d.getDay() + 1); const k = iso(d); (wk[k] = wk[k] || []).push(days(c.cl) - days(c.o)); });
+  const ks = Object.keys(wk).sort().filter(k => wk[k].length >= 20), mns = ks.map(k => wk[k].reduce((a, b) => a + b, 0) / wk[k].length);
+  const all = cl.map(c => days(c.cl) - days(c.o)), mu = all.reduce((a, b) => a + b, 0) / all.length, sd = Math.sqrt(all.reduce((a, b) => a + (b - mu) ** 2, 0) / all.length);
+  const lim = ks.map(k => { const se = sd / Math.sqrt(wk[k].length); return [mu - 3 * se, mu + 3 * se]; });
+  const out = cl.filter(c => days(c.cl) - days(c.o) > mu + 3 * sd).sort((a, b) => (days(b.cl) - days(b.o)) - (days(a.cl) - days(a.o)));
+  return {ks, mns, lim, mu, sd, out};
+}
+function spcSvg(S) {
+  const W = 320, H = 150, x = i => 28 + i * (W - 40) / Math.max(1, S.ks.length - 1), vals = S.mns.concat(S.lim.flat()), mx = Math.max(...vals) + 1, mn = Math.max(0, Math.min(...vals) - 1), y = v => 10 + (H - 30) * (1 - (v - mn) / (mx - mn));
+  const flag = S.mns.map((m, i) => m > S.lim[i][1] || m < S.lim[i][0]);
+  return `<svg viewBox="0 0 ${W} ${H}" width="100%" role="img" aria-label="Weekly average turnaround with control limits"><polyline fill="none" stroke="#c9d3d9" stroke-dasharray="3 3" points="${S.lim.map((l, i) => x(i) + ',' + y(l[1])).join(' ')}"/><polyline fill="none" stroke="#c9d3d9" stroke-dasharray="3 3" points="${S.lim.map((l, i) => x(i) + ',' + y(l[0])).join(' ')}"/><line x1="28" x2="${W - 12}" y1="${y(S.mu)}" y2="${y(S.mu)}" stroke="#8fa8b5"/><polyline fill="none" stroke="#4c6876" stroke-width="2" points="${S.mns.map((m, i) => x(i) + ',' + y(m)).join(' ')}"/>${S.mns.map((m, i) => `<circle cx="${x(i)}" cy="${y(m)}" r="${flag[i] ? 4.5 : 3}" fill="${flag[i] ? '#a83232' : '#4c6876'}"/>`).join('')}<text x="4" y="${y(S.mu) + 4}" font-size="10" fill="#5d6970">${S.mu.toFixed(1)}d</text><text x="28" y="${H - 4}" font-size="10" fill="#5d6970">${dt(S.ks[0])}</text><text x="${W - 12}" y="${H - 4}" font-size="10" fill="#5d6970" text-anchor="end">${dt(S.ks[S.ks.length - 1])}</text></svg>`;
+}
+function regOut() {
+  const box = document.getElementById('fc-mc'); if (!box) return;
+  const res = Object.fromEntries(Object.keys(REG_SCEN).map(k => [k, regMC(k, 1000)])), R = res[REGS];
+  document.querySelectorAll('[data-regs]').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.regs === REGS)));
+  const qmax = Math.max(...R.Q.rows.map(r => r.left), 1);
+  box.innerHTML = `<div class="kpis"><div class="kpi"><b>${(R.pct * 100).toFixed(1)}%</b><span>of records expected to complete by ${dt(DL('reg').fed)}</span></div><div class="kpi warn"><b>${Math.round(R.mean)}</b><span>records expected outstanding (90% range ${R.lo} to ${R.hi})</span></div><div class="kpi ${R.pAll < 0.5 ? 'bad' : 'ok'}"><b>${(R.pAll * 100).toFixed(R.pAll && R.pAll < 0.01 ? 1 : 0)}%</b><span>probability that every record completes on time</span></div><div class="kpi"><b>${Math.round(R.Q.needWk)} h</b><span>Operations hours a week on registration needed from the School file date</span></div></div>
+  <p class="hint">A completion rate hides the risk that matters: every outstanding record is a student out of status. The third number is the chance that no record is left behind.${R.Q.unproc ? ` The queue cannot reach about <b>${fmt(R.Q.unproc)}</b> records by the deadline in this scenario.` : ' Operations hours are not the limit here: registration has first call on the team’s time, so a staff shortage shows up as late service requests on the Capacity page, and the remaining risk comes from School files and open flags.'}</p>
+  <div class="split"><div><h3>Scenarios, side by side</h3><div class="scroll"><table><thead><tr><th>Scenario</th><th class="n">Expected to complete</th><th class="n">Expected outstanding</th><th class="n">All complete on time</th></tr></thead><tbody>${Object.entries(res).map(([k, x]) => `<tr${k === REGS ? ' class="on"' : ''}><td>${esc(REG_SCEN[k][0])}</td><td class="n">${(x.pct * 100).toFixed(1)}%</td><td class="n">${Math.round(x.mean)} <span class="hint">(${x.lo} to ${x.hi})</span></td><td class="n">${(x.pAll * 100).toFixed(1)}%</td></tr>`).join('')}</tbody></table></div></div>
+  <div>${chartTile('regq', 'Registration work left, week by week (queue simulation)', hbars(R.Q.rows.filter((r, i) => i % 1 === 0).map(r => [dt(r.s), Math.round(r.left), r.s >= DL('reg').internal[2][0] ? '#a83232' : '#8fa8b5']), {label: 'Operations hours of registration work left', lw: 60, fmt: v => v + ' h'}), `Hours of registration work still to do at the start of each week, with ${REG_SCEN[REGS][0].toLowerCase()}. Recess weeks have no capacity. Red weeks fall after the internal finish date, ${dt(DL('reg').internal[2][0])}.`)}</div></div>
+  <h3>Probability that every record in a School completes on time</h3><div class="scroll"><table><thead><tr><th>School</th><th class="n">Open records</th><th class="n">Expected to complete</th><th class="n">All complete on time</th></tr></thead><tbody>${R.sch.sort((a, b) => a.pAll - b.pAll).map(x => `<tr class="click" data-sc="${x.s}"><td>${esc(SC[x.s].name)}</td><td class="n">${fmt(x.n)}</td><td class="n">${(x.exp / x.n * 100).toFixed(1)}%</td><td class="n"><b>${(x.pAll * 100).toFixed(1)}%</b></td></tr>`).join('')}</tbody></table></div>`;
+}
+document.addEventListener('click', e => { const b = e.target.closest('[data-regs]'); if (b) { REGS = b.dataset.regs; regOut(); } });
 function rFcast() {
-  const F = fcast(), R = regProb(), DA = disputeAging(), tot = R.reduce((a, r) => a + r.n, 0), exp = R.reduce((a, r) => a + r.e * r.n, 0);
-  document.getElementById('v-fcast').innerHTML = `<p class="kick">Executive view · forecasts</p><h1>Three forecasts to plan the next quarter</h1>
-  <p class="lede">Each uses operational factors only: case stage, open flags, age, amount, the calendar and past volume. None uses nationality, country, age, gender or any personal trait. Each is an estimate to plan staff time, not a decision about a person.</p>
-  <h2 id="fc-reg">Spring registration: expected completion by School, by Feb 24</h2>
-  <p class="hint">Expected share registered on the current pace, from each record’s stage and open flags. ${fmt(Math.round(exp))} of ${fmt(tot)} expected (${(exp / tot * 100).toFixed(1)}%). Records under 85% are listed for the School and the advisor this week.</p>
-  <div class="scroll"><table><thead><tr><th>School</th><th class="n">Records</th><th class="n">Validated</th><th class="n">Flagged</th><th class="n">Expected by Feb 24</th><th class="n">Records at risk</th></tr></thead><tbody>${R.map(r => `<tr class="click" data-sc="${r.s.code}"><td>${esc(r.s.name)}</td><td class="n">${fmt(r.n)}</td><td class="n">${pct(r.val, r.n)}%</td><td class="n">${r.fl || '—'}</td><td class="n"><b>${(r.e * 100).toFixed(1)}%</b></td><td class="n">${r.risk || '—'}</td></tr>`).join('')}</tbody></table></div>
-  <details class="s2cd"><summary>How the estimate works</summary><p>Starting value by stage: received ${REG_W.stage[0] * 100}%, documents in ${REG_W.stage[1] * 100}%, validated ${REG_W.stage[2] * 100}%, at advisor review or later ${REG_W.stage[3] * 100}%. Each open flag lowers it: School data mismatch ${REG_W.flag['School data mismatch'] * 100} points, missing document ${REG_W.flag['Missing document'] * 100}, address not reported ${REG_W.flag['Address not reported'] * 100}. The weights are set by hand for this sample. Before use, they are fitted to fall 2026 actuals and checked each week against what happened.</p></details>
+  const F = fcast(), DA = disputeAging(), S = spc();
+  document.getElementById('v-fcast').innerHTML = `<p class="kick">Executive view · forecasts</p><h1>Forecasts to plan the next quarter</h1>
+  <p class="lede">Each uses operational factors only: case stage, open flags, age, amount, the calendar and past volume. None uses nationality, country, age, gender or any personal trait. These plan staff time and follow-up; every decision about a person stays with an advisor.</p>
+  <h2 id="fc-reg">Spring registration: three outcomes, not one average</h2>
+  <p class="hint">An illustrative risk-scoring model feeding a simulation, not a statistically validated prediction. Choose a scenario:</p>
+  <p class="segs">${Object.entries(REG_SCEN).map(([k, v]) => `<button type="button" class="btn ghost" data-regs="${k}" aria-pressed="false">${esc(v[0])}</button>`).join(' ')}</p>
+  <div id="fc-mc"></div>
+  <details class="s2cd"><summary>How the estimates work, and what would make them stronger</summary><ol class="os-chk"><li><b>Risk score per record:</b> starts from the record’s stage (received ${REG_W.stage[0] * 100}%, documents in ${REG_W.stage[1] * 100}%, validated ${REG_W.stage[2] * 100}%, at advisor review ${REG_W.stage[3] * 100}%) and drops for each open flag (School data mismatch ${REG_W.flag['School data mismatch'] * 100} points, missing document ${REG_W.flag['Missing document'] * 100}, address ${REG_W.flag['Address not reported'] * 100}). Weights are set by hand.</li><li><b>Queue simulation:</b> Operations hours left by stage (${REG_STEP_H.join(', ')} hours per step, ${REG_FLAG_H} per flagged record) against registration’s first call on Operations time (25% of hours before the School files, 60% after), with no capacity in the recess. Records the queue cannot reach by the deadline count as outstanding, lowest stage first.</li><li><b>Monte Carlo:</b> 1,000 runs. Each run draws every record, with a shared School shock for late files, and counts what is left on ${dt(DL('reg').fed)}.</li><li><b>Next step:</b> replace the hand-set weights with survival analysis fitted to fall 2026 records: time from each stage to registration, by School and flag, checked every week against what happened.</li></ol></details>
+  <h2 id="fc-spc">Turnaround control chart</h2>
+  <div class="split"><div>${chartTile('spc', 'Weekly average turnaround, with control limits', spcSvg(S), `Closed service cases by week of closing. Centre line ${S.mu.toFixed(1)} days; dashed lines are three standard errors for each week’s volume. Red points are unusual weeks to look into.`)}</div>
+  <div><h3>Unusually long cases</h3><p class="hint">Over ${(S.mu + 3 * S.sd).toFixed(0)} days, the mean plus three standard deviations: ${fmt(S.out.length)} of ${fmt(C.filter(c => c.sg === 5 && c.t !== 'SEVIS registration').length)} closed cases.</p><div class="scroll" style="max-height:260px"><table><thead><tr><th>Case</th><th>Request</th><th>School</th><th class="n">Days</th></tr></thead><tbody>${S.out.slice(0, 25).map(c => `<tr class="click" data-case="${c.id}"><td>${c.id}</td><td>${esc(c.t)}</td><td>${c.s}</td><td class="n">${days(c.cl) - days(c.o)}</td></tr>`).join('')}</tbody></table></div></div></div>
   <h2 id="fc-dem">Seasonal demand forecast, January to March</h2>
-  <p class="hint">Base: average new requests a month, ${F.full.map(monL).join(', ')}: ${fmt(F.baseTot)}, registration excluded. Each month is scaled by a calendar factor. Factors are assumptions until three years of HIO history replace them.</p>
+  <p class="hint">Base: average new requests a month, ${F.full.map(monL).join(', ')}: ${fmt(F.baseTot)}, registration excluded. Each month is scaled by a calendar factor, an assumption until three years of HIO history replace it.</p>
   <div class="scroll"><table><thead><tr><th>Month</th><th class="n">Factor</th><th>Why</th>${F.grp.map(g => `<th class="n">${esc(g)}</th>`).join('')}<th class="n">Total</th></tr></thead><tbody>${F.months.map(x => `<tr><td>${monL(x.k)}</td><td class="n">×${x.f.toFixed(2)}</td><td>${esc(x.why)}</td>${F.grp.map(g => `<td class="n">${fmt(x.by[g])}</td>`).join('')}<td class="n"><b>${fmt(x.tot)}</b></td></tr>`).join('')}</tbody></table></div>
-  <p class="hint">The Capacity page turns these requests into staff hours.</p>
   <h2 id="fc-dis">Hospital disputes: aging and expected resolution</h2>
   <div class="scroll"><table><thead><tr><th>Dispute</th><th>Payer</th><th class="n">Amount</th><th>Status</th><th class="n">Age, days</th><th>10-business-day target</th><th>Expected resolution</th><th>Risk of missing</th></tr></thead><tbody>${DA.map(d => `<tr${B_STM(d)}><td>${d.id}</td><td>${esc(d.payer)}</td><td class="n">${money(d.amt)}</td><td>${esc(d.st)}</td><td class="n">${d.age}</td><td>${dt(d.tgt)}</td><td>${dt(d.est)}</td><td><span class="pill ${d.risk === 'High' ? 's3' : d.risk === 'Medium' ? 's2' : 's4'}">${d.risk}</span></td></tr>`).join('')}</tbody></table></div>
-  <p class="hint">Days left by status: evidence gathered 6, decision due 2, escalated to the Director 8, plus 2 for amounts of $3,500 or more. High means already past target and more than three weeks old.</p>
-  <p class="src">Synthetic data as of ${dt(RAW.today)}. Forecasts plan staff time and follow-up. Every decision about a person stays with an advisor.</p>`;
+  <p class="hint">Days left by status: evidence gathered 6, decision due 2, escalated to the Director 8, plus 2 for amounts of $3,500 or more.</p>
+  <p class="src">Synthetic data as of ${dt(RAW.today)}.</p>`;
+  regOut();
 }
 function B_STM(d) { const id = d.inv.replace('Statement ', ''); return billData().stm.some(x => x.id === id) ? ` class="click" data-stm="${id}"` : ''; }
-/* ---------- Capacity model: scenarios for Operations and DSO review time ---------- */
+/* ---------- Capacity: backlog, forecast, registration by stage, recurring work, phased automation ---------- */
 const CAP_HOL = ['2027-01-01', '2027-01-18', '2027-02-15'];
-const CAP_STD = {Registration: 0.1, other: 0.18};
+const CAP_STEP = 0.036; /* Operations hours per service stage: 0.18 hours over five stages */
 const CAP_FIXED = [['Billing, statements and journals', 18], ['School data files and reconciliations', 20], ['Leadership and School reports', 16], ['Records, access reviews and audits', 12]];
-let CAPV = {staff: 4, temp: 0, auto: 0, leave: 8, dso: 3};
+const CAP_AUTO = [['Pre-batch checks', 24, '2027-02-24'], ['Release regression suite', 18, '2027-02-26'], ['Saved views and request templates', 18, '2027-03-05'], ['Draft invoices from the service log', 18, '2027-03-05'], ['Access review evidence', 6, '2027-03-31'], ['Mapping and inventory', 12, '2027-04-04'], ['Queue routing and reminders', 4, '2027-06-30'], ['Crosswalk and validation', 56, '2027-12-31']];
+const CAP_NET = 120 / CAP_AUTO.reduce((a, x) => a + x[1], 0);
+let CAPV = {staff: 4, temp: 0, auto: 1, leave: 8, dso: 3, rate: 38};
 function capWorkDays(k) { const [y, m] = k.split('-').map(Number); let n = 0; for (let d = 1; d <= new Date(y, m, 0).getDate(); d++) { const x = new Date(y, m - 1, d, 12), s = iso(x); if (x.getDay() % 6 && !CAP_HOL.includes(s)) n++; } return n; }
+function capAuto(k) { if (!CAPV.auto) return [0, []]; const end = k + '-31', start = k + '-01'; const L = CAP_AUTO.map(([n, h, g]) => { const live = addD(g, 1), valid = addD(g, 31); const f = end < live ? 0 : start >= valid ? 1 : 0.5; return [n, h * CAP_NET * f, f, g]; }).filter(x => x[2]); return [L.reduce((a, x) => a + x[1], 0), L]; }
 function capCalc() {
-  const F = fcast(), reg = C.filter(c => c.t === 'SEVIS registration' && c.sg < 5).length, split = {'2027-01': 0.6, '2027-02': 0.4, '2027-03': 0};
-  return F.months.map(x => {
-    const wd = capWorkDays(x.k), per = wd * 7.5 * (1 - CAPV.leave / 100) * 0.85, cap = (CAPV.staff + CAPV.temp * 0.7) * per;
-    const svc = x.tot * CAP_STD.other, rg = reg * CAP_STD.Registration * split[x.k], fixed = CAP_FIXED.reduce((a, f) => a + f[1], 0), auto = CAPV.auto ? 120 : 0, dem = svc + rg + fixed - auto;
-    const dsoDem = x.tot * 0.35 * 0.1 + (split[x.k] ? 12 * split[x.k] * 2 + reg * split[x.k] * 0.01 : 0), dsoCap = CAPV.dso * 30;
-    return {k: x.k, wd, per, cap, svc, rg, fixed, auto, dem, gap: cap - dem, use: dem / cap, dsoDem, dsoCap, late: Math.max(0, Math.round((dem - cap) / CAP_STD.other))};
+  const F = fcast(), months = F.months.map(x => x.k), backlog = OPEN.filter(c => c.t !== 'SEVIS registration');
+  const backH = backlog.reduce((a, c) => a + (5 - c.sg) * CAP_STEP, 0), agedH = backlog.filter(late).reduce((a, c) => a + (5 - c.sg) * CAP_STEP, 0);
+  const recs = regRecs(), preH = recs.reduce((a, c) => a + REG_STEP_H.slice(Math.min(2, c.sg), 2).reduce((x, y) => x + y, 0) + (c.f.length ? REG_FLAG_H : 0), 0), postH = recs.reduce((a, c) => a + REG_STEP_H.slice(Math.max(2, Math.min(3, c.sg))).reduce((x, y) => x + y, 0), 0);
+  const febShare = capWorkDays('2027-02') ? 13 / (13 + 5) : 0; /* batch waves Jan 26 to Feb 17: 5 working days in January, 13 in February */
+  const reg = {'2027-01': preH + postH * (1 - febShare), '2027-02': postH * febShare, '2027-03': 0};
+  const fixed = CAP_FIXED.reduce((a, f) => a + f[1], 0);
+  return months.map((k, i) => {
+    const wd = capWorkDays(k), per = wd * 7.5 * (1 - CAPV.leave / 100) * 0.85, cap = (CAPV.staff + CAPV.temp * 0.7) * per, x = F.months[i];
+    const [au, aL] = capAuto(k), rows = {back: i === 0 ? backH : 0, inc: x.tot * 0.18, reg: reg[k], fix: fixed, auto: -au};
+    const dem = Object.values(rows).reduce((a, b) => a + b, 0), dsoDem = x.tot * 0.35 * 0.1 + (reg[k] ? recs.length * 0.01 * (k === '2027-01' ? 1 - febShare : febShare) + 12 * 2 * (k === '2027-01' ? 0.3 : 0.7) : 0), dsoCap = CAPV.dso * 30;
+    const tempH = CAPV.temp * per, cost = tempH * CAPV.rate;
+    return {k, wd, per, cap, rows, aL, dem, gap: cap - dem, use: dem / cap, dsoDem, dsoCap, tempH, cost, agedH: i === 0 ? agedH : 0, backN: i === 0 ? backlog.length : 0};
   });
 }
 function capOut() {
   const R = capCalc(), box = document.getElementById('cap-out'); if (!box) return;
-  document.querySelectorAll('[data-cap]').forEach(i => { const v = CAPV[i.dataset.cap]; if (i.type === 'checkbox') i.checked = !!v; else i.value = v; const o = i.parentElement.querySelector('output'); if (o) o.textContent = i.dataset.cap === 'leave' ? v + '%' : v; });
-  box.innerHTML = `<div class="scroll"><table><thead><tr><th>Month</th><th class="n">Working days</th><th class="n">Hours available</th><th class="n">Service requests</th><th class="n">Registration</th><th class="n">Recurring work</th><th class="n">Automation</th><th class="n">Hours needed</th><th class="n">Use</th><th class="n">DSO review, needed / available</th></tr></thead><tbody>${R.map(r => `<tr><td>${monL(r.k)}</td><td class="n">${r.wd}</td><td class="n">${fmt(Math.round(r.cap))}</td><td class="n">${fmt(Math.round(r.svc))}</td><td class="n">${fmt(Math.round(r.rg))}</td><td class="n">${fmt(r.fixed)}</td><td class="n">${r.auto ? '−' + r.auto : '—'}</td><td class="n"><b>${fmt(Math.round(r.dem))}</b></td><td class="n"><span class="pill ${r.use > 1 ? 's3' : r.use > .9 ? 's2' : 's4'}">${Math.round(r.use * 100)}%</span></td><td class="n"><span class="pill ${r.dsoDem > r.dsoCap ? 's3' : 's4'}">${Math.round(r.dsoDem)} / ${r.dsoCap}</span></td></tr>`).join('')}</tbody></table></div>
-  <div class="note">${R.some(r => r.use > 1.005) ? `<b>Short in ${R.filter(r => r.use > 1.005).map(r => monL(r.k)).join(' and ')}.</b> About ${fmt(R.reduce((a, r) => a + r.late, 0))} requests would slip past their service standard unless work moves: add temporary staff for the registration weeks, or bring the automation forward.` : '<b>Covered.</b> Every month stays under 100% of available hours with this setup.'} ${R.some(r => r.dsoDem > r.dsoCap) ? 'DSO review is the tighter limit: batch review hours exceed the signing officials’ time, so another signing official joins the review in the busy weeks.' : 'DSO review time is covered.'}</div>`;
+  document.querySelectorAll('[data-cap]').forEach(i => { const v = CAPV[i.dataset.cap]; if (i.type === 'checkbox') i.checked = !!v; else i.value = v; const o = i.parentElement.querySelector('output'); if (o) o.textContent = i.dataset.cap === 'leave' ? v + '%' : i.dataset.cap === 'rate' ? '$' + v : v; });
+  const ROWS = [['back', 'Existing backlog', 'Remaining stages of the 575 open service cases', 'Work the aged cases first'], ['inc', 'Forecast incoming requests', 'Seasonal demand forecast × 0.18 hours', 'Adjust the weekly allocation'], ['reg', 'Registration batches', 'Remaining steps by stage, plus flagged records', 'Coordinate School submissions'], ['fix', 'Recurring office operations', 'Standard hours', 'Protect essential work'], ['auto', 'Automation savings', 'Phased: half in the month after delivery, full after validation', 'Reallocate released capacity']];
+  const short = R.filter(r => r.use > 1.005), cost = R.reduce((a, r) => a + r.cost, 0), tempH = R.reduce((a, r) => a + r.tempH * 0.7, 0), sf = L => L.reduce((a, r) => a + Math.max(0, -r.gap), 0);
+  const keepT = CAPV.temp; CAPV.temp = 0; const R0 = capCalc(); CAPV.temp = keepT; const closed = sf(R0) - sf(R);
+  box.innerHTML = `<div class="scroll"><table class="capt"><thead><tr><th>Workload</th><th>How it is counted</th>${R.map(r => `<th class="n">${monL(r.k)}</th>`).join('')}<th>Recommended response</th></tr></thead><tbody>
+  ${ROWS.map(([k, t, how, resp]) => `<tr><td><b>${t}</b></td><td class="hint">${how}</td>${R.map(r => `<td class="n">${Math.round(r.rows[k]) ? (r.rows[k] < 0 ? '−' : '') + fmt(Math.abs(Math.round(r.rows[k]))) : '—'}</td>`).join('')}<td>${resp}</td></tr>`).join('')}
+  <tr class="sum"><td><b>Hours needed</b></td><td></td>${R.map(r => `<td class="n"><b>${fmt(Math.round(r.dem))}</b></td>`).join('')}<td></td></tr>
+  <tr class="sum"><td><b>Hours available</b></td><td class="hint">${CAPV.staff} staff${CAPV.temp ? ` + ${CAPV.temp} temporary at 70% pace` : ''}, after holidays, recess and ${CAPV.leave}% leave</td>${R.map(r => `<td class="n"><b>${fmt(Math.round(r.cap))}</b></td>`).join('')}<td></td></tr>
+  <tr class="sum"><td><b>Capacity gap</b></td><td></td>${R.map(r => `<td class="n"><span class="pill ${r.gap < -2 ? 's3' : 's4'}">${r.gap < 0 ? '−' : '+'}${fmt(Math.abs(Math.round(r.gap)))} (${Math.round(r.use * 100)}%)</span></td>`).join('')}<td><b>${short.length ? 'Resource decision needed' : 'Covered'}</b></td></tr>
+  <tr><td><b>DSO review, needed / available</b></td><td class="hint">${CAPV.dso} signing officials × 30 hours</td>${R.map(r => `<td class="n"><span class="pill ${r.dsoDem > r.dsoCap ? 's3' : 's4'}">${Math.round(r.dsoDem)} / ${r.dsoCap}</span></td>`).join('')}<td>Agree time with the advising leads</td></tr>
+  </tbody></table></div>
+  <div class="note"><b>Resource decision.</b> ${short.length ? `Short in ${short.map(r => monL(r.k)).join(' and ')} by ${fmt(Math.round(short.reduce((a, r) => a - r.gap, 0)))} hours, equal to the Operations time of about ${fmt(Math.round(short.reduce((a, r) => a - r.gap, 0) / 0.18))} requests, which would slip past their service standard unless work moves.` : 'Every month is covered with this setup.'} ${CAPV.temp ? `Temporary staff: <b>${money(Math.round(cost))}</b> for about ${fmt(Math.round(tempH))} productive hours. ${closed > 0 ? `It closes <b>${fmt(Math.round(closed))}</b> hours of the shortfall, ${money(Math.round(cost / closed))} for each hour closed, keeping about ${fmt(Math.round(closed / 0.18))} requests’ Operations time on schedule.` : 'With this setup there is no shortfall for it to close, so the cost buys spare hours.'}` : 'Add temporary staff to see the cost against the hours it closes.'} The January backlog includes ${fmt(Math.round(R[0].agedH))} hours on cases already past target.</div>
+  ${R.some(r => r.aL.length) ? `<p class="hint">Automation counted: ${R.map(r => r.aL.length ? `${monL(r.k)}: ${r.aL.map(a => `${a[0]} (${a[2] === 1 ? 'full' : 'half'})`).join(', ')}` : '').filter(Boolean).join(' · ')}. Benefits are net of the human checks kept on each step and are projected until measured.</p>` : '<p class="hint">No automation is delivered before April in this plan, so none is counted.</p>'}`;
 }
 document.addEventListener('input', e => { const i = e.target.closest('[data-cap]'); if (!i) return; CAPV[i.dataset.cap] = i.type === 'checkbox' ? (i.checked ? 1 : 0) : +i.value; capOut(); });
 document.addEventListener('change', e => { const i = e.target.closest('[data-cap]'); if (!i) return; CAPV[i.dataset.cap] = i.type === 'checkbox' ? (i.checked ? 1 : 0) : +i.value; capOut(); });
 function rCap() {
   document.getElementById('v-cap').innerHTML = `<p class="kick">Team view · capacity</p><h1>Capacity: will the team cover January to March?</h1>
-  <p class="lede">Hours needed from the seasonal demand forecast, spring registration and recurring work, against hours available after holidays, recess and leave. Change one setting to see the effect.</p>
+  <p class="lede">Every workload in hours: the backlog carried in, forecast requests, registration by stage, recurring work and phased automation, against the hours the team has. Change one setting to see the effect and its cost.</p>
   <div class="sens"><label>Operations staff <select data-cap="staff"><option>3</option><option>4</option><option>5</option></select></label>
   <label>Temporary staff, full-time equivalent <input type="range" min="0" max="2" step="0.5" data-cap="temp"><output></output></label>
+  <label>Temporary rate an hour <input type="range" min="30" max="60" step="2" data-cap="rate"><output></output></label>
   <label>Leave and training <input type="range" min="4" max="15" step="1" data-cap="leave"><output></output></label>
   <label>Signing officials for batch review <select data-cap="dso"><option>2</option><option>3</option><option>4</option></select></label>
-  <label class="capchk"><input type="checkbox" data-cap="auto"> Automation in place (projected 120 hours a month)</label></div>
+  <label class="capchk"><input type="checkbox" data-cap="auto"> Count automation as each one is delivered</label></div>
   <div id="cap-out"></div>
-  <h2 id="cp-as">Assumptions</h2><ul class="os-chk"><li>Hours a person: 7.5 a working day, 85% on case work, less leave. Closed days: Jan 1 (recess), Jan 18, Feb 15.</li><li>Operations’ share of a service request: ${CAP_STD.other} hours (intake, document check, data validation, filing). Advisor time is counted separately. A registration record: ${CAP_STD.Registration} hours, 60% in January and 40% in February.</li><li>Temporary staff work at 70% of a trained person’s pace.</li><li>DSO review: 30 hours a month for each signing official on batch work, and 0.1 hours for each request that needs a SEVIS action (about 35%). Advisors do not report to this role, so the number is agreed with the advising leads.</li><li><b>The 310 to 190 hours a month (120 released, about 39%) is projected from the automation plan, not measured.</b> It is checked against a two-week time sample in the first 30 days.</li></ul>
+  <h2 id="cp-as">Assumptions</h2><ul class="os-chk"><li>Hours a person: 7.5 a working day, 85% on case work, less leave. Closed days: Jan 1 (recess), Jan 18, Feb 15.</li><li>Operations’ share of a service request: 0.18 hours over five stages, so an open case needs 0.036 hours for each stage it has left. Advisor time is counted separately.</li><li>Registration: ${REG_STEP_H.join(', ')} hours to move a record out of each stage, plus ${REG_FLAG_H} hours for a flagged record. Document and data work falls before the School files; batch work runs Jan 26 to Feb 17.</li><li>Temporary staff work at 70% of a trained person’s pace. The hourly rate is an assumption to confirm with HR.</li><li>DSO review: 30 hours a month for each signing official, and 0.1 hours for each request needing a SEVIS action (about 35%).</li><li><b>The 310 to 190 hours a month (120 released, about 39%) is the full-year projection, not a measurement.</b> Each automation counts half in the month after delivery and in full once validated.</li></ul>
   <p class="src">Synthetic data and assumed standards, to be replaced with HIO’s own time data.</p>`;
   capOut();
 }
 
+/* ---------- Director decisions: six decision areas, each opening its records ---------- */
+const DEC_AREAS = ['reg', 'res', 'sys', 'fin', 'inst', 'ops'];
+function decData() {
+  const MC = regMC('base', 1000), CAP = (() => { const keep = Object.assign({}, CAPV); CAPV = Object.assign({}, CAPV, {temp: 0, auto: 1}); const base = capCalc(); const opts = [0.5, 1, 1.5].map(t => { CAPV.temp = t; const r = capCalc(); return {t, gap: r.reduce((a, x) => a + Math.min(0, x.gap), 0), cost: r.reduce((a, x) => a + x.cost, 0)}; }); CAPV = keep; return {base, opts}; })();
+  const B = billData(), BF = billFor(() => true), disOpen = RAW.disputes.filter(d => !/Credit issued|Hold upheld/.test(d.st)), disDr = disOpen.filter(d => /Escalated|Decision/.test(d.st)), aged = B.M.receivable.filter(l => l.age > 60), awaitOld = B.M.await.filter(l => l.age > 30);
+  const deptOld = {}; awaitOld.forEach(l => { const x = deptOld[l.payer] = deptOld[l.payer] || {n: 0, a: 0}; x.n++; x.a += l.amt; });
+  const [ok, n] = withinSLA(C), lt = OPEN.filter(late), S = spc(), dl = {}; RAW.deadlines.forEach(d => { const x = dl[d.n] = dl[d.n] || {d: d.d, cnt: 0, done: 0}; x.cnt += d.cnt; x.done += d.done; });
+  const schRisk = MC.sch.slice().sort((a, b) => a.exp / a.n - b.exp / b.n).slice(0, 3);
+  return {MC, CAP, B, BF, disOpen, disDr, aged, awaitOld, deptOld, ok, n, lt, S, dl, schRisk};
+}
+function decCards(D) {
+  const short = D.CAP.base.filter(r => r.gap < -2);
+  return {
+    reg: ['Regulatory readiness', `${Math.round(D.MC.mean)} records`, `expected outstanding on ${dt(DL('reg').fed)}; ${(D.MC.pAll * 100).toFixed(0)}% chance that every record registers (illustrative model)`, `Intervene with ${D.schRisk.map(x => SC[x.s].name.replace(/^Harvard /, '')).join(', ')}, the Schools expected lowest.`],
+    res: ['Resource allocation', short.length ? `${fmt(Math.round(-short.reduce((a, r) => a + r.gap, 0)))} hours short` : 'Covered', short.length ? `in ${short.map(r => monL(r.k)).join(' and ')} with 4 staff` : 'January to March with 4 staff', `Temporary staff option: ${D.CAP.opts.map(o => `${o.t} FTE ${money(Math.round(o.cost / 100) * 100)}`).join(', ')}.`],
+    sys: ['Systems modernization', `${CAP_AUTO.filter(a => a[2] <= '2027-03-31').length} of ${CAP_AUTO.length} automations`, 'delivered by March 31; ISSM release on hold until the Feb 26 retest', 'Approve the release only after the vendor patch passes the retest with HUIT.'],
+    fin: ['Financial stewardship', money(D.BF.recv), `open receivables; ${money(D.BF.unbilled)} completed not billed; ${D.disOpen.length} disputes open`, `${D.disDr.length} disputes need your decision, ${money(D.disDr.reduce((a, d) => a + d.amt, 0))}.`],
+    inst: ['Institutional coordination', `${Object.keys(D.deptOld).length + D.disDr.length + 2} dependencies`, 'that need senior-level engagement this term', 'Schools, Finance, HUIT, hospitals and OGC: one ask each, with a date.'],
+    ops: ['Operational effectiveness', `${pct(D.ok, D.n)}% on time`, `${fmt(D.lt.length)} service cases past target; average turnaround ${D.S.mu.toFixed(1)} days`, `${fmt(D.S.out.length)} unusually long cases to review for causes, not blame.`]};
+}
+function rDec() {
+  const D = decData(), K = decCards(D);
+  document.getElementById('v-dec').innerHTML = `<p class="kick">Executive view · for the HIO Director</p><h1>Decisions and institutional dependencies</h1>
+  <p class="lede">The Associate Director prepares reliable information, coordinates execution and brings each decision with its options. Select an area for its records, the options and the date a decision is needed.</p>
+  <div class="decg">${DEC_AREAS.map(k => `<button type="button" class="dec" data-dec="${k}"><small>${K[k][0]}</small><b>${K[k][1]}</b><span>${K[k][2]}</span><em>${K[k][3]}</em></button>`).join('')}</div>
+  <p class="src">Computed live from the same records as every other page. ${snapCheck()}</p>`;
+}
+function decPop(k) {
+  const D = decData(), K = decCards(D), T = (h, rows) => `<div class="scroll"><table><thead><tr>${h.map(x => `<th>${x}</th>`).join('')}</tr></thead><tbody>${rows.join('')}</tbody></table></div>`;
+  const body = {
+    reg: () => `<p><b>Decision needed:</b> whether to ask the three lowest Schools for their files a week early, by <b>${dt(addD(DL('reg').internal[0][0], -7))}</b>.</p>` + T(['Requirement', 'Federal date', 'Done', 'Escalation threshold'], DL('reg').fed ? HIO_DATA.deadlines.filter(x => /^\d{4}/.test(x.fed)).map(x => { const m = Object.entries(D.dl).find(([n]) => n.toLowerCase().includes(x.id === 'reg' ? 'registration' : x.id === 'opt' ? 'opt' : 'program end')); return `<tr><td>${esc(x.req)}</td><td><b>${dt(x.fed)}</b></td><td>${m ? `${fmt(m[1].done)} of ${fmt(m[1].cnt)}` : '—'}</td><td>${esc(x.esc)}</td></tr>`; }) : []) + `<h3>Schools expected lowest</h3>` + T(['School', 'Open records', 'Expected to complete', 'All complete on time'], D.schRisk.map(x => `<tr class="click" data-sc="${x.s}"><td>${esc(SC[x.s].name)}</td><td>${fmt(x.n)}</td><td>${(x.exp / x.n * 100).toFixed(1)}%</td><td>${(x.pAll * 100).toFixed(1)}%</td></tr>`)),
+    res: () => `<p><b>Decision needed:</b> temporary staff for the registration weeks, by <b>${dt(addWk(RAW.today, 5))}</b> so a person can start on Jan 4.</p>` + T(['Month', 'Hours needed', 'Hours available', 'Gap'], D.CAP.base.map(r => `<tr><td>${monL(r.k)}</td><td>${fmt(Math.round(r.dem))}</td><td>${fmt(Math.round(r.cap))}</td><td><b>${r.gap < 0 ? '−' : '+'}${fmt(Math.abs(Math.round(r.gap)))}</b></td></tr>`)) + `<h3>Options</h3>` + T(['Temporary staff', 'Hours still short', 'Cost, Jan to Mar'], D.CAP.opts.map(o => `<tr><td>${o.t} FTE</td><td>${fmt(Math.round(-o.gap))}</td><td>${money(Math.round(o.cost))}</td></tr>`)) + '<p class="hint">Rate and pace are assumptions on the Capacity page.</p>',
+    sys: () => `<p><b>Decision needed:</b> go or no-go on the ISSM release after the <b>Feb 26</b> retest. Recommendation: hold until the retest passes; registration batches keep running on the current version.</p>` + T(['Automation', 'Hours a month, gross', 'Gate', 'Depends on'], CAP_AUTO.map(a => `<tr><td>${esc(a[0])}</td><td>${a[1]}</td><td><b>${dt(a[2])}</b></td><td>${/batch|regression|routing/i.test(a[0]) ? 'HUIT and the vendor' : /invoice/i.test(a[0]) ? 'Campus Services Finance' : /access/i.test(a[0]) ? 'HUIT and the Security office' : 'Schools’ data stewards'}</td></tr>`)),
+    fin: () => `<p><b>Decisions needed:</b> each dispute below, within 10 business days of opening.</p>` + T(['Dispute', 'Payer', 'Amount', 'Status', 'Opened'], D.disDr.map(d => `<tr${B_STM(d)}><td>${d.id}</td><td>${esc(d.payer)}</td><td>${money(d.amt)}</td><td>${esc(d.st)}${d.note ? `<br><span class="hint">${esc(d.note)}</span>` : ''}</td><td>${dt(d.op)}</td></tr>`)) + `<h3>Receivables over 60 days</h3>` + T(['Line', 'Payer', 'Amount', 'Days'], D.aged.slice(0, 15).map(l => `<tr class="click" data-inv="${l.id}"><td>${l.id}</td><td>${esc(l.payer)}</td><td>${money(l.amt)}</td><td>${l.age}</td></tr>`)) + `<p class="hint">${fmt(D.aged.length)} lines, ${money(D.B.sum(D.aged))}.</p>`,
+    inst: () => T(['Partner', 'Dependency', 'Ask of the Director', 'By'], [
+      ...D.schRisk.map(x => `<tr><td>${esc(SC[x.s].name)}</td><td>Registration files and flagged records</td><td>A note to the School’s dean of students office</td><td><b>${dt(addD(DL('reg').internal[0][0], -7))}</b></td></tr>`),
+      ...Object.entries(D.deptOld).sort((a, b) => b[1].a - a[1].a).slice(0, 4).map(([p, x]) => `<tr><td>${esc(p)}</td><td>${x.n} account codes over 30 days, ${money(x.a)}</td><td>Ask the department finance lead to send codes</td><td><b>${dt(addWk(RAW.today, 5))}</b></td></tr>`),
+      `<tr><td>HUIT</td><td>ISSM release and retest</td><td>Confirm the retest date with the HUIT director</td><td><b>${dt('2027-02-19')}</b></td></tr>`,
+      ...D.disDr.map(d => `<tr><td>${esc(d.payer)}</td><td>${d.id}, ${money(d.amt)}</td><td>Decide, then call the hospital’s administrator</td><td><b>${dt(addWk(d.op, 10))}</b></td></tr>`),
+      `<tr><td>Office of the General Counsel</td><td>Proposed OPT school fee, not final</td><td>Agree who reviews it if it becomes final</td><td><b>Before the next OPT recommendation after a final rule</b></td></tr>`]),
+    ops: () => T(['Measure', 'Now', 'Target', 'Source'], [`<tr><td>Closed within service target</td><td><b>${pct(D.ok, D.n)}%</b></td><td>90%</td><td>Closed cases, last 120 days</td></tr>`, `<tr><td>Service cases past target</td><td><b>${fmt(D.lt.length)}</b></td><td>None over 30 days</td><td>Open service cases</td></tr>`, `<tr><td>Average turnaround</td><td><b>${D.S.mu.toFixed(1)} days</b></td><td>No week above its control limit</td><td>Control chart on the Forecasts page</td></tr>`, `<tr><td>Registration validated</td><td><b>${pct(C.filter(c => c.t === 'SEVIS registration' && c.sg >= 2).length, C.filter(c => c.t === 'SEVIS registration').length)}%</b></td><td>100% by ${dt(DL('reg').internal[2][0])}</td><td>Spring registration records</td></tr>`]) + `<h3>Longest cases to learn from</h3>` + T(['Case', 'Request', 'School', 'Days'], D.S.out.slice(0, 10).map(c => `<tr class="click" data-case="${c.id}"><td>${c.id}</td><td>${esc(c.t)}</td><td>${c.s}</td><td>${days(c.cl) - days(c.o)}</td></tr>`))}[k]();
+  openDlg('Director decisions', K[k][0], body);
+}
+document.addEventListener('click', e => { const b = e.target.closest('[data-dec]'); if (b) pushDlg(() => decPop(b.dataset.dec)); });
+/* ---------- Snapshot for the Overview, generated from these records and checked against them ---------- */
+function hioSnapshot() {
+  const B = billData(), BF = billFor(() => true), rg = C.filter(c => c.t === 'SEVIS registration'), svc = OPEN.filter(c => c.t !== 'SEVIS registration'), lt = svc.filter(late).sort((a, b) => a.du.localeCompare(b.du));
+  const A = ['Confirm the request and ask for documents', 'Check documents and validate the record', 'Send the checked record to the advisor', 'Advisor decides, Operations prepares the file', 'Signing official completes the SEVIS step'];
+  const MC = regMC('base', 1000), D = deps();
+  const pick = (L, n) => L.slice(0, n).map(c => [c.id, c.t, c.s, c.sg <= 2 ? c.ow : c.ad, A[Math.min(4, c.sg)], c.du]);
+  const by = (f) => OPEN.filter(f);
+  const sch = SCH.filter(s => C.some(c => c.s === s.code)).map(s => { const o = svc.filter(c => c.s === s.code), r = rg.filter(c => c.s === s.code), m = MC.sch.find(x => x.s === s.code); return {c: s.code, n: s.name, back: o.length, late: o.filter(late).length, flag: r.filter(c => c.f.length).length, out: m ? Math.round(m.n - m.exp) : 0, recv: (b => b.recv + b.unbilled)(billFor(l => l.s === s.code)), dep: D.items.filter(t => t.d.s === s.code && t.st !== 'Done').length, fl: pick(r.filter(c => c.f.length).sort((a, b) => a.sg - b.sg), 8), bk: pick(o.slice().sort((a, b) => a.du.localeCompare(b.du)), 8)}; });
+
+  return {asOf: RAW.today, open: OPEN.length, svc: svc.length, regN: rg.length, regV: rg.filter(c => c.sg >= 2).length, regF: rg.filter(c => c.f.length).length,
+    lt: lt.map(c => [c.id, c.t, c.s, c.sg <= 2 ? c.ow : c.ad, A[c.sg], c.du]), bl: B.draft.map(l => [l.id, l.c, l.svc, l.payer, l.amt, l.cs.ow, l.cs.du]),
+    bill: {draft: BF.draft, unbilled: BF.unbilled, recv: BF.recv, paid: BF.paid, disputes: RAW.disputes.filter(d => !/Credit issued|Hold upheld/.test(d.st)).length},
+    reg: MC.sch.map(x => [SC[x.s].name, x.n, rg.filter(c => c.s === x.s && c.sg >= 2).length, rg.filter(c => c.s === x.s && c.f.length).length, Math.round(x.exp / x.n * 1000) / 10, Math.round(x.n - x.exp)]),
+    mc: {mean: Math.round(MC.mean), lo: MC.lo, hi: MC.hi, pAll: MC.pAll, pct: Math.round(MC.pct * 1000) / 10},
+    life: {intake: [by(c => c.sg === 0).length, pick(by(c => c.sg === 0 && c.t !== 'SEVIS registration').sort((a, b) => a.du.localeCompare(b.du)), 12)], school: [rg.filter(c => c.f.includes('School data mismatch')).length, pick(rg.filter(c => c.f.includes('School data mismatch')), 12)], proc: [by(c => c.sg === 1 || c.sg === 2).length, pick(by(c => (c.sg === 1 || c.sg === 2) && c.t !== 'SEVIS registration').sort((a, b) => a.du.localeCompare(b.du)), 12)], review: [by(c => c.sg >= 3).length, pick(by(c => c.sg >= 3).sort((a, b) => a.du.localeCompare(b.du)), 12)], billing: [B.M.draft.length + B.M.unbilled.length + B.M.receivable.length, B.M.receivable.filter(l => l.age > 60).slice(0, 12).map(l => [l.id, l.svc, l.payer, 'Operations', 'Follow up with the payer', addD(l.ev.find(e => e.k === 'iss').d, 30)])], report: [HIO_DATA.deadlines.length, HIO_DATA.deadlines.map(x => [x.id.toUpperCase(), x.req, '', x.team, x.esc, /^\d{4}/.test(x.fed) ? x.fed : x.internal[0][0]])]},
+    deps: {n: D.list.length, open: D.items.filter(t => t.st !== 'Done').length, exc: D.items.filter(t => t.st === 'Exception').length},
+    act: ['Registration batches', 'OPT recommendations', 'Extensions', 'H-1B petitions', 'Billing and disputes', 'System releases', 'Data security', 'Reporting'].map((a, i) => [a, [by(c => c.t === 'SEVIS registration').length, by(c => /OPT/.test(c.t)).length, by(c => /extension/i.test(c.t)).length, by(c => c.t === 'H-1B petition').length, B.M.receivable.length + B.M.await.length, CAP_AUTO.length, 1, HIO_DATA.deadlines.length][i]]),
+    sch};
+}
+function snapCheck() {
+  const S = window.HIO_DATA && HIO_DATA.snapshot; if (!S) return 'The Overview snapshot is missing.';
+  const L = hioSnapshot(), keys = [['open cases', S.open, L.open], ['service cases', S.svc, L.svc], ['overdue', S.lt.length, L.lt.length], ['draft charges', S.bill.draft, L.bill.draft], ['open receivables', S.bill.recv, L.bill.recv], ['validated records', S.regV, L.regV]];
+  const bad = keys.filter(k => k[1] !== k[2]);
+  return bad.length ? `<b class="bad">Overview snapshot differs from the records:</b> ${bad.map(b => `${b[0]} ${b[1]} vs ${b[2]}`).join(', ')}. Rebuild hio-data.js.` : `<b>Shared data check passed:</b> the Overview snapshot in hio-data.js matches these records (${keys.map(k => k[0]).join(', ')}).`;
+}
+
 const PAGES = [
  {id: 'exec', g: 'exec', t: 'Summary', r: rExec, subs: [['Key numbers', 'h1'], ['Needs attention', '#ex-att'], ['Charts', '#ex-ch']]},
+ {id: 'dec', g: 'exec', t: 'Director decisions', r: rDec, subs: [['Six decision areas', 'h1']]},
  {id: 'flow', g: 'exec', t: 'How the data flows', r: rFlow, subs: [['The diagram', 'h1'], ['What goes out', '#os-h']]},
  {id: 'schools', g: 'exec', t: 'Schools scorecard', r: rSchools, subs: [['Every School', 'h1'], ['School table', '#t-schools']]},
- {id: 'deadlines', g: 'exec', t: 'Federal deadlines', r: rDeadlines, subs: [['Rules by date', 'h1']]},
- {id: 'fcast', g: 'exec', t: 'Forecasts', r: rFcast, subs: [['Registration by School', '#fc-reg'], ['Seasonal demand', '#fc-dem'], ['Dispute aging', '#fc-dis']]},
+ {id: 'deadlines', g: 'exec', t: 'Federal deadlines', r: rDeadlines, subs: [['Rules by date', 'h1'], ['Deadline register', '#dl-reg']]},
+ {id: 'fcast', g: 'exec', t: 'Forecasts', r: rFcast, subs: [['Registration outcomes', '#fc-reg'], ['Control chart', '#fc-spc'], ['Seasonal demand', '#fc-dem'], ['Dispute aging', '#fc-dis']]},
  {id: 'risks', g: 'exec', t: 'Risks and decisions', r: rRisks, subs: [['Decisions waiting', '#rk-dec'], ['Federal dates at risk', '#rk-dates'], ['Schools falling behind', '#rk-sch'], ['Policy register', '#rk-pol']]},
  {id: 'week', g: 'role', t: 'My week', r: rWeek, subs: [['Escalated to me', '#wk-esc'], ['Follow-ups set', '#wk-fu'], ['Weekly rhythm', '#wk-rh'], ['Term calendar', '#wk-term']]},
  {id: 'warn', g: 'role', t: 'Early warning', r: rWarn, subs: [['Warning signs', 'h1'], ['Cases to look at', '#ew-cases'], ['Turnaround chart', '#ew-ctl'], ['Schools', '#ew-sch'], ['96 scenarios', '#ew-96'], ['How it works', '#ew-how']]},
@@ -2631,7 +2886,7 @@ const PAGES = [
  {id: 'inbox', g: 'team', t: 'Email intake', r: rInbox, subs: [['How it sorts', 'h1'], ['Try it', '#ib-try'], ['Today’s queue', '#ib-q'], ['The rules', '#ib-rules'], ['Safeguards', '#ib-safe'], ['How HIO could run it', '#ib-tools']]},
  {id: 'team', g: 'team', t: 'Workload', r: rTeam, subs: [['By person', 'h1'], ['Balance', '#tm-bal'], ['Advisor handoffs', '#tm-adv'], ['Overdue by type', '#tm-late']]},
  {id: 'cap', g: 'team', t: 'Capacity', r: rCap, subs: [['Scenarios', 'h1'], ['Assumptions', '#cp-as']]},
- {id: 'deps', g: 'team', t: 'Dependents', r: rDeps, subs: [['What opens a step', '#dp-why'], ['Dependent queue', '#dp-q']]},
+ {id: 'deps', g: 'team', t: 'Dependents', r: rDeps, subs: [['Requirements', '#dp-why'], ['Dependent queue', '#dp-q']]},
  {id: 'sops', g: 'team', t: 'Procedures', r: rSops, subs: [...new Set(SCEN.map(s => s.g))].map((g, i) => [g, '#sp-' + i])},
  {id: 'person', g: 'client', t: 'Profile', r: rPerson, subs: [['Summary', 'h1'], ['Open cases', '#pf-open'], ['All cases', '#pf-all']]},
  {id: 'roster', g: 'client', t: 'Find a person', r: rRoster, subs: [['Search and filter', 'h1']]},
@@ -2643,6 +2898,7 @@ const RENDER = Object.fromEntries(PAGES.map(p => [p.id, p.r]));
 /* ---------- Every page: how it is worked (standard procedure and best practices) ---------- */
 const PGSOP = {"exec": {"t": "Executive summary", "own": "Associate Director prepares \u00b7 Director reads", "when": "Every Friday, and before any leadership meeting", "time": "Ready by <b>Friday noon</b>", "esc": "A number that will not reconcile is held and explained", "steps": ["Check the <b>key numbers</b> against last week", "Read <b>Needs attention</b> and confirm each item has an owner", "Open any chart that moved and <b>write one line why</b>", "Send the Director <b>three points and any decision needed</b>"], "chk": "Every item in Needs attention has <b>an owner and a date</b>", "bp": ["Lead with <b>what changed</b>", "Ask for <b>one decision at a time</b>", "Keep the summary to <b>one screen</b>"]}, "flow": {"t": "How the data flows", "own": "Business system owner", "when": "Each term, and after any system change", "time": "Reviewed <b>before each term</b>", "esc": "A broken feed goes to HUIT the same day", "steps": ["Confirm each <b>feed ran</b> on its date", "Check <b>row counts</b> in and out", "Note any <b>new field or system</b>", "Update the diagram and the <b>data dictionary</b>"], "chk": "Every arrow has <b>an owner and a schedule</b>", "bp": ["<b>One owner</b> per feed", "Counts checked <b>both ways</b>", "Diagram updated <b>the same week</b> as a change"]}, "schools": {"t": "Schools scorecard", "own": "Operations lead \u00b7 School contacts", "when": "Weekly in term, daily in registration weeks", "time": "Each School has its numbers <b>by Monday</b>", "esc": "A School below <b>88% on time</b> two weeks running gets a call from me", "steps": ["Sort by <b>on-time rate</b>", "Open each School below target and read <b>which cases are late</b>", "Send each School <b>its own list</b>", "Agree <b>one fix</b> and a date"], "chk": "Every School below target has <b>a named fix</b>", "bp": ["Share numbers <b>with</b> Schools, not about them", "Compare a School <b>to its own trend</b>", "Thank Schools that <b>improve</b>"]}, "deadlines": {"t": "Federal deadlines", "own": "Operations lead \u00b7 DSOs", "when": "Daily in registration weeks", "time": "Every rule <b>60% started</b> inside 60 days", "esc": "A rule under 60% goes to me, then the Director", "steps": ["Read rules due in the next <b>60 days</b>", "Check <b>percent done</b> for each", "Assign extra hands where a School is behind", "Update the <b>daily count</b>"], "chk": "No federal date is <b>missed</b>", "bp": ["<b>One calendar</b> of federal dates", "Start early: <b>60 days</b> out", "Daily counts in <b>peak weeks</b>"]}, "risks": {"t": "Risks and decisions", "own": "Associate Director \u00b7 Director decides", "when": "Weekly, in the Friday report", "time": "Each decision request answered <b>within 5 business days</b>", "esc": "A decision that would miss a federal date is raised <b>the same day</b>", "steps": ["List each <b>decision waiting</b> with its options", "Show <b>federal dates at risk</b>", "Show Schools <b>more than 30 days late</b>", "Ask for <b>one decision per item</b>"], "chk": "Every item has <b>a decision or a date</b>", "bp": ["Bring <b>options, not only problems</b>", "State the <b>cost of waiting</b>", "Close each item <b>in writing</b>"]}, "week": {"t": "My week", "own": "Associate Director", "when": "Every morning, and the Monday huddle", "time": "Escalations cleared <b>within 5 business days</b>", "esc": "Past <b>30 days</b>, the Director is told in the Friday report", "steps": ["Open <b>Escalated to me</b>, oldest first", "Check each <b>follow-up</b> due this week", "Host the <b>Monday huddle</b>", "Send the <b>Friday report</b>"], "chk": "No case on the list gets <b>older without a note</b>", "bp": ["Oldest first, <b>every day</b>", "A note on every case <b>you touch</b>", "Keep the rhythm <b>even in peak weeks</b>"]}, "warn": {"t": "Early warning", "own": "Associate Director \u00b7 operations lead", "when": "Daily glance, full review on Mondays", "time": "A red sign gets an owner <b>the same day</b>", "esc": "Two red signs at once go to the Director", "steps": ["Read the <b>nine warning signs</b>", "Open any sign that turned <b>amber or red</b>", "Look at the <b>cases at risk</b> list", "Open the <b>scenario</b> and follow its steps"], "chk": "Every red sign has <b>an owner and a step</b>", "bp": ["Act on <b>trends</b>, not single points", "Use the <b>scenario steps</b> as written", "Write what worked into the <b>playbook</b>"]}, "play": {"t": "Case playbook", "own": "Operations lead keeps it current", "when": "Reviewed every term", "time": "Updated <b>within a week</b> of any rule change", "esc": "A scenario with no owner comes to me", "steps": ["Pick the School", "Open the <b>scenario</b>", "Follow the <b>stages and response steps</b>", "Use the <b>RACI</b> to see who acts"], "chk": "Every scenario has <b>one Accountable owner</b>", "bp": ["One playbook, <b>every School</b>", "Plain words in every step", "Review after <b>every rule change</b>"]}, "raci": {"t": "RACI", "own": "Associate Director", "when": "Each term, and when the team changes", "time": "Reviewed <b>each term</b>", "esc": "Two Accountable owners on one process is fixed <b>the same week</b>", "steps": ["Read each process <b>left to right</b>", "Confirm <b>exactly one A</b> per process", "Check that every R has <b>time to do it</b>", "Share changes with the team"], "chk": "<b>One Accountable</b> per process, always", "bp": ["<b>R does</b>, <b>A answers</b>", "Consult <b>before</b>, inform <b>after</b>", "Update when <b>people change</b>"]}, "billing": {"t": "Billing and disputes", "own": "Operations billing \u00b7 Campus Services Finance", "when": "Monthly close, weekly aging check", "time": "Invoices by the <b>8th</b>. Disputes answered in <b>10 business days</b>", "esc": "Over <b>90 days</b> unpaid goes to the Director", "steps": ["Build the <b>monthly statements</b>", "Check <b>aging</b> every week", "Work each <b>dispute</b> by its date", "Send Finance the <b>accrual status</b>"], "chk": "Every invoice line <b>matches a completed service</b>", "bp": ["No status details <b>on an invoice</b>", "<b>Separate</b> billing and reconciling", "Follow up <b>every week</b> after 60 days"]}, "queue": {"t": "Case queue", "own": "Operations staff \u00b7 each owner", "when": "Every morning", "time": "No case past its target <b>without a note</b>", "esc": "Past <b>14 days</b> late goes to me", "steps": ["Filter to <b>your cases</b>", "Sort by <b>due date</b>", "Open each case and <b>mark steps done</b>", "Export to Excel only if you will work <b>offline</b>, and send it back <b>encrypted</b>"], "chk": "Every open case has <b>a next step and a date</b>", "bp": ["Work <b>oldest first</b>", "Mark steps done <b>as you go</b>", "Never move a case <b>without a reason</b>"]}, "inbox": {"t": "Email intake", "own": "Operations staff \u00b7 each owner", "when": "All day, checked at <b>9 a.m.</b> and <b>2 p.m.</b>", "time": "Urgent in <b>1</b>, Soon in <b>2</b>, Routine in <b>3</b> business days", "esc": "An Urgent email with no reply by end of day comes to me", "steps": ["Clear <b>Needs a person</b> first", "Reply to <b>Urgent</b>, then <b>Reply due today</b>", "Fix any email <b>sorted wrong</b>", "Check <b>20 sorted emails</b> a week"], "chk": "No reply date <b>missed</b>", "bp": ["The receipt <b>never answers eligibility</b>", "One email, <b>one owner</b>", "Keep the <b>queue number</b> in every reply"]}, "team": {"t": "Workload", "own": "Associate Director", "when": "Monday huddle", "time": "Balanced <b>by Monday noon</b>", "esc": "Anyone above <b>120%</b> gets work moved that day", "steps": ["Compare <b>open cases by person</b>", "Check <b>advisor handoffs</b> waiting", "Look at <b>overdue by type</b>", "Move work and <b>tell the people affected</b>"], "chk": "No one above <b>120%</b> of the team average", "bp": ["Balance <b>before</b> people are overloaded", "Watch handoffs, where work <b>waits</b>", "Cross-train for <b>peak weeks</b>"]}, "sops": {"t": "Procedures", "own": "Operations lead keeps them current", "when": "Reviewed every term", "time": "Updated <b>within a week</b> of a process change", "esc": "A procedure older than <b>one year</b> is reviewed", "steps": ["Find the procedure by <b>group</b>", "Follow the <b>numbered steps</b>", "Use the <b>draft emails</b>", "Suggest a fix if a step is <b>wrong</b>"], "chk": "Every procedure has <b>an owner and a review date</b>", "bp": ["One procedure, <b>one owner</b>", "Written so a <b>new person</b> can follow it", "Updated <b>the same week</b> as a change"]}, "person": {"t": "Profile", "own": "The person\u2019s advisor \u00b7 operations", "when": "When a case opens or a question comes in", "time": "Record checked <b>before every form</b>", "esc": "A record that does not match the School goes to the advisor", "steps": ["Check <b>program dates</b> and status", "Read the <b>open cases</b>", "Look at the <b>timeline</b>", "Use only what you need"], "chk": "The record <b>matches the School file</b>", "bp": ["Look only at <b>what the task needs</b>", "Note every change <b>with a reason</b>", "Never share a record <b>outside the role</b>"]}, "roster": {"t": "Find a person", "own": "All staff", "when": "As needed", "time": "-", "esc": "-", "steps": ["Search by <b>name or case number</b>", "Use <b>sounds-like</b> for spelling differences", "Filter by <b>School</b>", "Open the profile"], "chk": "You opened the <b>right person</b>: check the date of birth or ID on file", "bp": ["Confirm identity with <b>two details</b>", "Search, do not <b>browse</b>", "Close the record when done"]}, "mine": {"t": "Their view: my status", "own": "The student or scholar \u00b7 advisor", "when": "When the person checks their status", "time": "Status shown is <b>today\u2019s</b>", "esc": "Anything wrong goes to the advisor", "steps": ["Read <b>what to do</b>", "Check <b>requests</b> and their dates", "Look at <b>key dates</b>", "Contact the advisor if anything is wrong"], "chk": "The person knows <b>the next step and its date</b>", "bp": ["Plain words, <b>no codes</b>", "Dates <b>in bold</b>", "One clear <b>next step</b>"]}, "ask": {"t": "Their view: questions", "own": "Advisors review the answers each term", "when": "Answers reviewed <b>each term</b> and after any rule change", "time": "Updated <b>within a week</b> of a rule change", "esc": "A question with no answer becomes an email to HIO", "steps": ["Pick a question or type one", "Read the <b>deadline, what you need and who acts</b>", "Follow the official link", "Email HIO if it is not covered"], "chk": "Every answer has <b>a source and a review date</b>", "bp": ["Answers <b>never decide eligibility</b>", "Bold the <b>dates and what is needed</b>", "Review after <b>every rule change</b>"]}};
 Object.assign(PGSOP, {
+ dec: {t: 'Director decisions', own: 'Associate Director prepares · Director decides', when: 'Every Friday, with the weekly update', time: 'Ready by <b>Friday noon</b>', esc: 'A decision not made by its date goes on the next leadership agenda', steps: ['Check each area’s <b>headline against last week</b>', 'Bring <b>one decision per area</b>, with options', 'Name the <b>institutional partner</b> and the ask', 'Record the <b>decision and its date</b>'], chk: 'Every decision has <b>options, a recommendation and a date</b>', bp: ['Decisions, <b>not status</b>', 'Options with <b>cost and effect</b>', 'Partners asked <b>early</b>']},
  fcast: {t: 'Forecasts', own: 'Associate Director', when: 'Every Monday, and after each registration batch', time: 'Updated <b>by Monday noon</b>', esc: 'A School expected under <b>95%</b> gets a call that week', steps: ['Read the <b>Schools expected lowest</b>', 'Send each School its <b>records at risk</b>', 'Check the <b>demand forecast</b> against last week', 'Move <b>disputes at risk</b> to the Director'], chk: 'Every School under target has <b>a named step and a date</b>', bp: ['Operational factors <b>only</b>', 'Compare the estimate with <b>what happened</b>', 'A forecast plans time, <b>an advisor decides</b>']},
  cap: {t: 'Capacity', own: 'Associate Director', when: 'Monthly, and before each registration season', time: 'Plan agreed <b>3 weeks before</b> the busy month', esc: 'Any month over <b>100%</b> goes to the Director with options', steps: ['Check <b>hours needed</b> against hours available', 'Try <b>temporary staff</b> or moving work', 'Agree <b>DSO review time</b> with the advising leads', 'Record the <b>decision and the date</b>'], chk: 'No month over <b>100%</b> without an agreed plan', bp: ['Plan <b>before</b> the peak', 'Count holidays and <b>recess</b>', 'Projected savings are <b>labeled projected</b>']},
  deps: {t: 'Dependents', own: 'The principal’s advisor · Operations prepares', when: 'Daily, with the principal’s case', time: 'Same day as the <b>principal’s step</b>', esc: 'A dependent step past date goes to the <b>advisor lead</b>', steps: ['Open the <b>principal’s case</b>', 'Prepare each <b>dependent record</b> to match', 'Issue <b>with</b> the principal, never after', 'Tell the family <b>what changed</b>'], chk: 'No dependent record <b>behind its principal</b>', bp: ['One change, <b>every record</b> in the family', 'Names and IDs stay <b>in ISSM</b>', 'Families get <b>plain-language</b> notes']}});
@@ -3152,8 +3408,10 @@ body.stu-mode{background:#eef1f4}
   const e = s => String(s).replace(/[&<>"]/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;'}[c]));
   const d = s => { const [y, m, dd] = s.split('-'); return new Date(+y, m - 1, +dd).toLocaleDateString('en-US', {month: 'short', day: 'numeric', year: 'numeric'}); };
   const html = () => `<div class="preg"><p class="preg-h">One register, used by every page and by Ask HIO. All rules verified <b>${d(P.verified)}</b>. ${e(P.cadence)}. Owner: ${e(P.owner)}.</p><div class="preg-t"><table><thead><tr><th>Area</th><th>Rule</th><th>Status</th><th>Source</th><th>Verified</th></tr></thead><tbody>${P.items.map(i => `<tr><td>${e(i.area)}</td><td>${e(i.rule)}</td><td><span class="preg-s ${/force/.test(i.status) ? 'ok' : 'warn'}">${e(i.status)}</span></td><td><a href="${i.url}" target="_blank" rel="noopener">${e(i.src)}</a></td><td>${d(i.verified)}</td></tr>`).join('')}</tbody></table></div><p class="preg-n">Operational guidance only. Whether a rule applies to a particular student or scholar is an advisor’s decision.</p></div>`;
-  const fill = () => document.querySelectorAll('[data-policy-reg]:not([data-done])').forEach(x => { x.innerHTML = html(); x.dataset.done = 1; });
-  const st = document.createElement('style'); st.textContent = '.preg{margin:8px 0}.preg-h,.preg-n{font-size:13.5px;color:#5d6970;margin:4px 0}.preg-t{overflow-x:auto}.preg table{border-collapse:collapse;width:100%;font-size:13.5px}.preg th,.preg td{border-bottom:1px solid #dfe3e1;padding:6px 8px;text-align:left;vertical-align:top}.preg th{background:#f6f7f5}.preg-s{display:inline-block;border-radius:10px;padding:1px 8px;font-size:12.5px;white-space:nowrap}.preg-s.ok{background:#e6f2ef}.preg-s.warn{background:#f7efe1}';
+  const DD = window.HIO_DATA, fd = v => /^\d{4}-/.test(v || '') ? d(v) : (v === 'rolling' ? 'Rolling' : (v || '—'));
+  const dhtml = () => !DD ? '' : `<div class="preg"><p class="preg-h">One deadline register. <b>Federal</b> dates come from regulation, <b>internal</b> dates are HIO’s own targets, and <b>planning</b> notes are assumptions to confirm. Verified <b>${d(DD.verified)}</b>; confirm each regulatory date against its source before relying on it.</p><div class="preg-t"><table><thead><tr><th>Requirement and source</th><th>Population</th><th>Federal deadline</th><th>Internal deadlines</th><th>Team</th><th>Escalation</th><th>Completion evidence</th></tr></thead><tbody>${DD.deadlines.map(x => { const r = DD.policy.find(p => p.id === x.rule); return `<tr><td><b>${e(x.req)}</b><br>${r ? `<a href="${r.url}" target="_blank" rel="noopener">${e(r.src)}</a>` : ''}</td><td>${e(x.pop)}</td><td><b>${fd(x.fed)}</b><br><span class="preg-p">${e(x.fedBasis)}</span></td><td>${x.internal.map(i => `<b>${fd(i[0])}</b> ${e(i[1])}`).join('<br>')}</td><td>${e(x.team)}</td><td>${e(x.esc)}</td><td>${e(x.evidence)}</td></tr>`; }).join('')}</tbody></table></div></div>`;
+  const fill = () => { document.querySelectorAll('[data-policy-reg]:not([data-done])').forEach(x => { x.innerHTML = html(); x.dataset.done = 1; }); document.querySelectorAll('[data-deadline-reg]:not([data-done])').forEach(x => { x.innerHTML = dhtml(); x.dataset.done = 1; }); };
+  const st = document.createElement('style'); st.textContent = '.preg{margin:8px 0}.preg-h,.preg-n{font-size:13.5px;color:#5d6970;margin:4px 0}.preg-t{overflow-x:auto}.preg table{border-collapse:collapse;width:100%;font-size:13.5px}.preg th,.preg td{border-bottom:1px solid #dfe3e1;padding:6px 8px;text-align:left;vertical-align:top}.preg th{background:#f6f7f5}.preg-s{display:inline-block;border-radius:10px;padding:1px 8px;font-size:12.5px;white-space:nowrap}.preg-s.ok{background:#e6f2ef}.preg-s.warn{background:#f7efe1}.preg-p{font-size:12.5px;color:#5d6970}';
   document.head.appendChild(st);
   fill(); new MutationObserver(fill).observe(document.body, {childList: true, subtree: true});
 })();
