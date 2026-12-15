@@ -15,13 +15,13 @@ Work sample by Narissara Khomkhai for the Harvard International Office **Associa
 - Scope section includes a proposed decision-rights table: what the Associate Director owns, what is recommended to the Director, and what stays with HUIT, Finance, OGC or ITCRB
 - Program and project management section: 12-month three-tranche portfolio, benefits register, program board, capacity/dependency rules, then the 90-day project charter, WBS, critical path, RAID log, change control, stakeholder cadence and closure
 - Newcomer services queue: nine sample records with intake owner, assigned advisor, stage, progress and next action; filters for unassigned, assigned, needs correction and past due
-- Each work-area popup now has a command center with simulated progress tracking, an automation flow with a human checkpoint, RACI and a delivery gate, plus a section-level portfolio progress summary
+- Each work-area popup has an operational view, Area progress and coordination: progress counted from completed deliverables and gate evidence (Record milestone completion), an automation flow with a human checkpoint, RACI and a delivery gate, plus a section-level milestone summary
 - Sample reports now print one per page: `?print=reports` builds seven scaled Letter pages with the synthetic-data label in each header; `HIO_Sample_Reports.pdf` is the regenerated seven-page version
 - Automation roadmap chart in Delivery: five builds over 12 weeks with cumulative hours saved to 120 a month
 - Modernization popup aligned to HUIT Enterprise Architecture/HEART, ITCRB/MYTP, security, accessibility, AI governance and vendor review
 - AI triage concept with RAG citations, public-content-only scope, human handoff and evaluation; no live case advice
 - Work-sample-only content: no years of experience, citizenship, prior-employer metrics or resume-style evidence; those belong in a separate career profile
-- Scope & assumptions section explains role assumptions, access, team size and evidence standard, and keeps the working organization chart
+- Scope & assumptions section explains role assumptions, access, team size and evidence standard, and shows an institutional partnership map (HIO, Schools, HUIT, Campus Services Finance, the Office of the General Counsel, affiliated hospitals, Privacy and Security) with hand-offs, not reporting lines
 - Country data section: OIRA 2019-20 to 2025-26 unique nonresident totals, three planning scenarios, and an explanation of the OIRA country × School denominator problem
 - Workflow management board (one queue, six stages, WIP limits) and a stress-test plan with sample peak scenarios
 - Registration report includes a student ID / advisor follow-up queue, presented as a filtered view of ISSM/ISD rather than a second tracker
@@ -39,4 +39,15 @@ Work sample by Narissara Khomkhai for the Harvard International Office **Associa
 
 All figures except HIO's published counts are synthetic. This is not a Harvard document.
 
-The web version is the current one. Federal-policy statuses were verified on **November 24, 2026**; recheck before relying on them.
+The web version is the current one. Federal-policy statuses were verified on **December 10, 2026**. Every rule, its source link and its verification date live in one file, `policy-register.js`, which the overview, the tracker, Team views and Ask HIO all read. Recheck before relying on them.
+
+## Review round, December 2026
+
+- **Overview priorities.** Four cards under the header, each opening its records with team, action and deadline: registration readiness (42.1% validated, 776 of 1,844), 83 overdue service cases, $14,600 in billing review (41 draft charges on unfinished cases) and 120 hours a month of projected automation capacity. Below them, four connected flows link the twelve responsibilities: student and scholar lifecycle, systems and information, service and financial, people and operations. The population statistics stay as context.
+- **Service to cash.** Charges on cases that are not complete are draft charges, kept out of invoices, accruals and receivables. Every billing line sits in one stage (draft, unconfirmed, in hospital review and accrued at quarter end, invoiced, paid), with an eight-check trail and its evidence. Reports computed from the same lines: earned by month with a run-rate forecast, hospital aging, unbilled completed services, unconfirmed charges, the quarter accrual, card disputes, dispute aging and a revenue sensitivity panel.
+- **Scope and definitions.** Team views shows the 575 open service cases; the tracker's 2,419 adds the 1,844 spring registration records, which run as batches with their own capacity line. Exception counts are defined in the data dictionary: 326 flagged records office-wide, 19 batch exceptions in Batch 7, and 57 in the illustrative Feb 22 escalation queue.
+- **Policy register.** One file, `policy-register.js`, holds every rule with its source link, status and verification date (December 10, 2026). The overview, the tracker's Risks page, Team views and Ask HIO all read it.
+- **New tracker pages.** Forecasts (registration completion by School, seasonal demand, dispute aging), Capacity (3, 4 or 5 staff, temporary staff, leave, signing officials, automation) and Dependents (2,674 linked dependent records with their own steps). Forecasts use operational factors only, never nationality or personal traits. The 310 to 190 hours a month (120 released, about 39%) is projected, not measured.
+- **Ask HIO** is a search and workflow assistant. Policy answers show their source and date, eligibility questions go to an advisor, each recommended action says why and links its procedure and date, and a person reviews everything. Views by role are simulated, not signed-in access. Example SEVIS IDs are clearly fictional test IDs (N-TEST-0001).
+- **Popups** use a single scroll area with the close button always visible.
+
