@@ -212,7 +212,7 @@ table.hm td{text-align:center}table.hm .now{background:#fbf3f5}table.hm thead th
 @media(max-width:820px){.chan,.ivw,.ivh{grid-template-columns:1fr}}
 </style></head><body>
 <div class="ban">Work sample by Narissara Khomkhai · synthetic data as of <b>December 10, 2026</b> · sized to HIO’s published 5,627 students and 4,531 scholars · not an HIO or Harvard system</div>
-<header class="brand"><div class="wrap brand-in"><a class="me" href="index.html"><span class="mh-mark" aria-hidden="true">NK</span><span class="mh-txt"><b>Narissara Khomkhai</b><small>HIO operations tracker · Associate Director of Operations &amp; Administration</small></span></a><div class="bt"><a class="cdn" href="#deadlines" title="Spring SEVIS registration deadlines by School"><b id="cdn-n">76</b><span>days to<br>Feb 24</span></a><nav class="backnav" aria-label="Back to my other pages"><a class="btn" href="index.html">‹ Work sample</a><a class="btn" href="career-profile.html">Career profile</a></nav></div></div></header>
+<header class="brand"><div class="wrap brand-in"><a class="me" href="index.html"><span class="mh-mark" aria-hidden="true">NK</span><span class="mh-txt"><b>Narissara Khomkhai</b><small>HIO operations tracker · Associate Director of Operations &amp; Administration</small></span></a><div class="bt"><a class="cdn" href="#deadlines" title="Spring SEVIS registration deadlines by School"><b id="cdn-n">76</b><span>days to<br>Feb 24</span></a><nav class="backnav" aria-label="Back to my other pages"><a class="btn" href="index.html">‹ Work sample</a><a class="btn" href="team-views.html">Team views</a><a class="btn" href="career-profile.html">Career profile</a></nav></div></div></header>
 <div class="viewbar"><div class="wrap views4" id="vtabs" aria-label="Views"></div></div>
 <nav class="top ptabs" aria-label="Pages"><div class="wrap" id="ptabs"></div></nav>
 <div class="pdd" id="pdd" role="menu" hidden></div>
@@ -2935,4 +2935,285 @@ body.stu-mode{background:#eef1f4}
   mo.observe(main, {childList: true, subtree: true});
   addEventListener('resize', wrapHero);
 })();
-</script></body></html>
+</script><!-- ASK-HIO START --><script>
+/* adapter: the tracker's full data for Ask HIO */
+(function () {
+ let PP = null;
+ const toAddr = (lab, c) => {try {const ct = mxContact(lab, c); if (ct && ct.email) return ct.name ? ct.name + ' <' + ct.email + '>' : ct.email;} catch (e) {} return lab;};
+ const NX = ['Ask for the missing documents, with the exact gap', 'Validate the record against SEVIS and the School file', 'Route to the advisor for review', 'Advisor decides, then prepare the SEVIS action', 'Designated official signs in SEVIS and tells the person'];
+ function statusUpdate(c, p) {
+  const s = SBT[c.t], lateTxt = c.du < RAW.today ? ` It is taking longer than our usual target, and I’m sorry for the wait.` : '';
+  const ask = c.sg === 0 ? 'We still need [the missing item] from you before we can continue.' : c.sg === 3 ? 'Your advisor is reviewing it now.' : c.sg === 4 ? 'It is signed and in its final step.' : 'Nothing is needed from you right now.';
+  return {label: 'Status update to ' + p.fn, person: true, info: c.sg !== 0, to: p.fn + ' ' + p.ln + ' <' + (p.fn + '.' + p.ln).toLowerCase().normalize('NFD').replace(/[^a-z.]/g, '') + '@example.edu>', cc: '', subj: `Your ${c.t} request (${c.id}): where it stands`,
+   body: `Hello ${p.fn},\n\nHere is where your ${c.t.toLowerCase()} request (${c.id}) stands: it is at the “${ST[c.sg]}” step.${lateTxt} ${ask}\n\nWe expect to finish by ${longDate(c.du < RAW.today ? RAW.today : c.du)}.${s ? ' ' + s.sla.replace(/^Target: /, 'Our target is ') + '.' : ''}\n\nThank you,\n${c.ow.split(' ')[0]}\nHIO Operations, Harvard International Office`,
+   why: ['A short status note prevents repeat emails and calls.', c.du < RAW.today ? 'The case is past HIO’s target, so the person should hear from us first.' : 'The person can plan around the expected date.']};
+ }
+ window.AXA = {
+  today: RAW.today, full: true, stageNames: ST, schools: SCH.map(s => s.code), staff: RAW.staff, advs: RAW.lk.ad,
+  people: () => PP || (PP = P.map(p => ({id: p.id, fn: p.fn, ln: p.ln, k: p.k, s: p.s, sn: (SCH.find(x => x.code === p.s) || {}).name, v: p.v, l: p.l, ad: p.ad, en: p.en}))),
+  cases: () => C,
+  nextStep: c => {const n = nextStep(c), s = SBT[c.t]; const R = s ? ROLES.filter(r => rx(s, r[0]) === 'R' && r[0] !== 'P').map(r => r[1]) : []; return n ? {txt: n.txt, d: n.d, who: c.sg === 3 || c.sg === 4 ? c.ad : (R[0] === 'HIO operations' ? c.ow : R[0] || c.ow)} : {txt: NX[c.sg], d: stageDates(c)[c.sg], who: c.sg >= 3 ? c.ad : c.ow};},
+  drafts: (c, p) => {
+   const s = SBT[c.t], out = [];
+   if (s) {const sd = stageDates(c); (STEPS[s.k] || []).forEach(a => {if (a[1] && a[0] >= c.sg && out.length < 2 && !out.some(o => o.key === a[1])) {try {const m = mailFor(a[1], c, s, sd[Math.min(a[0], 4)]); if (c.du < RAW.today) {const nd = longDate(addBD(RAW.today, 2)); [c.du].concat(sd).forEach(dd => {m.body = m.body.split(longDate(dd)).join(nd); m.subj = m.subj.split(longDate(dd)).join(nd);});} out.push({key: a[1], info: /issued|ready|validated|invoice|memo/.test(a[1]), label: 'To ' + String(m.to).split(',')[0], to: toAddr(m.to, c), cc: m.cc ? toAddr(m.cc, c) : '', subj: m.subj, body: m.body, why: (m.how || []).map(x => String(x).replace(/[<>&]/g, '')), person: /student|scholar|\b(he|she)\b/i.test(m.to) || m.to.indexOf(p.fn) >= 0});} catch (e) {}}});}
+   out.push(statusUpdate(c, p));
+   return out;
+  },
+  sampleName: () => {const cnt = {}; P.forEach(p => {const k = p.fn + ' ' + p.ln; cnt[k] = (cnt[k] || 0) + 1;}); const p = P.find(x => cnt[x.fn + ' ' + x.ln] === 1 && C.filter(c => c.p === x.id && c.sg < 5).length >= 2 && C.some(c => c.p === x.id && c.sg < 5 && late(c))); return p ? p.fn + ' ' + p.ln : 'Aarav';},
+  deadlines: () => RAW.deadlines,
+  procs: () => SCEN.map(s => ({id: s.k, n: s.t, trig: s.trig, time: s.sla, type: s.data, own: (ROLES.find(r => rx(s, r[0]) === 'A') || ['', ''])[1], steps: s.resp.map(t => ['', String(t).replace(/[<>&]/g, '')]), esc: ''})),
+  openProc: true,
+  open: (k, id) => {if (k === 'person') {PF = id; go('person');} else if (k === 'case') pushDlg(() => casePop(id)); else if (k === 'proc') pushDlg(() => scenPop(id, ''));},
+  queue: f => {QF = {s: f.s || '', g: '', t: f.t || '', sg: f.sg != null ? String(f.sg) : '', ow: f.ow || '', late: !!f.late, q: ''}; QS = null; QP = 0; go('queue');}
+ };
+})();
+
+/* ===== Ask HIO · internal assistant (shared by the tracker and Team views) =====
+   Needs a host adapter AXA = {today, people(), cases(), procFor(type), stageNames, nextStep(c), drafts(c, p), open(kind, id, q), full: bool, where}
+   Runs in the browser on the page's own synthetic data. No AI service is called. */
+(function () {
+ const A = window.AXA; if (!A) return;
+ const T = A.today, ST = A.stageNames;
+ const e = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'}[c]));
+ const Pd = d => new Date(d + 'T12:00:00'), ISO = t => {const x = new Date(t); return x.getFullYear() + '-' + String(x.getMonth() + 1).padStart(2, '0') + '-' + String(x.getDate()).padStart(2, '0');};
+ const add = (d, n) => ISO(Pd(d).getTime() + n * 864e5), days = d => Math.round((Pd(d) - Pd(T)) / 864e5);
+ const WD = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'], MO = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+ const nice = d => {if (!d) return ''; const x = Pd(d); return WD[x.getDay()] + ', ' + MO[x.getMonth()] + ' ' + x.getDate();};
+ const HOL = new Set(['2026-11-26', '2026-11-27', '2027-01-18', '2027-02-15', '2027-05-31', '2027-06-18', '2027-07-05']);
+ const closed = d => {const w = Pd(d).getDay(); return w === 0 || w === 6 || HOL.has(d) || (d >= '2026-12-21' && d <= '2027-01-01');};
+ const fwdW = d => {while (closed(d)) d = add(d, 1); return d;}, back = d => {while (closed(d)) d = add(d, -1); return d;};
+ const addW = (d, n) => {while (n > 0) {d = add(d, 1); if (!closed(d)) n--;} return d;};
+ const left = d => {const n = days(d); return n === 0 ? 'today' : n === 1 ? 'tomorrow' : n < 0 ? (-n) + ' days late' : 'in ' + n + ' days';};
+ const RISK = {
+  'SEVIS registration': 'the student can fall out of status if not registered by the federal date', 'SEVIS validation': 'the SEVIS record can be terminated if arrival is not confirmed within 30 days of the start date',
+  'Travel signature': 'the person may travel without a valid signature and have trouble re-entering the U.S.', 'OPT recommendation': 'the student may miss the 30-day USCIS filing window',
+  'STEM OPT extension': 'the student may have to stop working when OPT ends', 'CPT authorization': 'the student cannot start the required internship', 'I-20 issuance': 'the student may not get a visa appointment in time',
+  'DS-2019 issuance': 'the scholar may start late', 'J-1 extension': 'the scholar’s status ends with the current DS-2019', 'Program extension': 'the program end date passes without an extension',
+  'H-1B petition': 'the scholar may not be able to start on time', 'End of program': 'the record and the billing stay open after the person has left', 'Transfer out': 'the new school cannot issue its form on time',
+  'Reduced course load': 'the student may drop below full time without authorization'};
+ const FED = {'SEVIS registration': 1, 'SEVIS validation': 1, 'OPT recommendation': 1, 'Program extension': 1, 'J-1 extension': 1};
+ /* ---------- name matching: exact, prefix, sounds-like, one typo ---------- */
+ const sdx = s => {s = s.toUpperCase().replace(/[^A-Z]/g, ''); if (!s) return ''; const m = {B: 1, F: 1, P: 1, V: 1, C: 2, G: 2, J: 2, K: 2, Q: 2, S: 2, X: 2, Z: 2, D: 3, T: 3, L: 4, M: 5, N: 5, R: 6}; let o = s[0], last = m[s[0]] || ''; for (let i = 1; i < s.length && o.length < 4; i++) {const c = m[s[i]] || ''; if (c && c !== last) o += c; if (!'HW'.includes(s[i])) last = c;} return (o + '000').slice(0, 4);};
+ const ed1 = (a, b) => {if (Math.abs(a.length - b.length) > 1) return false; let i = 0, j = 0, d = 0; while (i < a.length && j < b.length) {if (a[i] === b[j]) {i++; j++; continue;} if (++d > 1) return false; if (a.length > b.length) i++; else if (b.length > a.length) j++; else {i++; j++;}} return d + (a.length - i) + (b.length - j) <= 1;};
+ const norm = s => String(s).toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '');
+ let IDX = null;
+ const index = () => IDX || (IDX = A.people().map(p => ({p, f: norm(p.fn), l: norm(p.ln), fs: sdx(p.fn), ls: sdx(p.ln)})));
+ function findPeople(q, lim = 10) {
+  const w = norm(q).split(/[\s,]+/).filter(x => x.length > 1); if (!w.length) return [];
+  const out = [];
+  index().forEach(x => {
+   let sc = 0, how = 'name';
+   for (const t of w) {
+    if (x.f === t || x.l === t) sc += 3; else if (x.f.startsWith(t) || x.l.startsWith(t)) sc += 2; else if (t.length > 3 && (ed1(x.f, t) || ed1(x.l, t))) {sc += 1.5; how = 'typo';} else if (t.length > 2 && /[aeiouy]/.test(t) && (sdx(t) === x.fs || sdx(t) === x.ls)) {sc += 1; how = 'sounds';} else {sc = -1; break;}
+   }
+   if (sc > 0) out.push({p: x.p, sc, how});
+  });
+  out.sort((a, b) => b.sc - a.sc || (a.p.ln < b.p.ln ? -1 : 1)); const top = out.length ? out[0].sc : 0, best = out.filter(r => r.sc === top); best.total = best.length; return best.slice(0, lim);
+ }
+ /* ---------- query understanding ---------- */
+ const TYPES = [['opt', 'OPT recommendation'], ['stem', 'STEM OPT extension'], ['cpt', 'CPT authorization'], ['travel', 'Travel signature'], ['i-20', 'I-20 issuance'], ['i20', 'I-20 issuance'], ['ds-2019', 'DS-2019 issuance'], ['ds2019', 'DS-2019 issuance'], ['j-1', 'J-1 extension'], ['j1', 'J-1 extension'], ['h-1b', 'H-1B petition'], ['h1b', 'H-1B petition'], ['transfer', 'Transfer out'], ['reduced', 'Reduced course load'], ['rcl', 'Reduced course load'], ['registration', 'SEVIS registration'], ['validation', 'SEVIS validation'], ['arrival', 'SEVIS validation'], ['extension', 'Program extension'], ['end of program', 'End of program'], ['departure', 'End of program']];
+ function parse(q) {
+  const ql = norm(q), f = {};
+  if (/\b(how|what is|what's|procedure|steps|rule|who does)\b/.test(ql)) f.how = true;
+  for (const [k, t] of TYPES) if (ql.includes(k)) {f.t = t; if (k === 'opt' && ql.includes('stem')) f.t = 'STEM OPT extension'; break;}
+  A.schools.forEach(s => {if (new RegExp('\\b' + s.toLowerCase() + '\\b').test(ql)) f.s = s;});
+  A.staff.forEach(s => {const n = norm(s.split(' ')[0]); if (new RegExp('\\b' + n + '\\b').test(ql)) f.ow = s;});
+  A.advs.forEach(s => {if (ql.includes(norm(s))) f.ad = s;});
+  const am = ql.match(/advisor\s*(\d)/); if (am && !f.ad) f.ad = (ql.includes('scholar') ? 'Scholar advisor ' : 'Student advisor ') + am[1];
+  if (/\b(late|overdue|behind|past due)\b/.test(ql)) f.late = true;
+  if (/\b(this week|due soon|next 7)\b/.test(ql)) f.week = true;
+  if (/\btoday\b/.test(ql)) f.today = true;
+  if (/\b(recess|break|holiday)\b/.test(ql)) f.recess = true;
+  ST.forEach((n, i) => {if (i < 5 && ql.includes(norm(n))) f.sg = i;});
+  if (/\breview\b/.test(ql) && f.sg == null) f.sg = 3;
+  if (/deadline|federal|registration progress|how many/.test(ql)) f.num = true;
+  const idm = q.match(/\b([HC]\d{3,6})\b/i); if (idm) f.id = idm[1].toUpperCase();
+  return f;
+ }
+ const filterCases = f => A.cases().filter(c => c.sg < 5 && (!f.t || c.t === f.t) && (!f.s || c.s === f.s) && (!f.ow || c.ow === f.ow) && (!f.ad || c.ad === f.ad) && (f.sg == null || c.sg === f.sg) && (!f.late || c.du < T) && (!f.week || (days(c.du) >= 0 && days(c.du) <= 7)) && (!f.today || c.du === T) && (!f.recess || (c.du >= '2026-12-21' && c.du <= '2027-01-08')));
+ /* ---------- recommendations ---------- */
+ function recs(p, cs) {
+  const R = [];
+  cs.filter(c => c.sg < 5).sort((a, b) => a.du < b.du ? -1 : 1).forEach(c => {
+   const n = A.nextStep(c);
+   if (c.du < T && -days(c.du) > 14) R.push({pr: 0, txt: `Escalate ${c.t.toLowerCase()} (${c.id}) to the Associate Director: ${-days(c.du)} days late.`, who: 'Associate Director', d: addW(T, 1), c});
+   if (c.du >= '2026-12-21' && c.du <= '2027-01-08') R.push({pr: 1, txt: `Finish ${c.t.toLowerCase()} (${c.id}) before the recess, or hand it to the on-call advisor with a note.`, who: c.ow, d: '2026-12-18', c});
+   if (n) R.push({pr: c.du < T ? 1 : 2, txt: n.txt + ` (${c.t}, ${c.id})`, who: n.who || c.ow, d: n.d < T ? addW(T, 1) : fwdW(n.d), c});
+  });
+  const de = p.en ? days(p.en) : 999;
+  if (de >= 0 && de <= 60 && !cs.some(c => c.sg < 5 && /extension|End of program|OPT/.test(c.t))) R.push({pr: 1, txt: `Program ends ${nice(p.en)} (${de} days). Ask the School whether to extend, start OPT or close out.`, who: 'School contact', d: back(add(p.en, -30)) < T ? addW(T, 2) : back(add(p.en, -30))});
+  return R.sort((a, b) => a.pr - b.pr || (a.d < b.d ? -1 : 1)).slice(0, 4);
+ }
+ /* ---------- tone and situation on any draft ---------- */
+ const TONES = [['dip', 'Diplomatic'], ['warm', 'Warm'], ['neu', 'Neutral'], ['firm', 'Firm'], ['esc', 'Escalation']];
+ const SITS = [['first', 'First ask'], ['remind', 'Reminder'], ['late', 'Past the date'], ['break', 'Before the recess'], ['push', 'They pushed back'], ['new', 'New to this']];
+ const OPEN = {
+  first: {dip: 'I hope your week is going well.', warm: 'I hope you’re doing well.', neu: '', firm: '', esc: 'I’ve copied {esc} so we can settle this quickly.'},
+  remind: {dip: 'I’m following up on my earlier note, in case it got buried.', warm: 'Just a gentle follow-up, since I know this is a busy time.', neu: 'A reminder about the item below.', firm: 'This is my second note about the item below.', esc: 'I’ve written before about this, so I’ve copied {esc} to help.'},
+  late: {dip: 'I wanted to check in, since this is now past its target date.', warm: 'I noticed this is still open past its target date, and I want to help.', neu: 'This is past its target date.', firm: 'This is past its target date and now needs attention.', esc: 'This is past its target date, so I’ve copied {esc}.'},
+  break: {dip: 'Most Harvard offices close December 21 to January 1, so I’d like to settle this before the recess.', warm: 'I know everyone is wrapping up before the recess, so I’ll keep this short.', neu: 'Most Harvard offices are closed December 21 to January 1. Federal dates keep running.', firm: 'Offices close December 21 and federal dates keep running, so this can’t wait until January.', esc: 'Because offices close December 21, I’ve copied {esc} so we can settle this this week.'},
+  push: {dip: 'Thank you for letting me know about the timing. Here is the simplest way to keep this on track.', warm: 'Thank you for being honest about the timing. Let’s make this as easy as we can.', neu: 'Thanks for the note about timing. Here are the options.', firm: 'I understand the timing is hard. The date is fixed, so here is the quickest way to meet it.', esc: 'I understand the timing is hard. Because the date is fixed, I’ve copied {esc} so we can agree on the best option.'},
+  new: {dip: 'Since this may be new to you, here is what is needed and why.', warm: 'Welcome! Here is a short guide, and I’m glad to walk through it with you.', neu: 'Here is what is needed and why.', firm: 'Here is what is needed and the date it is due.', esc: 'Here is what is needed. I’ve copied {esc} so everyone has the same picture.'}};
+ const CLOSE = {dip: 'If anything is getting in the way, just tell me and we’ll work it out.', warm: 'I’m happy to help with any part of it.', neu: '', firm: 'If there is a problem, please reply today.', esc: 'A short call works too, if that is easier.'};
+ function shape(d, tone, sit) {
+  const esc = d.escN || 'the Associate Director', o = OPEN[sit][tone].replace('{esc}', esc);
+  const P = d.body.replace(/\r/g, '').split(/\n\s*\n/);
+  let greet = /,\s*$/.test(P[0]) && P[0].length < 60 ? P.shift() : 'Hello,';
+  greet = tone === 'warm' || tone === 'dip' ? greet.replace(/^Hello\b/, 'Hi') : greet.replace(/^Hi\b/, 'Hello');
+  const lastP = P[P.length - 1] || '', sign = P.length > 1 && lastP.split('\n').length <= 5 && /^(Thank|Thanks|Many thanks|Best|Kind regards|Warm regards|Regards|Sincerely|Safe travels|With thanks|Welcome)/i.test(lastP.trim()) ? P.pop() : '';
+  const mid = P.slice();
+  if (o) mid.unshift(o);
+  if (!d.info) {
+   if (d.bad && (tone === 'firm' || tone === 'esc' || sit === 'late')) mid.push('If it isn’t done by ' + nice(d.due && days(d.due) < 0 ? addW(T, 2) : d.due) + ', ' + d.bad.replace(/\.$/, '') + '.');
+   else if (d.good && (tone === 'dip' || tone === 'warm')) mid.push('That way ' + d.good + '.');
+  }
+  if (sit === 'push' && d.alt) mid.push('One option: ' + d.alt + '.');
+  if (CLOSE[tone]) mid.push(CLOSE[tone]);
+  const subj = d.info && (sit === 'late' || sit === 'remind') ? d.subj : ({first: s => s, remind: s => 'Reminder: ' + s, late: s => 'Past due: ' + s, break: s => s + ' (before the recess)', push: s => 'Timing options: ' + s, new: s => s})[sit](d.subj);
+  return {to: d.to, cc: tone === 'esc' ? [d.cc, d.escTo || 'hio-associate-director@example.edu'].filter(Boolean).join(', ') : d.cc, subj, body: [greet].concat(mid, sign ? [sign] : []).join('\n\n')};
+ }
+ function suggest(d) {
+  if (d.info) return [d.person ? 'warm' : 'dip', 'first', 'This is a notice, not a request, so a warm or diplomatic note with no pressure fits, even if the case ran late.'];
+  const n = d.due ? days(d.due) : 99;
+  if (n < 0) return d.person ? ['dip', 'late', 'It is past the date, and it goes to a student or scholar, so state the fact kindly and keep the federal date as a fact, not a threat.'] : ['firm', 'late', `It is ${-n} days past the date, so a firm, factual note fits.`];
+  if (d.due && d.due <= '2026-12-18') return ['dip', 'break', `It is due ${left(d.due)} and offices close Dec 21, so naming the recess explains the date without pressure.`];
+  return ['dip', 'first', 'A first, diplomatic ask is enough.'];
+ }
+ /* ---------- UI ---------- */
+ const css = `#axb{position:fixed;right:18px;bottom:18px;z-index:80;display:flex;align-items:center;gap:8px;background:#8e263e;color:#fff;border:0;border-radius:999px;padding:11px 18px;font:700 15px/1 Cambria,Georgia,serif;box-shadow:0 8px 24px rgba(0,0,0,.2);cursor:pointer}#axb:hover{background:#a5344d}#axb kbd{font:12px/1 Cambria,Georgia,serif;background:rgba(255,255,255,.2);border-radius:4px;padding:2px 5px}
+#ax{position:fixed;top:0;right:0;bottom:0;z-index:90;width:min(480px,100vw);background:#fff;border-left:1px solid #dfe3e1;box-shadow:-12px 0 32px rgba(0,0,0,.14);display:flex;flex-direction:column;font:15px/1.5 Cambria,Georgia,serif;color:#1f2a30;transform:translateX(105%);transition:transform .18s ease;visibility:hidden}#ax.on{transform:none;visibility:visible}
+#ax .axh{padding:14px 16px 10px;border-bottom:1px solid #dfe3e1}#ax .axh b{font-size:18px}#ax .axh small{display:block;color:#5d6970;font-size:12.5px}#ax .axx{float:right;background:#fff;border:1px solid #dfe3e1;border-radius:8px;padding:4px 10px;cursor:pointer;font:inherit;font-size:14px}
+#ax .axq{display:flex;gap:6px;margin-top:10px}#ax input{flex:1;font:inherit;font-size:16px;border:2px solid #8e263e;border-radius:10px;padding:9px 12px}#ax .axgo{background:#8e263e;color:#fff;border:0;border-radius:10px;padding:0 14px;font:inherit;font-weight:700;cursor:pointer}
+#ax .axc{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}#ax .axc button{background:#f6e9ec;color:#8e263e;border:0;border-radius:999px;padding:3px 11px;font:inherit;font-size:13px;cursor:pointer}
+#ax .axr{flex:1;overflow:auto;padding:14px 16px 24px}#ax h4{margin:14px 0 6px;font-size:15.5px;color:#8e263e}#ax .axcard{border:1px solid #dfe3e1;border-radius:12px;padding:10px 12px;margin:0 0 10px}#ax .axcard b{font-size:15.5px}
+#ax .axm{color:#5d6970;font-size:13.5px}#ax .axsteps{display:flex;gap:3px;margin:6px 0}#ax .axsteps i{flex:1;height:7px;border-radius:4px;background:#e6e9e7}#ax .axsteps i.d{background:#2f7d6d}#ax .axsteps i.c{background:#8e263e}
+#ax .axlate{display:inline-block;font-size:12px;font-weight:700;color:#a83232;background:#fbeaea;border-radius:999px;padding:0 8px;margin-left:4px}#ax .axok{display:inline-block;font-size:12px;font-weight:700;color:#2f7d6d;background:#e6f2ef;border-radius:999px;padding:0 8px;margin-left:4px}
+#ax ol.axrec{margin:0;padding-left:20px}#ax ol.axrec li{margin:0 0 6px}#ax .axl{display:block;width:100%;text-align:left;background:#fff;border:1px solid #dfe3e1;border-radius:10px;padding:8px 10px;margin:0 0 6px;font:inherit;cursor:pointer}#ax .axl:hover{background:#fbf5f6;border-color:#d9b3b9}
+#ax .axbtn{background:#fff;color:#8e263e;border:1px solid #8e263e;border-radius:8px;padding:4px 10px;font:inherit;font-size:13.5px;cursor:pointer;margin:2px 4px 2px 0}#ax .axbtn.f{background:#8e263e;color:#fff}
+#ax .axpills{display:flex;flex-wrap:wrap;gap:4px;margin:4px 0}#ax .axpills button{background:#fff;border:1px solid #dfe3e1;border-radius:999px;padding:2px 10px;font:inherit;font-size:13px;cursor:pointer}#ax .axpills button.on{background:#8e263e;border-color:#8e263e;color:#fff}
+#ax pre{white-space:pre-wrap;font:14px/1.5 Cambria,Georgia,serif;background:#fafaf8;border:1px solid #dfe3e1;border-radius:10px;padding:10px 12px;margin:6px 0}#ax .axwhy{background:#e7eef4;border-radius:10px;padding:8px 10px;margin:6px 0;font-size:14px}#ax .axno{background:#fbeaea;border-radius:10px;padding:8px 10px;margin:6px 0;font-size:14px}#ax .axwhy ul,#ax .axno ol{margin:2px 0 0;padding-left:18px}
+#ax .axnote{font-size:12.5px;color:#5d6970;border-top:1px solid #dfe3e1;padding:8px 16px}#ax .axmsg{color:#2f7d6d;font-size:13px;font-weight:700}
+@media (max-width:560px){#axb{right:12px;bottom:12px;padding:10px 14px}#axb kbd{display:none}}
+@media print{#axb,#ax{display:none}}`;
+ const st = document.createElement('style'); st.textContent = css; document.head.appendChild(st);
+ const btn = document.createElement('button'); btn.id = 'axb'; btn.type = 'button'; btn.innerHTML = '<span aria-hidden="true">✦</span> Ask HIO <kbd>/</kbd>'; btn.setAttribute('aria-controls', 'ax');
+ const pane = document.createElement('aside'); pane.id = 'ax'; pane.setAttribute('aria-label', 'Ask HIO internal assistant');
+ const CH = [A.sampleName ? A.sampleName() : 'Aarav', 'late travel', 'Lena due this week', 'advisor 2 review', 'due in the recess', 'how do I process OPT', 'deadlines'];
+ pane.innerHTML = `<div class="axh"><button class="axx" type="button" id="axx">Close</button><b>Ask HIO</b><small>Internal help. Type a name, an ID, or a question like “late OPT in GSAS”.</small>
+ <form class="axq" id="axf"><input id="axi" type="search" autocomplete="off" spellcheck="false" placeholder="Name, ID or question" aria-label="Ask a question"><button class="axgo" type="submit">Ask</button></form>
+ <div class="axc">${CH.map(c => `<button type="button" data-axq="${e(c)}">${e(c)}</button>`).join('')}</div></div>
+ <div class="axr" id="axr" aria-live="polite"></div>
+ <div class="axnote">Runs in your browser on this work sample’s synthetic data. No AI service is called and nothing is sent anywhere. In production, the same questions would go to a University-approved AI model reading HIO’s own records and procedures, with a person reviewing every email before it goes out.</div>`;
+ document.body.appendChild(btn); document.body.appendChild(pane);
+ const $ = s => pane.querySelector(s), R = $('#axr');
+ let last = null;
+ const openAx = q => {pane.classList.add('on'); btn.setAttribute('aria-expanded', 'true'); setTimeout(() => $('#axi').focus(), 60); if (q != null) {$('#axi').value = q; ask(q);} else if (!R.innerHTML) home();};
+ const closeAx = () => {pane.classList.remove('on'); btn.setAttribute('aria-expanded', 'false'); btn.focus();};
+ btn.onclick = () => pane.classList.contains('on') ? closeAx() : openAx();
+ $('#axx').onclick = closeAx;
+ document.addEventListener('keydown', ev => {if (ev.key === '/' && !/INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName)) {ev.preventDefault(); openAx();} else if (ev.key === 'Escape' && pane.classList.contains('on')) closeAx();});
+ $('#axf').onsubmit = ev => {ev.preventDefault(); ask($('#axi').value);};
+ pane.querySelectorAll('[data-axq]').forEach(b => b.onclick = () => {$('#axi').value = b.dataset.axq; ask(b.dataset.axq);});
+ window.AX_OPEN = openAx;
+ function home() {R.innerHTML = `<h4>What I can do</h4><div class="axcard"><b>Find a person</b><div class="axm">Type a name, even misspelled, or an ID. I show every open case, its stage and progress, the best next actions, and ready email drafts.</div></div><div class="axcard"><b>Find a group of cases</b><div class="axm">“late OPT in GSAS”, “Marco due this week”, “advisor 3 review”, “travel before the recess”.</div></div><div class="axcard"><b>Explain a procedure</b><div class="axm">“how do I process an OPT recommendation”. I show the steps, who does each, and the standard time.</div></div>`;}
+ function ask(q) {
+  q = String(q || '').trim(); if (!q) return home();
+  const f = parse(q);
+  if (f.id && f.id[0] === 'C') {const c = A.cases().find(x => x.id === f.id); if (c) return personView(A.people().find(p => p.id === c.p), c.id);}
+  if (f.id && f.id[0] === 'H') {const p = A.people().find(x => x.id === f.id); if (p) return personView(p);}
+  if (f.how) return howView(q, f);
+  if (f.num && !f.t && !f.s && !f.ow) return numView();
+  const filt = f.t || f.s || f.ow || f.ad || f.late || f.week || f.today || f.recess || f.sg != null;
+  const ppl = findPeople((q).replace(/\b(late|overdue|this week|today|due|recess|break|review|in|for|of|the|and|cases?|queue)\b/gi, ' '));
+  if (!filt && ppl.length === 1) return personView(ppl[0].p);
+  if (!filt && ppl.length) return pickView(q, ppl);
+  if (filt) return listView(q, f);
+  R.innerHTML = `<div class="axcard"><b>I didn’t find a person or a match for “${e(q)}”.</b><div class="axm">Try a first or last name, an ID like H1001 or C26001, or a phrase such as “late travel”. ${A.full ? '' : 'This page holds open cases only, so try the full tracker.'}</div>${A.full ? '' : `<p><button class="axbtn f" type="button" data-axfull="${e(q)}">Search the full tracker</button></p>`}</div>`;
+  bindR();
+ }
+ function pickView(q, L) {
+  R.innerHTML = `<h4>${L.total > L.length ? L.length + ' of ' + L.total : L.length} people match “${e(q)}”</h4>${L.total > L.length ? '<div class="axm">Add a last name or a School to narrow it, for example “' + e(L[0].p.fn + ' ' + L[0].p.ln) + '”.</div>' : ''}${L.map(r => `<button type="button" class="axl" data-axp="${r.p.id}"><b>${e(r.p.fn + ' ' + r.p.ln)}</b> <span class="axm">${r.p.id} · ${e(r.p.s)} · ${r.p.k === 'S' ? 'Student' : 'Scholar'}${r.how === 'sounds' ? ' · sounds like' : r.how === 'typo' ? ' · close spelling' : ''}</span></button>`).join('')}`;
+  bindR();
+ }
+ const caseCard = c => {const pc = Math.round(c.sg / 5 * 100); return `<div class="axcard"><b>${e(c.t)}</b> <span class="axm">${c.id}</span>${c.sg < 5 && c.du < T ? `<span class="axlate">${-days(c.du)} days late</span>` : c.sg < 5 ? '' : '<span class="axok">Closed</span>'}<div class="axsteps" role="img" aria-label="Stage ${c.sg + 1} of 6: ${e(ST[c.sg])}">${ST.slice(0, 5).map((n, i) => `<i class="${i < c.sg || c.sg === 5 ? 'd' : i === c.sg ? 'c' : ''}" title="${e(n)}"></i>`).join('')}</div><div class="axm"><b>${e(ST[c.sg])}</b> · ${pc}% · due <b>${nice(c.du)}</b>${c.sg < 5 ? ' (' + left(c.du) + ')' : ''} · ${e(c.ow)} · ${e(c.ad)}</div>${c.sg < 5 ? `<p style="margin:6px 0 0"><button class="axbtn" type="button" data-axd="${c.id}">Email drafts</button>${A.open ? `<button class="axbtn" type="button" data-axo="case:${c.id}">Open case</button>` : ''}</p>` : ''}</div>`;};
+ function personView(p, focus) {
+  if (!p) return;
+  last = p;
+  const cs = A.cases().filter(c => c.p === p.id).sort((a, b) => (a.sg === 5) - (b.sg === 5) || (a.du < b.du ? -1 : 1));
+  const op = cs.filter(c => c.sg < 5), rc = recs(p, cs), de = p.en ? days(p.en) : null;
+  R.innerHTML = `<div class="axcard" style="background:#fbf5f6"><b style="font-size:18px">${e(p.fn + ' ' + p.ln)}</b> <span class="axm">${p.id}</span><div class="axm">${p.k === 'S' ? 'Student' : 'Scholar'} · ${e(p.v || '')} · ${e(p.l || '')} · ${e(p.sn || p.s)}</div><div class="axm">Advisor <b>${e(p.ad || '—')}</b>${p.en ? ` · program ends <b>${nice(p.en)}, ${p.en.slice(0, 4)}</b>${de >= 0 && de <= 60 ? ` <span class="axlate">${de} days</span>` : ''}` : ''}</div>${A.open ? `<p style="margin:6px 0 0"><button class="axbtn" type="button" data-axo="person:${p.id}">Open full profile</button></p>` : ''}</div>
+  <h4>Best next actions</h4>${rc.length ? `<ol class="axrec">${rc.map(r => `<li>${e(r.txt)} <span class="axm">· ${e(r.who)}, by <b>${nice(r.d)}</b></span></li>`).join('')}</ol>` : '<p class="axm">Nothing needs action right now.</p>'}
+  <h4>Open cases (${op.length})</h4>${op.length ? op.map(caseCard).join('') : '<p class="axm">No open cases.</p>'}
+  ${cs.length > op.length ? `<h4>Closed (${cs.length - op.length})</h4><p class="axm">${cs.filter(c => c.sg === 5).slice(0, 6).map(c => e(c.t)).join(' · ')}</p>` : ''}`;
+  bindR();
+  if (focus) {const b = R.querySelector(`[data-axd="${focus}"]`); if (b) b.click();}
+ }
+ function draftView(c) {
+  const p = A.people().find(x => x.id === c.p);
+  const D = A.drafts(c, p).map(d => Object.assign({due: c.du, bad: RISK[c.t], good: 'the request stays on track', escN: 'the Associate Director'}, d));
+  if (!D.length) return;
+  let di = 0, tone = null, sit = null;
+  const draw = () => {
+   const d = D[di], sg = suggest(d), t = tone || sg[0], s = sit || sg[1], m = shape(d, t, s);
+   const txt = `To: ${m.to}${m.cc ? '\nCc: ' + m.cc : ''}\nSubject: ${m.subj}\n\n${m.body}`;
+   const noList = [[c.du, c.du < T ? 'Already past HIO’s target. The case shows as late on every report.' : 'HIO’s target date passes and the case shows as late.'], [addW(c.du < T ? T : c.du, 10), 'More than 14 days late: it goes to the Associate Director.']].concat(FED[c.t] ? [[addW(c.du < T ? T : c.du, 20), 'Risk: ' + String(RISK[c.t]).replace(/\.$/, '') + '.']] : [[addW(c.du < T ? T : c.du, 20), 'Risk: ' + String(RISK[c.t] || 'the person waits longer').replace(/\.$/, '') + '.']]);
+   R.innerHTML = `<p><button class="axbtn" type="button" id="axback">← ${e(p.fn + ' ' + p.ln)}</button></p><h4>${e(c.t)} · ${c.id}</h4>
+   ${D.length > 1 ? `<div class="axpills">${D.map((x, i) => `<button type="button" data-axdi="${i}" class="${i === di ? 'on' : ''}">${e(x.label)}</button>`).join('')}</div>` : `<div class="axm"><b>${e(D[0].label)}</b></div>`}
+   <div class="axwhy"><b>Suggested: ${TONES.find(x => x[0] === sg[0])[1]}, ${SITS.find(x => x[0] === sg[1])[1]}.</b> ${e(sg[2])}</div>
+   <div class="axm">Tone</div><div class="axpills">${TONES.map(x => `<button type="button" data-axt="${x[0]}" class="${x[0] === t ? 'on' : ''}">${x[1]}</button>`).join('')}</div>
+   <div class="axm">Situation</div><div class="axpills">${SITS.map(x => `<button type="button" data-axs="${x[0]}" class="${x[0] === s ? 'on' : ''}">${x[1]}</button>`).join('')}</div>
+   <pre>${e(txt)}</pre>
+   <p><button class="axbtn f" type="button" id="axcopy">Copy</button><button class="axbtn" type="button" id="axmail">Open in my email</button><span class="axmsg" id="axmsg"></span></p>
+   <div class="axwhy"><b>Why this email, why now</b><ul>${(d.why || []).concat([`Stage: <b>${e(ST[c.sg])}</b>, due <b>${nice(c.du)}</b> (${left(c.du)}).`]).map(x => `<li>${x}</li>`).join('')}</ul></div>
+   <div class="axno"><b>If no action</b><ol>${noList.filter(x => x[0] >= T).map(x => `<li><b>${nice(x[0])}</b> ${e(x[1])}</li>`).join('') || `<li>${e(noList[0][1])}</li>`}</ol></div>`;
+   R.scrollTop = 0;
+   $('#axback').onclick = () => personView(p);
+   R.querySelectorAll('[data-axdi]').forEach(b => b.onclick = () => {di = +b.dataset.axdi; tone = sit = null; draw();});
+   R.querySelectorAll('[data-axt]').forEach(b => b.onclick = () => {tone = b.dataset.axt; draw();});
+   R.querySelectorAll('[data-axs]').forEach(b => b.onclick = () => {sit = b.dataset.axs; draw();});
+   $('#axcopy').onclick = () => {try {navigator.clipboard.writeText(txt).then(() => $('#axmsg').textContent = ' Copied.');} catch (er) {}};
+   $('#axmail').onclick = () => {location.href = 'mailto:' + encodeURIComponent(m.to.includes('@') ? m.to : '') + '?' + (m.cc && m.cc.includes('@') ? 'cc=' + encodeURIComponent(m.cc) + '&' : '') + 'subject=' + encodeURIComponent(m.subj) + '&body=' + encodeURIComponent(m.body.slice(0, 1800));};
+  };
+  draw();
+ }
+ function listView(q, f) {
+  const L = filterCases(f).sort((a, b) => a.du < b.du ? -1 : 1), late = L.filter(c => c.du < T).length;
+  const desc = [f.late && 'late', f.t, f.s && 'in ' + f.s, f.ow && 'owned by ' + f.ow.split(' ')[0], f.ad && 'with ' + f.ad, f.sg != null && 'at ' + ST[f.sg], f.week && 'due this week', f.today && 'due today', f.recess && 'due Dec 21 to Jan 8'].filter(Boolean).join(', ');
+  const top = L.slice(0, 15);
+  if (!L.length) {
+   const tries = [['late', 'without “late”'], ['s', 'in every School'], ['t', 'any case type'], ['ow', 'any owner'], ['sg', 'any stage'], ['recess', 'any due date']].filter(x => f[x[0]] != null && f[x[0]] !== false).map(x => {const g = Object.assign({}, f); delete g[x[0]]; return [x[1], filterCases(g).length, g];}).filter(x => x[1]);
+   R.innerHTML = `<h4>No open cases: ${e(desc || q)}</h4><div class="axm">Nothing matches every part. Closest:</div>${tries.map((x, i) => `<button type="button" class="axl" data-axrel="${i}"><b>${x[1]}</b> <span class="axm">${e(x[0])}</span></button>`).join('') || '<p class="axm">Try fewer words.</p>'}`;
+   R.querySelectorAll('[data-axrel]').forEach(b => b.onclick = () => listView(q, tries[+b.dataset.axrel][2]));
+   return;
+  }
+  R.innerHTML = `<h4>${L.length} open case${L.length === 1 ? '' : 's'}: ${e(desc || q)}</h4><div class="axm">${late} late${L.length ? ` · earliest due <b>${nice(L[0].du)}</b>` : ''}${f.recess ? ' · finish by <b>Fri, Dec 18</b> or hand to the on-call advisor' : ''}</div>
+  ${A.queue ? `<p><button class="axbtn" type="button" id="axq">Open all in the case queue</button></p>` : ''}
+  ${top.map(c => {const p = A.people().find(x => x.id === c.p); return `<button type="button" class="axl" data-axp="${c.p}" data-axf="${c.id}"><b>${e(p ? p.fn + ' ' + p.ln : c.p)}</b> <span class="axm">· ${e(c.t)} · ${e(ST[c.sg])} · due ${nice(c.du)}${c.du < T ? ' · <b style="color:#a83232">late</b>' : ''} · ${e(c.ow.split(' ')[0])}</span></button>`;}).join('')}${L.length > 15 ? `<p class="axm">and ${L.length - 15} more.</p>` : ''}`;
+  bindR();
+  const qb = $('#axq'); if (qb) qb.onclick = () => A.queue(f);
+ }
+ function howView(q, f) {
+  const P = A.procs(), ql = norm(q);
+  const sc = P.map(x => {let s = 0; norm(x.n + ' ' + x.trig).split(/\W+/).forEach(w => {if (w.length > 3 && ql.includes(w)) s++;}); if (f.t && (x.type === f.t || norm(x.n).includes(norm(f.t).split(' ')[0]))) s += 3; return [s, x];}).filter(x => x[0] > 0).sort((a, b) => b[0] - a[0]);
+  if (!sc.length) {R.innerHTML = `<div class="axcard"><b>No procedure matches “${e(q)}”.</b><div class="axm">Try “how do I process OPT”, “travel signature steps” or “who handles a hospital dispute”.</div></div>`; return;}
+  const x = sc[0][1];
+  R.innerHTML = `<h4>${e(x.n)}</h4><div class="axcard"><div class="axm"><b>Starts when</b> ${x.trig}</div><div class="axm"><b>Standard time</b> ${e(x.time)}</div>${x.own ? `<div class="axm"><b>Owner</b> ${e(x.own)}</div>` : ''}</div><h4>Steps</h4><ol class="axrec">${x.steps.map(s => `<li>${s[0] ? `<b>${e(s[0])}:</b> ` : ''}${s[1]}</li>`).join('')}</ol>${x.esc ? `<div class="axno"><b>Escalation</b><br>${x.esc}</div>` : ''}${A.openProc ? `<p><button class="axbtn" type="button" data-axo="proc:${x.id}">Open the full procedure</button></p>` : ''}${sc.length > 1 ? `<h4>Related</h4>${sc.slice(1, 4).map(y => `<button type="button" class="axl" data-axq2="how ${e(y[1].n)}">${e(y[1].n)}</button>`).join('')}` : ''}`;
+  bindR();
+ }
+ function numView() {
+  const D = A.deadlines(), by = {};
+  D.forEach(d => {const k = d.n; by[k] = by[k] || {n: k, d: d.d, c: 0, dn: 0}; by[k].c += d.cnt; by[k].dn += d.done;});
+  const op = A.cases().filter(c => c.sg < 5), late = op.filter(c => c.du < T).length;
+  R.innerHTML = `<h4>Federal dates</h4>${Object.values(by).map(x => `<div class="axcard"><b>${e(x.n)}</b><div class="axm">${x.dn.toLocaleString()} of ${x.c.toLocaleString()} done (${Math.round(x.dn / x.c * 100)}%) · federal date <b>${nice(x.d)}</b> (${left(x.d).replace(' late', ' ago')}). It does not move.</div></div>`).join('')}<h4>Open cases</h4><div class="axcard"><b>${op.length.toLocaleString()}</b> open · <b>${late}</b> late${A.full ? '' : ' <span class="axm">(this page holds cases other than spring registration)</span>'}</div>`;
+ }
+ function bindR() {
+  R.querySelectorAll('[data-axp]').forEach(b => b.onclick = () => personView(A.people().find(p => p.id === b.dataset.axp), b.dataset.axf));
+  R.querySelectorAll('[data-axd]').forEach(b => b.onclick = () => draftView(A.cases().find(c => c.id === b.dataset.axd)));
+  R.querySelectorAll('[data-axo]').forEach(b => b.onclick = () => {const [k, id] = b.dataset.axo.split(':'); A.open(k, id);});
+  R.querySelectorAll('[data-axq2]').forEach(b => b.onclick = () => {$('#axi').value = b.dataset.axq2; ask(b.dataset.axq2);});
+  R.querySelectorAll('[data-axfull]').forEach(b => b.onclick = () => {location.href = 'tracker.html#ask=' + encodeURIComponent(b.dataset.axfull);});
+ }
+ const hm = (location.hash || '').match(/ask=([^&]*)/); if (hm) setTimeout(() => openAx(decodeURIComponent(hm[1])), 400);
+})();
+
+</script><!-- ASK-HIO END --></body></html>

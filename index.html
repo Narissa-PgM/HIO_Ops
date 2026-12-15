@@ -625,6 +625,7 @@ body.rp-print .ig-pr{grid-template-columns:200px 1fr 50px!important}body.rp-prin
   <div class="dl" style="margin-top:10px">
     <a class="btn ghost" href="HIO_Sample_Reports.pdf" target="_blank" rel="noopener">Seven sample reports · PDF</a>
     <a class="btn ghost" href="tracker.html">Operations tracker · case by case, by School ↗</a>
+    <a class="btn ghost" href="team-views.html">Team views · one page per team ↗</a>
     <a class="btn ghost" href="career-profile.html">Career profile ↗</a>
   </div>
 
@@ -3718,7 +3719,7 @@ html.paged main>section[data-s].pg-on{display:block;min-height:auto}
 (() => {
   const top = document.querySelector('.top'); if (!top || document.querySelector('.sh-row')) return;
   const sh = document.createElement('div'); sh.className = 'sh-row';
-  sh.innerHTML = '<div class="wrap sh-in"><b>START HERE</b><a class="hot" href="#sx-spring">Spring readiness · Feb 24</a><a href="tracker.html">Operations tracker ↗</a><a href="HIO_Sample_Reports.pdf" target="_blank" rel="noopener">Seven reports · PDF</a><a href="career-profile.html">Career profile ↗</a></div>';
+  sh.innerHTML = '<div class="wrap sh-in"><b>START HERE</b><a class="hot" href="#sx-spring">Spring readiness · Feb 24</a><a href="tracker.html">Operations tracker ↗</a><a href="team-views.html">Team views ↗</a><a href="HIO_Sample_Reports.pdf" target="_blank" rel="noopener">Seven reports · PDF</a><a href="career-profile.html">Career profile ↗</a></div>';
   top.after(sh);
   const via = href => { const tmp = document.createElement('a'); tmp.href = href; tmp.style.display = 'none'; top.appendChild(tmp); tmp.click(); tmp.remove(); };
   sh.addEventListener('click', e => { const a = e.target.closest('a[href^="#"]'); if (!a) return; e.preventDefault(); e.stopPropagation(); via(a.getAttribute('href')); });
@@ -3804,5 +3805,29 @@ html.paged main>section[data-s].pg-on{display:block;min-height:auto}
   document.addEventListener('DOMContentLoaded', add);
 })();
 </script>
+<!-- FRONT DOOR START -->
+<style>
+.fdx{max-width:980px;margin:22px auto 0;text-align:left}
+.fdx>p{margin:0 0 10px;text-align:center;color:#e9c46a;font-weight:700;font-size:15px}
+.fdx .fdg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.fdx a.fdc{display:flex;flex-direction:column;gap:4px;background:#fff;color:#1f2a30;border-radius:12px;padding:14px 16px;text-decoration:none;border:2px solid transparent}
+.fdx a.fdc:hover,.fdx a.fdc:focus-visible{border-color:#e9c46a}
+.fdx a.fdc>b{font-size:18px;color:#13243b}.fdx a.fdc span b{font-size:inherit;color:#1f2a30}.fdx a.fdc span{font-size:14.5px;line-height:1.45;color:#46535b}.fdx a.fdc em{font-style:normal;font-weight:700;color:#a51c30;font-size:14.5px;margin-top:auto;padding-top:4px}
+.fdx a.fdc.hot{border-color:#e9c46a}
+@media(max-width:820px){.fdx .fdg{grid-template-columns:1fr}}
+</style>
+<script>
+(function () {
+ const html = `<p>Start here: three working tools on synthetic HIO data</p><div class="fdg">
+  <a class="fdc hot" href="tracker.html#ask="><b>✦ Ask HIO</b><span>Type a student’s or scholar’s name. See each open case’s <b>stage and progress</b>, the <b>best next actions</b> and <b>ready email drafts</b>.</span><em>Try it →</em></a>
+  <a class="fdc" href="tracker.html"><b>Operations tracker</b><span>Every case by <b>School, stage and owner</b>, early warning, federal dates and billing.</span><em>Open the tracker →</em></a>
+  <a class="fdc" href="team-views.html"><b>Team views</b><span>One page each for the <b>Director, advisors, operations and Schools</b>, with a shared calendar.</span><em>Open Team views →</em></a></div>`;
+ function add() {const hp = document.querySelector('.hero-b .hb-pills'); if (!hp || document.querySelector('.fdx')) return; const d = document.createElement('div'); d.className = 'fdx'; d.setAttribute('aria-label', 'Start here'); d.innerHTML = html; hp.insertAdjacentElement('afterend', d);}
+ let t = 0; const mo = new MutationObserver(() => {clearTimeout(t); t = setTimeout(add, 60);});
+ addEventListener('DOMContentLoaded', () => {add(); mo.observe(document.body, {childList: true, subtree: true});});
+ addEventListener('load', add);
+})();
+</script>
+<!-- FRONT DOOR END -->
 </body>
 </html>
