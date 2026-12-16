@@ -1,5 +1,6 @@
 # Refresh the public data layer, keep the last good snapshot, scan for personal data, then publish to GitHub Pages.
 # One-time setup: Settings > Pages > Build and deployment > Source: "GitHub Actions".
+# Layout: the scripts and data files sit at the top level of the repository.
 name: Refresh public data and deploy
 
 on:
@@ -12,7 +13,7 @@ on:
         type: boolean
         default: false
   push:
-    branches: [main]              # a person's commit (for example data/reviews.json) republishes the site
+    branches: [main]              # a person's commit (for example reviews.json) republishes the site
 
 permissions:
   contents: write                 # only to save the snapshot branch
@@ -48,17 +49,17 @@ jobs:
           python-version: '3.12'
 
       - name: Refresh sources (standard library only, no installs)
-        run: python scripts/refresh_public_data.py --previous snapshot/data --out data ${{ github.event.inputs.force == 'true' && '--force' || '' }}
+        run: python refresh_public_data.py --previous snapshot/data --out . ${{ github.event.inputs.force == 'true' && '--force' || '' }}
 
       - name: Bundle data for the pages
-        run: python scripts/build_public_js.py data public-data.js
+        run: python build_public_js.py . public-data.js
 
       - name: Privacy scan (stops the deploy if a real-looking ID appears)
-        run: python scripts/privacy_scan.py .
+        run: python privacy_scan.py .
 
       - name: Save the snapshot and its history
         run: |
-          cp data/*.json snapshot/data/
+          cp academic-calendar.json hio-news.json policy-updates.json public-statistics.json reviews.json source-register.json system-status.json snapshot/data/
           cd snapshot
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
