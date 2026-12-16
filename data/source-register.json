@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-16T15:48:44Z",
+ "generated": "2026-12-16T15:50:11Z",
  "seededByHand": true,
  "sources": {
   "hrcal": {
@@ -9,9 +9,9 @@
    "note": "Checked by hand on Dec 16, 2026. The workflow takes over from its first run.",
    "method": "Reviewed reference",
    "cadence": "monthly",
-   "lastAttempt": "2026-12-16T15:48:44Z",
+   "lastAttempt": "2026-12-16T15:50:11Z",
    "lastError": "HTTPError: HTTP Error 403: Forbidden",
-   "lastErrorAt": "2026-12-16T15:48:44Z"
+   "lastErrorAt": "2026-12-16T15:50:11Z"
   },
   "hiohours": {
    "lastVerified": "2026-12-16T15:00:00Z",
@@ -20,9 +20,9 @@
    "note": "Checked by hand on Dec 16, 2026. The workflow takes over from its first run.",
    "method": "Reviewed reference",
    "cadence": "monthly",
-   "lastAttempt": "2026-12-16T15:48:44Z",
+   "lastAttempt": "2026-12-16T15:50:11Z",
    "lastError": "HTTPError: HTTP Error 403: Forbidden",
-   "lastErrorAt": "2026-12-16T15:48:44Z"
+   "lastErrorAt": "2026-12-16T15:50:11Z"
   },
   "acad": {
    "lastVerified": "2026-12-16T15:00:00Z",
@@ -31,9 +31,9 @@
    "note": "Checked by hand on Dec 16, 2026. The workflow takes over from its first run.",
    "method": "Reviewed reference",
    "cadence": "monthly",
-   "lastAttempt": "2026-12-16T15:48:44Z",
+   "lastAttempt": "2026-12-16T15:50:11Z",
    "lastError": "HTTPError: HTTP Error 403: Forbidden",
-   "lastErrorAt": "2026-12-16T15:48:44Z"
+   "lastErrorAt": "2026-12-16T15:50:11Z"
   },
   "privsec": {
    "lastVerified": "2026-12-16T15:00:00Z",
@@ -42,18 +42,18 @@
    "note": "Checked by hand on Dec 16, 2026. The workflow takes over from its first run.",
    "method": "Reviewed reference",
    "cadence": "quarterly",
-   "lastAttempt": "2026-12-16T15:48:44Z",
+   "lastAttempt": "2026-12-16T15:50:11Z",
    "lastError": "HTTPError: HTTP Error 403: Forbidden",
-   "lastErrorAt": "2026-12-16T15:48:44Z"
+   "lastErrorAt": "2026-12-16T15:50:11Z"
   },
   "regs": {
    "lastVerified": "2026-12-16T15:00:00Z",
-   "lastSuccess": "2026-12-16T15:48:44Z",
+   "lastSuccess": "2026-12-16T15:50:11Z",
    "validation": "Verified",
    "note": "Checked by hand on Dec 16, 2026. The workflow takes over from its first run.",
    "method": "Reviewed reference",
    "cadence": "quarterly",
-   "lastAttempt": "2026-12-16T15:48:44Z",
+   "lastAttempt": "2026-12-16T15:50:11Z",
    "fingerprint": "8ebc10f54dc92de4"
   },
   "hionews": {
@@ -63,9 +63,9 @@
    "note": "Checked by hand on Dec 16, 2026. The workflow takes over from its first run.",
    "method": "Change monitoring",
    "cadence": "daily",
-   "lastAttempt": "2026-12-16T15:48:44Z",
+   "lastAttempt": "2026-12-16T15:50:11Z",
    "lastError": "HTTPError: HTTP Error 403: Forbidden",
-   "lastErrorAt": "2026-12-16T15:48:44Z"
+   "lastErrorAt": "2026-12-16T15:50:11Z"
   },
   "hiostats": {
    "lastVerified": "2026-12-16T15:00:00Z",
@@ -74,39 +74,58 @@
    "note": "Checked by hand on Dec 16, 2026. The workflow takes over from its first run.",
    "method": "Change monitoring",
    "cadence": "weekly",
-   "lastAttempt": "2026-12-16T15:48:44Z",
+   "lastAttempt": "2026-12-16T15:50:11Z",
    "lastError": "HTTPError: HTTP Error 403: Forbidden",
-   "lastErrorAt": "2026-12-16T15:48:44Z"
+   "lastErrorAt": "2026-12-16T15:50:11Z"
   },
   "oira": {
    "lastVerified": "2026-12-16T15:00:00Z",
-   "lastSuccess": "2026-12-16T15:48:44Z",
+   "lastSuccess": "2026-12-16T15:50:11Z",
    "validation": "Verified",
    "note": "Checked by hand on Dec 16, 2026. The workflow takes over from its first run.",
    "method": "Change monitoring",
    "cadence": "weekly",
-   "lastAttempt": "2026-12-16T15:48:44Z",
+   "lastAttempt": "2026-12-16T15:50:11Z",
    "fingerprint": "7d016e0cccee67b8"
   },
   "fedreg": {
    "lastVerified": "2026-12-16T15:00:00Z",
-   "lastSuccess": "2026-12-16T15:48:44Z",
+   "lastSuccess": "2026-12-16T15:50:11Z",
    "validation": "Pending review",
    "note": "Checked by hand on Dec 16, 2026. The workflow takes over from its first run.",
    "method": "Automated feed",
    "cadence": "daily",
-   "lastAttempt": "2026-12-16T15:48:44Z"
+   "lastAttempt": "2026-12-16T15:50:11Z"
   },
   "huit": {
-   "lastSuccess": "2026-12-16T15:48:44Z",
+   "lastSuccess": "2026-12-16T15:50:11Z",
    "validation": "Verified",
    "note": "Waiting for the first workflow run.",
    "method": "Automated feed",
    "cadence": "daily",
-   "lastAttempt": "2026-12-16T15:48:44Z"
+   "lastAttempt": "2026-12-16T15:50:11Z"
   }
  },
  "runs": [
+  {
+   "at": "2026-12-16T15:50:11Z",
+   "ok": [
+    "huit",
+    "fedreg",
+    "oira",
+    "regs"
+   ],
+   "failed": [
+    "hionews",
+    "hiostats",
+    "hrcal",
+    "hiohours",
+    "acad",
+    "privsec"
+   ],
+   "skipped": [],
+   "changed": []
+  },
   {
    "at": "2026-12-16T15:48:44Z",
    "ok": [
