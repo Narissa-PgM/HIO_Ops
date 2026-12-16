@@ -100,7 +100,7 @@ The capacity model, registration queue, Team views calendar and emails, Ask HIO 
 
 ## One frame for the whole suite, December 16, 2026
 
-- `suite.js` (new, loads last on every page) gives the **Operations tracker** and **Team views** the same frame as the work sample: the cream work-sample banner, the navy masthead with the NK mark, the page's own sections in the masthead with a **numbered sub-index under each one**, a **THIS SUITE** row linking every page, and one **Full index** with a search box.
+- `suite.js` (new, loads last on every page) gives the **Operations tracker** and **Team views** the same frame as the work sample: the cream work-sample banner, the navy masthead with the NK mark, the page's own sections in the masthead with a **numbered sub-index under each one**, a **START HERE** row inside the masthead linking every page (on the work sample it starts with **Overview**, and the section row below starts at **1 Compliance**; the tabs sit in one row when they fit, otherwise two even rows), and one **Full index** with a search box.
 - The **Full index is the same on all three pages**: this page's sections first, then the other two, so a search for "disputes" or "weekly update" finds it in the work sample, the tracker and Team views at once. Every part opens directly, including on another page (for example `tracker.html#billing/3` or `team-views.html#ad/loop/1`).
 - The tracker's four views (Executive, This role, **Operations team**, Client profile) are now a switch in the masthead; the "Team view" group was renamed so it is not confused with the Team views page.
 - `cards.html` (the older 11-card operating model) is folded into the work sample and now only forwards to `index.html`.

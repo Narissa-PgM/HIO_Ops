@@ -13,7 +13,7 @@
 
   /* ---------- suite row: every page of the work sample, the current one highlighted ---------- */
   const LINKS = [['index', 'index.html', 'Work sample'], ['tracker', 'tracker.html', 'Operations tracker'], ['tv', 'team-views.html', 'Team views'], ['pdf', 'HIO_Sample_Reports.pdf', 'Seven reports · PDF'], ['cp', 'career-profile.html', 'Career profile']];
-  const suiteRow = extra => `<b>THIS SUITE</b>${LINKS.map(([k, h, t]) => k === PAGE ? `<a class="hot" href="${h}" aria-current="page">${t}</a>` : `<a href="${h}"${k === 'pdf' ? ' target="_blank" rel="noopener"' : ''}>${t}${k === 'pdf' ? '' : ' ↗'}</a>`).join('')}${extra || ''}`;
+  const suiteRow = (extra, skipSelf) => `<b>START HERE</b>${extra || ''}${LINKS.filter(([k]) => !(skipSelf && k === PAGE)).map(([k, h, t]) => k === PAGE ? `<a class="hot" href="${h}" aria-current="page">${t}</a>` : `<a href="${h}"${k === 'pdf' ? ' target="_blank" rel="noopener"' : ''}>${t}${k === 'pdf' ? '' : ' ↗'}</a>`).join('')}`;
 
   /* ---------- Full index cards for each page ---------- */
   const txt = a => E(a.filter(Boolean).join(' ').toLowerCase());
@@ -38,13 +38,57 @@
   const allCards = () => [PAGE].concat(['index', 'tracker', 'tv'].filter(k => k !== PAGE)).map(k => grpHead(k, k === PAGE) + `<div class="fx-set" data-grp="${k}">${GRP[k][2](k === PAGE)}</div>`).join('');
   const grpFilter = d => $$('.fx-set', d).forEach(set => { const any = $$('.fx-card', set).some(c => !c.hidden); set.hidden = !any; const h = $(`.fx-grp[data-grp="${set.dataset.grp}"]`, d); if (h) h.hidden = !any; });
 
+
+  const ROWCSS = `
+.top{overflow-x:clip}
+.sf-row{position:relative;display:flex;flex-wrap:wrap;align-items:center;gap:8px;padding:8px 0;font-family:Cambria,"Cambria Math",Georgia,"Times New Roman",serif}
+.sf-row::before{content:"";position:absolute;top:0;bottom:0;left:calc(50% - 50vw);right:calc(50% - 50vw);background:#e8edf3;border-top:1px solid #cdd6e1;border-bottom:1px solid #cdd6e1;z-index:-1}
+.sf-row>b{font-size:12px;letter-spacing:.08em;color:#13243b;margin-right:4px;white-space:nowrap}
+.sf-row a{display:inline-flex;align-items:center;gap:6px;background:#fff;color:#13243b!important;border:1px solid #b9c6d6;border-radius:18px;padding:5px 14px!important;font-size:14px!important;text-decoration:none;white-space:nowrap;font-weight:400}
+.sf-row a:hover{border-color:#13243b}
+.sf-row a.hot,.sf-row .sf-ov a.on{background:#13243b!important;color:#fff!important;border-color:#13243b!important}
+.sf-row .sf-ov{display:inline-flex;align-items:center;gap:0;margin:0!important}
+.sf-row .sf-ov a{border-radius:18px 0 0 18px;border-right:0;padding-right:8px!important}
+.sf-row .sf-ov .ni-c{display:inline-grid!important;place-items:center;align-self:stretch;background:#fff!important;border:1px solid #b9c6d6!important;border-left:0!important;border-radius:0 18px 18px 0;color:#13243b!important;padding:0 10px 0 4px!important;font-size:12px!important;cursor:pointer}
+.sf-row .sf-ov a.on+.ni-c{background:#13243b!important;color:#fff!important;border-color:#13243b!important}
+.sf-row .sf-ov a b{display:none}
+@media(max-width:620px){.top,.sf-top{position:static!important}.sf-row{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}.sf-row::-webkit-scrollbar{display:none}.sf-row a{font-size:13px!important;padding:4px 11px!important}}
+@media print{.sf-row{display:none}}`;
   /* ================= work sample: extend its own Full index, keep its frame ================= */
   if (PAGE === 'index') {
     const css = el('style', '', `.fx-grp{grid-column:1/-1;margin:10px 0 0;font-size:15px;color:#13243b;border-bottom:2px solid #13243b;padding-bottom:4px;display:flex;justify-content:space-between;align-items:baseline}.fx-grp a{font-size:13px;color:var(--accent,#8e263e);font-weight:400}.fx-grp[hidden],.fx-set[hidden]{display:none}.fx-set{display:contents}
       .sh-in .sf-x{border-color:#a51c30!important;color:#a51c30!important;margin-left:auto}`);
-    css.id = 'suite-css'; document.head.appendChild(css);
-    const sh = $('.sh-row .sh-in');
-    if (sh) sh.innerHTML = suiteRow('<a class="sf-x" href="#sx-spring">Spring readiness · Feb 24</a>');
+    css.id = 'suite-css'; document.body.appendChild(css);
+    const css2 = el('style', '', ROWCSS + `
+html .top .idx>*{flex:none}
+html .top .idx a{font-size:14.5px!important;color:#fff!important;padding:9px 3px 8px 6px!important;font-weight:600;border-bottom:3px solid transparent!important}
+html .top .idx a:hover{background:rgba(255,255,255,.08)}
+html .top .idx a b{min-width:21px;height:21px;font-size:12px!important;background:rgba(255,255,255,.2)!important;margin-right:5px}
+html .top .idx a.on{border-bottom-color:#e9c46a!important}
+html .top .idx .ni-c{color:#c9d3df!important;font-size:12px!important;padding:0 6px 0 1px!important}
+html .top .idx.sf-1r{display:flex!important;flex-wrap:nowrap!important;justify-content:space-between!important;overflow:hidden!important}
+html .top .idx.sf-2r{display:grid!important;justify-content:space-between;column-gap:6px;row-gap:0;overflow:visible!important}
+@media(max-width:620px){html .top .idx a{font-size:13.5px!important}}`);
+    css2.id = 'suite-row-css'; document.body.appendChild(css2);
+    const tin = $('.top .top-in'), idx = tin && $('.idx', tin), old = $('.sh-row');
+    if (tin && idx && !$('.sf-row', tin)) {
+      const row = el('div', 'sf-row', suiteRow('', true));
+      const ovA = $('a[href="#overview"]', idx), ov = ovA && (ovA.closest('.ni') || ovA);
+      if (ov) { ov.classList.add('sf-ov'); row.insertBefore(ov, row.children[1] || null); }
+      tin.insertBefore(row, idx);
+      if (old) { old.innerHTML = ''; old.style.cssText = 'height:0;border:0;padding:0;margin:0;overflow:hidden'; }   // kept as an empty marker: the hero sits right under the masthead
+      /* the Overview sub-index opens right under its pill */
+      const dd = $('#dd');
+      if (dd && ov) new MutationObserver(() => { if (dd.hidden || !ov.classList.contains('open')) return; const want = Math.round(ov.getBoundingClientRect().bottom + 2) + 'px'; if (dd.style.top !== want) dd.style.top = want; }).observe(dd, {attributes: true, attributeFilter: ['hidden', 'style']});
+      /* every section tab in one row when they fit, otherwise two even rows */
+      const fit = () => {
+        idx.classList.remove('sf-2r'); idx.style.gridTemplateColumns = '';
+        if (innerWidth <= 620) { idx.classList.remove('sf-1r'); return; }
+        idx.classList.add('sf-1r');
+        if (idx.scrollWidth > idx.clientWidth + 1) { idx.classList.remove('sf-1r'); idx.classList.add('sf-2r'); idx.style.gridTemplateColumns = `repeat(${Math.ceil(idx.children.length / 2)}, auto)`; }
+      };
+      fit(); addEventListener('resize', fit); addEventListener('load', fit); setTimeout(fit, 500);
+    }
     const d = $('#fx'), grid = d && $('.fx-grid', d);
     if (grid && !$('.fx-grp', grid)) {
       const own = [...grid.children];
@@ -85,7 +129,7 @@
 .sf-nav{border-top:1px solid rgba(255,255,255,.10);display:flex;align-items:stretch;min-height:36px}
 .sf-nav>*{min-width:0;flex:1 1 auto;max-width:none!important;margin:0!important;padding:0!important;background:none!important;border:0!important;position:static!important;box-shadow:none!important}
 /* tracker page tabs */
-.sf-nav #ptabs{display:flex;gap:2px;overflow-x:auto;scrollbar-width:none;width:100%}
+.sf-nav #ptabs{display:flex;gap:2px;overflow-x:auto;scrollbar-width:none;width:100%;max-width:none!important;margin:0!important;padding:0!important}
 .sf-nav #ptabs::-webkit-scrollbar{display:none}
 .sf-nav .pt{border-bottom:2px solid transparent!important}.sf-nav .pt.on{border-bottom-color:var(--sf-gold)!important}
 .sf-nav .pt button{color:#d5dde7!important;font-size:13.5px!important;padding:8px 3px 7px 6px!important;background:none!important}
@@ -134,20 +178,20 @@
  .sf-seg{overflow-x:auto;max-width:100%!important;scrollbar-width:none}.sf-seg .vbtn{padding:3px 9px!important;font-size:12px!important}.sf-seg .vbtn b{font-size:12px!important}
  .sf-nav nav.tabs{overflow-x:auto;scrollbar-width:none}.sh-in{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}.sh-in::-webkit-scrollbar{display:none}}
 @media print{.sf-top,.sh-row,.sf-ban{display:none}}`;
-  const st = el('style', '', CSS); st.id = 'suite-css'; document.head.appendChild(st);
+  const st = el('style', '', CSS + ROWCSS + `\n.sf-nav .pt button,.sf-nav .tab{font-size:14.5px!important;color:#fff!important;font-weight:600}.sf-nav .pt:not(.on) button,.sf-nav .tab:not(.on){font-weight:400}.sf-nav .pt.on,.sf-nav .tab.on{border-bottom-width:3px!important}`); st.id = 'suite-css'; document.body.appendChild(st);
 
   const ban = el('div', 'sf-ban', '<b>Work sample by Narissara Khomkhai · Requisition 004436SR</b><span>' + (PAGE === 'tracker'
     ? 'Synthetic data as of <b>December 10, 2026</b>, sized to HIO’s published 5,627 students and 4,531 scholars. Views by role are simulated, not signed-in access. Not an HIO or Harvard system.'
     : 'Synthetic data as of <b>December 10, 2026</b>, the same records as the operations tracker. Views by role are simulated, not signed-in access. Not an HIO or Harvard document.') + '</span>');
   const sub0 = PAGE === 'tracker' ? 'Operations tracker · Associate Director of Operations &amp; Administration · Harvard International Office' : 'Team views · one page per team · Harvard International Office';
-  const top = el('header', 'top sf-top', `<div class="sf-in"><div class="sf-bar"><a class="sf-me" href="index.html" title="Back to the work sample"><span class="sf-mark" aria-hidden="true">NK</span><span class="sf-txt"><b>Narissara Khomkhai</b><small id="sf-sub">${sub0}</small></span></a><div class="sf-tools"></div></div><div class="sf-nav"></div></div>`);
-  const row = el('div', 'sh-row', `<div class="sf-in sh-in">${suiteRow()}</div>`);
+  const top = el('header', 'top sf-top', `<div class="sf-in"><div class="sf-bar"><a class="sf-me" href="index.html" title="Back to the work sample"><span class="sf-mark" aria-hidden="true">NK</span><span class="sf-txt"><b>Narissara Khomkhai</b><small id="sf-sub">${sub0}</small></span></a><div class="sf-tools"></div></div><div class="sf-rowslot"></div><div class="sf-nav"></div></div>`);
+  const row = el('div', 'sf-row', suiteRow());
   const tools = $('.sf-tools', top), nav = $('.sf-nav', top);
 
   if (PAGE === 'tracker') {
     const old = $('.ban'); if (old) old.replaceWith(ban); else document.body.prepend(ban);
     const brand = $('header.brand');
-    ban.after(top); top.after(row);
+    ban.after(top); $('.sf-rowslot', top).replaceWith(row);
     const cdn = brand && $('.cdn', brand); if (cdn) tools.appendChild(cdn);
     const vt = $('#vtabs'); if (vt) { vt.classList.remove('wrap', 'views4'); vt.classList.add('sf-seg'); vt.setAttribute('role', 'group'); tools.appendChild(vt); }
     const pt = $('nav.ptabs'); if (pt) { pt.classList.remove('top', 'wrap'); nav.appendChild(pt); }
@@ -159,7 +203,7 @@
     /* a part named in the address, e.g. tracker.html#billing/3 */
     const m = /^#(\w+)\/(\d+)$/.exec(location.hash); if (m && PG[m[1]]) setTimeout(() => go(m[1], +m[2]), 0);
   } else {
-    const hdr = $('body > header'); document.body.prepend(row); document.body.prepend(top); document.body.prepend(ban);
+    const hdr = $('body > header'); $('.sf-rowslot', top).replaceWith(row); document.body.prepend(top); document.body.prepend(ban);
     const sn = $('.sample-nav'); if (sn) sn.remove();
     const tabs = $('#tabs'); if (tabs) nav.appendChild(tabs);
     if (hdr) hdr.classList.add('sf-hero');
