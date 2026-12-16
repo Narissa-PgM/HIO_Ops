@@ -63,3 +63,38 @@ The web version is the current one. Federal-policy statuses were verified on **D
 - **Overview visuals:** how the work flows, who it depends on, and where pressure meets by School. Each opens its records inside the popup.
 - **Files regenerated** from the corrected pages: `HIO_Work_Sample.pdf` (full detail), `HIO_Sample_Reports.pdf` and `Sample_export_HIO_cases.xlsx`, which now includes a billing sheet from the ledger.
 
+## Public data layer and winter calendars, December 16, 2026
+
+**Two winter calendars, never merged.**
+
+| Calendar | Dates | Source |
+|---|---|---|
+| Harvard staff holidays | Dec 24 half day, Dec 25, winter recess Dec 28 to 31, Jan 1. Dec 21 to 23 are working days | Harvard HR holiday calendar |
+| HIO service hours | No regular services, including travel signatures, from noon Dec 24 through Jan 3. Virtual advising from Jan 4. In person from Jan 11 | HIO news, Dec 8, 2026 |
+
+The capacity model, registration queue, Team views calendar and emails, Ask HIO and the procedures now use these. The earlier Dec 21 to Jan 1 closure is gone. The tracker's Capacity page adds the closure model: requests expected while services are closed, the backlog on Jan 4 and when it clears, the travel signature request-by date (Dec 15, calculated from HIO's 5 to 7 business days), and the decisions it creates.
+
+**Four integration methods.** Automated feeds (HUIT status RSS, Federal Register API), change monitoring (HIO News, HIO Statistics, OIRA), reviewed reference data (calendars, holidays, policy pages) and authorized integration (HIO systems, School records, HART, Oracle), which never touches this repository. Every source shows four separate attributes: origin, freshness, validation and access. It is described as scheduled, source-connected data, not real time.
+
+**Files**
+
+| File | What it holds |
+|---|---|
+| `hio-data.js` | Policy and deadline registers, both calendars, source register definitions, impacts, the internal architecture, and the tracker snapshot |
+| `data/*.json` | Refreshed or reviewed public data: `system-status`, `policy-updates`, `hio-news`, `public-statistics`, `academic-calendar`, `source-register` |
+| `data/reviews.json` | Human decisions on detected changes. Only a person edits it |
+| `public-data.js` | `data/*.json` bundled for the pages |
+| `scripts/refresh_public_data.py` | The refresh: polite fetching, validation, change detection, last good copy kept on failure. Standard library only |
+| `scripts/build_public_js.py`, `scripts/privacy_scan.py` | The bundler, and a scan that stops the deploy if a real-looking ID appears |
+| `.github/workflows/refresh-and-deploy.yml` | Daily at 10:17 UTC, by hand, or on a push to main |
+| `tests/test_refresh.py` | Offline tests with fixture pages |
+
+**How the workflow runs.** It reads the last good data from the `public-data-snapshots` branch, because a runner keeps nothing between runs. It refreshes only sources that are due, validates each one and keeps the last good copy when one fails. It then bundles the data, runs the privacy scan, saves the new snapshot and its history to that branch, and builds and deploys Pages in the same workflow. A commit made with the workflow's token would not trigger a separate Pages build.
+
+**One-time setup on GitHub:**
+1. Settings > Pages > Source: **GitHub Actions**.
+2. Run the workflow once by hand (Actions > Refresh public data and deploy > Run workflow, with "Check every source now" ticked).
+3. GitHub turns off scheduled workflows in public repositories after 60 days without repository activity. If that happens, re-enable the workflow from the Actions tab.
+
+**Cost:** $0. GitHub Pages and standard GitHub-hosted runners are free for public repositories. No database, server, Power BI licence or AI service is used.
+
