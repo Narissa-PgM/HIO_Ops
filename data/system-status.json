@@ -1,0 +1,297 @@
+{
+ "items": [
+  {
+   "title": "Harvard Phone (VOIP) Maintenance - HBS",
+   "link": "https://status.huit.harvard.edu/incidents/hmkslx5d0rwj",
+   "guid": "https://status.huit.harvard.edu/incidents/hmkslx5d0rwj",
+   "published": "2027-02-03T23:00:00Z",
+   "maintenanceEnd": "Thu, 04 Feb 2027 06:00:00 -0500",
+   "summary": "THIS IS A SCHEDULED EVENT Feb 3 , 2027 , 18:00 EST - Feb 4 , 2027 , 06:00 EST Nov 18 , 11:24 EST Scheduled - HUIT will be performing scheduled maintenance for Harvard Phone (VOIP) on Wednesday, February 3rd, at 6:00 PM until Thursday, February 4th, at 6:00 AM EDT. During this time, Harvard phone users at Harvard Business School may experience brief interruptions in service to their desk phones or ",
+   "resolved": false,
+   "systems": []
+  },
+  {
+   "title": "Harvard Phone (VOIP) Maintenance - HBS",
+   "link": "https://status.huit.harvard.edu/incidents/mjdxstqh69dt",
+   "guid": "https://status.huit.harvard.edu/incidents/mjdxstqh69dt",
+   "published": "2027-02-02T00:00:00Z",
+   "maintenanceEnd": "Mon, 01 Feb 2027 23:00:00 -0500",
+   "summary": "THIS IS A SCHEDULED EVENT Feb 1 , 2027 , 19:00 - 23:00 EST Nov 18 , 11:21 EST Scheduled - HUIT will be performing scheduled maintenance for Harvard Phone (VOIP) on Monday, February 1st, from 7:00 PM to 11:00 PM EDT. During this time, users at Harvard Business School may experience brief interruptions in service to their desk phones or irregular calling behavior. Physical phones will re-register se",
+   "resolved": false,
+   "systems": []
+  },
+  {
+   "title": "Harvard Phone (VOIP) Maintenance",
+   "link": "https://status.huit.harvard.edu/incidents/99fsb11h47r9",
+   "guid": "https://status.huit.harvard.edu/incidents/99fsb11h47r9",
+   "published": "2026-12-17T22:00:00Z",
+   "maintenanceEnd": "Fri, 18 Dec 2026 06:00:00 -0500",
+   "summary": "THIS IS A SCHEDULED EVENT Dec 17 , 17:00 EST - Dec 18 , 06:00 EST Dec 16 , 10:18 EST Scheduled - HUIT's vendor will be performing scheduled maintenance for Harvard Phone (VOIP) on Thursday, December 17 starting at 5:00 PM until Friday, December 18 at 6:00 AM EST. During this time we do not expect any service interruptions.",
+   "resolved": false,
+   "systems": []
+  },
+  {
+   "title": "Harvard Phone (VOIP) Maintenance (12/13)",
+   "link": "https://status.huit.harvard.edu/incidents/1vvncj8v5vl9",
+   "guid": "https://status.huit.harvard.edu/incidents/1vvncj8v5vl9",
+   "published": "2026-12-15T04:00:07Z",
+   "maintenanceEnd": "Mon, 14 Dec 2026 23:00:00 -0500",
+   "summary": "Dec 14 , 23:00 EST Completed - The scheduled maintenance has been completed. Dec 13 , 13:00 EST In progress - Scheduled maintenance is currently in progress. We will provide updates as necessary. Dec 9 , 13:36 EST Scheduled - HUIT will perform scheduled maintenance on Harvard Phone (VoIP) from 1 p.m. EST on Sunday, December 13, through 11 p.m. EST on Monday, December 14, 2026. During this time, Ca",
+   "resolved": true,
+   "systems": []
+  },
+  {
+   "title": "HOPPS Unavailable",
+   "link": "https://status.huit.harvard.edu/incidents/3cxz318rg9kf",
+   "guid": "https://status.huit.harvard.edu/incidents/3cxz318rg9kf",
+   "published": "2026-12-14T21:12:03Z",
+   "maintenanceEnd": "",
+   "summary": "Dec 14 , 16:12 EST Resolved - Service has been restored to the HOPPS parking system. Daily parking permits are available for purchase. Thank you for your patience during the service disruption. If you still are unable to purchase a permit, please contact the HUIT Service Desk at 617-495-7777 or ithelp@harvard.edu. Dec 14 , 15:55 EST Investigating - HUIT is aware of an issue with the HOPPS parking ",
+   "resolved": true,
+   "systems": []
+  },
+  {
+   "title": "PeopleSoft HR Maintenance",
+   "link": "https://status.huit.harvard.edu/incidents/52ljmnhnlkqk",
+   "guid": "https://status.huit.harvard.edu/incidents/52ljmnhnlkqk",
+   "published": "2026-12-14T13:01:07Z",
+   "maintenanceEnd": "Mon, 14 Dec 2026 08:00:00 -0500",
+   "summary": "Dec 14 , 08:01 EST Completed - The scheduled maintenance has been completed. Dec 11 , 17:00 EST In progress - Scheduled maintenance is currently in progress. We will provide updates as necessary. Dec 8 , 11:28 EST Scheduled - PeopleSoft will be unavailable this weekend for maintenance and updates, starting on Friday, 12/11 at 5 PM EDT. Users will not be able to access the system to report or appro",
+   "resolved": true,
+   "systems": [
+    "PeopleSoft"
+   ]
+  },
+  {
+   "title": "HarvardSites Drupal Maintenance (12/14)",
+   "link": "https://status.huit.harvard.edu/incidents/vlvhzdtglzrl",
+   "guid": "https://status.huit.harvard.edu/incidents/vlvhzdtglzrl",
+   "published": "2026-12-14T13:00:10Z",
+   "maintenanceEnd": "Mon, 14 Dec 2026 08:00:00 -0500",
+   "summary": "Dec 14 , 08:00 EST Completed - The scheduled maintenance has been completed. Dec 14 , 01:00 EST In progress - Scheduled maintenance is currently in progress. We will provide updates as necessary. Dec 9 , 13:45 EST Scheduled - The Harvard Web Publishing team will be deploying the latest HarvardSites Drupal code on Monday (12/14), from 1:00 am to 8:00 am EST. Please visit https://drupal.harvardsites",
+   "resolved": true,
+   "systems": []
+  },
+  {
+   "title": "ADMIRE OCI Data Migration",
+   "link": "https://status.huit.harvard.edu/incidents/c5r05nx7qkdv",
+   "guid": "https://status.huit.harvard.edu/incidents/c5r05nx7qkdv",
+   "published": "2026-12-14T11:00:07Z",
+   "maintenanceEnd": "Mon, 14 Dec 2026 06:00:00 -0500",
+   "summary": "Dec 14 , 06:00 EST Completed - The scheduled maintenance has been completed. Dec 13 , 17:00 EST In progress - Scheduled maintenance is currently in progress. We will provide updates as necessary. Dec 7 , 15:58 EST Scheduled - Beginning Sunday, December 13, at 5:00 p.m. and continuing through Monday, December 14, at 6:00 a.m., the RAID team will be migrating the data from AWS to OCI as part of the ",
+   "resolved": true,
+   "systems": []
+  },
+  {
+   "title": "Electrical Power Outage Notice for Barker Center and Warren House",
+   "link": "https://status.huit.harvard.edu/incidents/xw1z5mh5wq56",
+   "guid": "https://status.huit.harvard.edu/incidents/xw1z5mh5wq56",
+   "published": "2026-12-12T21:00:14Z",
+   "maintenanceEnd": "Sat, 12 Dec 2026 16:00:00 -0500",
+   "summary": "Dec 12 , 16:00 EST Completed - The scheduled maintenance has been completed. Dec 12 , 06:00 EST In progress - Scheduled maintenance is currently in progress. We will provide updates as necessary. Dec 11 , 14:04 EST Scheduled - From December 12th, 2026, at 6:00 am to 4:00 pm EDT, there will be no normal electric power available to the Barker Center and Warren House. The purpose of this scheduled el",
+   "resolved": true,
+   "systems": []
+  },
+  {
+   "title": "Upcoming System Upgrade for Oracle EBS Financial Systems (12/11)",
+   "link": "https://status.huit.harvard.edu/incidents/4fzl749thvv1",
+   "guid": "https://status.huit.harvard.edu/incidents/4fzl749thvv1",
+   "published": "2026-12-12T09:00:09Z",
+   "maintenanceEnd": "Sat, 12 Dec 2026 04:00:00 -0500",
+   "summary": "Dec 12 , 04:00 EST Completed - The scheduled maintenance has been completed. Dec 11 , 20:00 EST In progress - Scheduled maintenance is currently in progress. We will provide updates as necessary. Dec 9 , 11:43 EST Scheduled - Oracle EBS is being upgraded to version 12.2.15 The systems will be unavailable during the following maintenance window: Friday, December 11, 2026, from 8:00 p.m. through Sat",
+   "resolved": true,
+   "systems": [
+    "Oracle"
+   ]
+  },
+  {
+   "title": "Harvard Phone (VOIP) Maintenance (12/12)",
+   "link": "https://status.huit.harvard.edu/incidents/1d8x1bsyygys",
+   "guid": "https://status.huit.harvard.edu/incidents/1d8x1bsyygys",
+   "published": "2026-12-12T08:00:07Z",
+   "maintenanceEnd": "Sat, 12 Dec 2026 03:00:00 -0500",
+   "summary": "Dec 12 , 03:00 EST Completed - The scheduled maintenance has been completed. Dec 12 , 01:00 EST In progress - Scheduled maintenance is currently in progress. We will provide updates as necessary. Dec 9 , 13:29 EST Scheduled - On Saturday, December 12 at 1:00 AM until 3:00 AM EST, HUIT will be performing maintenance on our voice infrastructure. We do not expect any impact to voice services during t",
+   "resolved": true,
+   "systems": []
+  },
+  {
+   "title": "Huron Apps Outage",
+   "link": "https://status.huit.harvard.edu/incidents/693xy9ws6d4l",
+   "guid": "https://status.huit.harvard.edu/incidents/693xy9ws6d4l",
+   "published": "2026-12-11T14:05:38Z",
+   "maintenanceEnd": "",
+   "summary": "Dec 11 , 09:05 EST Resolved - Access to Huron applications has been restored. If you continue to experience issues, please contact HUIT Service Desk at 617-495-7777 or ithelp@harvard.edu. Dec 10 , 14:35 EST Update - Access to eCRT and HMS Huron has been restored. OAIR, ESTR-IRB, Agreements-DUA and Data Safety remain offline. We will provide an update when available. Dec 10 , 09:19 EST Update - The",
+   "resolved": true,
+   "systems": []
+  },
+  {
+   "title": "HarvardSites Drupal Maintenance (12/11)",
+   "link": "https://status.huit.harvard.edu/incidents/0269pszybmx8",
+   "guid": "https://status.huit.harvard.edu/incidents/0269pszybmx8",
+   "published": "2026-12-11T13:00:09Z",
+   "maintenanceEnd": "Fri, 11 Dec 2026 08:00:00 -0500",
+   "summary": "Dec 11 , 08:00 EST Completed - The scheduled maintenance has been completed. Dec 11 , 01:00 EST In progress - Scheduled maintenance is currently in progress. We will provide updates as necessary. Dec 9 , 13:44 EST Scheduled - The Harvard Web Publishing team will be deploying the latest HarvardSites Drupal code on Friday (12/11), from 1:00 am to 8:00 am EST. Please visit https://drupal.harvardsites",
+   "resolved": true,
+   "systems": []
+  },
+  {
+   "title": "Upcoming System Upgrade for Oracle EBS Financial Systems (12/10)",
+   "link": "https://status.huit.harvard.edu/incidents/l31f9720t3qr",
+   "guid": "https://status.huit.harvard.edu/incidents/l31f9720t3qr",
+   "published": "2026-12-11T09:00:08Z",
+   "maintenanceEnd": "Fri, 11 Dec 2026 04:00:00 -0500",
+   "summary": "Dec 11 , 04:00 EST Completed - The scheduled maintenance has been completed. Dec 10 , 20:00 EST In progress - Scheduled maintenance is currently in progress. We will provide updates as necessary. Dec 9 , 11:42 EST Scheduled - Oracle EBS is being upgraded to version 12.2.15 The systems will be unavailable during the following maintenance window: Thursday, December 10, 2026, from 8:00 p.m. through F",
+   "resolved": true,
+   "systems": [
+    "Oracle"
+   ]
+  },
+  {
+   "title": "Harvard Phone (VOIP) Maintenance (12/10)",
+   "link": "https://status.huit.harvard.edu/incidents/zhpb5mk8v8lw",
+   "guid": "https://status.huit.harvard.edu/incidents/zhpb5mk8v8lw",
+   "published": "2026-12-10T08:00:08Z",
+   "maintenanceEnd": "Thu, 10 Dec 2026 03:00:00 -0500",
+   "summary": "Dec 10 , 03:00 EST Completed - The scheduled maintenance has been completed. Dec 10 , 01:00 EST In progress - Scheduled maintenance is currently in progress. We will provide updates as necessary. Dec 9 , 13:03 EST Scheduled - On Thursday, December 10, from 1:00 AM to 3:00 AM EST, HUIT will be performing maintenance on our voice infrastructure. We do not expect any impact on voice services during t",
+   "resolved": true,
+   "systems": []
+  },
+  {
+   "title": "HarvardSites Drupal Maintenance (12/9)",
+   "link": "https://status.huit.harvard.edu/incidents/56s3rg9wwph6",
+   "guid": "https://status.huit.harvard.edu/incidents/56s3rg9wwph6",
+   "published": "2026-12-10T01:00:11Z",
+   "maintenanceEnd": "Wed, 09 Dec 2026 20:00:00 -0500",
+   "summary": "Dec 9 , 20:00 EST Completed - The scheduled maintenance has been completed. Dec 9 , 17:00 EST In progress - Scheduled maintenance is currently in progress. We will provide updates as necessary. Dec 9 , 13:43 EST Scheduled - The Harvard Web Publishing team will be deploying the latest HarvardSites Drupal code on Wednesday (12/9), from 5:00 pm to 8:00 pm EST. Please visit https://drupal.harvardsites",
+   "resolved": true,
+   "systems": []
+  },
+  {
+   "title": "Harvard Phone (VOIP) Maintenance - HKS",
+   "link": "https://status.huit.harvard.edu/incidents/gnpq7x8ltgr4",
+   "guid": "https://status.huit.harvard.edu/incidents/gnpq7x8ltgr4",
+   "published": "2026-12-09T11:00:07Z",
+   "maintenanceEnd": "Wed, 09 Dec 2026 06:00:00 -0500",
+   "summary": "Dec 9 , 06:00 EST Completed - The scheduled maintenance has been completed. Dec 8 , 18:00 EST In progress - Scheduled maintenance is currently in progress. We will provide updates as necessary. Nov 18 , 11:15 EST Scheduled - HUIT will be performing scheduled maintenance for Harvard Phone (VOIP) on Tuesday, December 8, at 6:00 PM until Wednesday, December 9 at 6:00 AM. During this time, Harvard pho",
+   "resolved": true,
+   "systems": []
+  },
+  {
+   "title": "Harvard Phone (VOIP) Maintenance - HMS",
+   "link": "https://status.huit.harvard.edu/incidents/b3dz71cjdscp",
+   "guid": "https://status.huit.harvard.edu/incidents/b3dz71cjdscp",
+   "published": "2026-12-07T04:00:08Z",
+   "maintenanceEnd": "Sun, 06 Dec 2026 23:00:00 -0500",
+   "summary": "Dec 6 , 23:00 EST Completed - The scheduled maintenance has been completed. Dec 6 , 13:00 EST In progress - Scheduled maintenance is currently in progress. We will provide updates as necessary. Nov 18 , 11:12 EST Scheduled - HUIT will be performing scheduled maintenance for Harvard Phone (VOIP) on Sunday, December 6th from 1:00 PM to 11:00 PM EDT. During this time, users at Harvard Medical School ",
+   "resolved": true,
+   "systems": []
+  },
+  {
+   "title": "Electrical Power Outage Notice for the Eliot House and Weld Boat House",
+   "link": "https://status.huit.harvard.edu/incidents/vybng8gbmltr",
+   "guid": "https://status.huit.harvard.edu/incidents/vybng8gbmltr",
+   "published": "2026-12-06T22:00:09Z",
+   "maintenanceEnd": "Sun, 06 Dec 2026 17:00:00 -0500",
+   "summary": "Dec 6 , 17:00 EST Completed - The scheduled maintenance has been completed. Dec 6 , 09:00 EST In progress - Scheduled maintenance is currently in progress. We will provide updates as necessary. Dec 4 , 16:39 EST Scheduled - From Sunday, December 6th, 2026, at 9:00 AM to 5:00 PM (8 Hours) EDT, there will be no normal electric power available to Eliot House and Weld Boat House. The purpose of this s",
+   "resolved": true,
+   "systems": []
+  },
+  {
+   "title": "Harvard Phone (VOIP) Maintenance",
+   "link": "https://status.huit.harvard.edu/incidents/70dld42vvsmt",
+   "guid": "https://status.huit.harvard.edu/incidents/70dld42vvsmt",
+   "published": "2026-12-05T11:00:18Z",
+   "maintenanceEnd": "Sat, 05 Dec 2026 06:00:00 -0500",
+   "summary": "Dec 5 , 06:00 EST Completed - The scheduled maintenance has been completed. Dec 5 , 00:00 EST In progress - Scheduled maintenance is currently in progress. We will provide updates as necessary. Dec 4 , 17:04 EST Scheduled - Verizon will perform maintenance on the fiber network supporting our voice services from 12:00 a.m. Saturday, December 5, through 6:00 a.m. (EST). No impact is expected during ",
+   "resolved": true,
+   "systems": []
+  },
+  {
+   "title": "Harvard Phone (VOIP) Maintenance - HUHS",
+   "link": "https://status.huit.harvard.edu/incidents/gj42cvqxr4hn",
+   "guid": "https://status.huit.harvard.edu/incidents/gj42cvqxr4hn",
+   "published": "2026-12-04T11:00:07Z",
+   "maintenanceEnd": "Fri, 04 Dec 2026 06:00:00 -0500",
+   "summary": "Dec 4 , 06:00 EST Completed - The scheduled maintenance has been completed. Dec 3 , 18:00 EST In progress - Scheduled maintenance is currently in progress. We will provide updates as necessary. Nov 23 , 15:16 EST Scheduled - HUIT will be performing scheduled maintenance for Harvard Phone (VOIP) on Thursday, December 3, at 6:00 PM until Friday, December 4, at 6:00 AM EDT. During this time, Harvard ",
+   "resolved": true,
+   "systems": []
+  },
+  {
+   "title": "Electrical Power Outage Notice for the Eliot House and Weld Boat House",
+   "link": "https://status.huit.harvard.edu/incidents/y99lqwy7tg0n",
+   "guid": "https://status.huit.harvard.edu/incidents/y99lqwy7tg0n",
+   "published": "2026-12-04T07:00:07Z",
+   "maintenanceEnd": "Fri, 04 Dec 2026 02:00:00 -0500",
+   "summary": "Dec 4 , 02:00 EST Completed - The scheduled maintenance has been completed. Dec 3 , 18:01 EST In progress - Scheduled maintenance is currently in progress. We will provide updates as necessary. Dec 3 , 12:29 EST Scheduled - From Thursday, December 3rd, 2026, at 6:00 PM to Friday, December 4th, 2026, at 2:00 AM (8 hours), there will be no normal electric power available to Eliot House and Weld Boat",
+   "resolved": true,
+   "systems": []
+  },
+  {
+   "title": "Harvard Sponsored Role (HSR) Portal, HarvardKey Application Registry (HKAR) Maintenance",
+   "link": "https://status.huit.harvard.edu/incidents/mr4ly3q6njwq",
+   "guid": "https://status.huit.harvard.edu/incidents/mr4ly3q6njwq",
+   "published": "2026-11-25T02:00:09Z",
+   "maintenanceEnd": "Tue, 24 Nov 2026 21:00:00 -0500",
+   "summary": "Nov 24 , 21:00 EST Completed - The scheduled maintenance has been completed. Nov 24 , 17:00 EST In progress - Scheduled maintenance is currently in progress. We will provide updates as necessary. Nov 23 , 15:25 EST Scheduled - HUIT will be performing scheduled maintenance for the Harvard Sponsored Role Portal (HSR Portal) and HarvardKey Application Registry (HKAR) on Tuesday, November 24, 5-9 PM E",
+   "resolved": true,
+   "systems": [
+    "HarvardKey"
+   ]
+  },
+  {
+   "title": "Crimson Print Maintenance",
+   "link": "https://status.huit.harvard.edu/incidents/tzytms7dkp1g",
+   "guid": "https://status.huit.harvard.edu/incidents/tzytms7dkp1g",
+   "published": "2026-11-24T04:00:07Z",
+   "maintenanceEnd": "Mon, 23 Nov 2026 23:00:00 -0500",
+   "summary": "Nov 23 , 23:00 EST Completed - The scheduled maintenance has been completed. Nov 23 , 21:00 EST In progress - Scheduled maintenance is currently in progress. We will provide updates as necessary. Nov 3 , 16:23 EST Scheduled - Harvard’s Crimson Print service will be temporarily unavailable for scheduled maintenance on Monday, November 23, 2026, from 9:00 to 11:00 p.m. EDT. During this time, you won",
+   "resolved": true,
+   "systems": []
+  },
+  {
+   "title": "Harvard Phone (VOIP) Maintenance - GSE",
+   "link": "https://status.huit.harvard.edu/incidents/l57y4vpp06f4",
+   "guid": "https://status.huit.harvard.edu/incidents/l57y4vpp06f4",
+   "published": "2026-11-20T11:00:11Z",
+   "maintenanceEnd": "Fri, 20 Nov 2026 06:00:00 -0500",
+   "summary": "Nov 20 , 06:00 EST Completed - The scheduled maintenance has been completed. Nov 19 , 18:02 EST In progress - Scheduled maintenance is currently in progress. We will provide updates as necessary. Nov 18 , 11:02 EST Scheduled - HUIT will be performing scheduled maintenance for Harvard Phone (VOIP) on Thursday, November 19th, at 6:00 PM until Friday, November 20th, at 6:00 AM EDT. During this time, ",
+   "resolved": true,
+   "systems": []
+  }
+ ],
+ "open": [
+  {
+   "title": "Harvard Phone (VOIP) Maintenance - HBS",
+   "link": "https://status.huit.harvard.edu/incidents/hmkslx5d0rwj",
+   "guid": "https://status.huit.harvard.edu/incidents/hmkslx5d0rwj",
+   "published": "2027-02-03T23:00:00Z",
+   "maintenanceEnd": "Thu, 04 Feb 2027 06:00:00 -0500",
+   "summary": "THIS IS A SCHEDULED EVENT Feb 3 , 2027 , 18:00 EST - Feb 4 , 2027 , 06:00 EST Nov 18 , 11:24 EST Scheduled - HUIT will be performing scheduled maintenance for Harvard Phone (VOIP) on Wednesday, February 3rd, at 6:00 PM until Thursday, February 4th, at 6:00 AM EDT. During this time, Harvard phone users at Harvard Business School may experience brief interruptions in service to their desk phones or ",
+   "resolved": false,
+   "systems": []
+  },
+  {
+   "title": "Harvard Phone (VOIP) Maintenance - HBS",
+   "link": "https://status.huit.harvard.edu/incidents/mjdxstqh69dt",
+   "guid": "https://status.huit.harvard.edu/incidents/mjdxstqh69dt",
+   "published": "2027-02-02T00:00:00Z",
+   "maintenanceEnd": "Mon, 01 Feb 2027 23:00:00 -0500",
+   "summary": "THIS IS A SCHEDULED EVENT Feb 1 , 2027 , 19:00 - 23:00 EST Nov 18 , 11:21 EST Scheduled - HUIT will be performing scheduled maintenance for Harvard Phone (VOIP) on Monday, February 1st, from 7:00 PM to 11:00 PM EDT. During this time, users at Harvard Business School may experience brief interruptions in service to their desk phones or irregular calling behavior. Physical phones will re-register se",
+   "resolved": false,
+   "systems": []
+  },
+  {
+   "title": "Harvard Phone (VOIP) Maintenance",
+   "link": "https://status.huit.harvard.edu/incidents/99fsb11h47r9",
+   "guid": "https://status.huit.harvard.edu/incidents/99fsb11h47r9",
+   "published": "2026-12-17T22:00:00Z",
+   "maintenanceEnd": "Fri, 18 Dec 2026 06:00:00 -0500",
+   "summary": "THIS IS A SCHEDULED EVENT Dec 17 , 17:00 EST - Dec 18 , 06:00 EST Dec 16 , 10:18 EST Scheduled - HUIT's vendor will be performing scheduled maintenance for Harvard Phone (VOIP) on Thursday, December 17 starting at 5:00 PM until Friday, December 18 at 6:00 AM EST. During this time we do not expect any service interruptions.",
+   "resolved": false,
+   "systems": []
+  }
+ ],
+ "affectsHIO": [],
+ "source": "https://status.huit.harvard.edu/history.rss",
+ "refreshed": "2026-12-16T15:41:47Z"
+}

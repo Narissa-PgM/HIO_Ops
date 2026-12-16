@@ -1,0 +1,164 @@
+{
+ "generated": "2026-12-16T15:41:47Z",
+ "seededByHand": true,
+ "sources": {
+  "hrcal": {
+   "lastVerified": "2026-12-16T15:00:00Z",
+   "lastSuccess": null,
+   "validation": "Verified",
+   "note": "Checked by hand on Dec 16, 2026. The workflow takes over from its first run.",
+   "method": "Reviewed reference",
+   "cadence": "monthly",
+   "lastAttempt": "2026-12-16T15:41:47Z",
+   "lastError": "HTTPError: HTTP Error 403: Forbidden",
+   "lastErrorAt": "2026-12-16T15:41:47Z"
+  },
+  "hiohours": {
+   "lastVerified": "2026-12-16T15:00:00Z",
+   "lastSuccess": null,
+   "validation": "Verified",
+   "note": "Checked by hand on Dec 16, 2026. The workflow takes over from its first run.",
+   "method": "Reviewed reference",
+   "cadence": "monthly",
+   "lastAttempt": "2026-12-16T15:41:47Z",
+   "lastError": "HTTPError: HTTP Error 403: Forbidden",
+   "lastErrorAt": "2026-12-16T15:41:47Z"
+  },
+  "acad": {
+   "lastVerified": "2026-12-16T15:00:00Z",
+   "lastSuccess": null,
+   "validation": "Verified",
+   "note": "Checked by hand on Dec 16, 2026. The workflow takes over from its first run.",
+   "method": "Reviewed reference",
+   "cadence": "monthly",
+   "lastAttempt": "2026-12-16T15:41:47Z",
+   "lastError": "HTTPError: HTTP Error 403: Forbidden",
+   "lastErrorAt": "2026-12-16T15:41:47Z"
+  },
+  "privsec": {
+   "lastVerified": "2026-12-16T15:00:00Z",
+   "lastSuccess": null,
+   "validation": "Verified",
+   "note": "Checked by hand on Dec 16, 2026. The workflow takes over from its first run.",
+   "method": "Reviewed reference",
+   "cadence": "quarterly",
+   "lastAttempt": "2026-12-16T15:41:47Z",
+   "lastError": "HTTPError: HTTP Error 403: Forbidden",
+   "lastErrorAt": "2026-12-16T15:41:47Z"
+  },
+  "regs": {
+   "lastVerified": "2026-12-16T15:00:00Z",
+   "lastSuccess": "2026-12-16T15:41:47Z",
+   "validation": "Verified",
+   "note": "Checked by hand on Dec 16, 2026. The workflow takes over from its first run.",
+   "method": "Reviewed reference",
+   "cadence": "quarterly",
+   "lastAttempt": "2026-12-16T15:41:47Z",
+   "fingerprint": "8ebc10f54dc92de4"
+  },
+  "hionews": {
+   "lastVerified": "2026-12-16T15:00:00Z",
+   "lastSuccess": null,
+   "validation": "Verified",
+   "note": "Checked by hand on Dec 16, 2026. The workflow takes over from its first run.",
+   "method": "Change monitoring",
+   "cadence": "daily",
+   "lastAttempt": "2026-12-16T15:41:47Z",
+   "lastError": "HTTPError: HTTP Error 403: Forbidden",
+   "lastErrorAt": "2026-12-16T15:41:47Z"
+  },
+  "hiostats": {
+   "lastVerified": "2026-12-16T15:00:00Z",
+   "lastSuccess": null,
+   "validation": "Verified",
+   "note": "Checked by hand on Dec 16, 2026. The workflow takes over from its first run.",
+   "method": "Change monitoring",
+   "cadence": "weekly",
+   "lastAttempt": "2026-12-16T15:41:47Z",
+   "lastError": "HTTPError: HTTP Error 403: Forbidden",
+   "lastErrorAt": "2026-12-16T15:41:47Z"
+  },
+  "oira": {
+   "lastVerified": "2026-12-16T15:00:00Z",
+   "lastSuccess": "2026-12-16T15:41:47Z",
+   "validation": "Verified",
+   "note": "Checked by hand on Dec 16, 2026. The workflow takes over from its first run.",
+   "method": "Change monitoring",
+   "cadence": "weekly",
+   "lastAttempt": "2026-12-16T15:41:47Z",
+   "fingerprint": "7d016e0cccee67b8"
+  },
+  "fedreg": {
+   "lastVerified": "2026-12-16T15:00:00Z",
+   "lastSuccess": "2026-12-16T15:41:47Z",
+   "validation": "Pending review",
+   "note": "Checked by hand on Dec 16, 2026. The workflow takes over from its first run.",
+   "method": "Automated feed",
+   "cadence": "daily",
+   "lastAttempt": "2026-12-16T15:41:47Z"
+  },
+  "huit": {
+   "lastSuccess": "2026-12-16T15:41:47Z",
+   "validation": "Verified",
+   "note": "Waiting for the first workflow run.",
+   "method": "Automated feed",
+   "cadence": "daily",
+   "lastAttempt": "2026-12-16T15:41:47Z"
+  }
+ },
+ "runs": [
+  {
+   "at": "2026-12-16T15:41:47Z",
+   "ok": [
+    "huit",
+    "fedreg",
+    "oira",
+    "regs"
+   ],
+   "failed": [
+    "hionews",
+    "hiostats",
+    "hrcal",
+    "hiohours",
+    "acad",
+    "privsec"
+   ],
+   "skipped": [],
+   "changed": [
+    "fedreg:2026-25482",
+    "fedreg:2026-25257",
+    "fedreg:2026-25224",
+    "fedreg:2026-23713",
+    "fedreg:2026-22735",
+    "fedreg:2026-21751",
+    "fedreg:2026-21682",
+    "fedreg:2026-20955",
+    "fedreg:2026-20941",
+    "fedreg:2026-21024",
+    "fedreg:2026-20956",
+    "fedreg:2026-20884",
+    "fedreg:2026-20650",
+    "fedreg:2026-20016",
+    "fedreg:2026-19652",
+    "fedreg:2026-18685",
+    "fedreg:2026-18631",
+    "fedreg:C1-2026-17324",
+    "fedreg:2026-18345",
+    "fedreg:2026-17390",
+    "fedreg:2026-16605",
+    "fedreg:2026-16313",
+    "fedreg:2026-16319",
+    "fedreg:2026-16231",
+    "fedreg:2026-15190",
+    "fedreg:2026-14539",
+    "fedreg:2026-13609",
+    "fedreg:2026-13392",
+    "fedreg:2026-13057",
+    "fedreg:2026-12670",
+    "fedreg:2026-12669",
+    "fedreg:2026-12542",
+    "fedreg:2026-12399"
+   ]
+  }
+ ]
+}
