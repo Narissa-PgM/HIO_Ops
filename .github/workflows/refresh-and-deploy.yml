@@ -1,1 +1,81 @@
+# Refresh the public data layer, keep the last good snapshot, scan for personal data, then publish to GitHub Pages.
+# One-time setup: Settings > Pages > Build and deployment > Source: "GitHub Actions".
+name: Refresh public data and deploy
 
+on:
+  schedule:
+    - cron: '17 10 * * *'        # daily at 10:17 UTC (5:17 a.m. Eastern), away from the busy top of the hour
+  workflow_dispatch:
+    inputs:
+      force:
+        description: 'Check every source now, ignoring cadence'
+        type: boolean
+        default: false
+  push:
+    branches: [main]              # a person's commit (for example data/reviews.json) republishes the site
+
+permissions:
+  contents: write                 # only to save the snapshot branch
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  refresh-and-deploy:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Get the last good snapshot (a runner keeps nothing between runs)
+        run: |
+          if git fetch --depth=1 origin public-data-snapshots; then
+            git worktree add -B public-data-snapshots snapshot FETCH_HEAD
+          else
+            git worktree add --detach snapshot
+            (cd snapshot && git checkout --orphan public-data-snapshots && git rm -rfq . || true)
+          fi
+          mkdir -p snapshot/data
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Refresh sources (standard library only, no installs)
+        run: python scripts/refresh_public_data.py --previous snapshot/data --out data ${{ github.event.inputs.force == 'true' && '--force' || '' }}
+
+      - name: Bundle data for the pages
+        run: python scripts/build_public_js.py data public-data.js
+
+      - name: Privacy scan (stops the deploy if a real-looking ID appears)
+        run: python scripts/privacy_scan.py .
+
+      - name: Save the snapshot and its history
+        run: |
+          cp data/*.json snapshot/data/
+          cd snapshot
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data
+          git commit -m "Public data refresh $(date -u +%Y-%m-%dT%H:%MZ)" || echo "No change to save"
+          git push origin public-data-snapshots
+
+      - name: Assemble the site
+        run: |
+          mkdir -p _site
+          rsync -a --exclude '.git' --exclude '.github' --exclude 'scripts' --exclude 'tests' --exclude 'snapshot' --exclude '_site' ./ _site/
+
+      - uses: actions/configure-pages@v5
+
+      - uses: actions/upload-pages-artifact@v4
+        with:
+          path: _site
+
+      - id: deploy
+        uses: actions/deploy-pages@v4

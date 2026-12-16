@@ -1,0 +1,56 @@
+{
+ "source": "https://www.hio.harvard.edu/news",
+ "refreshed": "2026-12-16T15:00:00Z",
+ "seededByHand": true,
+ "items": [
+  {
+   "title": "HIO Office Closures & Winter Travel Info",
+   "url": "https://www.hio.harvard.edu/news/2026/12/hio-office-closures-winter-travel-info",
+   "date": "2026-12-08",
+   "serviceHours": true,
+   "new": false
+  },
+  {
+   "title": "Duration of Status Litigation Update",
+   "url": "https://www.hio.harvard.edu/news/2026/11/duration-status-litigation-update",
+   "date": "2026-11-17",
+   "serviceHours": false,
+   "new": false
+  },
+  {
+   "title": "Judge Blocks Elimination of Duration of Status",
+   "url": "https://www.hio.harvard.edu/news/2026/09/judge-blocks-elimination-duration-status",
+   "date": "2026-09-14",
+   "serviceHours": false,
+   "new": false
+  },
+  {
+   "title": "D/S Webinar & HIO Advising Resources",
+   "url": "https://www.hio.harvard.edu/news/2026/09/ds-webinar-hio-advising-resources",
+   "date": "2026-09-09",
+   "serviceHours": false,
+   "new": false
+  },
+  {
+   "title": "Update on the Duration of Status Rule Change",
+   "url": "https://www.hio.harvard.edu/news/2026/08/update-duration-status-rule-change",
+   "date": "2026-08-19",
+   "serviceHours": false,
+   "new": false
+  },
+  {
+   "title": "Department of State Consolidates Visa Processing to Regional Hubs in Africa",
+   "url": "https://www.hio.harvard.edu/news/2026/07/department-state-consolidates-visa-processing-regional-hubs-africa",
+   "date": "2026-07-28",
+   "serviceHours": false,
+   "new": false
+  },
+  {
+   "title": "DHS Announces Significant Changes to F and J Visa Regulations",
+   "url": "https://www.hio.harvard.edu/news/2026/07/dhs-announces-significant-changes-f-and-j-visa-regulations",
+   "date": "2026-07-20",
+   "serviceHours": false,
+   "new": false
+  }
+ ]
+}

@@ -1,0 +1,52 @@
+{
+ "source": "Federal Register API",
+ "refreshed": "2026-12-16T15:00:00Z",
+ "seededByHand": true,
+ "note": "Detected items are not guidance. Each waits for review by designated officials and the Office of the General Counsel.",
+ "items": [
+  {
+   "id": "2026-20660",
+   "title": "Optional Practical Training Fees",
+   "type": "Proposed Rule",
+   "published": "2026-10-08",
+   "agencies": [
+    "Homeland Security Department"
+   ],
+   "url": "https://www.federalregister.gov/documents/2026/10/08/2026-20660/optional-practical-training-fees",
+   "review": {
+    "status": "Verified",
+    "date": "2026-12-10",
+    "note": "In the policy register as Proposed, not final."
+   }
+  },
+  {
+   "id": "2026-17324",
+   "title": "Fee for Certain H-1B Petitions",
+   "type": "Proposed Rule",
+   "published": "2026-08-25",
+   "agencies": [
+    "Homeland Security Department"
+   ],
+   "url": "https://www.federalregister.gov/documents/2026/08/25/2026-17324/fee-for-certain-h-1b-petitions",
+   "review": {
+    "status": "Verified",
+    "date": "2026-12-10",
+    "note": "In the policy register as Proposed, not final."
+   }
+  },
+  {
+   "id": "2026-14439",
+   "title": "Fixed admission period for F and J students (ends duration of status)",
+   "type": "Rule",
+   "published": "2026-07-17",
+   "agencies": [
+    "Homeland Security Department"
+   ],
+   "url": "https://www.federalregister.gov/d/2026-14439",
+   "review": {
+    "status": "Pending review",
+    "note": "Blocked in court (HIO, Sep 14 and Nov 17, 2026). Status and dates to confirm before any page cites it."
+   }
+  }
+ ]
+}

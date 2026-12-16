@@ -1,0 +1,53 @@
+{
+ "verified": "2026-12-16",
+ "reviewEach": "July, when Schools publish the next year",
+ "note": "Hand-maintained from each School’s page. The SEVIS registration deadline is calculated from each School’s session start; it is not one universal date.",
+ "schools": [
+  {
+   "school": "FAS (College and GSAS courses)",
+   "springStart": "2027-01-25",
+   "springBreak": [
+    "2027-03-13",
+    "2027-03-21"
+   ],
+   "source": "https://registrar.fas.harvard.edu/calendars"
+  },
+  {
+   "school": "Harvard Griffin GSAS",
+   "springStart": "2027-01-25",
+   "springBreak": [
+    "2027-03-13",
+    "2027-03-21"
+   ],
+   "source": "https://gsas.harvard.edu/policy/academic-calendar"
+  },
+  {
+   "school": "Harvard Kennedy School",
+   "springStart": "2027-01-25",
+   "springBreak": [
+    "2027-03-15",
+    "2027-03-19"
+   ],
+   "source": "https://www.hks.harvard.edu/educational-programs/academic-calendars-policies"
+  },
+  {
+   "school": "Harvard Business School",
+   "springStart": "2027-01-25",
+   "springBreak": [
+    "2027-03-13",
+    "2027-03-21"
+   ],
+   "source": "https://www.hbs.edu/mba/handbook"
+  },
+  {
+   "school": "Harvard Medical School (MD)",
+   "springStart": "varies",
+   "springBreak": [
+    "2027-03-22",
+    "2027-03-26"
+   ],
+   "source": "https://meded.hms.harvard.edu/",
+   "note": "Own rotation schedule: PCE begins Jan 4; Pathways Year I break Mar 22 to 26."
+  }
+ ]
+}
