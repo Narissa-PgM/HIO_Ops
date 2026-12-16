@@ -3,7 +3,7 @@
    Work sample: synthetic data, changes saved in this browser only. */
 (() => {
   if (window.HIO_REC) return;
-  const TODAY = '2026-12-10', KEY = 'hio-rec-v1', ADM = 'hio-admin-on';
+  const TODAY = (window.HIO_DATA && HIO_DATA.asOf) || '2026-12-10', KEY = 'hio-rec-v1', ADM = 'hio-admin-on';   // one scenario date for every page, set in hio-data.js
   const SHARED = [{"pid":"H7727","pname":"Fatima Li","v":"J-1","kind":"Scholar","a":{"s":"HMS","u":"HMS Systems Biology","fte":60},"b":{"s":"GSAS","u":"FAS Chemistry and Chemical Biology","fte":40},"note":"HMS pays and sponsors. The FAS lab work is part of the same research program, so it is listed on the DS-2019."},{"pid":"H7156","pname":"Rafael Tan","v":"H-1B","kind":"Scholar","a":{"s":"HSPH","u":"Harvard Chan Epidemiology","fte":75},"b":{"s":"GSAS","u":"FAS Molecular and Cellular Biology","fte":25},"note":"The FAS share is unpaid today. If FAS starts paying, HIO checks whether the petition needs an amendment first."},{"pid":"H4251","pname":"Rohan Joshi","v":"J-1","kind":"Scholar","a":{"s":"SEAS","u":"SEAS Bioengineering","fte":50},"b":{"s":"HMS","u":"HMS Genetics","fte":50},"note":"An even split: SEAS is the designated primary unit and the sponsor on the DS-2019."},{"pid":"H9499","pname":"Yasmin Tan","v":"H-1B","kind":"Scholar","a":{"s":"HOSP","u":"Affiliated hospital A","fte":80},"b":{"s":"HMS","u":"HMS Medicine","fte":20},"note":"A joint HMS and hospital appointment that HIO sponsors. The petition names the hospital worksite."},{"pid":"H7748","pname":"Sara Lopez","v":"O-1","kind":"Scholar","a":{"s":"HMS","u":"HMS Neurobiology","fte":100},"b":{"s":"GSAS","u":"FAS Psychology","fte":0},"note":"A zero-FTE affiliate appointment in FAS: no pay from FAS, so nothing changes for the visa."},{"pid":"H6136","pname":"Ravi Nguyen","v":"J-1","kind":"Scholar","a":{"s":"HKS","u":"HKS Belfer Center","fte":70},"b":{"s":"HBS","u":"HBS Strategy Unit","fte":30},"note":"HBS plans to pay 30% from Jan 1. HIO has to authorize pay outside the sponsoring department before it starts."},{"pid":"H3123","pname":"Olga Singh","v":"H-1B","kind":"Scholar","a":{"s":"GSAS","u":"FAS Physics","fte":60},"b":{"s":"SEAS","u":"SEAS Applied Physics","fte":40},"note":"FTE moves to 50/50 on Feb 1: an amendment check for percentage of time and pay source."},{"pid":"H3121","pname":"Yara Kato","v":"J-1","kind":"Scholar","a":{"s":"GSAS","u":"FAS Chemistry and Chemical Biology","fte":60},"b":{"s":"HMS","u":"HMS Biological Chemistry","fte":40},"note":"The FAS appointment ends Jun 30, 2027. If HMS keeps the scholar, HMS files a new sponsorship request: the second appointment does not carry the visa."},{"pid":"H7158","pname":"Luis Ghosh","v":"J-1","kind":"Scholar","a":{"s":"HSPH","u":"Harvard Chan Global Health","fte":50},"b":{"s":"HKS","u":"HKS Health Policy","fte":50},"note":"An even split: Harvard Chan is the sponsoring unit on the DS-2019."},{"pid":"H7726","pname":"Beatriz Banerjee","v":"H-1B","kind":"Scholar","a":{"s":"HMS","u":"HMS Health Care Policy","fte":70},"b":{"s":"HBS","u":"HBS Health Care Initiative","fte":30},"note":"Works one day a week at HBS: HIO checks that the worksite is on the petition."},{"pid":"H5526","pname":"Zhen Nakamura","v":"F-1","kind":"Joint degree student","a":{"s":"HKS","u":"HKS MPP","fte":50},"b":{"s":"HBS","u":"HBS MBA","fte":50},"note":"HKS asked for the I-20, so HKS owns the case. HIO is reviewing how the 2026 D/S rule affects joint degrees."},{"pid":"H6246","pname":"Chen Nguyen","v":"F-1","kind":"Joint degree student","a":{"s":"HLS","u":"HLS JD","fte":50},"b":{"s":"HKS","u":"HKS MPP","fte":50},"note":"HLS asked for the I-20, so HLS owns the case. HIO is reviewing how the 2026 D/S rule affects joint degrees."}];
   const HOLDS0 = {"H9500": {"reason": "Billing dispute D-301: the Office of the General Counsel asked HIO to keep these records", "at": "2026-11-24"}};
   const E = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'}[c]));
@@ -14,7 +14,19 @@
   const WD = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'], MO = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
   const nice = d => { if (!d) return ''; const x = P(d); return `${MO[x.getMonth()]} ${x.getDate()}, ${x.getFullYear()}`; };
   const STAGES = ['Received', 'Documents complete', 'Data validated', 'Advisor review', 'DSO/ARO action', 'Closed'];
-  const FIELD = {ow: 'Owner (operations)', ad: 'Advisor', s: 'School', sg: 'Stage', du: 'Due date', cl: 'Closed on'};
+  const FIELD = {ow: 'Owner (operations)', ad: 'Advisor', s: 'School', sg: 'Stage', du: 'Internal target', cl: 'Closed on'};
+  /* a case's date here is HIO's internal completion target; the federal or regulatory deadline behind it is protected and never changed by these tools */
+  const FEDRULE = {
+    'SEVIS registration': 'F-1: registered no later than 30 days after the School’s session start',
+    'SEVIS validation': 'J-1: validated within 30 days after the Program Begin Date (22 CFR 62.13)',
+    'OPT recommendation': 'USCIS must receive the student’s application within 30 days of the DSO recommendation',
+    'STEM OPT extension': 'Filed before the current OPT end date',
+    'Program extension': 'Extended before the program end date on the I-20',
+    'J-1 extension': 'Extended before the program end date on the DS-2019',
+    'End of program': 'Grace period after the program end date: 60 days (F-1), 30 days (J-1)',
+    'H-1B petition': 'Filed before the current authorized stay ends',
+    'Transfer out': 'Release date set with the new school, within the student’s permitted time'};
+  const fedRule = t => FEDRULE[t] || 'No fixed federal date: internal target only';
 
   /* ---------- state ---------- */
   const load = () => { try { return Object.assign({changes: [], batches: [], closed: [], holds: {}, restored: {}, sharedChanges: [], log: []}, JSON.parse(localStorage.getItem(KEY)) || {}); } catch (e) { return {changes: [], batches: [], closed: [], holds: {}, restored: {}, sharedChanges: [], log: []}; } };
@@ -106,7 +118,7 @@
   const csvParse = t => { const rows = []; let r = [], f = '', q = false; for (let i = 0; i < t.length; i++) { const ch = t[i]; if (q) { if (ch === '"') { if (t[i + 1] === '"') { f += '"'; i++; } else q = false; } else f += ch; } else if (ch === '"') q = true; else if (ch === ',') { r.push(f); f = ''; } else if (ch === '\n' || ch === '\r') { if (ch === '\r' && t[i + 1] === '\n') i++; r.push(f); rows.push(r); r = []; f = ''; } else f += ch; } if (f || r.length) { r.push(f); rows.push(r); } return rows.filter(x => x.some(y => y.trim())); };
   const csvCell = v => /[",\n]/.test(String(v)) ? `"${String(v).replace(/"/g, '""')}"` : String(v);
   const dl = (name, text) => { const b = new Blob([text], {type: 'text/csv'}), a = document.createElement('a'); a.href = URL.createObjectURL(b); a.download = name; document.body.appendChild(a); a.click(); setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 600); };
-  const COLS = {case_id: null, owner: 'ow', advisor: 'ad', school: 's', stage: 'sg', due: 'du'};
+  const COLS = {case_id: null, owner: 'ow', advisor: 'ad', school: 's', stage: 'sg', target: 'du', due: 'du'};
 
   /* ---------- look ---------- */
   const CSS = `
@@ -161,7 +173,7 @@
 
     <h2 id="ra-who">Who sees what</h2>
     <div class="ra-card ra-tw"><table class="ra-tbl"><thead><tr><th>Role</th><th>Cases</th><th>Messages</th><th>Can change</th><th>Archive</th><th>Admin mode</th></tr></thead><tbody>${MATRIX.map(r => `<tr><td><b>${r[0]}</b></td>${r.slice(1).map(x => `<td>${x}</td>`).join('')}</tr>`).join('')}</tbody></table>
-    <p class="ra-note">Reassigning a case moves access with it: the new owner sees it at once and the earlier owner no longer does, while the change log keeps who held it and when. Least privilege, as Harvard’s data security policy asks for student and immigration records (Level 3 and above).</p></div>
+    <p class="ra-note"><b>Simulated permissions in this work sample:</b> you choose a role on screen; nothing is enforced by sign-in. In production, HarvardKey roles would enforce each row. Reassigning a case moves access with it: the new owner sees it at once and the earlier owner no longer does, while the change log keeps who held it and when. Least privilege, as Harvard’s data security policy asks for student and immigration records (Level 3 and above).</p></div>
     <div class="ra-f"><label>Preview what one person sees<select id="raPrev"><option value="">Choose a person</option>${people.map(([k, l]) => `<option value="${E(k)}">${E(l)}</option>`).join('')}</select></label></div><div id="raPrevOut"></div>
 
     <h2 id="ra-shared">Shared appointments and joint degrees</h2>
@@ -180,7 +192,7 @@
       <div class="ra-f"><label>Person ID<input id="raHoldP" placeholder="e.g. ${E(C[0] ? C[0].p : 'H1001')}"></label><label>Reason<input id="raHoldR" placeholder="e.g. OGC request, audit"></label><button type="button" class="ra-btn" data-raholdadd${on ? '' : ' disabled'}>Place hold</button></div></div>
 
     <h2 id="ra-admin">Admin mode</h2>
-    <div class="ra-adm ${on ? '' : 'off'}"><div class="bar"><button type="button" class="ra-sw ${on ? 'on' : ''}" data-raadm style="background:none;border:0;font:inherit;cursor:pointer"><i></i>${on ? 'Admin mode is on' : 'Admin mode is off'}</button><span class="ra-note">${on ? 'Every change asks for a reason, goes into the log and can be undone. It turns itself off when this browser closes.' : 'For the Associate Director. Turn it on to change any record, in bulk or by file.'}</span></div>
+    <div class="ra-adm ${on ? '' : 'off'}"><p class="ra-note" style="margin:0 0 8px"><b>Synthetic demonstration only.</b> Do not upload actual student, scholar, immigration or confidential institutional information. Changes are saved in this browser only. Admin mode demonstrates governance (reasons, a log, undo); it is not production security.</p><div class="bar"><button type="button" class="ra-sw ${on ? 'on' : ''}" data-raadm style="background:none;border:0;font:inherit;cursor:pointer"><i></i>${on ? 'Admin mode is on' : 'Admin mode is off'}</button><span class="ra-note">${on ? 'Every change asks for a reason, goes into the log and can be undone. It turns itself off when this browser closes.' : 'For the Associate Director. Turn it on to change any record, in bulk or by file.'}</span></div>
     ${on ? `
       <h3>Change one case</h3>
       <div class="ra-f"><label>Case ID<input id="raOne" placeholder="e.g. ${E(C.find(c => c.sg < 5).id)}"></label><button type="button" class="ra-btn ghost" data-raload>Open</button></div><div id="raOneOut"></div>
@@ -190,12 +202,12 @@
         <label>Advisor<select id="raBA"><option value="">Any</option>${CTX.advisors.map(x => `<option>${E(x)}</option>`).join('')}</select></label>
         <label>Request type<select id="raBT"><option value="">Any</option>${[...new Set(C.map(c => c.t))].sort().map(x => `<option>${E(x)}</option>`).join('')}</select></label>
         <label>Stage<select id="raBG"><option value="">Any open</option>${STAGES.slice(0, 5).map((x, i) => `<option value="${i}">${x}</option>`).join('')}</select></label>
-        <label>Due on or before<input id="raBD" type="date"></label></div>
-      <div class="ra-f"><label>Then<select id="raBX"><option value="ow">Reassign owner to</option><option value="ad">Reassign advisor to</option><option value="du">Set due date to</option><option value="sg">Set stage to</option></select></label>
+        <label>Internal target on or before<input id="raBD" type="date"></label></div>
+      <div class="ra-f"><label>Then<select id="raBX"><option value="ow">Reassign owner to</option><option value="ad">Reassign advisor to</option><option value="du">Set internal target to</option><option value="sg">Set stage to</option></select></label>
         <label>Value<input id="raBV" placeholder="e.g. Marco (Operations)" list="raVals"></label><datalist id="raVals">${CTX.staff.concat(CTX.advisors, STAGES).map(x => `<option value="${E(x)}">`).join('')}</datalist>
         <label>Reason<input id="raBR" placeholder="e.g. Lena on leave Dec 21 to Jan 8"></label><button type="button" class="ra-btn ghost" data-rabprev>Preview</button></div><div id="raBOut"></div>
       <h3>Load changes from a file</h3>
-      <p class="ra-note">A CSV with <b>case_id</b> and any of <b>owner, advisor, school, stage, due</b>. Blank cells change nothing. Every row is checked first; nothing is saved until you confirm.</p>
+      <p class="ra-note">A CSV with <b>case_id</b> and any of <b>owner, advisor, school, stage, target</b> (the internal target date; federal deadlines cannot be loaded or changed). Blank cells change nothing. Every row is checked first; nothing is saved until you confirm.</p>
       <div class="ra-f"><button type="button" class="ra-btn ghost" data-ratpl>Download the template</button><label class="ra-btn ghost" style="cursor:pointer">Choose CSV<input type="file" id="raFile" accept=".csv,text/csv" style="display:none"></label><label>Reason<input id="raFR" placeholder="e.g. Spring advisor assignments"></label></div><div id="raFOut"></div>` : ''}</div>
 
     <h2 id="ra-log">Change log</h2>
@@ -225,7 +237,8 @@
         <label>Advisor<select id="raO_ad">${CTX.advisors.map(x => `<option${x === c.ad ? ' selected' : ''}>${E(x)}</option>`).join('')}</select></label>
         <label>School<select id="raO_s">${CTX.schools.map(x => `<option${x === c.s ? ' selected' : ''}>${E(x)}</option>`).join('')}</select></label>
         <label>Stage<select id="raO_sg">${STAGES.map((x, i) => `<option value="${i}"${i === c.sg ? ' selected' : ''}>${x}</option>`).join('')}</select></label>
-        <label>Due<input id="raO_du" type="date" value="${E(c.du)}"></label></div>
+        <label>Internal target (adjustable)<input id="raO_du" type="date" value="${E(c.du)}"></label></div>
+        <p class="ra-note" style="margin:4px 0">🔒 <b>Federal or regulatory deadline (protected):</b> ${E(fedRule(c.t))}. It is never changed here; a wrong federal date is corrected at its source in the deadline register.</p>
         <div class="ra-f"><label style="flex:1">Reason (required)<input id="raO_r" placeholder="e.g. Advisor changed after the School’s request"></label><button type="button" class="ra-btn red" data-raone="${E(c.id)}">Save the change</button></div>${isArchived(c) ? `<button type="button" class="ra-btn ghost" data-rarest="${E(c.id)}">Restore from the archive</button>` : ''}</div>`;
       return;
     }
@@ -247,7 +260,7 @@
       return;
     }
     if (t.closest('[data-rabgo]')) { const r = val('#raBR').trim(); if (!r) return msg('Add a reason for the bulk change.'); if (!PEND) return; const b = commit(PEND.kind, r, PEND.rows.map(({id, f, to, from}) => ({id, f, to, from}))); const n = PEND.rows.length; PEND = null; return CTX.rerender && CTX.rerender(`Applied <b>${n}</b> changes as <b>${b}</b>. Undo is in the change log.`); }
-    if (t.closest('[data-ratpl]')) { const ex = C.filter(c => c.sg < 5).slice(0, 3); return dl('HIO-mass-update-template.csv', ['case_id,owner,advisor,school,stage,due'].concat(ex.map((c, i) => [c.id, i === 0 ? CTX.staff[1] : '', i === 1 ? CTX.advisors[1] : '', '', i === 2 ? 'Advisor review' : '', i === 0 ? addD(c.du, 7) : ''].map(csvCell).join(','))).join('\n')); }
+    if (t.closest('[data-ratpl]')) { const ex = C.filter(c => c.sg < 5).slice(0, 3); return dl('HIO-mass-update-template.csv', ['case_id,owner,advisor,school,stage,target'].concat(ex.map((c, i) => [c.id, i === 0 ? CTX.staff[1] : '', i === 1 ? CTX.advisors[1] : '', '', i === 2 ? 'Advisor review' : '', i === 0 ? addD(c.du, 7) : ''].map(csvCell).join(','))).join('\n')); }
     if (t.closest('[data-rafgo]')) { const r = val('#raFR').trim(); if (!r) return msg('Add a reason for the file load.'); if (!PEND) return; const b = commit(PEND.kind, r, PEND.rows.map(({id, f, to, from}) => ({id, f, to, from}))); const n = PEND.rows.length; PEND = null; return CTX.rerender && CTX.rerender(`Loaded <b>${n}</b> changes as <b>${b}</b>. Undo is in the change log.`); }
     if (t.closest('[data-raerr]')) { if (PEND && PEND.errs) dl('HIO-load-errors.csv', ['row,case_id,problem'].concat(PEND.errs.map(x => [x.row, x.id, x.err].map(csvCell).join(','))).join('\n')); return; }
     const sh = t.closest('[data-rashared]'); if (sh) { const x = sharedFor(sh.dataset.rashared), box = sh.closest('td'); box.innerHTML = `<div class="ra-f" style="flex-direction:column;align-items:stretch"><label>What changes<select id="raSW"><option>Percentage of time (FTE)</option><option>Pay source</option><option>Title or duties</option><option>Work location</option><option>Primary appointment ends</option></select></label><label>From<input id="raSD" type="date" value="${addD(TODAY, 45)}"></label><label>Reason<input id="raSR" placeholder="e.g. Grant moves to FAS"></label><button type="button" class="ra-btn" data-rashgo="${E(x.pid)}">Record and flag</button></div>`; return; }

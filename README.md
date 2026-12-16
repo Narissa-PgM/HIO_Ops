@@ -81,13 +81,13 @@ The capacity model, registration queue, Team views calendar and emails, Ask HIO 
 | File | What it holds |
 |---|---|
 | `hio-data.js` | Policy and deadline registers, both calendars, source register definitions, impacts, the internal architecture, and the tracker snapshot |
-| `data/*.json` | Refreshed or reviewed public data: `system-status`, `policy-updates`, `hio-news`, `public-statistics`, `academic-calendar`, `source-register` |
-| `data/reviews.json` | Human decisions on detected changes. Only a person edits it |
-| `public-data.js` | `data/*.json` bundled for the pages |
-| `scripts/refresh_public_data.py` | The refresh: polite fetching, validation, change detection, last good copy kept on failure. Standard library only |
-| `scripts/build_public_js.py`, `scripts/privacy_scan.py` | The bundler, and a scan that stops the deploy if a real-looking ID appears |
-| `.github/workflows/refresh-and-deploy.yml` | Daily at 10:17 UTC, by hand, or on a push to main |
-| `tests/test_refresh.py` | Offline tests with fixture pages |
+| `*.json` (top level) | Refreshed or reviewed public data: `system-status`, `policy-updates`, `hio-news`, `public-statistics`, `academic-calendar`, `source-register` |
+| `reviews.json` | Human decisions on detected changes. Only a person edits it |
+| `public-data.js` | The `*.json` files bundled for the pages |
+| `refresh_public_data.py` | The refresh: polite fetching, validation, change detection, last good copy kept on failure. Standard library only |
+| `build_public_js.py`, `privacy_scan.py` | The bundler, and a scan that stops the deploy if a real-looking ID appears |
+| `.github/workflows/refresh-and-deploy.yml` | Daily at 10:17 UTC, by hand, or on a push to main. Publishes only the pages, their scripts and the two PDFs |
+| `test_refresh.py` | Offline tests with fixture pages (not deployed) |
 
 **How the workflow runs.** It reads the last good data from the `public-data-snapshots` branch, because a runner keeps nothing between runs. It refreshes only sources that are due, validates each one and keeps the last good copy when one fails. It then bundles the data, runs the privacy scan, saves the new snapshot and its history to that branch, and builds and deploys Pages in the same workflow. A commit made with the workflow's token would not trigger a separate Pages build.
 
@@ -104,7 +104,7 @@ The capacity model, registration queue, Team views calendar and emails, Ask HIO 
 - The **Full index is the same on all three pages**: this page's sections first, then the other two, so a search for "disputes" or "weekly update" finds it in the work sample, the tracker and Team views at once. Every part opens directly, including on another page (for example `tracker.html#billing/3` or `team-views.html#ad/loop/1`).
 - The tracker's four views (Executive, This role, **Operations team**, Client profile) are now a switch in the masthead; the "Team view" group was renamed so it is not confused with the Team views page.
 - `cards.html` (the older 11-card operating model) is folded into the work sample and now only forwards to `index.html`.
-- To rebuild after a page changes: `python build_suite.py` (needs the pages served locally) reads every page's sections and rewrites `suite.js`.
+- `suite.js`, `messages.js`, `records.js` and `automation.js` are generated offline from the pages and committed as finished files. The site needs no build step, and no build tools are kept in this repository.
 
 ## Messages inside the platform, email only at risk, December 16, 2026
 
@@ -132,11 +132,33 @@ The capacity model, registration queue, Team views calendar and emails, Ask HIO 
 - **Admin mode (Associate Director).** Turn it on to change any field on any case, change many cases at once from a filter, or load changes from a CSV (template provided; every row is checked first, problems are held back and downloadable, closed days are flagged). Every change needs a reason, is saved as a batch in the change log and can be undone. Admin mode turns itself off when the browser closes. Changes reach Team views too. Federal dates are not overwritten here: they are corrected at their source in the policy and deadline register.
 - Work sample: changes are saved in this browser only. In production this would sit behind HarvardKey with role-based access, Level 3 to 4 data handling and Harvard-approved retention.
 
-## What runs by itself, December 16, 2026
+## Automated operational workflows, December 16, 2026
 
-`automation.js` (new, loaded by the tracker and Team views) and a new tracker page, **This role → Automation**. Three jobs run every night; a person still decides every fix, reply and date change.
+`automation.js` (new, loaded by the tracker and Team views) and a new tracker page, **This role → Automated workflows**. Public-source updates run on a schedule; the operational workflows below demonstrate how monitoring, reminders and coverage could work inside an authorized Harvard environment. A person still decides every fix, reply and date change.
 
 - **Data health check.** Lists records that look wrong before they cause a late filing, each with a priority (*Fix before a filing*, *Fix this week*, *Check*), the operations owner and how to fix it: possible duplicate records, a name that differs from SEVIS, no I-94 after arrival, a passport that expires before the program ends, cases more than 30 days past due, and cases due on a day HIO is closed. *Send to owner* posts it to Messages (no email); *Mark fixed* is logged. With Admin mode on, all closed-day due dates move to the working day before in one logged, undoable batch. Passport, I-94 and SEVIS-name values are synthetic in this work sample.
 - **Reminders.** Program ending in 60 days with nothing filed (60 and 30 days before), passport expiring before the program ends or within 6 months, documents still missing 7 days after the request, and cases due on a closed day. Each person sees their reminders where they already work: **Reminders for you** on the student's HIO page (with a Send to HIO button), and a daily digest in each advisor's, operations owner's and School contact's **To do this week**. Send days that fall on a closed day move to the working day before; email follows the Messages risk rule.
 - **Backup coverage.** Each advisor and operations staff member has a named backup (changeable). Add someone's days out and their open cases, with the messages on them, sit with the backup for those days only, then return. Team views tells the backup who they are covering for and until when, and tells the person who is out where their cases are. Every change is logged in Records and access.
 - Team views' intro now promises *messages kept with each case (email only when a date is at risk)* instead of email drafts.
+
+## Review fixes before sharing, December 16, 2026
+
+**What is live and what is simulated** (also shown at the top of *Automated workflows*):
+
+| Capability | In this work sample |
+|---|---|
+| Public data refresh | **Live**: scheduled GitHub Actions workflow |
+| Regulatory monitoring | **Live**: public-source monitoring, human review before anything counts |
+| Operational reminders | Simulated: interactive, on synthetic records |
+| Data quality monitoring | Simulated: interactive; passport, I-94 and SEVIS-name values are synthetic |
+| Backup coverage | Simulated: interactive |
+| Role-based access | Simulated: roles chosen on screen, not enforced by sign-in |
+| Case updates, messages, archive | Simulated: saved in this browser only |
+
+- **Federal deadlines and internal targets are separate.** A case's date is HIO's *internal completion target*, which owners, bulk changes, file loads and the data health check can adjust (with a reason, a log and undo). The *federal or regulatory deadline* behind it is protected: shown read-only by case type, kept in the deadline register with its source, and never moved by these tools.
+- **Spring registration is stated precisely.** F-1 students must be registered in SEVIS no later than 30 days after their School's session start: **Feb 24, 2027 for Schools starting Jan 25** (FAS, GSAS, HKS, HBS). Schools with other start dates have their own deadline. J-1 exchange visitors are validated within 30 days of the Program Begin Date and are tracked separately. The student page reminder now goes to F-1 students only.
+- **Notice wherever someone can upload or enter records:** *Synthetic demonstration only. Do not upload actual student, scholar, immigration or confidential institutional information.*
+- **One scenario date**, set once in `hio-data.js` (`asOf`), read by every page and shared file, and shown in the banner next to the date the public sources were last refreshed.
+- **Reset demo data** in the banner of every page clears everything saved in this browser (messages, record changes, archive, coverage, settings).
+- Wording: "No matching incident reported in the monitored public HUIT feed"; "potentially relevant Federal Register notices awaiting review".
+- **Deployment publishes only what the pages use**: the five pages, the shared `.js` files and the two PDFs. Scripts, tests, data sources and workflow files stay in the repository.
