@@ -234,6 +234,7 @@ tr.on td{background:var(--gold-pale)}
 .dec:hover,.dec:focus-visible{outline:2px solid var(--slate)}
 @media(max-width:760px){.decg{grid-template-columns:1fr}}
 </style><script src="hio-data.js"></script>
+<script src="records.js"></script>
 <script src="messages.js"></script>
 <script src="public-data.js"></script>
 </head><body>
@@ -256,10 +257,11 @@ const days = s => Math.round((new Date(s + 'T12:00:00') - TODAY) / 864e5);
 const P = RAW.P.map(r => ({id: r[0], fn: L.fn[r[1]], ln: L.ln[r[2]], k: r[3], s: SCH[r[4]].code, h: r[5] >= 0 ? RAW.hospitals[r[5]] : '', v: r[6], l: L.lv[r[7]], c: L.ct[r[8]], st: r[9], en: r[10], dp: r[11], ad: L.ad[r[12]]}));
 const PI = Object.fromEntries(P.map(p => [p.id, p]));
 const C = RAW.C.map(r => { const p = PI[r[1]]; const t = L.ty[r[2]]; return {id: r[0], p: r[1], s: p.s, h: p.h, k: p.k, t, g: L.grp[t], o: r[3], du: r[4], sg: r[5], cl: r[6], ow: RAW.staff[r[7]], ad: p.ad, f: r[8]}; });
+if (window.HIO_REC) HIO_REC.apply(C);   // the Associate Director's logged changes, replayed on the records
 /* deadlines come from the shared register in hio-data.js */
 const DL = id => ((window.HIO_DATA && HIO_DATA.deadlines.find(d => d.id === id)) || {fed: ''});
 const INV = RAW.invoices.map(r => { const p = PI[r[2]]; return {id: r[0], c: r[1], p: r[2], s: p.s, payer: r[3], amt: r[4], is: r[5], paid: !!r[6], age: -days(r[5])}; });
-const OPEN = C.filter(c => c.sg < 5);
+let OPEN = C.filter(c => c.sg < 5);
 const late = c => c.sg < 5 && c.du < RAW.today;
 const name = p => p.fn + ' ' + p.ln;
 const pill = c => late(c) ? `<span class="pill late">${ST[c.sg]} · overdue</span>` : `<span class="pill s${c.sg}">${ST[c.sg]}</span>`;
@@ -822,6 +824,7 @@ function rPerson() {
   ${inv.length ? `<h3>Billing</h3><table><thead><tr><th>Invoice</th><th>Payer</th><th class="n">Amount</th><th>Issued</th><th>Status</th></tr></thead><tbody>${inv.map(i => `<tr><td>${i.id}</td><td>${esc(i.payer)}</td><td class="n">${money(i.amt)}</td><td>${dt(i.is)}</td><td><span class="pill ${i.stage === 'issued' && i.age > 60 ? 'late' : ST_CLS[lnSt(i)]}">${esc(lnSt(i))}${i.stage === 'issued' ? ' · ' + i.age + ' days' : ''}</span>${i.pay ? ` <span class="hint">${i.pay.ref}</span>` : ''}</td></tr>`).join('')}</tbody></table>` : ''}
   <p class="src">Every name and record here is invented. At HIO this record would come from the immigration system behind the Harvard login, and each person would see only their own.</p>`;
   nmWire(v.querySelector('#pfIn'), id => { PF = id; main.classList.add('fade'); setTimeout(() => { rPerson(); scrollTo(0, 0); main.classList.remove('fade'); }, 160); });
+  if (window.HIO_REC) { const h = v.querySelector('h1'), box = HIO_REC.ui.profileBox(p.id, p, cs); if (h && box) h.insertAdjacentHTML('afterend', box); }
 }
 function personLine(p, cs) {
   const a = new Date(p.st + 'T12:00:00'), z = new Date(p.en + 'T12:00:00'), span = Math.max(1, z - a);
@@ -2930,6 +2933,25 @@ function rulesHTML() {
   <h2 id="rk-src">Data sources and freshness</h2><div data-source-reg></div><h3>When a source changes</h3><div data-impact-reg></div>`;
 }
 
+/* ---------- Records and access: who sees what, shared appointments, archive, admin mode (records.js) ---------- */
+function rAdmin(flash) {
+  const v = document.getElementById('v-admin'); if (!window.HIO_REC) { v.innerHTML = '<h1>Records and access</h1><p>records.js is missing.</p>'; return; }
+  const staff = RAW.staff.slice(), advisors = [...new Set(P.map(p => p.ad))].sort(), schools = SCH.map(x => x.code);
+  const people = [['ad', 'Associate Director (every record)'], ['dr', 'HIO Director (every record)']].concat(advisors.map(a => ['v:' + a, a]), staff.map(x => ['o:' + x, x]), schools.map(x => ['s:' + x, 'School contact · ' + x]));
+  const MX = () => window.HIO_MSG ? HIO_MSG.all() : [];
+  const preview = k => {
+    const [r, w] = k.split(':'), o = C.filter(c => c.sg < 5);
+    if (r === 'ad' || r === 'dr') return {who: r === 'ad' ? 'The Associate Director' : 'The HIO Director', cases: o.length, msgs: MX().length, note: 'Everything, including the archive.'};
+    const L = r === 'v' ? o.filter(c => c.ad === w) : r === 'o' ? o.filter(c => c.ow === w) : o.filter(c => c.s === w), ids = new Set(L.map(c => c.id));
+    const sh = r === 's' ? HIO_REC.SHARED.filter(x => x.b.s === w).length : 0;
+    const team = {v: 'v', o: 'o', s: 's'}[r], msgs = MX().filter(m => (m.to === team || m.from === team) && (!m.case || ids.has(m.case))).length;
+    return {who: w, cases: L.length, msgs, shared: sh, note: r === 's' ? 'Status and dates only; immigration documents stay with HIO.' : 'Nothing outside their assignments.'};
+  };
+  HIO_REC.setCtx({C, PI, name, staff, advisors, schools, people, preview, rerender: m => { rAdmin(m); }});
+  v.innerHTML = HIO_REC.ui.adminPage({C, PI, name, staff, advisors, schools, people});
+  if (flash) { const el = document.getElementById('raMsg'); if (el) { el.className = 'ra-note ra-msg ok'; el.innerHTML = flash; el.scrollIntoView({block: 'center'}); } }
+}
+addEventListener('hio-rec', () => { OPEN = C.filter(c => c.sg < 5); });
 const PAGES = [
  {id: 'exec', g: 'exec', t: 'Summary', r: rExec, subs: [['Key numbers', 'h1'], ['Needs attention', '#ex-att'], ['Charts', '#ex-ch']]},
  {id: 'dec', g: 'exec', t: 'Director decisions', r: rDec, subs: [['Six decision areas', 'h1']]},
@@ -2942,6 +2964,7 @@ const PAGES = [
  {id: 'warn', g: 'role', t: 'Early warning', r: rWarn, subs: [['Warning signs', 'h1'], ['Cases to look at', '#ew-cases'], ['Turnaround chart', '#ew-ctl'], ['Schools', '#ew-sch'], ['96 scenarios', '#ew-96'], ['How it works', '#ew-how']]},
  {id: 'play', g: 'role', t: 'Case playbook', r: rPlay, subs: [['By School', 'h1']].concat([...new Set(SCEN.map(s => s.g))].map((g, i) => [g, '#pg-' + i]))},
  {id: 'raci', g: 'role', t: 'RACI', r: rRaci, subs: [['Every scenario', 'h1'], ['Where I am accountable', '#rc-me']]},
+ {id: 'admin', g: 'role', t: 'Records and access', r: rAdmin, subs: [['Who sees what', '#ra-who'], ['Shared appointments', '#ra-shared'], ['Close a term and archive', '#ra-archive'], ['Admin mode', '#ra-admin'], ['Change log', '#ra-log']]},
  {id: 'billing', g: 'role', t: 'Billing and disputes', r: rBilling, subs: [['Three channels', 'h1'], ['What an invoice carries', '#bi-what'], ['Hospital statements', '#bi-stm'], ['Latest lines', '#bi-reg'], ['By payer', '#bi-pay'], ['Card fees', '#bi-card'], ['Disputes', '#bi-dis'], ['Never on an invoice', '#bi-gov']]},
  {id: 'queue', g: 'team', t: 'Case queue', r: rQueue, subs: [['Owners', 'h1'], ['Every open case', '#qt'], ['Export and upload', '.xl-bar']]},
  {id: 'inbox', g: 'team', t: 'Intake', r: rInbox, subs: [['Sent through the HIO page', '#ib-portal'], ['Email: how it sorts', '#ib-mail'], ['Try it', '#ib-try'], ['Today’s queue', '#ib-q'], ['The rules', '#ib-rules'], ['Safeguards', '#ib-safe'], ['How HIO could run it', '#ib-tools']]},
