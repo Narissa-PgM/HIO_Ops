@@ -113,6 +113,8 @@ def huit_status(prev):
 
 FR_AGENCIES = ['homeland-security-department', 'u-s-immigration-and-customs-enforcement']   # slugs verified Dec 2026
 FR_TERMS = ['"duration of status"', 'SEVIS', '"practical training"', '"exchange visitor"', '"H-1B"', '"F-1"']
+# The search is broad; keep only items about students, scholars and their employment (checked on title and abstract)
+FR_RELEVANT = re.compile(r'\b(students?|scholars?|exchange visitors?|SEVIS|SEVP|F-1|J-1|M-1|F and J|H-1B|practical training|OPT|duration of status|nonimmigrant workers?|employment authorization|premium processing|specialty occupation|academic|universit(y|ies)|schools?)\b', re.I)
 
 
 def federal_register(prev):
@@ -128,6 +130,8 @@ def federal_register(prev):
             raise ValueError('unexpected Federal Register reply')
         for d in data.get('results', []) or []:
             n = d.get('document_number')
+            if not FR_RELEVANT.search((d.get('title') or '') + ' ' + (d.get('abstract') or '')):
+                continue
             if n and n not in found:
                 found[n] = {'id': n, 'title': d.get('title', ''), 'type': d.get('type', ''), 'published': d.get('publication_date', ''),
                             'agencies': [a.get('name', '') for a in d.get('agencies', []) if isinstance(a, dict)], 'url': d.get('html_url', ''),
@@ -196,6 +200,11 @@ def watch(urls):
     return run
 
 
+# Harvard pages that refused GitHub's servers with HTTP 403 on Dec 16, 2026. They are checked by a person
+# each month instead; the dashboard shows the date of that check. Use --manual to try them from a computer
+# where they load (never by disguising the request).
+MANUAL = {'hionews', 'hiostats', 'hrcal', 'hiohours', 'acad', 'privsec'}
+
 SOURCES = {
     'huit': ('Automated feed', 'daily', huit_status, 'system-status.json'),
     'fedreg': ('Automated feed', 'daily', federal_register, 'policy-updates.json'),
@@ -228,6 +237,7 @@ def main():
     ap.add_argument('--force', action='store_true')
     ap.add_argument('--fixtures')
     ap.add_argument('--only', help='comma-separated source ids')
+    ap.add_argument('--manual', action='store_true', help='also try the sources normally checked by hand')
     a = ap.parse_args()
     FIXTURES = a.fixtures
     os.makedirs(a.out, exist_ok=True)
@@ -244,6 +254,10 @@ def main():
             continue
         e = reg['sources'].setdefault(sid, {})
         e.update({'method': method, 'cadence': cadence})
+        if sid in MANUAL and not a.manual:
+            e.update({'method': 'Reviewed reference', 'byHand': True, 'note': 'Harvard’s site refuses automated requests from cloud servers, so a person checks it each month.'})
+            e.pop('lastError', None); e.pop('lastErrorAt', None)
+            run['skipped'].append(sid); continue
         if not due(e, cadence, a.force):
             run['skipped'].append(sid); continue
         e['lastAttempt'] = iso()
@@ -269,7 +283,7 @@ def main():
                 i['review'] = r or {'status': 'Pending review'}
                 if i['id'] not in old:
                     run['changed'].append('fedreg:' + i['id'])
-            keep = [o for k, o in old.items() if k not in {i['id'] for i in res['items']}]   # never drop a reviewed item
+            keep = [o for k, o in old.items() if k not in {i['id'] for i in res['items']} and ((o.get('review') or {}).get('status') != 'Pending review' or FR_RELEVANT.search(o.get('title', '') + ' ' + o.get('abstract', '')))]   # never drop a reviewed item
             files['policy-updates.json'] = {'items': res['items'] + keep, 'refreshed': iso(), 'source': 'Federal Register API', 'note': 'Detected items are not guidance. Each waits for review by designated officials and the Office of the General Counsel.'}
             e['validation'] = 'Pending review' if any(i['review']['status'] == 'Pending review' for i in res['items']) else 'Verified'
         elif sid == 'hionews':
