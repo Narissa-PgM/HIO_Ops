@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-16T15:52:59Z",
+ "generated": "2026-12-16T15:54:21Z",
  "seededByHand": true,
  "sources": {
   "hrcal": {
@@ -107,6 +107,24 @@
   }
  },
  "runs": [
+  {
+   "at": "2026-12-16T15:54:21Z",
+   "ok": [],
+   "failed": [],
+   "skipped": [
+    "huit",
+    "fedreg",
+    "hionews",
+    "hiostats",
+    "oira",
+    "hrcal",
+    "hiohours",
+    "acad",
+    "privsec",
+    "regs"
+   ],
+   "changed": []
+  },
   {
    "at": "2026-12-16T15:52:59Z",
    "ok": [],
