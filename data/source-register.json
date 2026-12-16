@@ -1,50 +1,46 @@
 {
- "generated": "2026-12-16T15:54:21Z",
+ "generated": "2026-12-16T15:58:50Z",
  "seededByHand": true,
  "sources": {
   "hrcal": {
    "lastVerified": "2026-12-16T15:00:00Z",
    "lastSuccess": null,
    "validation": "Verified",
-   "note": "Checked by hand on Dec 16, 2026. The workflow takes over from its first run.",
+   "note": "Harvard’s site refuses automated requests from cloud servers, so a person checks it each month.",
    "method": "Reviewed reference",
    "cadence": "monthly",
    "lastAttempt": "2026-12-16T15:50:11Z",
-   "lastError": "HTTPError: HTTP Error 403: Forbidden",
-   "lastErrorAt": "2026-12-16T15:50:11Z"
+   "byHand": true
   },
   "hiohours": {
    "lastVerified": "2026-12-16T15:00:00Z",
    "lastSuccess": null,
    "validation": "Verified",
-   "note": "Checked by hand on Dec 16, 2026. The workflow takes over from its first run.",
+   "note": "Harvard’s site refuses automated requests from cloud servers, so a person checks it each month.",
    "method": "Reviewed reference",
    "cadence": "monthly",
    "lastAttempt": "2026-12-16T15:50:11Z",
-   "lastError": "HTTPError: HTTP Error 403: Forbidden",
-   "lastErrorAt": "2026-12-16T15:50:11Z"
+   "byHand": true
   },
   "acad": {
    "lastVerified": "2026-12-16T15:00:00Z",
    "lastSuccess": null,
    "validation": "Verified",
-   "note": "Checked by hand on Dec 16, 2026. The workflow takes over from its first run.",
+   "note": "Harvard’s site refuses automated requests from cloud servers, so a person checks it each month.",
    "method": "Reviewed reference",
    "cadence": "monthly",
    "lastAttempt": "2026-12-16T15:50:11Z",
-   "lastError": "HTTPError: HTTP Error 403: Forbidden",
-   "lastErrorAt": "2026-12-16T15:50:11Z"
+   "byHand": true
   },
   "privsec": {
    "lastVerified": "2026-12-16T15:00:00Z",
    "lastSuccess": null,
    "validation": "Verified",
-   "note": "Checked by hand on Dec 16, 2026. The workflow takes over from its first run.",
+   "note": "Harvard’s site refuses automated requests from cloud servers, so a person checks it each month.",
    "method": "Reviewed reference",
    "cadence": "quarterly",
    "lastAttempt": "2026-12-16T15:50:11Z",
-   "lastError": "HTTPError: HTTP Error 403: Forbidden",
-   "lastErrorAt": "2026-12-16T15:50:11Z"
+   "byHand": true
   },
   "regs": {
    "lastVerified": "2026-12-16T15:00:00Z",
@@ -60,23 +56,21 @@
    "lastVerified": "2026-12-16T15:00:00Z",
    "lastSuccess": null,
    "validation": "Verified",
-   "note": "Checked by hand on Dec 16, 2026. The workflow takes over from its first run.",
-   "method": "Change monitoring",
+   "note": "Harvard’s site refuses automated requests from cloud servers, so a person checks it each month.",
+   "method": "Reviewed reference",
    "cadence": "daily",
    "lastAttempt": "2026-12-16T15:50:11Z",
-   "lastError": "HTTPError: HTTP Error 403: Forbidden",
-   "lastErrorAt": "2026-12-16T15:50:11Z"
+   "byHand": true
   },
   "hiostats": {
    "lastVerified": "2026-12-16T15:00:00Z",
    "lastSuccess": null,
    "validation": "Verified",
-   "note": "Checked by hand on Dec 16, 2026. The workflow takes over from its first run.",
-   "method": "Change monitoring",
+   "note": "Harvard’s site refuses automated requests from cloud servers, so a person checks it each month.",
+   "method": "Reviewed reference",
    "cadence": "weekly",
    "lastAttempt": "2026-12-16T15:50:11Z",
-   "lastError": "HTTPError: HTTP Error 403: Forbidden",
-   "lastErrorAt": "2026-12-16T15:50:11Z"
+   "byHand": true
   },
   "oira": {
    "lastVerified": "2026-12-16T15:00:00Z",
@@ -107,6 +101,24 @@
   }
  },
  "runs": [
+  {
+   "at": "2026-12-16T15:58:50Z",
+   "ok": [],
+   "failed": [],
+   "skipped": [
+    "huit",
+    "fedreg",
+    "hionews",
+    "hiostats",
+    "oira",
+    "hrcal",
+    "hiohours",
+    "acad",
+    "privsec",
+    "regs"
+   ],
+   "changed": []
+  },
   {
    "at": "2026-12-16T15:54:21Z",
    "ok": [],
