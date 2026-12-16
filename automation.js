@@ -21,7 +21,7 @@
   const hash = s => { let h = 2166136261; for (let i = 0; i < s.length; i++) { h ^= s.charCodeAt(i); h = Math.imul(h, 16777619); } return h >>> 0; };
 
   /* ---------- state ---------- */
-  const load = () => { try { return Object.assign({fixed: {}, ooo: null, backup: null, sent: {}}, JSON.parse(localStorage.getItem(KEY)) || {}); } catch (e) { return {fixed: {}, ooo: null, backup: null, sent: {}}; } };
+  const load = () => { try { return Object.assign({res: {}, ooo: null, backup: null, sent: {}}, JSON.parse(localStorage.getItem(KEY)) || {}); } catch (e) { return {res: {}, ooo: null, backup: null, sent: {}}; } };
   const save = s => { try { localStorage.setItem(KEY, JSON.stringify(s)); } catch (e) {} };
   const fire = () => { try { dispatchEvent(new CustomEvent('hio-auto')); } catch (e) {} };
   const backup = () => Object.assign({}, BACKUP0, load().backup || {});
@@ -46,9 +46,10 @@
 
   /* ---------- synthetic document values (the work sample has no real passports) ---------- */
   const isFJ = p => ['F-1', 'J-1'].includes(p.v);
-  const passport = p => { const h = hash(p.id + 'px'); return h % 100 < 1 ? addD(p.en, -(30 + h % 260)) : addY(p.en, 1 + h % 5); };
-  const sevisMismatch = p => hash(p.id + 'sv') % 260 === 7;
-  const i94Missing = p => (isFJ(p) || p.k === 'K') && p.st && p.st <= addD(TODAY, -14) && hash(p.id + 'i94') % 220 === 3;
+  const PR = pid => window.HIO_REC && HIO_REC.person ? HIO_REC.person(pid) : {};   // corrections recorded on the person's record
+  const passport = p => { const c = PR(p.id).passport; if (c) return c.v; const h = hash(p.id + 'px'); return h % 100 < 1 ? addD(p.en, -(30 + h % 260)) : addY(p.en, 1 + h % 5); };
+  const sevisMismatch = p => !PR(p.id).sevisName && hash(p.id + 'sv') % 260 === 7;
+  const i94Missing = p => !PR(p.id).i94 && (isFJ(p) || p.k === 'K') && p.st && p.st <= addD(TODAY, -14) && hash(p.id + 'i94') % 220 === 3;
   const RX_FILED = /extension|end of program|OPT|transfer|change of status|H-1B/i;
 
   /* ---------- 1. data health ---------- */
@@ -58,7 +59,7 @@
     C.forEach(c => { if (c.sg < 5) (byP[c.p] = byP[c.p] || []).push(c); });
     const ownerOf = p => { const o = byP[p.id]; return o && o.length ? o[0].ow : ctx.staff[hash(p.id) % ctx.staff.length]; };
     const key = {}; P.forEach(p => { const k = [p.fn, p.ln, p.c, p.s, p.l, p.v].join('|'); (key[k] = key[k] || []).push(p); });
-    Object.values(key).filter(a => a.length > 1).forEach(a => out.push({k: 'dup:' + a.map(p => p.id).join('+'), t: 'Possible duplicate record', sev: 'check', pid: a[0].id, who: name(a[0]), ow: ownerOf(a[0]), what: `${a.map(p => p.id).join(' and ')}: same name, country, School, level and visa`, fix: 'Compare both. If they are one person, keep the older record and merge the newer one into it.'}));
+    Object.values(key).filter(a => a.length > 1 && !a.some(p => PR(p.id).merged)).forEach(a => out.push({k: 'dup:' + a.map(p => p.id).join('+'), t: 'Possible duplicate record', sev: 'check', pid: a[0].id, who: name(a[0]), ow: ownerOf(a[0]), what: `${a.map(p => p.id).join(' and ')}: same name, country, School, level and visa`, fix: 'Compare both. If they are one person, keep the older record and merge the newer one into it.'}));
     P.forEach(p => {
       if (sevisMismatch(p)) out.push({k: 'sevis:' + p.id, t: 'Name differs from SEVIS', sev: 'fix', pid: p.id, who: name(p), ow: ownerOf(p), what: 'SEVIS shows a different spelling of the family name', fix: 'Check the passport page, then correct SEVIS or the record before the next filing.'});
       if (i94Missing(p)) out.push({k: 'i94:' + p.id, t: 'No I-94 on file after arrival', sev: 'week', pid: p.id, who: name(p), ow: ownerOf(p), what: `Arrived ${nice(p.st)}; no I-94 record yet`, fix: 'Ask the person on their HIO page to send the I-94 from the CBP site.'});
@@ -66,7 +67,10 @@
     });
     C.filter(c => c.sg < 5 && c.du < addD(TODAY, -30)).forEach(c => out.push({k: 'od:' + c.id, t: 'More than 30 days past due', sev: 'week', pid: c.p, cid: c.id, who: name(PI[c.p]), ow: c.ow, what: `${c.id} ${c.t}, due ${nice(c.du)}`, fix: 'Find what it is waiting for; close it, or reset the date with a reason.'}));
     C.filter(c => c.sg < 5 && closedDay(c.du)).forEach(c => out.push({k: 'cd:' + c.id, t: 'Internal target on a closed day', sev: 'check', pid: c.p, cid: c.id, who: name(PI[c.p]), ow: c.ow, what: `${c.id}: internal target ${nice(c.du)}, a day HIO is closed`, fix: `Move the internal target to ${nice(workBefore(c.du))}, the working day before. Any federal deadline behind it does not move.`, to: workBefore(c.du)}));
-    const f = load().fixed; out.forEach(x => { x.done = !!f[x.k]; });
+    /* the issue lifecycle: open, sent to the owner, corrected, validated by a re-check, closed with evidence */
+    const st = load(), res = st.res, fail = new Set(out.map(x => x.k));
+    Object.entries(res).forEach(([k, r]) => { if (!fail.has(k) && r.snap) out.push(Object.assign({}, r.snap, {k})); });
+    out.forEach(x => { const r = res[x.k]; x.pass = !fail.has(x.k); x.state = r && r.stage === 'closed' ? 'closed' : r && x.pass ? 'validated' : r ? 'corrected' : st.sent[x.k] ? 'review' : 'open'; x.res = r || null; x.done = x.state === 'closed'; });
     return out;
   }
 
@@ -97,6 +101,8 @@
   const CSS = `
 .au h2{scroll-margin-top:150px}.au .au-note{font-size:13.5px;color:#5d6970}
 .au-card{background:#fff;border:1px solid #dfe3e1;border-radius:10px;padding:12px 14px;margin:10px 0}
+.au-life{display:flex;flex-wrap:wrap;gap:4px;list-style:none;padding:0;margin:8px 0 4px;counter-reset:au}.au-life li{font-size:13px;background:#f7f9fb;border:1px solid #d5dde7;border-radius:12px;padding:2px 10px}.au-life li+li::before{content:"→ ";color:#8e263e}
+.au-res{background:#f7f9fb;border:1px solid #d5dde7;border-left:5px solid #8e263e;border-radius:10px;padding:10px 12px;margin:4px 0}
 .au-tbl{width:100%;border-collapse:collapse;font-size:14px}.au-tbl th,.au-tbl td{text-align:left;padding:7px 8px;border-bottom:1px solid #e6e9e7;vertical-align:top}.au-tbl th{font-size:12.5px;color:#5d6970;background:#f7f9fb}
 .au-tw{overflow-x:auto}.au-k{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:10px 0}.au-k>div{background:#fff;border:1px solid #dfe3e1;border-radius:10px;padding:10px 12px}.au-k b{display:block;font-size:22px;color:#13243b}.au-k span{font-size:13px;color:#5d6970}.au-k .hot b{color:#a51c30}
 .au-pill{display:inline-block;font-size:12px;font-weight:700;border-radius:10px;padding:1px 8px;background:#eef3f7;color:#3d5a6c;white-space:nowrap}.au-pill.warn{background:#fbf3e4;color:#7a5513}.au-pill.bad{background:#fbeef0;color:#a51c30}.au-pill.ok{background:#e6f1ee;color:#1f6b55}
@@ -119,7 +125,9 @@
     const people = ctx.advisors.concat(ctx.staff);
     const routedNow = ctx.C.filter(c => c.sg < 5 && (c.covOw || c.covAd));
     const types = [...new Set(H.map(x => x.t))];
-    const list = open.filter(x => !HF || x.t === HF).sort((a, b) => (a.sev === 'fix' ? 0 : a.sev === 'week' ? 1 : 2) - (b.sev === 'fix' ? 0 : b.sev === 'week' ? 1 : 2));
+    const validated = open.filter(x => x.state === 'validated');
+    const rank = x => (x.state === 'validated' || x.state === 'corrected' ? -1 : 0) * 10 + (x.sev === 'fix' ? 0 : x.sev === 'week' ? 1 : 2);   // issues waiting on a close or a second look come first
+    const list = open.filter(x => !HF || x.t === HF).sort((a, b) => rank(a) - rank(b));
     const cdOpen = open.filter(x => x.k.startsWith('cd:'));
     const adm = window.HIO_REC && HIO_REC.adminOn();
     return `<div class="au">
@@ -139,11 +147,14 @@
       <div><b>3. Backup coverage</b><p>When someone is out, their open cases go to their named backup for those days and come back when they return. Nothing to reassign by hand.</p><p class="who"><b style="display:inline;font-size:13px">Would run</b> each morning (simulated here) · <b style="display:inline;font-size:13px">Logged</b> in the change log</p></div></div>
 
     <h2 id="au-health">Data health check</h2>
-    <div class="au-k"><div class="${open.filter(x => x.sev === 'fix').length ? 'hot' : ''}"><b>${open.filter(x => x.sev === 'fix').length}</b><span>fix before a filing</span></div><div><b>${open.filter(x => x.sev === 'week').length}</b><span>fix this week</span></div><div><b>${open.filter(x => x.sev === 'check').length}</b><span>to check</span></div><div><b>${H.length - open.length}</b><span>fixed</span></div></div>
+    <div class="au-k"><div class="${open.filter(x => x.sev === 'fix').length ? 'hot' : ''}"><b>${open.filter(x => x.sev === 'fix').length}</b><span>fix before a filing</span></div><div><b>${open.filter(x => x.sev === 'week').length}</b><span>fix this week</span></div><div><b>${open.filter(x => x.sev === 'check').length}</b><span>to check</span></div><div><b>${H.length - open.length}</b><span>closed with evidence</span></div></div>
+    <ol class="au-life">${['Open', 'Sent to owner', 'Corrected', 'Validated by a re-check', 'Closed with evidence'].map(t => `<li>${t}</li>`).join('')}</ol>
+    <p class="au-note">An issue closes only when <b>the record is corrected</b>, <b>the same check runs again and passes</b>, and <b>the evidence is recorded</b>. Marking something fixed without changing the record is not possible.</p>
     <p class="au-note">Last run: <b>${nice(TODAY)}, 2:00 a.m.</b> (simulated). Passport, I-94 and SEVIS-name values are synthetic in this work sample; at HIO they would come from the student system and SEVIS batch files.</p>
     <div class="au-f"><label>Show<select id="auHF"><option value="">Every kind (${open.length})</option>${types.map(t => `<option${t === HF ? ' selected' : ''}>${E(t)}</option>`).join('')}</select></label>
       ${cdOpen.length ? `<button type="button" class="au-btn" data-aucd${adm ? '' : ' disabled'} title="${adm ? '' : 'Turn on Admin mode on Records and access first'}">Move all ${cdOpen.length} internal targets to the working day before</button><span class="au-note">${adm ? 'One logged batch you can undo.' : 'Needs Admin mode (Records and access).'} Federal and regulatory deadlines are protected and never moved here.</span>` : ''}</div>
-    <div class="au-card au-tw"><table class="au-tbl"><thead><tr><th>Priority</th><th>What looks wrong</th><th>Person</th><th>Owner</th><th>How to fix</th><th></th></tr></thead><tbody>${list.slice(0, 60).map(x => `<tr><td>${pill(SEV[x.sev][0], SEV[x.sev][1])}</td><td><b>${E(x.t)}</b><br><span class="au-note">${E(x.what)}</span></td><td>${E(x.who)}<br><span class="au-note">${E(x.pid)}</span></td><td>${E(x.ow)}</td><td>${E(x.fix)}</td><td><button type="button" class="au-btn ghost" data-ausend="${E(x.k)}">Send to owner</button> <button type="button" class="au-btn ghost" data-aufix="${E(x.k)}">Mark fixed</button></td></tr>`).join('')}</tbody></table>${list.length > 60 ? `<p class="au-note">Showing 60 of ${list.length}. Choose a kind above to narrow the list.</p>` : ''}</div>
+    <div class="au-card au-tw"><table class="au-tbl"><thead><tr><th>Priority</th><th>What looks wrong</th><th>Person</th><th>Owner</th><th>How to fix</th><th></th></tr></thead><tbody>${list.slice(0, 60).map(x => `<tr><td>${pill(SEV[x.sev][0], SEV[x.sev][1])}</td><td><b>${E(x.t)}</b><br><span class="au-note">${E(x.what)}</span></td><td>${E(x.who)}<br><span class="au-note">${E(x.pid)}</span></td><td>${E(x.ow)}</td><td>${E(x.fix)}<br>${pill(ISTATE[x.state][0], ISTATE[x.state][1])}${x.state === 'corrected' ? `<br><span class="au-note" style="color:#a51c30">Re-check still fails: ${E(x.what)}</span>` : ''}</td><td>${x.state === 'open' ? `<button type="button" class="au-btn ghost" data-ausend="${E(x.k)}">Send to owner</button> ` : ''}${x.state === 'validated' ? `<button type="button" class="au-btn" data-auclose="${E(x.k)}">Close with evidence</button>` : `<button type="button" class="au-btn ghost" data-aures="${E(x.k)}">${RES === x.k ? 'Hide' : 'Resolve'}</button>`}</td></tr>${RES === x.k ? `<tr><td colspan="6">${resForm(x, ctx)}</td></tr>` : ''}`).join('')}</tbody></table>${list.length > 60 ? `<p class="au-note">Showing 60 of ${list.length}. Choose a kind above to narrow the list.</p>` : ''}
+      ${H.filter(x => x.done).length ? `<details style="margin-top:8px"><summary>Closed with evidence (${H.filter(x => x.done).length})</summary><table class="au-tbl"><tbody>${H.filter(x => x.done).map(x => `<tr><td><b>${E(x.t)}</b><br><span class="au-note">${E(x.pid)}${x.cid ? ' · ' + E(x.cid) : ''}</span></td><td>${E(x.res.corr || '')}</td><td>${E(x.res.ev || '')}</td><td>${E(x.res.by || '')}<br><span class="au-note">${nice(x.res.closedOn || x.res.on)}${x.res.chg ? ' · ' + E(x.res.chg) : ''}</span></td></tr>`).join('')}</tbody></table></details>` : ''}</div>
 
     <h2 id="au-rem">Reminders</h2>
     <div class="au-k"><div><b>${R.endNo.length}</b><span>programs end in 60 days, nothing filed</span></div><div class="${R.end30.length ? 'hot' : ''}"><b>${R.end30.length}</b><span>of them within 30 days: email unlocked</span></div><div><b>${R.pp.length}</b><span>passport reminders</span></div><div><b>${R.cd.length}</b><span>dates to move off closed days</span></div></div>
@@ -155,6 +166,42 @@
     <div class="au-card au-tw"><table class="au-tbl"><thead><tr><th>Person</th><th>Backup</th><th>Out</th><th>Open cases</th><th>Status today</th></tr></thead><tbody>${people.map(w => { const o = O.find(x => x.who === w), n = ctx.C.filter(c => c.sg < 5 && (c.ow === w || c.ad === w || c.covOw === w || c.covAd === w)).length, now = outOn(w, TODAY); return `<tr><td><b>${E(w)}</b></td><td><select data-aubk="${E(w)}">${people.filter(x => x !== w && (ctx.staff.includes(w) === ctx.staff.includes(x))).map(x => `<option${x === B[w] ? ' selected' : ''}>${E(x)}</option>`).join('')}</select></td><td>${o ? `${nice(o.from)} to ${nice(o.to)}${o.why ? `<br><span class="au-note">${E(o.why)}</span>` : ''} <button type="button" class="au-btn ghost" data-auoff="${E(w)}">Remove</button>` : `<span class="au-note">Not out</span>`}</td><td>${n}</td><td>${now ? pill(`Out: cases with ${B[w]}`, 'warn') : o && o.from > TODAY ? pill(`From ${nice(o.from)}`, '') : pill('In', 'ok')}</td></tr>`; }).join('')}</tbody></table>
     <div class="au-f"><label>Who is out<select id="auW">${people.map(w => `<option>${E(w)}</option>`).join('')}</select></label><label>From<input id="auF" type="date" value="${addD(TODAY, 11)}"></label><label>To<input id="auT" type="date" value="${addD(TODAY, 29)}"></label><label>Why (optional)<input id="auY" placeholder="e.g. Leave, conference"></label><button type="button" class="au-btn" data-auadd>Add days out</button></div></div>
     <p class="au-note" id="auMsg" role="status"></p></div>`;
+  }
+
+  /* ---------- resolving one issue: a real correction, a re-check, then evidence ---------- */
+  const ISTATE = {open: ['Open', 'bad'], review: ['Sent to owner', 'warn'], corrected: ['Corrected: re-check failed', 'bad'], validated: ['Validated: re-check passed', 'ok'], closed: ['Closed with evidence', 'ok']};
+  let RES = '';
+  function resForm(x, ctx) {
+    const ty = x.k.split(':')[0], p = ctx.PI[x.pid] || {}, c = x.cid ? ctx.C.find(y => y.id === x.cid) : null;
+    const fld = {
+      pp: `<label>Renewed passport expiry (synthetic)<input type="date" id="auRv" min="${E(p.en || TODAY)}"></label><span class="au-note">Must be after the program end, ${nice(p.en)}.</span>`,
+      sevis: `<label>Family name, as printed on the passport<input id="auRv" autocomplete="off" placeholder="as on the passport bio page"></label><label>Corrected in<select id="auRw"><option>the HIO record</option><option>SEVIS</option><option>both</option></select></label>`,
+      i94: `<label>I-94 admission date, from the CBP record<input type="date" id="auRv" max="${TODAY}"></label>`,
+      dup: `<label>Keep this record<select id="auRv">${x.k.slice(4).split('+').map(id => `<option>${E(id)}</option>`).join('')}</select></label><span class="au-note">The other record is merged into it.</span>`,
+      od: `<label>New internal target<input type="date" id="auRv" min="${TODAY}"></label><span class="au-note">${c ? `Now ${nice(c.du)}. ` : ''}Federal deadlines are not changed here.</span>`,
+      cd: `<label>New internal target<input type="date" id="auRv" value="${E(x.to || '')}"></label><span class="au-note">A day HIO is open. Federal deadlines are not changed here.</span>`}[ty] || '';
+    return `<div class="au-res"><b>Resolve: ${E(x.t)}</b> <span class="au-note">${E(x.who)} (${E(x.pid)})</span>
+      <div class="au-f">${fld}</div>
+      <div class="au-f"><label style="flex:1 1 100%">Evidence: the source checked and where the proof is kept (required)<input id="auEv" autocomplete="off" placeholder="e.g. Passport bio page in the case file, checked ${nice(TODAY)}"></label></div>
+      <div class="au-f"><button type="button" class="au-btn" data-auapply="${E(x.k)}">Correct the record and re-check</button><span class="au-note">The correction is written to the synthetic record and logged; the same check then runs again. The issue closes only after the re-check passes.</span></div><p class="au-note" id="auResMsg" role="status"></p></div>`;
+  }
+  function applyFix(x, ctx) {
+    const ty = x.k.split(':')[0], v = ((document.getElementById('auRv') || {}).value || '').trim(), ev = ((document.getElementById('auEv') || {}).value || '').trim();
+    const who = x.ow || 'Operations owner', p = ctx.PI[x.pid] || {};
+    if (!v) return 'Enter the correction first.';
+    if (!ev) return 'Add the evidence: which source you checked and where the proof is kept.';
+    if (!window.HIO_REC) return 'The record store is not available on this page.';
+    let chg = '', corr = '';
+    if (ty === 'pp') { if (v <= p.en) return `The new expiry must be after the program end (${nice(p.en)}).`; chg = HIO_REC.personUpdate(x.pid, 'passport', v, {src: 'Data health', by: who}); corr = `Passport expiry corrected to ${nice(v)}`; }
+    else if (ty === 'sevis') { const w = document.getElementById('auRw').value; chg = HIO_REC.personUpdate(x.pid, 'sevisName', `${v} (corrected in ${w})`, {src: 'Data health', by: who}); corr = `Family name set to ${v} in ${w}`; }
+    else if (ty === 'i94') { chg = HIO_REC.personUpdate(x.pid, 'i94', `Admitted ${nice(v)}`, {src: 'Data health', by: who}); corr = `I-94 admission ${nice(v)} added`; }
+    else if (ty === 'dup') { const ids = x.k.slice(4).split('+'), other = ids.filter(i => i !== v); chg = HIO_REC.personUpdate(v, 'merged', `${other.join(', ')} merged into ${v}`, {src: 'Data health', by: who}); other.forEach(o => HIO_REC.personUpdate(o, 'merged', `Merged into ${v}`, {src: 'Data health', by: who})); corr = `Kept ${v}; merged ${other.join(', ')}`; }
+    else if (ty === 'od' || ty === 'cd') { const c = ctx.C.find(y => y.id === x.cid); if (!c) return 'Case not found.'; if (ty === 'od' && v < TODAY) return 'Choose a date from today on.'; if (closedDay(v)) return `${nice(v)} is a day HIO is closed. Choose an open day.`;
+      chg = HIO_REC.commit('Data health: internal target', ev, [{id: c.id, f: 'du', to: v, from: c.du}], who); corr = `Internal target ${nice(c.du)} → ${nice(v)}`; }
+    const s = load(); s.res[x.k] = {stage: 'corrected', corr, ev, by: who, on: TODAY, chg, snap: {t: x.t, sev: x.sev, pid: x.pid, cid: x.cid, who: x.who, ow: x.ow, what: x.what, fix: x.fix}}; save(s);
+    logRec(`Data health: ${x.t} corrected for ${x.pid}${chg ? ' (' + chg + ')' : ''}`, ev);
+    const again = health(ctx).find(y => y.k === x.k);
+    return again && again.pass ? `ok:Corrected and <b>re-checked: the check now passes</b>. Close it with the evidence.` : `bad:Corrected, but <b>the re-check still fails</b>. Look at the record again.`;
   }
 
   /* ---------- Team views banner ---------- */
@@ -183,9 +230,11 @@
   });
   document.addEventListener('click', e => {
     const t = e.target; if (!t.closest || !t.closest('.au')) return;
-    const fx = t.closest('[data-aufix]'); if (fx) { const s = load(); s.fixed[fx.dataset.aufix] = TODAY; save(s); logRec('Data health: marked fixed ' + fx.dataset.aufix, 'Fixed'); return rer('Marked fixed and logged.'); }
+    const rs = t.closest('[data-aures]'); if (rs) { RES = RES === rs.dataset.aures ? '' : rs.dataset.aures; return rer(); }
+    const ap = t.closest('[data-auapply]'); if (ap && CTX) { const x = health(CTX).find(y => y.k === ap.dataset.auapply); if (!x) return; const r = applyFix(x, CTX); if (!/^(ok|bad):/.test(r)) { const m = document.getElementById('auResMsg') || document.getElementById('auMsg'); if (m) m.innerHTML = `<b style="color:#a51c30">${E(r)}</b>`; return; } RES = ''; fire(); return rer(r.slice(r.indexOf(':') + 1)); }
+    const cl = t.closest('[data-auclose]'); if (cl && CTX) { const x = health(CTX).find(y => y.k === cl.dataset.auclose); if (!x || x.state !== 'validated') return msg('Only an issue whose re-check passed can be closed.'); const s = load(); Object.assign(s.res[x.k], {stage: 'closed', closedOn: TODAY}); save(s); logRec(`Data health: closed ${x.t} for ${x.pid} with evidence`, s.res[x.k].ev); fire(); return rer('Closed with evidence. It is listed under <b>Closed with evidence</b>.'); }
     const sd = t.closest('[data-ausend]'); if (sd && CTX) { const x = health(CTX).find(y => y.k === sd.dataset.ausend); if (!x) return; if (window.HIO_MSG) HIO_MSG.add({from: 'sys', to: 'o', kind: 'note', pid: x.pid, pname: x.who, case: x.cid || '', subj: `Data health: ${x.t}`, body: `${x.what}. ${x.fix} (Owner: ${x.ow})`, due: x.sev === 'fix' ? addD(TODAY, 5) : addD(TODAY, 10), need: 1}); const s = load(); s.sent[x.k] = TODAY; save(s); return msg(`Sent to <b>${E(x.ow)}</b> in Messages, with the fix. No email.`); }
-    if (t.closest('[data-aucd]') && CTX && window.HIO_REC) { const L = health(CTX).filter(x => x.k.startsWith('cd:') && !x.done); const b = HIO_REC.commit('Data health: closed-day internal targets', 'Internal targets moved to the working day before; federal deadlines unchanged', L.map(x => ({id: x.cid, f: 'du', to: x.to, from: CTX.C.find(c => c.id === x.cid).du}))); return rer(`Moved <b>${L.length}</b> internal targets as <b>${b}</b>. Federal deadlines are unchanged. Undo is in Records and access → Change log.`); }
+    if (t.closest('[data-aucd]') && CTX && window.HIO_REC) { const L = health(CTX).filter(x => x.k.startsWith('cd:') && !x.done); const b = HIO_REC.commit('Data health: closed-day internal targets', 'Internal targets moved to the working day before; federal deadlines unchanged', L.map(x => ({id: x.cid, f: 'du', to: x.to, from: CTX.C.find(c => c.id === x.cid).du}))); { const s = load(); L.forEach(x => { s.res[x.k] = {stage: 'validated', corr: `Internal target moved to ${nice(x.to)}`, ev: `Batch ${b}; re-check: ${nice(x.to)} is an open day`, by: 'Associate Director', on: TODAY, chg: b, snap: {t: x.t, sev: x.sev, pid: x.pid, cid: x.cid, who: x.who, ow: x.ow, what: x.what, fix: x.fix}}; }); save(s); } return rer(`Moved <b>${L.length}</b> internal targets as <b>${b}</b>. Federal deadlines are unchanged. Each one re-checked and is ready to close with its evidence. Undo is in Records and access → Change log.`); }
     const off = t.closest('[data-auoff]'); if (off) { setOOO(ooo().filter(o => o.who !== off.dataset.auoff), 'Back in office'); return rer('Removed. Their cases are back with them.'); }
     if (t.closest('[data-auadd]')) { const w = document.getElementById('auW').value, f = document.getElementById('auF').value, to = document.getElementById('auT').value, y = document.getElementById('auY').value.trim(); if (!f || !to || to < f) return msg('Choose a start and an end date.'); setOOO(ooo().filter(o => o.who !== w).concat([{who: w, from: f, to, why: y}]), y || 'Out of office'); return rer(`Added. From <b>${nice(f)}</b>, ${E(w)}’s open cases go to <b>${E(backup()[w])}</b> until ${nice(to)}.`); }
   });

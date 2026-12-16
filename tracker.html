@@ -947,13 +947,68 @@ const FAQ = [
  {id: 'contact', g: 'Billing and contact', q: 'Who is my advisor? How do I reach HIO?', k: ['advisor', 'contact', 'who', 'email', 'phone', 'hours', 'reach', 'help'], a: f => ({
    tone: 'info', head: `Your advisor is <b>${esc(f.ad)}</b>.`,
    keys: [['Email', '<b>internationaloffice@<wbr>harvard.edu</b>'], ['Phone', '<b>617-495-2789</b>'], ['Office', '<b>Smith Campus Center, Suite 864</b><small>walk-in 12 to 2 p.m.</small>']],
-   steps: [['Quick question', 'Virtual advisor session'], ['Decision needed', `Email ${esc(f.ad)} with your case number`]], links: ['contact'], rel: ['case']})}
+   steps: [['Quick question', 'Virtual advisor session'], ['Decision needed', `Email ${esc(f.ad)} with your case number`]], links: ['contact'], rel: ['case']})},
+ {id: 'at', g: 'Work', q: 'Can I work in my field (Academic Training)?', k: ['academic training', 'work in my field', 'job offer', 'training after', 'paid training'], a: f => ({
+   tone: 'info', head: `<b>Possibly, with Academic Training.</b> HIO must authorize it <b>in writing, before you start</b>.`,
+   keys: [['Approval', '<b>Before your first day</b>', 'hot'], ['How long', '<b>Up to 18 months</b><small>or your program length, if shorter; doctoral students up to 36 months, 18 at a time</small>'], ['Decided by', `<b>${esc(f.ad)}</b><small>as Responsible Officer</small>`]],
+   need: ['<b>Job offer letter</b> with dates, hours, duties and pay', '<b>Letter from your academic dean or advisor</b>: how the work relates to your field and why it is part of your program', 'Your <b>DS-2019</b> and current <b>health insurance</b>'],
+   steps: [['You', 'Get the offer letter'], ['Your School', 'Writes the recommendation letter'], ['HIO', 'Authorizes Academic Training in SEVIS and on your DS-2019'], ['You', 'Work only on the authorized dates']],
+   warn: '<b>Do not start</b> until the authorization is on your DS-2019. Training after your studies must start within 30 days of finishing.', rel: ['ins', 'jreq']})},
+ {id: 'jreq', g: 'Status and travel', q: 'What do I need to do to keep my J-1 student status?', k: ['keep my status', 'maintain', 'j-1 student', 'requirements', 'full time', 'two-year', '212'], a: f => ({
+   tone: 'info', head: `Keep a <b>full course of study</b>, the required <b>health insurance</b> and your <b>address</b> up to date.`,
+   keys: [['Full course', '<b>Every term</b><small>unless HIO approves a reduced load</small>'], ['New address', '<b>Within 10 days</b><small>of a move</small>'], ['Program ends', `<b>${wd(f.en)}</b>`]],
+   need: ['<b>Full-time enrollment</b> each term', '<b>Health insurance</b> for you and any J-2 dependents', 'A <b>valid passport</b>', '<b>HIO approval</b> before any work, including on campus'],
+   warn: 'Some J-1 programs carry the <b>two-year home-country requirement</b>. Your DS-2019 and visa show whether it applies; ask your advisor if you are not sure.', rel: ['ins', 'at', 'travel']})},
+ {id: 'ins', g: 'Status and travel', q: 'What health insurance does J-1 status require?', k: ['insurance', 'health plan', 'coverage', 'medical', 'evacuation', 'repatriation'], a: f => ({
+   tone: 'info', head: `<b>You and every J-2 dependent</b> must be insured for the <b>whole program</b>.`,
+   keys: [['Medical benefits', '<b>At least $100,000</b><small>per accident or illness</small>'], ['Repatriation', '<b>$25,000</b>'], ['Medical evacuation', '<b>$50,000</b>']],
+   need: ['A deductible of <b>no more than $500</b> per accident or illness', 'Cover for <b>each J-2 dependent</b>', '<b>Proof of coverage</b> sent on your HIO page if your School or department plan does not cover you'],
+   warn: 'Going without the required insurance is a reason to <b>end a J-1 program</b>. These are the federal minimums (22 CFR 62.14).', rel: ['jreq', 'contact']})},
+ {id: 'jext', g: 'Status and travel', q: 'Can my J-1 program be extended?', k: ['extend', 'extension', 'more time', 'new end date', 'stay longer'], a: f => ({
+   tone: 'act', head: `<b>Usually, within your category’s limit</b>, if HIO extends it <b>before your DS-2019 ends</b> on ${wd(f.en)}.`,
+   keys: [['Program ends', `<b>${wd(f.en)}</b>`, 'hot'], ['Ask', '<b>At least 30 days before</b>'], ['Category limit', '<b>Research scholar or professor: 5 years</b><small>short-term scholar: 6 months, no extension past it</small>']],
+   need: ['<b>Department letter</b> with the new end date and duties', '<b>Proof of funding</b> for the extra time', '<b>Health insurance</b> through the new end date'],
+   steps: [['Department', 'Sends the extension request'], ['HIO', 'Checks funding and the category limit'], ['HIO', 'Extends the program in SEVIS and issues a new DS-2019']], rel: ['jappt', 'ins']})},
+ {id: 'jappt', g: 'Changes', q: 'My appointment, funding or research site is changing.', k: ['appointment change', 'my funding', 'research site', 'new lab', 'another unit', 'change of activity'], a: f => ({
+   tone: 'act', head: `<b>Tell HIO before the change.</b> Your DS-2019 has to match what you actually do.`,
+   keys: [['Tell HIO', '<b>Before it starts</b>', 'hot'], ['SEVIS update', '<b>HIO makes it</b>'], ['Advisor', `<b>${esc(f.ad)}</b>`]],
+   need: ['The new <b>dates, research site or funding</b>', 'A <b>department letter</b> describing the change'],
+   warn: 'Work, pay or research for <b>another unit or employer</b> needs HIO approval first.', rel: ['jext', 'ins']})},
+ {id: 'happt', g: 'Changes', q: 'My job, hours or work location is changing.', k: ['job change', 'my hours', 'work location', 'remote work', 'worksite', 'salary', 'job title', 'duties', 'appointment change'], a: f => ({
+   tone: 'act', head: `<b>Tell HIO before it changes.</b> Some changes need ${f.v === 'H-1B' ? 'an <b>amended H-1B petition</b>' : `a <b>new or amended ${esc(f.v)} filing</b>`} first.`,
+   keys: [['Tell HIO', '<b>Before the change</b>', 'hot'], ['Lead time', '<b>Weeks, not days</b><small>if a filing is needed</small>'], ['Who acts first', '<b>Your department</b>']],
+   need: ['New <b>duties, title or salary</b>', 'A change in <b>hours</b>, such as full time to part time', 'A new <b>work location</b>, including remote work', 'Work or pay from <b>another Harvard unit</b>'],
+   warn: f.v === 'H-1B' ? 'Pay must stay at or above the wage on the <b>Labor Condition Application</b>. A move outside the approved work area usually needs an amended petition <b>before</b> you start there.' : 'Work for any other employer needs its own approval first.', rel: ['hext', 'travel']})},
+ {id: 'hext', g: 'Status and travel', q: 'My status end date is coming. How do I extend?', k: ['extend', 'extension', 'end date', 'expire', 'more time', 'renew'], a: f => ({
+   tone: 'act', head: `<b>Your department starts it</b>, about <b>6 months</b> before ${wd(f.en)}.`,
+   keys: [['Status ends', `<b>${wd(f.en)}</b>`, 'hot'], ['Start', '<b>6 months before</b>'], ['Limit', f.v === 'H-1B' ? '<b>6 years</b><small>in H-1B, with some exceptions</small>' : f.v === 'O-1' ? '<b>No fixed total</b><small>extensions of up to 1 year at a time</small>' : '<b>Up to 3 years</b><small>per TN approval</small>']],
+   need: ['<b>Department letter</b> with the new end date', 'Your current <b>I-797 approval</b> or TN document', '<b>Passport</b> valid through the new dates', 'Recent <b>pay statements</b>'],
+   warn: f.v === 'H-1B' ? 'If HIO files the extension <b>before your end date</b>, you can keep working for Harvard for up to <b>240 days</b> while it is pending.' : 'Filing <b>before your end date</b> matters. Ask your advisor before you travel while an extension is pending.', rel: ['happt', 'travel']})},
+ {id: 'dep', g: 'Family', q: 'My spouse or children are here with me. What can they do?', k: ['spouse', 'wife', 'husband', 'child', 'children', 'family', 'dependent', 'f-2', 'j-2', 'h-4'], a: f => { const d = {'F-1': 'F-2', 'J-1': 'J-2', 'H-1B': 'H-4', 'O-1': 'O-3', 'TN': 'TD'}[f.v] || 'dependent', fj = ['F-1', 'J-1'].includes(f.v);
+   const work = {'F-2': '<b>Not allowed</b>', 'J-2': '<b>Possible with a work permit</b><small>apply to USCIS for an EAD</small>', 'H-4': '<b>Only with an H-4 EAD</b><small>available in limited cases</small>'}[d] || '<b>Not allowed</b>';
+   const study = d === 'F-2' ? '<b>Part time only</b><small>children may attend school through grade 12</small>' : '<b>Allowed</b>';
+   return {tone: 'info', head: `Your family holds <b>${d}</b> status, linked to yours${f.dp ? ` (${f.dp} on your record)` : ''}.`,
+   keys: [['Work', work], ['Study', study], ['Travel', fj ? `<b>Travel signature</b><small>on each person’s own ${f.v === 'F-1' ? 'I-20' : 'DS-2019'}</small>` : '<b>Their own visa</b><small>and a copy of your approval notice</small>']],
+   need: fj ? [`Each person’s own <b>${f.v === 'F-1' ? 'I-20' : 'DS-2019'}</b>`, '<b>Passport and visa</b> for each person'].concat(f.v === 'J-1' ? ['<b>Health insurance</b> for each J-2'] : []) : ['A copy of your <b>I-797 approval</b> or TN document', '<b>Passport and visa</b> for each person', 'Proof of the <b>relationship</b>, such as a marriage or birth certificate'],
+   warn: 'Their status ends when yours does. Add or remove a dependent through HIO.', rel: ['travel', 'contact']}; }}
+
 ];
 const FQ = Object.fromEntries(FAQ.map(x => [x.id, x]));
+/* Ask HIO for students and scholars: the questions shown and the matching follow the person's classification */
+const AUD = {f1s: 'F-1 students', j1s: 'J-1 students', j1k: 'J-1 scholars', h1b: 'H-1B scholars and employees', emp: 'O-1 and TN scholars and employees', dep: 'dependents'};
+const audOf = p => p.v === 'F-1' ? 'f1s' : p.v === 'J-1' ? (p.k === 'S' ? 'j1s' : 'j1k') : p.v === 'H-1B' ? 'h1b' : 'emp';
+const FAQ_FOR = {spring: ['f1s'], ds: ['f1s', 'j1s', 'j1k'], opt: ['f1s'], stem: ['f1s'], cpt: ['f1s'], ext: ['f1s', 'j1s'], h1b: ['f1s', 'j1s', 'j1k'], rcl: ['f1s', 'j1s'], xfer: ['f1s', 'j1s'], hdisp: [],
+  at: ['j1s'], jreq: ['j1s'], ins: ['j1s', 'j1k'], jext: ['j1k'], jappt: ['j1k'], happt: ['h1b', 'emp'], hext: ['h1b', 'emp'], dep: ['dep']};
+const faqFits = (x, p) => { const f = FAQ_FOR[x.id]; return !f || f.includes(audOf(p)) || (f.includes('dep') && p.dp > 0); };
+const faqFor = p => FAQ.filter(x => faqFits(x, p));
+const audLine = p => `${AUD[audOf(p)]}${p.dp > 0 ? `, with questions about your ${p.dp > 1 ? p.dp + ' dependents' : 'dependent'}` : ''}`;
+const notFor = (x, p) => ({id: 'na', q: x.q, k: [], a: f => ({tone: 'no', label: 'Does not apply to you', head: `<b>${esc(x.q.replace(/[.?]$/, ''))}</b> is for ${(FAQ_FOR[x.id] || []).map(a => AUD[a]).join(' and ') || 'other offices'}. It does not apply to your ${esc(f.v)} record.`,
+  keys: [['Your advisor', `<b>${esc(f.ad)}</b>`]], rel: faqFor(f).filter(y => y.g === x.g && y.id !== x.id).slice(0, 3).map(y => y.id).concat(['contact']).slice(0, 3)})});
 let ASKP = null;
 function ansFor(t, f) {
-  const s = t.toLowerCase(); let best = null, bs = 0;
-  FAQ.forEach(x => { const sc = x.k.reduce((a, k) => a + (s.includes(k) ? k.length : 0), 0); if (sc > bs) { bs = sc; best = x; } });
+  const s = t.toLowerCase(); let best = null, bs = 0, any = null, as = 0;
+  FAQ.forEach(x => { const sc = x.k.reduce((a, k) => a + (s.includes(k) ? k.length : 0), 0); if (sc > as) { as = sc; any = x; } if (f && !faqFits(x, f)) return; if (sc > bs) { bs = sc; best = x; } });
+  if (f && any && !faqFits(any, f) && as > bs) return notFor(any, f);   // the question names a route that is not theirs: say so, and point to theirs
   return best;
 }
 const TONE = {act: ['!', 'Action needed'], info: ['i', 'How it works'], ok: ['✓', 'All clear'], no: ['–', 'Does not apply']};
@@ -970,14 +1025,14 @@ function ansCard(x, f, q) {
   ${(r.rel || []).length ? `<div class="ans-rel"><span>Related</span>${r.rel.map(k => `<button type="button" data-faq="${k}">${esc(FQ[k].q)}</button>`).join('')}</div>` : ''}</div>`;
 }
 function rAsk() {
-  const v = document.getElementById('v-ask'), f = PI[ASKP || PF];
-  const groups = [...new Set(FAQ.map(x => x.g))];
+  const v = document.getElementById('v-ask'), f = PI[ASKP || PF], FL = faqFor(f);
+  const groups = [...new Set(FL.map(x => x.g))];
   v.innerHTML = `<p class="kick">Student and scholar view</p><h1>Ask a question, get the route</h1>
   <p class="lede">Each answer shows <b>the deadline</b>, <b>what you need</b> and <b>who acts next</b>, filled in from the person’s own record. A sample, not a live advisor: advisors and designated officials decide eligibility.</p>
   ${clientBanner(f)}<div class="askfor"><span class="av sm" aria-hidden="true">${esc(f.fn[0] + f.ln[0])}</span><span>Previewing as <b>${esc(name(f))}</b> · ${f.v} · ${esc(SC[f.s].code)} · advisor ${esc(f.ad)}</span>${nmSearchHtml('askIn', 'Answer for someone else')}</div>
-  <div class="chatg"><div class="card chatc"><div id="chatLog" aria-live="polite"><div class="msg bot hello"><b>Hello ${esc(f.fn)}.</b> Pick a question or type your own.<div class="ans-rel"><span>Start here</span>${['spring', 'case', 'travel'].map(k => `<button type="button" data-faq="${k}">${esc(FQ[k].q)}</button>`).join('')}</div></div></div>
+  <div class="chatg"><div class="card chatc"><div id="chatLog" aria-live="polite"><div class="msg bot hello"><b>Hello ${esc(f.fn)}.</b> Pick a question or type your own.<br><span class="ra-note">Questions for <b>${esc(audLine(f))}</b>.</span><div class="ans-rel"><span>Start here</span>${(audOf(f) === 'f1s' ? ['spring', 'case', 'travel'] : ['case', 'travel', 'contact']).map(k => `<button type="button" data-faq="${k}">${esc(FQ[k].q)}</button>`).join('')}</div></div></div>
    <form id="chatF" class="chatin"><input id="chatIn" autocomplete="off" placeholder="e.g. I’m flying home in January" aria-label="Your question"><button class="btn fill" type="submit">Ask</button></form></div>
-   <div class="faqg">${groups.map(g => `<h3>${esc(g)}</h3><div class="faqs">${FAQ.filter(x => x.g === g).map(x => `<button type="button" class="faq${x.id === 'spring' ? ' hot' : ''}" data-faq="${x.id}">${esc(x.q)}</button>`).join('')}</div>`).join('')}</div></div>
+   <div class="faqg">${groups.map(g => `<h3>${esc(g)}</h3><div class="faqs">${FL.filter(x => x.g === g).map(x => `<button type="button" class="faq${x.id === 'spring' ? ' hot' : ''}" data-faq="${x.id}">${esc(x.q)}</button>`).join('')}</div>`).join('')}</div></div>
   <h2 id="as-who">Who to contact</h2><div class="who4"><div><b>Your HIO advisor</b><span>${esc(f.ad)}: status, eligibility and anything with a decision in it.</span></div><div><b>HIO general inbox</b><span>internationaloffice@harvard.edu, when you are not sure who to ask.</span></div><div><b>Your School or department</b><span>Enrollment, appointments, funding and the School’s own forms.</span></div><div><b>HIO operations</b><span>Where a request is, missing documents, invoices and disputes.</span></div></div>
   <h2 id="as-stuck">When you are stuck</h2><div class="stuck">${[['Check', 'Read the official page for your request and the status in this record.'], ['Ask', 'Use the common questions or the virtual advisor session.'], ['Raise', 'Email your advisor with your case number and the date you need.'], ['Escalate', 'If the date is inside a week, operations brings it to the Associate Director the same day.']].map((s, i) => `<div><em>${i + 1}</em><b>${s[0]}</b><span>${s[1]}</span></div>`).join('')}</div>
   <p class="src">HIO pages linked in the answers were checked on December 10, 2026. OPT windows, the 12-month travel signature and the 10-day address rule are federal rules. Advisor names are invented.</p>`;
@@ -2296,7 +2351,7 @@ function xlUploadPop() {
     XL_UNLOCK = true; XL_ME.name = nm; xlSaveMe(); xlUploadPop(); };
   const fi = document.getElementById('xl-file');
   if (fi) fi.onchange = async () => { const f = fi.files[0], e = document.getElementById('xl-fe'); if (!f) return;
-    try { XL_READ = xlCheck(await xlRead(f), f.name); xlUploadPop(); } catch (err) { e.hidden = false; e.textContent = err.message || 'The file could not be read.'; } };
+    try { const rd = await xlRead(f), gd = window.HIO_GUARD && HIO_GUARD.scan(JSON.stringify(rd)); if (gd && gd.length) throw new Error(`This demo takes synthetic data only. The file contains ${gd.join(' and ')}. Nothing was loaded.`); XL_READ = xlCheck(rd, f.name); xlUploadPop(); } catch (err) { e.hidden = false; e.textContent = err.message || 'The file could not be read.'; } };
   const ap = document.getElementById('xl-apply'); if (ap) ap.onclick = xlApply;
   const ca = document.getElementById('xl-cancel'); if (ca) ca.onclick = () => { XL_READ = null; xlUploadPop(); };
 }
@@ -2503,16 +2558,16 @@ function stuBoot() {
   if (!p) { root.innerHTML = `<div class="stu-top"><b>Harvard International Office</b></div><main class="stu-main"><div class="stu-card"><h1>We could not find this page</h1><p>Please use the link in your latest email from HIO, or contact HIO.</p></div></main>`; return; }
   let signed = false; try { signed = sessionStorage.getItem('stu-in') === p.id; } catch (e) {}
   const draw = () => {
-    if (!signed) { root.innerHTML = `<div class="stu-top"><b>Harvard International Office</b><span>Your HIO page</span></div><main class="stu-main"><div class="stu-card stu-sign"><h1>Sign in to see your requests</h1><p>Your page shows <b>where each request is</b>, <b>what you need to do</b> and <b>your key dates</b>, and answers questions about <b>your own</b> record.</p><button type="button" class="stu-btn" id="stu-in">Sign in with HarvardKey</button><p class="stu-note">Work sample: this button only shows the step. At HIO it is the real HarvardKey sign-in, and you see only your own record.</p></div></main>`;
+    if (!signed) { root.innerHTML = `<div class="stu-top"><b>Demo student portal</b><span>Independent work sample · synthetic data · not an HIO or Harvard service</span></div><main class="stu-main"><div class="stu-card stu-sign"><h1>Demo student and scholar portal</h1><p>This page shows what <b>one synthetic person</b> would see: <b>where each request is</b>, <b>what to do next</b>, <b>key dates</b>, and Ask HIO answers about <b>their own</b> record.</p><button type="button" class="stu-btn" id="stu-in">Open demo student portal</button><p class="stu-note"><b>Independent work sample by Narissara Khomkhai.</b> No sign-in happens and no real account is used. In production, the University’s own sign-in would protect this page, and each person would see only their own record.</p></div></main>`;
       root.querySelector('#stu-in').onclick = () => { signed = true; try { sessionStorage.setItem('stu-in', p.id); } catch (e) {} draw(); }; return; }
     const op = C.filter(c => c.p === p.id && c.sg < 5), todoL = op.flatMap(c => c.sg === 0 ? docsMine(c).map(d => d.d) : []), todo = todoL.length;
-    const nNew = window.HIO_MSG ? HIO_MSG.forPerson(p.id).filter(m => m.thread.some(t => t.by !== 'stu' && t.by !== 'sys') && !m.stuRead).length : 0;
-    const tabs = [['req', `My requests (${op.length})`], ['send', `Send to HIO${nNew ? ` (${nNew} new)` : ''}`], ['ask', 'Ask a question'], ['dates', 'My dates'], ['help', 'Contact']];
-    root.innerHTML = `<div class="stu-top"><b>Harvard International Office</b><span>Your HIO page</span><span class="stu-who">${esc(name(p))} · ${p.v}<button type="button" class="stu-out" id="stu-out">Sign out</button></span></div>
+    const nNew = window.HIO_MSG ? HIO_MSG.forStudent(p.id).filter(m => m.thread.some(t => t.by !== 'stu' && t.by !== 'sys') && !m.stuRead).length : 0;
+    const tabs = [['req', `My requests (${op.length})`], ['send', `Send to HIO${nNew ? ` (${nNew} new)` : ''}`], ['ask', 'Ask HIO'], ['dates', 'My dates'], ['help', 'Contact']];
+    root.innerHTML = `<div class="stu-top"><b>Demo student portal</b><span>Independent work sample · synthetic data</span><span class="stu-who">${esc(name(p))} · ${p.v}<button type="button" class="stu-out" id="stu-out">Close demo</button></span></div>
     <main class="stu-main"><div class="stu-hello"><h1>Hello, ${esc(p.fn)}</h1><p>${todo ? `<b class="stu-act">Please send ${todo} document${todo > 1 ? 's' : ''}:</b> ${todoL.map(d => `<b>${esc(d)}</b>`).join(', ')}. <button type="button" class="stu-btn" data-stu-t="send" style="margin-left:6px">Send them now</button>` : '<b>Nothing to do right now.</b> If we need anything, it appears here.'}</p></div>
     <nav class="stu-tabs" aria-label="Your page">${tabs.map(t => `<button type="button" data-stu-t="${t[0]}" class="${STU_TAB === t[0] ? 'on' : ''}">${t[1]}</button>`).join('')}</nav>
     <section id="stu-body" class="stu-body"></section>
-    <p class="stu-note">Work sample by Narissara Khomkhai with invented data. At HIO this page sits behind HarvardKey and reads the live record.</p></main>`;
+    <p class="stu-note">Independent work sample by Narissara Khomkhai with invented data. Not an HIO or Harvard service. In production this page would sit behind the University’s sign-in and read the live record.</p></main>`;
     root.querySelector('#stu-out').onclick = () => { signed = false; try { sessionStorage.removeItem('stu-in'); } catch (e) {} draw(); };
     root.querySelectorAll('[data-stu-t]').forEach(b => b.onclick = () => { if (STU_TAB === b.dataset.stuT) return; STU_TAB = b.dataset.stuT; root.querySelectorAll('[data-stu-t]').forEach(x => x.classList.toggle('on', x === b)); const body = root.querySelector('#stu-body'); body.classList.add('fade'); setTimeout(() => { stuTab(p, body); body.classList.remove('fade'); }, 160); });
     stuTab(p, root.querySelector('#stu-body'));
@@ -2533,11 +2588,12 @@ function stuTab(p, el) {
     const fr = el.querySelector('.stu-frame'); fr.onload = () => { try { const d = fr.contentDocument; d.body.style.background = '#fff'; fr.style.height = (d.documentElement.scrollHeight + 4) + 'px'; } catch (e) {} };
     el.querySelector('#stu-pdf').onclick = () => stuPdf(p.id);
   } else if (STU_TAB === 'ask') {
-    const ids = FAQ.filter(x => !['hdisp', 'xfer'].includes(x.id) || (x.id === 'xfer' && p.k === 'S')).filter(x => x.id !== 'h1b' || p.k !== 'S');
+    const ids = faqFor(p).filter(x => x.id !== 'contact' && x.id !== 'case');   // both sit in the quick row above
     const gs = [...new Set(ids.map(x => x.g))].filter(g => g !== 'Billing and contact');
-    el.innerHTML = `<div class="stu-chat"><div id="stu-log" class="stu-log" aria-live="polite"><div class="msg bot hello"><b>Hello ${esc(p.fn)}.</b> These answers use <b>your own record</b>: your dates, your School and your advisor. Pick a question or type your own.</div></div>
-    <form id="stu-f" class="chatin"><input id="stu-in2" autocomplete="off" placeholder="e.g. I’m flying home in January" aria-label="Your question"><button class="btn fill" type="submit">Ask</button></form></div>
-    <div class="stu-faq">${gs.map(g => `<h3>${esc(g)}</h3><div class="faqs">${ids.filter(x => x.g === g).map(x => `<button type="button" class="faq${x.id === 'spring' ? ' hot' : ''}" data-stu-q="${x.id}">${esc(x.q)}</button>`).join('')}</div>`).join('')}</div>`;
+    const PV = window.HIO_POLICY && HIO_POLICY.verified ? ` They draw on the same <b>verified policy register</b> HIO staff use (checked ${esc(dt(String(HIO_POLICY.verified).slice(0, 10)))}).` : ' They draw on the same verified policy register HIO staff use.';
+    el.innerHTML = `<div class="stu-askh"><b>Ask HIO for students and scholars</b><span>Personalized guidance and self-service, about your own record only. Questions for <b>${esc(audLine(p))}</b>.</span></div><div class="stu-chat"><div id="stu-log" class="stu-log" aria-live="polite"><div class="msg bot hello"><b>Hello ${esc(p.fn)}.</b> These answers use <b>your own record</b>: your dates, your School and your advisor.${PV} Anything about eligibility goes to your advisor. Pick a question or type your own.</div></div>
+    <form id="stu-f" class="chatin"><input id="stu-in2" autocomplete="off" placeholder="e.g. Where is my request? What do I need to do next?" aria-label="Your question"><button class="btn fill" type="submit">Ask</button></form></div>
+    <div class="stu-faq"><div class="faqs" style="margin-bottom:10px">${['case', 'contact'].map(k => `<button type="button" class="faq" data-stu-q="${k}">${esc(FQ[k].q)}</button>`).join('')}<button type="button" class="faq" data-stu-go="req">What do I need to do next?</button></div>${gs.map(g => `<h3>${esc(g)}</h3><div class="faqs">${ids.filter(x => x.g === g).map(x => `<button type="button" class="faq${x.id === 'spring' ? ' hot' : ''}" data-stu-q="${x.id}">${esc(x.q)}</button>`).join('')}</div>`).join('')}</div>`;
     const log = el.querySelector('#stu-log');
     const say = (q, x) => { const m = document.createElement('div'); m.className = 'msg me'; m.textContent = q; log.appendChild(m); log.insertAdjacentHTML('beforeend', `<div class="msg bot">${ansCard(x, p, q)}</div>`); log.scrollTop = m.offsetTop - 6; };
     el.querySelector('#stu-f').onsubmit = e => { e.preventDefault(); const i = el.querySelector('#stu-in2'); if (!i.value.trim()) return; say(i.value, ansFor(i.value, p)); i.value = ''; };
@@ -2545,9 +2601,9 @@ function stuTab(p, el) {
       const ib = e.target.closest('[data-ibask]'); if (ib) { STU_TAB = 'send'; document.querySelector('[data-stu-t="send"]').click(); setTimeout(() => { const q = document.getElementById('mxQB'); if (q) { q.value = ib.dataset.ibask || ''; q.focus(); } }, 260); } };
   } else if (STU_TAB === 'dates') {
     const de = days(p.en), op = C.filter(c => c.p === p.id && c.sg < 5);
-    const rows = [[p.en, 'Your program end date', de >= 0 && de <= 60]].concat(p.k === 'S' && isFJ(p) ? [['2027-02-24', 'Spring SEVIS registration due', true], ['2027-01-25', 'Spring classes start', false]] : []).concat(op.map(c => [c.du, `${c.t}: expected by`, late(c)])).sort((a, b) => a[0].localeCompare(b[0]));
+    const rows = [[p.en, 'Your program end date', de >= 0 && de <= 60]].concat(p.k === 'S' && p.v === 'F-1' ? [['2027-02-24', 'F-1 SEVIS registration due (spring classes start Jan 25)', true], ['2027-01-25', 'Spring classes start', false]] : p.k === 'S' && isFJ(p) ? [['2027-01-25', 'Spring classes start', false]] : []).concat(op.map(c => [c.du, `${c.t}: expected by`, late(c)])).sort((a, b) => a[0].localeCompare(b[0]));
     el.innerHTML = `<ol class="stu-dates">${rows.map(r => `<li class="${r[2] ? 'hot' : ''}"><b>${wd(r[0])}</b><span>${esc(r[1])}</span><small>${dleft(r[0])}</small></li>`).join('')}</ol>
-    <div class="stu-rules"><div><b>10 days</b><span>to report a new U.S. address</span></div>${isFJ(p) ? '<div><b>12 months</b><span>how long a travel signature lasts (6 months on OPT)</span></div>' : ''}<div><b>30 days</b><span>before your end date to ask for more time</span></div></div>`;
+    <div class="stu-rules"><div><b>10 days</b><span>to report a new U.S. address</span></div>${isFJ(p) ? '<div><b>12 months</b><span>how long a travel signature lasts (6 months on OPT)</span></div>' : ''}<div><b>30 days</b><span>before your end date to ask for more time</span></div>${p.v === 'J-1' ? '<div><b>30 days</b><span>from your Program Begin Date for HIO to validate your J-1 record</span></div>' : ''}</div>`;
   } else {
     const k = mxContact(p.ad);
     el.innerHTML = `<div class="stu-rules"><div><b>${esc(p.ad)}</b><span>Your advisor, for anything with a decision in it</span><button type="button" class="stu-btn ghost" data-stu-go="send">${XL_ENV} Message your advisor</button></div><div><b>617-495-2789</b><span>HIO main line</span></div><div><b>Smith Campus Center, Suite 864</b><span>Walk-in for travel signatures, Monday to Friday, 12 to 2 p.m.</span></div></div>`;
@@ -2577,7 +2633,7 @@ const docHash = s => [...s].reduce((a, ch) => (a * 31 + ch.charCodeAt(0)) >>> 0,
 function caseDocs(c) {
   const L = DOCS[c.t] || [], h = docHash(c.id), sd = stageDates(c);
   const miss = c.sg > 0 ? [] : [h % L.length].concat(L.length > 2 && h % 3 === 0 ? [(h >> 3) % L.length] : []);
-  return L.map((d, i) => ({d: d[0], who: d[1], got: !miss.includes(i), on: miss.includes(i) ? '' : (c.o > RAW.today ? RAW.today : addDays(c.o, i % 3))})).map(x => ({...x, by: sd[0] < RAW.today ? '' : sd[0]})).map(x => { const m = !x.got && window.HIO_MSG ? HIO_MSG.docState(c.id)[x.d] : null; return !m ? x : m.st === 'applied' ? {...x, got: true, on: m.on, via: 'page'} : m.st === 'received' ? {...x, sent: m.on} : x; });
+  return L.map((d, i) => ({d: d[0], who: d[1], got: !miss.includes(i), on: miss.includes(i) ? '' : (c.o > RAW.today ? RAW.today : addDays(c.o, i % 3))})).map(x => ({...x, by: sd[0] < RAW.today ? '' : sd[0]})).map(x => { const m = !x.got && window.HIO_MSG ? HIO_MSG.docState(c.id)[x.d] : null; return !m ? x : m.got ? {...x, got: true, on: m.on, via: 'page'} : m.life && m.st !== 'held' ? {...x, sent: m.on, life: m.life} : x; });
 }
 const docsMissing = c => caseDocs(c).filter(x => !x.got);
 const docsMine = c => docsMissing(c).filter(x => x.who === 'you' && !x.sent);   // a document sent through the HIO page is not asked for again
@@ -3452,7 +3508,8 @@ body.stu-mode{background:#eef1f4}
 .stu-out{font:inherit;font-size:13px;background:transparent;color:#fff;border:1px solid #6b7d95;border-radius:6px;padding:3px 10px;cursor:pointer}
 .stu-main{max-width:860px;margin:0 auto;padding:18px 16px 30px;display:flex;flex-direction:column;gap:12px}
 .stu-card{background:#fff;border:1px solid #d5dde7;border-radius:12px;padding:22px}
-.stu-sign{max-width:520px;margin:30px auto;text-align:left}.stu-sign h1{margin:0 0 8px;color:#13243b;font-size:24px}
+.stu-sign{max-width:520px;margin:30px auto;text-align:left}
+.stu-askh{background:#eef3f7;border:1px solid #cdd6e1;border-left:5px solid #13243b;border-radius:10px;padding:9px 12px;margin:0 0 12px}.stu-askh>b{display:block;font-size:17px;color:#13243b}.stu-askh>span{font-size:14px;color:#3d4a52}.stu-sign h1{margin:0 0 8px;color:#13243b;font-size:24px}
 .stu-btn{font:inherit;font-size:16px;font-weight:700;display:inline-flex;align-items:center;gap:8px;background:#a51c30;color:#fff;border:0;border-radius:8px;padding:10px 18px;cursor:pointer;text-decoration:none}
 .stu-btn.ghost{background:#fff;color:#13243b;border:1px solid #cdd6e1;font-size:14.5px;padding:7px 14px}
 .stu-note{font-size:13px;color:#5d6970;margin:8px 0 0}
@@ -3543,6 +3600,8 @@ body.stu-mode{background:#eef1f4}
   today: RAW.today, full: true, stageNames: ST, schools: SCH.map(s => s.code), staff: RAW.staff, advs: RAW.lk.ad,
   people: () => PP || (PP = P.map(p => ({id: p.id, fn: p.fn, ln: p.ln, k: p.k, s: p.s, sn: (SCH.find(x => x.code === p.s) || {}).name, v: p.v, l: p.l, ad: p.ad, en: p.en}))),
   cases: () => C,
+  scope: () => 'This tracker is the Director’s and Associate Director’s oversight view: every case and every message.',
+  messages: () => window.HIO_MSG ? HIO_MSG.all() : [],
   nextStep: c => {const n = nextStep(c), s = SBT[c.t]; const R = s ? ROLES.filter(r => rx(s, r[0]) === 'R' && r[0] !== 'P').map(r => r[1]) : []; return n ? {txt: n.txt, d: n.d, who: c.sg === 3 || c.sg === 4 ? c.ad : (R[0] === 'HIO operations' ? c.ow : R[0] || c.ow)} : {txt: NX[c.sg], d: stageDates(c)[c.sg], who: c.sg >= 3 ? c.ad : c.ow};},
   drafts: (c, p) => {
    const s = SBT[c.t], out = [];
@@ -3564,6 +3623,8 @@ body.stu-mode{background:#eef1f4}
    Runs in the browser on the page's own synthetic data. No AI service is called. */
 (function () {
  const A = window.AXA; if (!A) return;
+ /* staff only: the student and scholar portal has its own Ask HIO, with no access to staff search */
+ try { if (new URLSearchParams(location.search).get('me') || document.body.classList.contains('stu-mode')) return; } catch (x) {}
  const T = A.today, ST = A.stageNames;
  const e = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'}[c]));
  const Pd = d => new Date(d + 'T12:00:00'), ISO = t => {const x = new Date(t); return x.getFullYear() + '-' + String(x.getMonth() + 1).padStart(2, '0') + '-' + String(x.getDate()).padStart(2, '0');};
@@ -3706,10 +3767,10 @@ body.stu-mode{background:#eef1f4}
 @media (max-width:560px){#axb{right:12px;bottom:12px;padding:10px 14px}#axb kbd{display:none}}
 @media print{#axb,#ax{display:none}}`;
  const st = document.createElement('style'); st.textContent = css; document.head.appendChild(st);
- const btn = document.createElement('button'); btn.id = 'axb'; btn.type = 'button'; btn.innerHTML = '<span aria-hidden="true">✦</span> Ask HIO <kbd>/</kbd>'; btn.setAttribute('aria-controls', 'ax');
+ const btn = document.createElement('button'); btn.id = 'axb'; btn.type = 'button'; btn.innerHTML = '<span aria-hidden="true">✦</span> Ask HIO · Staff <kbd>/</kbd>'; btn.title = 'Ask HIO for staff: operational search and workflow help'; btn.setAttribute('aria-controls', 'ax');
  const pane = document.createElement('aside'); pane.id = 'ax'; pane.setAttribute('aria-label', 'Ask HIO search and workflow assistant');
- const CH = [A.sampleName ? A.sampleName() : 'Aarav', 'late travel', 'Lena due this week', 'advisor 2 review', 'due in the recess', 'how do I process OPT', 'STEM OPT fee', 'deadlines'];
- pane.innerHTML = `<div class="axh"><button class="axx" type="button" id="axx">Close</button><b>Ask HIO</b><small><b>Search and workflow assistant.</b> Type a name, an ID, or a question like “late OPT in GSAS” or “STEM OPT fee”.</small>
+ const CH = ['Which cases need attention today?', 'Who is covering an absent advisor?', 'What is the procedure for processing OPT?', 'Which Schools have outstanding registrations?', 'What needs escalation?', A.sampleName ? A.sampleName() : 'Aarav', 'late travel'];
+ pane.innerHTML = `<div class="axh"><button class="axx" type="button" id="axx">Close</button><b>Ask HIO · Staff</b><small><strong>Operational search and workflow help for HIO staff.</strong> Students and scholars use their own Ask HIO on their portal. Type a name, an ID, or a question like “late OPT in GSAS”.</small><small id="axscope"></small>
  <form class="axq" id="axf"><input id="axi" type="search" autocomplete="off" spellcheck="false" placeholder="Name, ID or question" aria-label="Ask a question"><button class="axgo" type="submit">Ask</button></form>
  <div class="axc">${CH.map(c => `<button type="button" data-axq="${e(c)}">${e(c)}</button>`).join('')}</div></div>
  <div class="axr" id="axr" aria-live="polite"></div>
@@ -3717,7 +3778,7 @@ body.stu-mode{background:#eef1f4}
  document.body.appendChild(btn); document.body.appendChild(pane);
  const $ = s => pane.querySelector(s), R = $('#axr');
  let last = null;
- const openAx = q => {pane.classList.add('on'); btn.setAttribute('aria-expanded', 'true'); setTimeout(() => $('#axi').focus(), 60); if (q != null) {$('#axi').value = q; ask(q);} else if (!R.innerHTML) home();};
+ const openAx = q => {const sc = $('#axscope'); if (sc) sc.innerHTML = A.scope ? '🔒 ' + e(A.scope()) : ''; pane.classList.add('on'); btn.setAttribute('aria-expanded', 'true'); setTimeout(() => $('#axi').focus(), 60); if (q != null) {$('#axi').value = q; ask(q);} else if (!R.innerHTML) home();};
  const closeAx = () => {pane.classList.remove('on'); btn.setAttribute('aria-expanded', 'false'); btn.focus();};
  btn.onclick = () => pane.classList.contains('on') ? closeAx() : openAx();
  $('#axx').onclick = closeAx;
@@ -3726,8 +3787,47 @@ body.stu-mode{background:#eef1f4}
  pane.querySelectorAll('[data-axq]').forEach(b => b.onclick = () => {$('#axi').value = b.dataset.axq; ask(b.dataset.axq);});
  window.AX_OPEN = openAx;
  function home() {R.innerHTML = `<h4>What I can do</h4><div class="axcard"><b>Find a person</b><div class="axm">Type a name, even misspelled, or an ID. I show every open case, its stage and progress, the best next actions, and ready email drafts.</div></div><div class="axcard"><b>Find a group of cases</b><div class="axm">“late OPT in GSAS”, “Marco due this week”, “advisor 3 review”, “travel before the recess”.</div></div><div class="axcard"><b>Explain a procedure</b><div class="axm">“how do I process an OPT recommendation”. I show the steps, who does each, and the standard time.</div></div>`;}
+ /* ---------- staff questions from the review: attention today, coverage, outstanding registrations, escalation ---------- */
+ const OPENM = m => !['answered', 'applied', 'held', 'closed', 'processed', 'confirmed'].includes(m.st);
+ const msgs = () => window.HIO_MSG ? (A.messages ? A.messages() : HIO_MSG.all()) : [];
+ const rowC = c => {const p = A.people().find(x => x.id === c.p); return `<button type="button" class="axl" data-axp="${c.p}" data-axf="${c.id}"><b>${e(p ? p.fn + ' ' + p.ln : c.p)}</b> <span class="axm">${e(c.t)} · ${c.id} · due ${nice(c.du)}${c.du < T ? ` · <b>${-days(c.du)} days late</b>` : ''} · ${e(c.ow)}</span></button>`;};
+ const rowM = m => `<div class="axcard"><b>${e(m.subj)}</b> <span class="axm">${e(m.id)}${m.case ? ' · ' + e(m.case) : ''} · ${e(HIO_MSG.risk(m).t)}${m.due ? ' · due ' + nice(m.due) : ''}</span></div>`;
+ function attnView() {
+  const op = A.cases().filter(c => c.sg < 5), late = op.filter(c => c.du < T).sort((a, b) => a.du < b.du ? -1 : 1), soon = op.filter(c => c.du >= T && days(c.du) <= 2).sort((a, b) => a.du < b.du ? -1 : 1);
+  const hot = msgs().filter(m => OPENM(m) && !m.ext && HIO_MSG.risk(m).email);
+  R.innerHTML = `<h4>Needs attention today</h4><div class="axm"><b>${late.length}</b> late · <b>${soon.length}</b> due within 2 days · <b>${hot.length}</b> message${hot.length === 1 ? '' : 's'} at risk (email unlocked)</div>
+   ${hot.length ? `<h4>Messages to answer first</h4>${hot.slice(0, 5).map(rowM).join('')}` : ''}
+   ${soon.length ? `<h4>Due within 2 days</h4>${soon.slice(0, 8).map(rowC).join('')}` : ''}
+   ${late.length ? `<h4>Most overdue</h4>${late.slice(0, 8).map(rowC).join('')}` : ''}${!late.length && !soon.length && !hot.length ? '<div class="axcard">Nothing urgent today.</div>' : ''}`;
+  bindR();
+ }
+ function coverView() {
+  if (!window.HIO_AUTO) {R.innerHTML = '<div class="axcard">Backup coverage is not available on this page.</div>'; return;}
+  const O = HIO_AUTO.ooo(), B = HIO_AUTO.backup(), now = O.filter(o => T >= o.from && T <= o.to), next = O.filter(o => o.from > T).sort((a, b) => a.from < b.from ? -1 : 1);
+  const n = w => A.cases().filter(c => c.sg < 5 && (c.covOw === w || c.covAd === w)).length;
+  R.innerHTML = `<h4>Who is out, and who covers</h4>${now.length ? now.map(o => `<div class="axcard"><b>${e(o.who)}</b> is out until <b>${nice(o.to)}</b>. <b>${e(o.to2 || B[o.who] || 'No backup named')}</b> covers <b>${n(o.who)}</b> open case${n(o.who) === 1 ? '' : 's'}${o.why ? ` <span class="axm">(${e(o.why)})</span>` : ''}.</div>`).join('') : '<div class="axcard">Nobody is out today.</div>'}
+   ${next.length ? `<h4>Coming up</h4>${next.map(o => `<div class="axcard"><b>${e(o.who)}</b>: ${nice(o.from)} to ${nice(o.to)}, covered by <b>${e(o.to2 || B[o.who] || 'no backup named')}</b>.</div>`).join('')}` : ''}<div class="axm">Change coverage on Automated workflows → Backup coverage.</div>`;
+ }
+ function regView() {
+  const by = {};
+  A.deadlines().filter(d => /registration/i.test(d.n)).forEach(d => {const k = d.s || 'All Schools'; by[k] = by[k] || {s: k, c: 0, dn: 0, d: d.d}; by[k].c += d.cnt; by[k].dn += d.done;});
+  const L = Object.values(by).map(x => Object.assign(x, {left: x.c - x.dn})).filter(x => x.left > 0).sort((a, b) => b.left - a.left);
+  R.innerHTML = `<h4>Schools with registrations still to do</h4>${L.length ? L.map(x => `<div class="axcard"><b>${e(x.s)}</b>: <b>${x.left.toLocaleString()}</b> of ${x.c.toLocaleString()} still to register <div class="axm">${Math.round(x.dn / x.c * 100)}% done · federal date <b>${nice(x.d)}</b>. It does not move.</div></div>`).join('') : '<div class="axcard">No registrations outstanding in what this page holds.</div>'}<div class="axm">F-1 registration is due 30 days after each School’s session start; J-1 validation is tracked separately.</div>`;
+ }
+ function escView() {
+  const L = A.cases().filter(c => c.sg < 5 && c.du < T && -days(c.du) > 14).sort((a, b) => a.du < b.du ? -1 : 1);
+  const M = msgs().filter(m => OPENM(m) && (m.kind === 'escalate' || HIO_MSG.risk(m).k === 'late'));
+  R.innerHTML = `<h4>Needs escalation</h4><div class="axm">The rule: a case more than <b>14 days</b> past its internal target, or a message past its due date, goes to the Associate Director the same day.</div>
+   ${M.length ? `<h4>Messages (${M.length})</h4>${M.slice(0, 6).map(rowM).join('')}` : ''}
+   <h4>Cases more than 14 days late (${L.length})</h4>${L.length ? L.slice(0, 10).map(rowC).join('') : '<div class="axcard">None.</div>'}`;
+  bindR();
+ }
  function ask(q) {
   q = String(q || '').trim(); if (!q) return home();
+  if (/\b(attention|priorit\w*|need(s)? me)\b/i.test(q)) return attnView();
+  if (/\b(cover(ing|s)?|backup|absent|out of office|on leave)\b/i.test(q)) return coverView();
+  if (/\bescalat/i.test(q)) return escView();
+  if (/registration/i.test(q) && /\b(schools?|outstanding|left|remaining|which)\b/i.test(q)) return regView();
   const f = parse(q);
   if (f.id && f.id[0] === 'C') {const c = A.cases().find(x => x.id === f.id); if (c) return personView(A.people().find(p => p.id === c.p), c.id);}
   if (f.id && f.id[0] === 'H') {const p = A.people().find(x => x.id === f.id); if (p) return personView(p);}

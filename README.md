@@ -162,3 +162,18 @@ The capacity model, registration queue, Team views calendar and emails, Ask HIO 
 - **Reset demo data** in the banner of every page clears everything saved in this browser (messages, record changes, archive, coverage, settings).
 - Wording: "No matching incident reported in the monitored public HUIT feed"; "potentially relevant Federal Register notices awaiting review".
 - **Deployment publishes only what the pages use**: the five pages, the shared `.js` files and the two PDFs. Scripts, tests, data sources and workflow files stay in the repository.
+
+## Confidentiality, case lifecycle and two Ask HIO entry points, December 16, 2026
+
+A second review found five issues and asked for clearer role separation. What changed:
+
+- **Internal and client messages are separate.** A message is *client correspondence* when the student or scholar is a party, and *internal* otherwise. The student portal lists only their own correspondence, a student cannot open an internal message by its ID, and staff can add **staff-only notes** to a client thread that never reach the student. Handoff and lifecycle notes are staff-only too.
+- **Seven-stage lifecycle** for documents, address changes and travel: Received (acknowledged on their page), In review (completeness and document checks), Validated (verified against the source), Approval required (travel signatures: an authorized DSO/ARO only), Processed (the synthetic record is updated, with a change ID), Confirmed (the student is told), Closed (an evidence note is required).
+- **A document needs a file.** Send is refused without one, and a document with no file cannot be validated.
+- **Applied updates change the record.** Processing writes the address, travel signature or document to the person's synthetic record, shown on their profile and in Records and access → Change log.
+- **Data health issues close only with evidence.** Resolve asks for a correction, writes it to the record, runs the same check again, and allows Close with evidence only after the re-check passes. Mark fixed is gone.
+- **Demo portal wording.** The student page opens with *Open demo student portal*, says it is an independent work sample with synthetic data, and makes no HarvardKey claim.
+- **Two Ask HIO entry points, one policy register.** *Ask HIO · Staff* (operational search: attention today, coverage, outstanding registrations by School, escalation, procedures) is hidden on the student portal. *Ask HIO for students and scholars* shows questions for the person's classification: F-1 students, J-1 students, J-1 scholars, H-1B, O-1 and TN, and dependents when the record has any. A question about another classification's route gets a clear *does not apply* answer.
+- **Role and case permissions.** Records and access shows the review's matrix by function and role. In Team views, staff Ask HIO searches only the viewer's assigned cases; the Director and Associate Director see everything.
+- **Demo data guard.** Real-looking SEVIS, passport, A-number, I-94, Social Security or card numbers, and real email addresses, are flagged as typed and cannot be sent, saved or imported (CSV and Excel imports are scanned too).
+- **Stale public data.** If a public source fails its refresh or ages past its cadence, the banner names it with its last good date. A source still waiting for its first run is not called stale.

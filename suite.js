@@ -1,3 +1,34 @@
+/* Demo data guard: the public work sample takes synthetic data only. Real-looking identifiers and real email addresses
+   are flagged as they are typed and cannot be sent, saved or imported. Runs on every page, the student portal included. */
+(() => {
+  if (window.HIO_GUARD) return;
+  const RULES = [
+    [/\bN\d{10}\b/i, 'a SEVIS ID'], [/\b\d{3}-\d{2}-\d{4}\b/, 'a Social Security number'], [/\bA-?\d{8,9}\b/i, 'an A-number'],
+    [/\b[A-Z]{1,2}\d{7,8}\b/, 'a passport number'], [/\b\d{11}\b/, 'an I-94 number'], [/\b(?:\d[ -]?){13,16}\b/, 'a card or account number'],
+    [/[A-Z0-9._%+-]+@(?!example\.(?:edu|org|com)\b)(?!example-[a-z]+\.(?:edu|org|com)\b)[A-Z0-9.-]+\.[A-Z]{2,}/i, 'a real email address (use example.edu)']];
+  const scan = t => { const s = String(t || ''); return RULES.filter(([rx]) => rx.test(s)).map(r => r[1]); };
+  const NOTE = h => `This demo takes synthetic data only. Remove ${h.join(' and ')}.`;
+  const TEXT = 'input:not([type]),input[type=text],input[type=search],input[type=email],textarea';
+  const mark = el => { const h = scan(el.value); let n = el.nextElementSibling && el.nextElementSibling.classList.contains('hg-warn') ? el.nextElementSibling : null;
+    if (h.length) { el.setAttribute('data-guard-bad', '1'); el.setAttribute('aria-invalid', 'true'); if (!n) { n = document.createElement('span'); n.className = 'hg-warn'; n.setAttribute('role', 'alert'); el.after(n); } n.textContent = NOTE(h); }
+    else { el.removeAttribute('data-guard-bad'); el.removeAttribute('aria-invalid'); if (n) n.remove(); } return h; };
+  document.addEventListener('input', e => { if (e.target.matches && e.target.matches(TEXT)) mark(e.target); }, true);
+  document.addEventListener('change', e => { const f = e.target; if (f.type === 'file' && f.files && f.files[0]) { const h = scan(f.files[0].name); if (h.length) { alertBox(f, `File name looks like real data: ${NOTE(h)} Rename it or use a blank sample file.`); f.value = ''; } } }, true);
+  const alertBox = (near, t) => { let n = document.getElementById('hgAlert'); if (!n) { n = document.createElement('div'); n.id = 'hgAlert'; n.setAttribute('role', 'alert'); document.body.appendChild(n); } n.textContent = t; n.className = 'on'; clearTimeout(n._t); n._t = setTimeout(() => n.className = '', 6000); };
+  /* any button near a flagged field does nothing until the field is fixed */
+  document.addEventListener('click', e => {
+    const b = e.target.closest && e.target.closest('button,[type=submit],label.mx-btn'); if (!b) return;
+    const scope = b.closest('dialog,form,.mx-f,.mx-wrap,.ra-f,.ra-adm,.au-res,.au-f,#ax,.stu-body,.xl-f,section,main') || document.body;
+    const bad = [...scope.querySelectorAll(TEXT)].filter(x => mark(x).length);
+    if (bad.length) { e.preventDefault(); e.stopImmediatePropagation(); bad[0].focus(); alertBox(bad[0], NOTE(scan(bad[0].value))); }
+  }, true);
+  document.addEventListener('submit', e => { const bad = [...e.target.querySelectorAll(TEXT)].filter(x => mark(x).length); if (bad.length) { e.preventDefault(); e.stopImmediatePropagation(); bad[0].focus(); alertBox(bad[0], NOTE(scan(bad[0].value))); } }, true);
+  const st = document.createElement('style'); st.textContent = `.hg-warn{display:block;color:#a51c30;font-size:13px;font-weight:700;margin-top:3px}[data-guard-bad]{outline:2px solid #a51c30!important}
+#hgAlert{position:fixed;left:50%;bottom:22px;transform:translate(-50%,20px);z-index:2147483000;max-width:min(560px,calc(100% - 24px));background:#a51c30;color:#fff;font:700 14.5px/1.4 Cambria,Georgia,serif;border-radius:10px;padding:10px 14px;box-shadow:0 8px 24px rgba(0,0,0,.25);opacity:0;pointer-events:none;transition:opacity .2s,transform .2s}#hgAlert.on{opacity:1;transform:translate(-50%,0)}`;
+  (document.head || document.documentElement).appendChild(st);
+  /* rows from a file: the import code calls this before showing a preview */
+  window.HIO_GUARD = {scan, rows: rows => { for (let i = 0; i < rows.length; i++) { const h = scan([].concat(rows[i]).join(' ')); if (h.length) return {row: i + 1, hits: h, note: `Row ${i + 1}: ${NOTE(h)} Nothing was loaded.`}; } return null; }};
+})();
 /* HIO work sample suite: one frame for every page.
    Same banner, navy masthead, page nav with a sub-index under each item, suite row, and one Full index with search across all pages.
    The work sample (index.html) already has this frame; on it this file only adds the other pages to its Full index and sets the suite row. */
@@ -15,14 +46,21 @@
   const fmtD = d => { if (!d) return ''; const x = new Date(String(d).slice(0, 10) + 'T12:00:00'); return x.toLocaleDateString('en-US', {month: 'short', day: 'numeric', year: 'numeric'}); };
   const SIMD = (window.HIO_DATA && HIO_DATA.asOf) || '2026-12-10';
   const PUBD = window.HIO_PUBLIC && HIO_PUBLIC.register && HIO_PUBLIC.register.generated;
-  const dateLine = () => `<span class="sf-dl">Scenario date <b>${fmtD(SIMD)}</b> (synthetic records)${PUBD ? ` · Public sources refreshed <b>${fmtD(PUBD)}</b>` : ''} · <button type="button" class="sf-reset" title="Clears the messages, record changes, archive and settings you made in this browser">Reset demo data</button></span>`;
+  /* a public source that failed its last refresh, or has aged past its cadence, is named with its last good date */
+  const STALE = (() => { const P = window.HIO_PUBLIC, D = window.HIO_DATA; if (!P || !P.register || !D || !D.sources) return [];
+    const RG = P.register.sources || {}, AGE = {daily: 72, weekly: 16 * 24, monthly: 70 * 24, quarterly: 130 * 24};
+    return D.sources.filter(x => x.origin !== 'Synthetic' && x.access !== 'Restricted' && RG[x.id]).map(x => { const r = RG[x.id], ok = r.lastSuccess || r.lastVerified;
+      const failed = !!r.lastErrorAt && (!r.lastSuccess || r.lastErrorAt > r.lastSuccess), old = !!ok && (Date.now() - Date.parse(ok)) / 36e5 > (AGE[x.cadence] || AGE.monthly);   // a source still waiting for its first run is not called stale
+      return failed || old ? {n: x.name, ok, failed} : null; }).filter(Boolean); })();
+  const staleLine = () => !STALE.length ? '' : ` · <b class="sf-stale" title="${E(STALE.map(x => `${x.n}: ${x.failed ? 'last refresh failed' : 'past its refresh cadence'}; last good ${x.ok ? fmtD(x.ok) : 'none'}`).join('\n'))}">⚠ ${STALE.length} public source${STALE.length > 1 ? 's' : ''} out of date: showing the last good copy (${E(STALE.slice(0, 2).map(x => `${x.n}, ${x.ok ? fmtD(x.ok) : 'no good copy yet'}`).join('; '))}${STALE.length > 2 ? '; …' : ''})</b>`;
+  const dateLine = () => `<span class="sf-dl">Scenario date <b>${fmtD(SIMD)}</b> (synthetic records)${PUBD ? ` · Public sources refreshed <b>${fmtD(PUBD)}</b>` : ''}${staleLine()} · <button type="button" class="sf-reset" title="Clears the messages, record changes, archive and settings you made in this browser">Reset demo data</button></span>`;
   document.addEventListener('click', e => {
     const b = e.target.closest && e.target.closest('.sf-reset'); if (!b) return;
     if (!b.dataset.armed) { b.dataset.armed = '1'; b.textContent = 'Click again to clear your changes'; setTimeout(() => { if (b.isConnected) { delete b.dataset.armed; b.textContent = 'Reset demo data'; } }, 5000); return; }
     try { Object.keys(localStorage).filter(k => /^(hio-|tv-)/.test(k)).forEach(k => localStorage.removeItem(k)); ['hio-admin-on', 'stu-in'].forEach(k => sessionStorage.removeItem(k)); } catch (err) {}
     location.reload();
   });
-  const DLCSS = `.sf-dl{display:inline-flex;flex-wrap:wrap;align-items:center;gap:4px 6px;justify-content:center}.sf-reset{font:inherit;font-size:12px;border:1px solid #c9a96b;background:#fff;color:#6e4f19;border-radius:12px;padding:0 9px;cursor:pointer}.sf-reset[data-armed]{background:#a51c30;border-color:#a51c30;color:#fff}`;
+  const DLCSS = `.sf-dl{display:inline-flex;flex-wrap:wrap;align-items:center;gap:4px 6px;justify-content:center}.sf-stale{color:#a51c30}.sf-reset{font:inherit;font-size:12px;border:1px solid #c9a96b;background:#fff;color:#6e4f19;border-radius:12px;padding:0 9px;cursor:pointer}.sf-reset[data-armed]{background:#a51c30;border-color:#a51c30;color:#fff}`;
 
   /* ---------- suite row: every page of the work sample, the current one highlighted ---------- */
   const LINKS = [['index', 'index.html', 'Work sample'], ['tracker', 'tracker.html', 'Operations tracker'], ['tv', 'team-views.html', 'Team views'], ['pdf', 'HIO_Sample_Reports.pdf', 'Seven reports · PDF'], ['cp', 'career-profile.html', 'Career profile']];

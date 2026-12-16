@@ -29,7 +29,7 @@
   const fedRule = t => FEDRULE[t] || 'No fixed federal date: internal target only';
 
   /* ---------- state ---------- */
-  const load = () => { try { return Object.assign({changes: [], batches: [], closed: [], holds: {}, restored: {}, sharedChanges: [], log: []}, JSON.parse(localStorage.getItem(KEY)) || {}); } catch (e) { return {changes: [], batches: [], closed: [], holds: {}, restored: {}, sharedChanges: [], log: []}; } };
+  const load = () => { try { return Object.assign({changes: [], batches: [], closed: [], holds: {}, restored: {}, sharedChanges: [], log: [], pers: {}, recN: 0}, JSON.parse(localStorage.getItem(KEY)) || {}); } catch (e) { return {changes: [], batches: [], closed: [], holds: {}, restored: {}, sharedChanges: [], log: [], pers: {}, recN: 0}; } };
   const save = s => { try { localStorage.setItem(KEY, JSON.stringify(s)); } catch (e) {} };
   const fire = () => { try { dispatchEvent(new CustomEvent('hio-rec')); } catch (e) {} };
   const adminOn = () => { try { return sessionStorage.getItem(ADM) === '1'; } catch (e) { return false; } };
@@ -46,14 +46,29 @@
     s.changes.filter(ch => live.has(ch.b)).forEach(ch => { const c = idx[ch.id]; if (c) c[ch.f] = ch.to; });
     return list;
   }
-  function commit(kind, reason, rows) {
+  function commit(kind, reason, rows, by) {
     const s = load(), id = 'B-' + (s.batches.length + 1);
-    s.batches.push({id, kind, at: new Date().toISOString(), reason, n: rows.length, undone: false});
+    s.batches.push({id, kind, at: new Date().toISOString(), reason, n: rows.length, undone: false, by: by || 'Associate Director'});
     rows.forEach(r => s.changes.push({b: id, id: r.id, f: r.f, to: r.to, from: r.from}));
-    s.log.unshift({at: new Date().toISOString(), by: 'Associate Director', what: `${kind}: ${rows.length} change${rows.length === 1 ? '' : 's'} (${id})`, reason, batch: id});
+    s.log.unshift({at: new Date().toISOString(), by: by || 'Associate Director', what: `${kind}: ${rows.length} change${rows.length === 1 ? '' : 's'} (${id})`, reason, batch: id});
     save(s); if (LIST) apply(LIST); fire(); return id;
   }
   function undo(bid) { const s = load(), b = s.batches.find(x => x.id === bid); if (!b || b.undone) return; b.undone = true; s.log.unshift({at: new Date().toISOString(), by: 'Associate Director', what: `Undid ${bid} (${b.n} change${b.n === 1 ? '' : 's'})`, reason: 'Undo', batch: bid}); save(s); if (LIST) apply(LIST); fire(); }
+
+  /* ---------- the person's record: what a processed request or a data health fix changes, with its history ---------- */
+  const PF = {addr: 'U.S. address', travel: 'Travel signature', doc: 'Document on file', passport: 'Passport expiry', sevisName: 'Family name checked against SEVIS', i94: 'I-94 on file', merged: 'Duplicate record merged'};
+  const person = pid => load().pers[pid] || {};
+  function personUpdate(pid, f, v, meta = {}) {
+    const s = load(), r = s.pers[pid] || (s.pers[pid] = {}); s.recN = (s.recN || 0) + 1;
+    const id = 'R-' + s.recN, prev = r[f] && !Array.isArray(r[f]) ? r[f].v : '';
+    const e = {id, v, on: TODAY, src: meta.src || '', by: meta.by || 'Operations team', case: meta.case || ''};
+    if (f === 'travel' || f === 'doc') (r[f] = Array.isArray(r[f]) ? r[f] : []).unshift(e); else r[f] = e;
+    (r.hist = r.hist || []).unshift({id, f, from: prev, to: v, on: TODAY, src: e.src, by: e.by});
+    s.log.unshift({at: new Date().toISOString(), by: e.by, what: `${id}: ${PF[f] || f} updated for ${pid}${e.src ? ' from ' + e.src : ''}`, reason: String(v).slice(0, 160)}); s.log = s.log.slice(0, 400);
+    save(s); fire(); return id;
+  }
+  const allPersonChanges = () => { const s = load(); return Object.entries(s.pers).flatMap(([pid, r]) => (r.hist || []).map(h => Object.assign({pid}, h))).sort((a, b) => +b.id.slice(2) - +a.id.slice(2)); };
+  function event(what, reason, by) { logEv(what, reason, {by: by || 'Associate Director'}); fire(); }
 
   /* ---------- checks for any change ---------- */
   let CTX = {staff: [], advisors: [], schools: [], federal: () => false};
@@ -104,15 +119,16 @@
   }
 
   /* ---------- who sees what ---------- */
+  const ROLES = ['Director and Associate Director', 'Operations', 'Advisor (DSO/ARO)', 'School staff', 'Student or scholar'];
   const MATRIX = [
-    ['HIO Director', 'Every record', 'Every message', 'Read', 'Read, approves destruction', 'No'],
-    ['Associate Director', 'Every record', 'Every message', 'Change any record (logged)', 'Closes terms, restores, holds', '<b>Yes</b>: change, bulk change, mass load, undo'],
-    ['Advisors (DSO/ARO)', 'Their caseload', 'Messages on their cases', 'Their cases', 'No', 'No'],
-    ['Operations staff', 'Their queue', 'Messages on their queue', 'Their queue', 'No', 'No'],
-    ['School contacts', 'Their School’s people: status and dates, no immigration documents', 'Messages to their School', 'Confirm enrollment and dates', 'No', 'No'],
-    ['Second School on a shared appointment', 'That person only, read-only', 'Messages about that person', 'No', 'No', 'No'],
-    ['Student or scholar', 'Their own record', 'Their own messages', 'Send documents and changes', 'No', 'No'],
-    ['Hospital billing and outside offices', 'No access', 'Email only, filed on the case', 'No', 'No', 'No']];
+    ['Executive reporting', '<b>✓</b> All of HIO', 'Limited: their queue', 'Limited: their caseload', 'Own School', '—'],
+    ['Case management', '<b>✓</b> Every case', 'Assigned cases', 'Assigned cases', 'Limited: status and dates', 'Own requests'],
+    ['Immigration decisions', 'Authorized officials only', '—', 'Authorized officials only', '—', '—'],
+    ['Internal messages', 'Authorized: every message, for oversight', 'On assigned cases', 'On assigned cases', 'Messages to their School', '<b>Never</b>'],
+    ['Client correspondence', '<b>✓</b>', 'Assigned cases', 'Assigned cases', 'Limited', 'Own messages'],
+    ['Document verification', 'Oversight', 'Assigned cases', 'Assigned cases', 'Limited: enrollment proof', 'Submit only'],
+    ['Record changes', 'Authorized: the Associate Director in admin mode, logged', 'Restricted: through the case lifecycle', 'Restricted: through the case lifecycle', 'Restricted: confirm enrollment and dates', 'Request a change'],
+    ['Audit logs and archive', '<b>✓</b> Close terms, holds; the Director approves destruction', 'Restricted', 'Restricted', '—', '—']];
 
   /* ---------- CSV ---------- */
   const csvParse = t => { const rows = []; let r = [], f = '', q = false; for (let i = 0; i < t.length; i++) { const ch = t[i]; if (q) { if (ch === '"') { if (t[i + 1] === '"') { f += '"'; i++; } else q = false; } else f += ch; } else if (ch === '"') q = true; else if (ch === ',') { r.push(f); f = ''; } else if (ch === '\n' || ch === '\r') { if (ch === '\r' && t[i + 1] === '\n') i++; r.push(f); rows.push(r); r = []; f = ''; } else f += ch; } if (f || r.length) { r.push(f); rows.push(r); } return rows.filter(x => x.some(y => y.trim())); };
@@ -146,11 +162,14 @@
     return `<div class="ra-tw"><table class="ra-tbl"><thead><tr><th>Person</th><th>Visa</th><th>Sponsoring unit (owns the case)</th><th>Second unit (sees it, read-only)</th><th>What to watch</th>${opts.act ? '<th></th>' : ''}</tr></thead><tbody>${rows.map(x => { const ch = s.sharedChanges.filter(c => c.pid === x.pid); return `<tr><td><b>${E(x.pname)}</b><br><span class="ra-note">${E(x.kind)}</span></td><td>${E(x.v)}</td><td>${E(x.a.u)}<br>${pill(x.a.fte + '% FTE', 'ok')}</td><td>${E(x.b.u)}<br>${pill(x.b.fte + '% FTE')}</td><td>${E(x.note)}${ch.map(c => `<br>${pill('Change recorded', 'warn')} ${E(c.what)} from ${nice(c.when)}: <b>${E(c.flag)}</b>`).join('')}</td>${opts.act ? `<td><button type="button" class="ra-btn ghost" data-rashared="${E(x.pid)}">Record a change</button></td>` : ''}</tr>`; }).join('')}</tbody></table></div>`;
   }
   function profileBox(pid, p, cases) {
-    const x = sharedFor(pid), h = holds()[pid], arch = (cases || []).filter(isArchived), r = p ? retention(p) : null;
-    if (!x && !arch.length && !h) return '';
+    const x = sharedFor(pid), h = holds()[pid], arch = (cases || []).filter(isArchived), r = p ? retention(p) : null, pr = person(pid);
+    const pl = ['addr', 'passport', 'sevisName', 'i94', 'merged'].filter(f => pr[f]).map(f => `${E(PF[f])}: <b>${E(pr[f].v)}</b> <span class="ra-note">(${E(pr[f].id)}${pr[f].src ? ' from ' + E(pr[f].src) : ''}, ${nice(pr[f].on)}, ${E(pr[f].by)})</span>`)
+      .concat(['travel', 'doc'].flatMap(f => (pr[f] || []).map(e => `${E(PF[f])}: <b>${E(e.v)}</b> <span class="ra-note">(${E(e.id)}${e.src ? ' from ' + E(e.src) : ''}, ${nice(e.on)}, ${E(e.by)})</span>`)));
+    if (!x && !arch.length && !h && !pl.length) return '';
     return `<div class="ra-box${h ? ' hot' : ''}">${x ? `<b>Shared appointment.</b> ${E(x.a.u)} (${x.a.fte}% FTE) sponsors the ${E(x.v)} and owns the case; ${E(x.b.u)} (${x.b.fte}% FTE) sees it read-only. ${E(x.note)}<br>` : ''}
       ${arch.length ? `<b>${arch.length} closed case${arch.length > 1 ? 's' : ''} archived</b> (read-only). ${r ? `Keep until at least <b>${nice(r.date)}</b>: ${E(r.rule)} (${E(r.cite)}), then check Harvard’s General Records Schedule.` : ''}<br>` : ''}
-      ${h ? `<b style="color:#a51c30">Legal hold</b> since ${nice(h.at)}: ${E(h.reason)}. Nothing for this person can be destroyed.` : ''}</div>`;
+      ${h ? `<b style="color:#a51c30">Legal hold</b> since ${nice(h.at)}: ${E(h.reason)}. Nothing for this person can be destroyed.<br>` : ''}
+      ${pl.length ? `<b>Record updates</b> (synthetic record, each one logged):<ul style="margin:4px 0 0 18px;padding:0">${pl.map(x => `<li>${x}</li>`).join('')}</ul>` : ''}</div>`;
   }
   function schoolShared(sch, names) {
     const rows = SHARED.filter(x => x.a.s === sch || x.b.s === sch);
@@ -172,7 +191,8 @@
     <p class="lede">Everything works in the open: <b>the Director and the Associate Director see every record and every message</b>; everyone else sees <b>only their assignments</b>, and access moves with the case when it is reassigned. Closed work is <b>archived by term</b>, kept for its retention period, and destroyed only with approval and never under a legal hold. The Associate Director can <b>change any record, in bulk or by file</b>, with a reason, a log and undo.</p>
 
     <h2 id="ra-who">Who sees what</h2>
-    <div class="ra-card ra-tw"><table class="ra-tbl"><thead><tr><th>Role</th><th>Cases</th><th>Messages</th><th>Can change</th><th>Archive</th><th>Admin mode</th></tr></thead><tbody>${MATRIX.map(r => `<tr><td><b>${r[0]}</b></td>${r.slice(1).map(x => `<td>${x}</td>`).join('')}</tr>`).join('')}</tbody></table>
+    <div class="ra-card ra-tw"><table class="ra-tbl"><thead><tr><th>Function</th>${ROLES.map(r => `<th>${r}</th>`).join('')}</tr></thead><tbody>${MATRIX.map(r => `<tr><td><b>${r[0]}</b></td>${r.slice(1).map(x => `<td>${x}</td>`).join('')}</tr>`).join('')}</tbody></table>
+    <p class="ra-note"><b>Role permissions and case permissions are separate.</b> The role sets <b>what kind of work</b> someone may do; the case assignment sets <b>which records</b>. Being an advisor does not open every case: an advisor sees the cases assigned to them, plus those they cover while a colleague is out. <b>Immigration decisions</b> (travel signatures, OPT and CPT recommendations, SEVIS actions) need a person designated in SEVIS as a DSO or ARO, whatever their title. A second School on a shared appointment sees that one person read-only. Hospital billing and other outside offices have no access; email is their route and the reply is filed on the case.</p>
     <p class="ra-note"><b>Simulated permissions in this work sample:</b> you choose a role on screen; nothing is enforced by sign-in. In production, HarvardKey roles would enforce each row. Reassigning a case moves access with it: the new owner sees it at once and the earlier owner no longer does, while the change log keeps who held it and when. Least privilege, as Harvard’s data security policy asks for student and immigration records (Level 3 and above).</p></div>
     <div class="ra-f"><label>Preview what one person sees<select id="raPrev"><option value="">Choose a person</option>${people.map(([k, l]) => `<option value="${E(k)}">${E(l)}</option>`).join('')}</select></label></div><div id="raPrevOut"></div>
 
@@ -211,6 +231,7 @@
       <div class="ra-f"><button type="button" class="ra-btn ghost" data-ratpl>Download the template</button><label class="ra-btn ghost" style="cursor:pointer">Choose CSV<input type="file" id="raFile" accept=".csv,text/csv" style="display:none"></label><label>Reason<input id="raFR" placeholder="e.g. Spring advisor assignments"></label></div><div id="raFOut"></div>` : ''}</div>
 
     <h2 id="ra-log">Change log</h2>
+    ${(() => { const L = allPersonChanges(); return L.length ? `<div class="ra-card ra-tw"><b>Record updates from requests and data health fixes</b><table class="ra-tbl"><thead><tr><th>Change</th><th>Person</th><th>What changed</th><th>From</th><th>By</th><th>On</th></tr></thead><tbody>${L.slice(0, 60).map(h => `<tr><td><b>${E(h.id)}</b></td><td>${E(h.pid)}</td><td>${E(PF[h.f] || h.f)}: ${E(h.to)}${h.from ? `<br><span class="ra-note">was ${E(h.from)}</span>` : ''}</td><td>${E(h.src || '—')}</td><td>${E(h.by)}</td><td>${nice(h.on)}</td></tr>`).join('')}</tbody></table></div>` : ''; })()}
     <div class="ra-card ra-tw">${batches.length ? `<table class="ra-tbl"><thead><tr><th>Batch</th><th>What</th><th>Reason</th><th>When</th><th></th></tr></thead><tbody>${batches.map(b => `<tr><td><b>${b.id}</b></td><td>${E(b.kind)}: ${b.n} change${b.n === 1 ? '' : 's'}${b.undone ? ' ' + pill('Undone') : ''}</td><td>${E(b.reason)}</td><td>${E(b.at.slice(0, 16).replace('T', ' '))}</td><td>${b.undone ? '' : `<button type="button" class="ra-btn ghost" data-raundo="${b.id}"${on ? '' : ' disabled'}>Undo</button>`}</td></tr>`).join('')}</tbody></table>` : '<p class="ra-note">No record changes yet.</p>'}
       <details style="margin-top:8px"><summary>Every event (${s.log.length})</summary><table class="ra-tbl"><tbody>${s.log.slice(0, 80).map(l => `<tr><td>${E(l.at.slice(0, 16).replace('T', ' '))}</td><td>${E(l.what)}</td><td>${E(l.reason || '')}</td></tr>`).join('')}</tbody></table></details></div>
     <p class="ra-note" id="raMsg" role="status"></p></div>`;
@@ -273,6 +294,7 @@
       const f = e.target.files[0]; if (!f) return; const rd = new FileReader();
       rd.onload = () => {
         const rows = csvParse(String(rd.result)), head = (rows.shift() || []).map(h => h.trim().toLowerCase()), C = CTX.C, idx = Object.fromEntries(C.map(c => [c.id, c])), out = $('#raFOut');
+        const gd = window.HIO_GUARD && HIO_GUARD.rows(rows); if (gd) { out.innerHTML = `<p class="ra-msg bad">${E(gd.note)}</p>`; e.target.value = ''; return; }
         if (!head.includes('case_id')) { out.innerHTML = '<p class="ra-msg bad">The file needs a case_id column. Download the template to start.</p>'; return; }
         const ok = [], errs = [];
         rows.forEach((r, i) => { const id = (r[head.indexOf('case_id')] || '').trim().toUpperCase(), c = idx[id]; if (!c) { errs.push({row: i + 2, id, err: 'Unknown case ID'}); return; }
@@ -286,6 +308,6 @@
     }
   });
 
-  window.HIO_REC = {TODAY, STAGES, SHARED, apply, commit, undo, adminOn, setAdmin, isArchived, retention, holds, termOf, TERMS, closeTerm, sharedFor, sharedWith, recordShared, log: () => load().log,
+  window.HIO_REC = {TODAY, STAGES, SHARED, apply, commit, undo, person, personUpdate, allPersonChanges, event, PF, adminOn, setAdmin, isArchived, retention, holds, termOf, TERMS, closeTerm, sharedFor, sharedWith, recordShared, log: () => load().log,
     setCtx: c => { CTX = Object.assign(CTX, c); }, ui: {adminPage, profileBox, schoolShared, sharedTable}};
 })();
