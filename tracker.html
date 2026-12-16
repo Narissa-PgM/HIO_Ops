@@ -234,6 +234,7 @@ tr.on td{background:var(--gold-pale)}
 .dec:hover,.dec:focus-visible{outline:2px solid var(--slate)}
 @media(max-width:760px){.decg{grid-template-columns:1fr}}
 </style><script src="hio-data.js"></script>
+<script src="automation.js"></script>
 <script src="records.js"></script>
 <script src="messages.js"></script>
 <script src="public-data.js"></script>
@@ -258,6 +259,7 @@ const P = RAW.P.map(r => ({id: r[0], fn: L.fn[r[1]], ln: L.ln[r[2]], k: r[3], s:
 const PI = Object.fromEntries(P.map(p => [p.id, p]));
 const C = RAW.C.map(r => { const p = PI[r[1]]; const t = L.ty[r[2]]; return {id: r[0], p: r[1], s: p.s, h: p.h, k: p.k, t, g: L.grp[t], o: r[3], du: r[4], sg: r[5], cl: r[6], ow: RAW.staff[r[7]], ad: p.ad, f: r[8]}; });
 if (window.HIO_REC) HIO_REC.apply(C);   // the Associate Director's logged changes, replayed on the records
+if (window.HIO_AUTO) HIO_AUTO.attach(C);   // backup coverage: cases of people who are out go to their backup
 /* deadlines come from the shared register in hio-data.js */
 const DL = id => ((window.HIO_DATA && HIO_DATA.deadlines.find(d => d.id === id)) || {fed: ''});
 const INV = RAW.invoices.map(r => { const p = PI[r[2]]; return {id: r[0], c: r[1], p: r[2], s: p.s, payer: r[3], amt: r[4], is: r[5], paid: !!r[6], age: -days(r[5])}; });
@@ -2526,7 +2528,7 @@ function stuTab(p, el) {
     HIO_MSG.setStudent(ctx); el.innerHTML = HIO_MSG.ui.studentView(ctx); return;
   }
   if (STU_TAB === 'req') {
-    el.innerHTML = `<div class="stu-bar"><button type="button" class="stu-btn ghost" id="stu-pdf">⬇ Save my summary as PDF</button><span>For your records, or if an office asks for proof of where your request stands.</span></div><iframe class="stu-frame" title="Your requests" sandbox="allow-same-origin" srcdoc="${esc(suHtml(p, 's', 'Your requests', true))}"></iframe>`;
+    el.innerHTML = (window.HIO_AUTO ? HIO_AUTO.ui.studentBox(HIO_AUTO.remindersFor(p, {C, docsMine})) : '') + `<div class="stu-bar"><button type="button" class="stu-btn ghost" id="stu-pdf">⬇ Save my summary as PDF</button><span>For your records, or if an office asks for proof of where your request stands.</span></div><iframe class="stu-frame" title="Your requests" sandbox="allow-same-origin" srcdoc="${esc(suHtml(p, 's', 'Your requests', true))}"></iframe>`;
     const fr = el.querySelector('.stu-frame'); fr.onload = () => { try { const d = fr.contentDocument; d.body.style.background = '#fff'; fr.style.height = (d.documentElement.scrollHeight + 4) + 'px'; } catch (e) {} };
     el.querySelector('#stu-pdf').onclick = () => stuPdf(p.id);
   } else if (STU_TAB === 'ask') {
@@ -2952,6 +2954,14 @@ function rAdmin(flash) {
   if (flash) { const el = document.getElementById('raMsg'); if (el) { el.className = 'ra-note ra-msg ok'; el.innerHTML = flash; el.scrollIntoView({block: 'center'}); } }
 }
 addEventListener('hio-rec', () => { OPEN = C.filter(c => c.sg < 5); });
+/* ---------- Automation: data health, reminders, backup coverage (automation.js) ---------- */
+function rAuto(flash) {
+  const v = document.getElementById('v-auto'); if (!window.HIO_AUTO) { v.innerHTML = '<h1>What runs by itself</h1><p>automation.js is missing.</p>'; return; }
+  const staff = RAW.staff.slice(), advisors = [...new Set(P.map(p => p.ad))].sort();
+  v.innerHTML = HIO_AUTO.ui.page({C, P, PI, name, docsMine, staff, advisors, rerender: m => rAuto(m)});
+  if (flash) { const el = document.getElementById('auMsg'); if (el) { el.innerHTML = flash; el.style.color = '#1f6b55'; el.scrollIntoView({block: 'center'}); } }
+}
+addEventListener('hio-auto', () => { OPEN = C.filter(c => c.sg < 5); });
 const PAGES = [
  {id: 'exec', g: 'exec', t: 'Summary', r: rExec, subs: [['Key numbers', 'h1'], ['Needs attention', '#ex-att'], ['Charts', '#ex-ch']]},
  {id: 'dec', g: 'exec', t: 'Director decisions', r: rDec, subs: [['Six decision areas', 'h1']]},
@@ -2964,6 +2974,7 @@ const PAGES = [
  {id: 'warn', g: 'role', t: 'Early warning', r: rWarn, subs: [['Warning signs', 'h1'], ['Cases to look at', '#ew-cases'], ['Turnaround chart', '#ew-ctl'], ['Schools', '#ew-sch'], ['96 scenarios', '#ew-96'], ['How it works', '#ew-how']]},
  {id: 'play', g: 'role', t: 'Case playbook', r: rPlay, subs: [['By School', 'h1']].concat([...new Set(SCEN.map(s => s.g))].map((g, i) => [g, '#pg-' + i]))},
  {id: 'raci', g: 'role', t: 'RACI', r: rRaci, subs: [['Every scenario', 'h1'], ['Where I am accountable', '#rc-me']]},
+ {id: 'auto', g: 'role', t: 'Automation', r: rAuto, subs: [['What runs by itself', 'h1'], ['Data health check', '#au-health'], ['Reminders', '#au-rem'], ['Backup coverage', '#au-cov']]},
  {id: 'admin', g: 'role', t: 'Records and access', r: rAdmin, subs: [['Who sees what', '#ra-who'], ['Shared appointments', '#ra-shared'], ['Close a term and archive', '#ra-archive'], ['Admin mode', '#ra-admin'], ['Change log', '#ra-log']]},
  {id: 'billing', g: 'role', t: 'Billing and disputes', r: rBilling, subs: [['Three channels', 'h1'], ['What an invoice carries', '#bi-what'], ['Hospital statements', '#bi-stm'], ['Latest lines', '#bi-reg'], ['By payer', '#bi-pay'], ['Card fees', '#bi-card'], ['Disputes', '#bi-dis'], ['Never on an invoice', '#bi-gov']]},
  {id: 'queue', g: 'team', t: 'Case queue', r: rQueue, subs: [['Owners', 'h1'], ['Every open case', '#qt'], ['Export and upload', '.xl-bar']]},
