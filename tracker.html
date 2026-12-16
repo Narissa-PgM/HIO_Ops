@@ -983,7 +983,7 @@ function rAsk() {
 }
 
 function clientBanner(f) {
-  return `<div class="cv-ban"><span class="cv-b">Student and scholar view</span><span>This is <b>what ${esc(f.fn)} sees</b>, written to them as “you”. Staff use it to preview answers. To work a case, use the <button type="button" class="lnk" data-go="queue">Case queue</button> in Team view.</span></div>`;
+  return `<div class="cv-ban"><span class="cv-b">Student and scholar view</span><span>This is <b>what ${esc(f.fn)} sees</b>, written to them as “you”. Staff use it to preview answers. To work a case, use the <button type="button" class="lnk" data-go="queue">Case queue</button> in the Operations team view.</span></div>`;
 }
 
 function scenBlock(c) {
@@ -1241,7 +1241,7 @@ function rRaci() {
 function rTeam() {
   const rows = RAW.staff.map(o => { const m = OPEN.filter(c => c.ow === o), [a, b] = withinSLA(C.filter(c => c.ow === o)); const ty = {}; m.forEach(c => ty[c.t] = (ty[c.t] || 0) + 1); return {o, m, lt: m.filter(late).length, ot: pct(a, b), st: ST.slice(0, 5).map((s, i) => m.filter(c => c.sg === i).length), top: Object.entries(ty).sort((x, y) => y[1] - x[1]).slice(0, 3)}; });
   const mx = Math.max(...rows.map(r => r.m.length)), mn = Math.min(...rows.map(r => r.m.length));
-  document.getElementById('v-team').innerHTML = `<p class="kick">Team view · HIO operations</p><h1>Team workload</h1>
+  document.getElementById('v-team').innerHTML = `<p class="kick">Operations team · HIO operations</p><h1>Team workload</h1>
   <p class="lede">Each person’s open cases, where they sit and what is late. Select a person to open their queue.</p>
   <div class="legend"><span>Open cases by stage</span>${ST.slice(0, 5).map((n, i) => `<span><i class="g${i}"></i>${n}</span>`).join('')}</div>
   <div class="tmg" id="tm-cards">${rows.map(r => `<button type="button" class="tm" data-owner="${esc(r.o)}"><span class="av sm" aria-hidden="true">${esc(r.o[0])}</span><b>${esc(r.o)}</b><span class="nums"><span><em>${fmt(r.m.length)}</em> open</span><span class="${r.lt ? 'bad' : ''}"><em>${r.lt}</em> overdue</span><span><em>${r.ot}%</em> on time</span></span>${stageBar(r.st)}<span class="hint">Most open: ${r.top.map(t => esc(t[0]) + ' ' + t[1]).join(' · ')}</span></button>`).join('')}</div>
@@ -1254,7 +1254,7 @@ function rTeam() {
 /* Team: procedures */
 function rSops() {
   const groups = [...new Set(SCEN.map(s => s.g))];
-  document.getElementById('v-sops').innerHTML = `<p class="kick">Team view</p><h1>Standard procedures</h1>
+  document.getElementById('v-sops').innerHTML = `<p class="kick">Operations team</p><h1>Standard procedures</h1>
   <p class="lede">One procedure per scenario: who owns it, what starts it, the steps, the standard time, the check and when to escalate. Select one for the stages and the RACI.</p>
   ${groups.map((g, gi) => `<h2 class="gh" id="sp-${gi}"><span aria-hidden="true">${ICON[g] || '•'}</span> ${esc(g)}</h2><div class="sopg">${SCEN.filter(s => s.g === g).map(s => { const own = ROLES.find(r => r[0] !== 'P' && r[0] !== 'S' && rx(s, r[0]) === 'R') || ROLES.find(r => rx(s, r[0]) === 'R'); return `<button type="button" class="sop" data-sc-k="${s.k}"><b>${esc(s.t)}</b>
    <span class="meta"><span><small>Owner</small>${esc(own ? own[1] : '—')}</span><span><small>Standard time</small>${esc(s.sla)}</span></span>
@@ -2574,7 +2574,7 @@ function docsListHtml(c, o = {}) {
 const GROUPS = [
  {id: 'exec', t: 'Executive view', d: 'For the HIO Director: the whole picture on one screen'},
  {id: 'role', t: 'This role', d: 'Associate Director: my week, early warning, playbook, RACI and billing'},
- {id: 'team', t: 'Team view', d: 'Operations staff: case queue, email intake, workload and procedures'},
+ {id: 'team', t: 'Operations team', d: 'Operations staff: case queue, email intake, workload and procedures'},
  {id: 'client', t: 'Client profile', d: 'One page per student or scholar, and what they see'}
 ];
 /* ---------- Dependents: their own work items, linked to a principal but tracked on their own ---------- */
@@ -2630,7 +2630,7 @@ function rDeps() {
   const D = deps(), L = D.list, T = D.items, open = T.filter(t => t.st !== 'Done'), ex = T.filter(t => t.st === 'Exception'), lt = open.filter(t => t.due && t.due < RAW.today), byV = {}; L.forEach(d => byV[d.v] = (byV[d.v] || 0) + 1);
   const closedOpen = T.filter(t => t.c && t.c.sg === 5 && t.st !== 'Done').length;
   const byT = {}; T.forEach(t => { const x = byT[t.type] = byT[t.type] || {o: 0, e: 0, d: 0}; t.st === 'Done' ? x.d++ : t.st === 'Exception' ? x.e++ : x.o++; });
-  document.getElementById('v-deps').innerHTML = `<p class="kick">Team view · dependents</p><h1>Dependents: their own work items</h1>
+  document.getElementById('v-deps').innerHTML = `<p class="kick">Operations team · dependents</p><h1>Dependents: their own work items</h1>
   <p class="lede">Each dependent has its own requirements, status, owner, date and evidence. A principal’s case links to them but never closes them, so finishing the principal’s case cannot hide an open dependent step.</p>
   <div class="kpis"><div class="kpi"><b>${fmt(L.length)}</b><span>dependents on ${fmt(Object.keys(D.byP).length)} principals: ${fmt((byV['F-2'] || 0) + (byV['J-2'] || 0))} F-2 and J-2 in SEVIS, ${fmt(L.length - (byV['F-2'] || 0) - (byV['J-2'] || 0))} H-4, O-3 and TD outside it</span></div><div class="kpi"><b>${fmt(open.length)}</b><span>open items, of ${fmt(T.length)}</span></div><button type="button" class="kpi ${ex.length ? 'warn' : 'ok'}" data-dpst='{"st":"Exception"}'><b>${fmt(ex.length)}</b><span>exceptions, each on its own</span></button><button type="button" class="kpi ${closedOpen ? 'warn' : 'ok'}" data-dpst='{"st":"Active","pc":true}'><b>${fmt(closedOpen)}</b><span>principal case closed, dependent step still open</span></button><button type="button" class="kpi ${lt.length ? 'warn' : 'ok'}" data-dpst='{"st":"Active","late":true}'><b>${fmt(lt.length)}</b><span>past their date</span></button></div>
   <h2 id="dp-why">Requirements, one line each</h2><div class="scroll"><table><thead><tr><th>Requirement</th><th class="n">Open</th><th class="n">Exceptions</th><th class="n">Done, with evidence</th></tr></thead><tbody>${Object.entries(byT).map(([k, x]) => `<tr class="click" data-dpst='{"type":"${k}","st":"Active"}'><td>${esc(DEP_ITEM[k])}</td><td class="n">${fmt(x.o)}</td><td class="n">${x.e || '—'}</td><td class="n">${fmt(x.d)}</td></tr>`).join('')}</tbody></table></div>
@@ -2788,7 +2788,7 @@ function capOut() {
 document.addEventListener('input', e => { const i = e.target.closest('[data-cap]'); if (!i) return; CAPV[i.dataset.cap] = i.type === 'checkbox' ? (i.checked ? 1 : 0) : +i.value; capOut(); });
 document.addEventListener('change', e => { const i = e.target.closest('[data-cap]'); if (!i) return; CAPV[i.dataset.cap] = i.type === 'checkbox' ? (i.checked ? 1 : 0) : +i.value; capOut(); });
 function rCap() {
-  document.getElementById('v-cap').innerHTML = `<p class="kick">Team view · capacity</p><h1>Capacity: will the team cover January to March?</h1>
+  document.getElementById('v-cap').innerHTML = `<p class="kick">Operations team · capacity</p><h1>Capacity: will the team cover January to March?</h1>
   <p class="lede">Every workload in hours: the backlog carried in, forecast requests, registration by stage, recurring work and phased automation, against the hours the team has. Change one setting to see the effect and its cost.</p>
   <div class="sens"><label>Operations staff <select data-cap="staff"><option>3</option><option>4</option><option>5</option></select></label>
   <label>Temporary staff, full-time equivalent <input type="range" min="0" max="2" step="0.5" data-cap="temp"><output></output></label>
@@ -3780,4 +3780,5 @@ body.stu-mode{background:#eef1f4}
  const hm = (location.hash || '').match(/ask=([^&]*)/); if (hm) setTimeout(() => openAx(decodeURIComponent(hm[1])), 400);
 })();
 
-</script><!-- ASK-HIO END --></body></html>
+</script><!-- ASK-HIO END --><script src="suite.js"></script>
+</body></html>

@@ -1,0 +1,189 @@
+/* HIO work sample suite: one frame for every page.
+   Same banner, navy masthead, page nav with a sub-index under each item, suite row, and one Full index with search across all pages.
+   The work sample (index.html) already has this frame; on it this file only adds the other pages to its Full index and sets the suite row. */
+(() => {
+  const SUITE = {"index":[{"id":"overview","t":"Overview","n":"","p":[["sx-spring","Spring 2027 readiness"],["sx-5","Executive review"],["vx-map","The role at a glance"],["df-h","How the data flows"],["os-h","What goes out"],["geo-h","Country map"],["sx-first","First moves"],["sx-mv","Mission and values"]]},{"id":"r1","t":"Regulatory compliance and data integrity","n":"1","p":[["sx-pop","Populations"],["sx-trig","Early signals"],["sx-ci","Common issues"]]},{"id":"r2","t":"Business system ownership","n":"2","p":[["sx-sys","Systems HIO uses"],["sx-ven","Vendors"],["vendor-register","Vendor register"],["pm-cost","Cost and vendors"]]},{"id":"r3","t":"Data exchange with Schools","n":"3","p":[["xw","Record to form"],["sx-xw2","Crosswalk"],["sx-rec","Sample records"],["sx-trn","School training"]]},{"id":"r4","t":"Systems and processes modernization","n":"4","p":[["mod-crit","How I would evaluate options"],["a","Automation"],["sx-wf","Workflow management"],["pm","Program controls"],["pgm-benefits","Program benefits"],["pm-charter-h","Project controls"],["pm-wbs","Work breakdown"],["pm-raid-h","RAID log"],["pm-control","Change control"]]},{"id":"r5","t":"Data analytics and reporting","n":"5","p":[["m","Ten measures"],["sx-m-review","Review cadence"],["e","Seven reports"],["reporting-cadence","Reporting cadence"],["report-templates","Report templates"],["sx-out","Three-year outlook"],["ct-history","OIRA history"],["ct-country","Country PDF limits"]]},{"id":"r6","t":"Legal and compliance inquiries","n":"6","p":[["legal-flow","Request to release"]]},{"id":"r7","t":"Revenue and fee processes","n":"7","p":[["svc-cash","Service to cash"]]},{"id":"r8","t":"Dispute resolution","n":"8","p":[["dispute-case","Worked example"],["card-disputes","Card disputes"]]},{"id":"r9","t":"Process improvement","n":"9","p":[["improvement","Improvement backlog"],["service-catalog","Service catalog"],["nq","Newcomer queue"],["sx-ach","Keeping it achievable"],["sx-stress","Stress test"]]},{"id":"r10","t":"Team leadership","n":"10","p":[["sx-dev","Developing the team"],["training-matrix","Training"],["raci-h","RACI"],["term-staff","Term and student staff"]]},{"id":"r11","t":"Office operations","n":"11","p":[["sx-off","Office operations"],["sx-cont","Continuity"],["sx-rhy","Rhythm"],["sx-org","Partnership map"]]},{"id":"r12","t":"Data security","n":"12","p":[["sx-tier","Risk tiers"],["sx-risk","Risks"],["sx-ew","Early warning"]]},{"id":"plan","t":"First 90 days and outcomes","n":"","p":[["t","First 90 days"],["sx-cal","90-day calendar"],["gate-register","Gate register"],["wheel-h","Workload wheel"],["sx-swot","SWOT"],["r","Scope"],["role-rights","Decision rights"],["rd","Operating routine"],["sx-jc","Judgment calls"],["pb","Partners"],["sx-pol","Policy register"],["sx-dlr","Deadline register"],["sx-src","Data sources"],["sx-imp","When a source changes"],["sx-wcal","Winter calendars"],["sx-int","Inside Harvard"],["sx-dl","Downloads"]]}],"tracker":{"groups":[{"id":"exec","t":"Executive view","d":"For the HIO Director: the whole picture on one screen"},{"id":"role","t":"This role","d":"Associate Director: my week, early warning, playbook, RACI and billing"},{"id":"team","t":"Operations team","d":"Operations staff: case queue, email intake, workload and procedures"},{"id":"client","t":"Client profile","d":"One page per student or scholar, and what they see"}],"pages":[{"id":"exec","g":"exec","t":"Summary","s":["Key numbers","Needs attention","Charts"]},{"id":"dec","g":"exec","t":"Director decisions","s":["Six decision areas"]},{"id":"flow","g":"exec","t":"How the data flows","s":["The diagram","What goes out"]},{"id":"schools","g":"exec","t":"Schools scorecard","s":["Every School","School table"]},{"id":"deadlines","g":"exec","t":"Federal deadlines","s":["Rules by date","Deadline register"]},{"id":"fcast","g":"exec","t":"Forecasts","s":["Registration outcomes","Control chart","Seasonal demand","Dispute aging"]},{"id":"risks","g":"exec","t":"Risks and decisions","s":["Decisions waiting","Federal dates at risk","Schools falling behind","Policy register","Federal rules","Data sources"]},{"id":"week","g":"role","t":"My week","s":["Escalated to me","Follow-ups set","Weekly rhythm","Term calendar"]},{"id":"warn","g":"role","t":"Early warning","s":["Warning signs","Cases to look at","Turnaround chart","Schools","96 scenarios","How it works"]},{"id":"play","g":"role","t":"Case playbook","s":["By School","Status and enrollment","Arrivals","Travel","Employment","Extensions","Departures","Data quality","Billing"]},{"id":"raci","g":"role","t":"RACI","s":["Every scenario","Where I am accountable"]},{"id":"billing","g":"role","t":"Billing and disputes","s":["Three channels","What an invoice carries","Hospital statements","Latest lines","By payer","Card fees","Disputes","Never on an invoice"]},{"id":"queue","g":"team","t":"Case queue","s":["Owners","Every open case","Export and upload"]},{"id":"inbox","g":"team","t":"Email intake","s":["How it sorts","Try it","Today’s queue","The rules","Safeguards","How HIO could run it"]},{"id":"team","g":"team","t":"Workload","s":["By person","Balance","Advisor handoffs","Overdue by type"]},{"id":"cap","g":"team","t":"Capacity","s":["Scenarios","Assumptions","Winter closure"]},{"id":"deps","g":"team","t":"Dependents","s":["Requirements","Dependent queue"]},{"id":"sops","g":"team","t":"Procedures","s":["Status and enrollment","Arrivals","Travel","Employment","Extensions","Departures","Data quality","Billing"]},{"id":"person","g":"client","t":"Profile","s":["Summary","Open cases","All cases"]},{"id":"roster","g":"client","t":"Find a person","s":["Search and filter"]},{"id":"mine","g":"client","t":"Their view: my status","s":["What to do","Requests","Dates"]},{"id":"ask","g":"client","t":"Their view: questions","s":["Ask a question","Who to contact","When stuck"]}]},"tv":{"tabs":[{"k":"week","t":"To do this week"},{"k":"loop","t":"Team update"},{"k":"cal","t":"Calendar"},{"k":"sop","t":"Procedures"}],"teams":[{"k":"dr","t":"HIO Director","w":"Decisions, risks and federal dates","subs":{"week":["Needs the Director","Next 30 days","Dates that changed"],"loop":["What you hear and when","Weekly update","Email drafts","Plan on a page"],"cal":["Calendar","Update dates","Change log"],"sop":["All procedures"]}},{"k":"ad","t":"Associate Director","w":"The hub: weekly rhythm and every queue","subs":{"week":["Weekly routine","All queues","Next 30 days"],"loop":["Who hears what","Weekly update","Email drafts","Plan on a page"],"cal":["Calendar","Update dates","Change log"],"sop":["All procedures"]}},{"k":"v","t":"Advisors (DSO/ARO)","w":"Reviews, holds and follow-ups","subs":{"week":["My reviews","Follow-ups","Next 30 days"],"loop":["What you hear and when","Email drafts","Plan on a page"],"cal":["Calendar","Update dates","Change log"],"sop":["All procedures"]}},{"k":"o","t":"Operations team","w":"My queue, what is late, what is next","subs":{"week":["My queue","Before the recess","Next 30 days"],"loop":["What you hear and when","Email drafts","Plan on a page"],"cal":["Calendar","Update dates","Change log"],"sop":["All procedures"]}},{"k":"s","t":"School contacts","w":"Your School’s people and dates","subs":{"week":["Your School","Dates and deadlines","Next 30 days"],"loop":["What you hear and when","Monthly School report","Email drafts","Plan on a page"],"cal":["Calendar","Update dates","Change log"],"sop":["All procedures"]}}]}};
+  if (!SUITE || window.__suiteFrame) return; window.__suiteFrame = true;
+  const PAGE = typeof PAGES !== 'undefined' && typeof GROUPS !== 'undefined' ? 'tracker' : typeof TEAMS !== 'undefined' && typeof TABS !== 'undefined' ? 'tv' : document.querySelector('main > section[data-s]') ? 'index' : '';
+  if (!PAGE) return;
+  if (PAGE === 'tracker' && typeof STU_ID !== 'undefined' && STU_ID) return;      // a student's own page keeps its simple layout
+  const $ = (q, r = document) => r.querySelector(q), $$ = (q, r = document) => [...r.querySelectorAll(q)];
+  const E = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'}[c]));
+  const el = (tag, cls, html) => { const x = document.createElement(tag); if (cls) x.className = cls; if (html != null) x.innerHTML = html; return x; };
+
+  /* ---------- suite row: every page of the work sample, the current one highlighted ---------- */
+  const LINKS = [['index', 'index.html', 'Work sample'], ['tracker', 'tracker.html', 'Operations tracker'], ['tv', 'team-views.html', 'Team views'], ['pdf', 'HIO_Sample_Reports.pdf', 'Seven reports · PDF'], ['cp', 'career-profile.html', 'Career profile']];
+  const suiteRow = extra => `<b>THIS SUITE</b>${LINKS.map(([k, h, t]) => k === PAGE ? `<a class="hot" href="${h}" aria-current="page">${t}</a>` : `<a href="${h}"${k === 'pdf' ? ' target="_blank" rel="noopener"' : ''}>${t}${k === 'pdf' ? '' : ' ↗'}</a>`).join('')}${extra || ''}`;
+
+  /* ---------- Full index cards for each page ---------- */
+  const txt = a => E(a.filter(Boolean).join(' ').toLowerCase());
+  const cardsIndex = here => SUITE.index.map(s => {
+    const h = id => here ? `#${id}` : `index.html#${id}`;
+    return `<div class="fx-card" data-txt="${txt(['work sample', s.t, s.n].concat(s.p.map(p => p[1])))}"><a class="fx-head" href="${h(s.id)}"><span>${s.n ? `<i>${E(s.n)}</i>` : '<i>Work sample</i>'}<b>${E(s.t)}</b></span></a><div class="fx-parts">${s.p.map(p => `<a href="${h(p[0])}">${E(p[1])}</a>`).join('')}</div></div>`;
+  }).join('');
+  const cardsTracker = here => SUITE.tracker.pages.map(p => {
+    const g = SUITE.tracker.groups.find(x => x.id === p.g) || {t: ''};
+    const head = here ? `<button type="button" class="fx-head" data-go="${p.id}">` : `<a class="fx-head" href="tracker.html#${p.id}">`;
+    const part = (s, i) => here ? `<button type="button" data-go="${p.id}" data-sub="${i}">${E(s)}</button>` : `<a href="tracker.html#${p.id}/${i}">${E(s)}</a>`;
+    return `<div class="fx-card" data-txt="${txt(['operations tracker', g.t, p.t].concat(p.s))}">${head}<span><i>${E(g.t)}</i><b>${E(p.t)}</b></span>${here ? '</button>' : '</a>'}<div class="fx-parts">${p.s.map(part).join('')}</div></div>`;
+  }).join('');
+  const cardsTV = here => SUITE.tv.teams.map(t => {
+    const link = (tab, i, label) => here ? `<button type="button" data-sftv="${t.k}/${tab}/${i}">${E(label)}</button>` : `<a href="team-views.html#${t.k}/${tab}/${i}">${E(label)}</a>`;
+    const parts = SUITE.tv.tabs.map(tb => (t.subs[tb.k] || []).map((s, i) => link(tb.k, i, (t.subs[tb.k].length > 1 ? tb.t + ': ' : '') + s)).join('')).join('');
+    const head = here ? `<button type="button" class="fx-head" data-sftv="${t.k}/${SUITE.tv.tabs[0].k}/0">` : `<a class="fx-head" href="team-views.html#${t.k}/${SUITE.tv.tabs[0].k}/0">`;
+    return `<div class="fx-card" data-txt="${txt(['team views', t.t].concat(SUITE.tv.tabs.map(tb => tb.t), Object.values(t.subs).flat()))}">${head}<span><i>Team views</i><b>${E(t.t)}</b></span>${here ? '</button>' : '</a>'}<div class="fx-parts">${parts}</div></div>`;
+  }).join('');
+  const GRP = {index: ['Work sample', 'index.html', cardsIndex], tracker: ['Operations tracker', 'tracker.html', cardsTracker], tv: ['Team views', 'team-views.html', cardsTV]};
+  const grpHead = (k, here) => `<h4 class="fx-grp" data-grp="${k}">${here ? 'On this page · ' : ''}${GRP[k][0]}${here ? '' : ` <a href="${GRP[k][1]}">Open ↗</a>`}</h4>`;
+  const allCards = () => [PAGE].concat(['index', 'tracker', 'tv'].filter(k => k !== PAGE)).map(k => grpHead(k, k === PAGE) + `<div class="fx-set" data-grp="${k}">${GRP[k][2](k === PAGE)}</div>`).join('');
+  const grpFilter = d => $$('.fx-set', d).forEach(set => { const any = $$('.fx-card', set).some(c => !c.hidden); set.hidden = !any; const h = $(`.fx-grp[data-grp="${set.dataset.grp}"]`, d); if (h) h.hidden = !any; });
+
+  /* ================= work sample: extend its own Full index, keep its frame ================= */
+  if (PAGE === 'index') {
+    const css = el('style', '', `.fx-grp{grid-column:1/-1;margin:10px 0 0;font-size:15px;color:#13243b;border-bottom:2px solid #13243b;padding-bottom:4px;display:flex;justify-content:space-between;align-items:baseline}.fx-grp a{font-size:13px;color:var(--accent,#8e263e);font-weight:400}.fx-grp[hidden],.fx-set[hidden]{display:none}.fx-set{display:contents}
+      .sh-in .sf-x{border-color:#a51c30!important;color:#a51c30!important;margin-left:auto}`);
+    css.id = 'suite-css'; document.head.appendChild(css);
+    const sh = $('.sh-row .sh-in');
+    if (sh) sh.innerHTML = suiteRow('<a class="sf-x" href="#sx-spring">Spring readiness · Feb 24</a>');
+    const d = $('#fx'), grid = d && $('.fx-grid', d);
+    if (grid && !$('.fx-grp', grid)) {
+      const own = [...grid.children];
+      grid.insertAdjacentHTML('afterbegin', grpHead('index', true) + '<div class="fx-set" data-grp="index"></div>');
+      const set = $('.fx-set[data-grp="index"]', grid); own.forEach(c => set.appendChild(c));
+      grid.insertAdjacentHTML('beforeend', ['tracker', 'tv'].map(k => grpHead(k, false) + `<div class="fx-set" data-grp="${k}">${GRP[k][2](false)}</div>`).join(''));
+      const sub = $('.fx-sub', d); if (sub) sub.innerHTML = 'Every page of this work sample in one place: the posting’s twelve responsibilities here first, then the <b>Operations tracker</b> and <b>Team views</b>. Type to search all three; select any part to go straight to it.';
+      const q = $('#fx-q', d); if (q) { q.placeholder = 'Search all pages, e.g. disputes, capacity, weekly update'; q.addEventListener('input', () => setTimeout(() => grpFilter(d), 0)); }
+      const b = $('.fx-btn'); if (b) b.addEventListener('click', () => setTimeout(() => grpFilter(d), 40));
+    }
+    /* arriving from another page with a part named in the address: show it under the masthead */
+    const land = () => { const id = location.hash.slice(1), t = id && document.getElementById(id); if (!t || t.matches('main > section')) return; const top = $('.top'); scrollTo({top: t.getBoundingClientRect().top + scrollY - (top ? top.offsetHeight : 0) - 12, behavior: 'instant'}); };
+    addEventListener('load', () => setTimeout(land, 350));
+    return;
+  }
+
+  /* ================= tracker and Team views: build the same frame ================= */
+  const CSS = `
+:root{--sf-navy:#13243b;--sf-red:#a51c30;--sf-gold:#e9c46a}
+.sf-ban{margin:0;display:flex;flex-wrap:wrap;justify-content:center;gap:0 10px;background:#fbf3e4;border-bottom:1px solid #e8d9bd;color:#6e4f19;font-size:12px;line-height:1.45;padding:5px 14px;text-align:center}
+.sf-ban b{color:#5a3f10}
+.sf-top{position:sticky;top:0;z-index:30;background:var(--sf-navy);border-bottom:3px solid var(--sf-red);font-family:Cambria,"Cambria Math",Georgia,"Times New Roman",serif}
+.sf-in{max-width:1240px;margin:0 auto;padding:0 22px;box-sizing:border-box}
+.sf-bar{display:flex;align-items:center;gap:14px;min-height:56px;padding:6px 0;flex-wrap:wrap}
+.sf-me{display:flex;align-items:center;gap:11px;text-decoration:none;min-width:0;flex:1 1 auto}
+.sf-mark{flex:none;width:36px;height:36px;border-radius:9px;background:var(--sf-red);color:#fff;display:grid;place-items:center;font-weight:700;font-size:14px;letter-spacing:.05em}
+.sf-txt{display:flex;flex-direction:column;min-width:0;line-height:1.25}.sf-txt b{font-size:17.5px;color:#fff}
+.sf-txt small{font-size:12.5px;color:#b9c6d6;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.sf-tools{display:flex;align-items:center;gap:8px;flex:none;flex-wrap:wrap}
+.sf-tools .fx-btn{font:inherit;font-size:13px;font-weight:700;background:var(--sf-red);color:#fff;border:1px solid var(--sf-red);border-radius:16px;padding:4px 12px;cursor:pointer;white-space:nowrap}
+.sf-tools .fx-btn:hover{background:#8e1828}
+.sf-seg{display:inline-flex;border:1px solid rgba(255,255,255,.25);border-radius:16px;overflow:hidden;background:#1d3250;padding:0!important;gap:0!important;margin:0!important;max-width:none!important}
+.sf-seg .vbtn{flex:none!important;border:0!important;border-radius:0!important;background:transparent!important;color:#d5dde7!important;padding:4px 12px!important;font:inherit;font-size:13px!important;cursor:pointer;white-space:nowrap}
+.sf-seg .vbtn b{display:inline!important;font-size:13px!important;font-weight:400;color:inherit!important}.sf-seg .vbtn span{display:none!important}
+.sf-seg .vbtn.on{background:#fff!important;color:var(--sf-navy)!important;box-shadow:none!important}.sf-seg .vbtn.on b{font-weight:700;color:var(--sf-navy)!important}
+.sf-tools .cdn{display:inline-flex;align-items:center;gap:6px;background:var(--sf-red);color:#fff;border-radius:8px;padding:3px 10px;text-decoration:none;line-height:1.05}
+.sf-tools .cdn b{font-size:20px}.sf-tools .cdn span{font-size:11.5px;text-align:left}
+.sf-nav{border-top:1px solid rgba(255,255,255,.10);display:flex;align-items:stretch;min-height:36px}
+.sf-nav>*{min-width:0;flex:1 1 auto;max-width:none!important;margin:0!important;padding:0!important;background:none!important;border:0!important;position:static!important;box-shadow:none!important}
+/* tracker page tabs */
+.sf-nav #ptabs{display:flex;gap:2px;overflow-x:auto;scrollbar-width:none;width:100%}
+.sf-nav #ptabs::-webkit-scrollbar{display:none}
+.sf-nav .pt{border-bottom:2px solid transparent!important}.sf-nav .pt.on{border-bottom-color:var(--sf-gold)!important}
+.sf-nav .pt button{color:#d5dde7!important;font-size:13.5px!important;padding:8px 3px 7px 6px!important;background:none!important}
+.sf-nav .pt button:hover{color:#fff!important}.sf-nav .pt.on button{color:#fff!important;font-weight:700}
+.sf-nav .pt .ptc{color:#9fb0c4!important;padding:8px 6px 7px 1px!important;font-size:11px!important}
+/* Team views tabs */
+.sf-nav nav.tabs{display:flex;gap:4px;width:100%;flex-wrap:nowrap}
+.sf-nav .tabw{position:relative}
+.sf-nav .tab{color:#d5dde7!important;font-size:13.5px!important;padding:8px 8px 7px!important;border-bottom:2px solid transparent!important;background:none!important}
+.sf-nav .tab:hover{color:#fff!important}.sf-nav .tab.on{color:#fff!important;font-weight:700;border-bottom-color:var(--sf-gold)!important}
+.sf-nav .tab[aria-haspopup="true"]::after{content:" ▾";font-size:11px;color:#9fb0c4}
+.sf-nav .dd{top:100%!important;left:0;min-width:260px;width:max-content;max-width:min(380px,calc(100vw - 16px));background:#fff;border:1px solid #dfe3e1!important;border-top:3px solid #8e263e!important;border-radius:0 0 10px 10px;box-shadow:0 10px 28px rgba(0,0,0,.14);padding:0 0 6px!important;counter-reset:sfn;z-index:45}
+.sf-nav .dd::before{content:attr(data-h);display:block;padding:8px 14px 8px;background:#f6e9ec;border-bottom:1px solid #dfe3e1;margin-bottom:4px;font-size:15px;font-weight:700;color:#1f2a30;white-space:pre-line}
+.sf-nav .dd button{display:flex!important;align-items:center;gap:10px;width:100%;text-align:left;padding:6px 14px!important;font-size:14.5px!important;color:#1f2a30!important;background:#fff!important;border:0!important;counter-increment:sfn}
+.sf-nav .dd button::before{content:counter(sfn);flex:none;display:grid;place-items:center;width:22px;height:22px;border-radius:50%;background:#eef0ee;color:#5d6970;font-size:12px;font-weight:700}
+.sf-nav .dd button:hover{background:#f6e9ec!important;color:#8e263e!important}.sf-nav .dd button.cur{color:#8e263e!important;font-weight:700}.sf-nav .dd button.cur::before{background:#8e263e;color:#fff}
+/* sub-index under tracker tabs, same look */
+.pdd{border-top-color:#8e263e!important}.pdd .pdh{background:#f6e9ec!important}
+/* suite row */
+.sh-row{background:#e8edf3;border-bottom:1px solid #d5dde7;font-family:Cambria,"Cambria Math",Georgia,"Times New Roman",serif}
+.sh-in{display:flex;flex-wrap:wrap;align-items:center;gap:8px;padding:8px 22px!important}
+.sh-in>b{font-size:11.5px;letter-spacing:.08em;color:#13243b;margin-right:4px;white-space:nowrap}
+.sh-in a{display:inline-flex;align-items:center;gap:6px;background:#fff;color:#13243b;border:1px solid #cdd6e1;border-radius:18px;padding:4px 13px;font-size:13.5px;text-decoration:none;white-space:nowrap}
+.sh-in a:hover{border-color:#13243b}.sh-in a.hot{background:#13243b;color:#fff;border-color:#13243b}
+/* Full index, same as the work sample */
+#fx{width:min(1100px,calc(100% - 24px));max-height:90vh;border:1px solid #d8c4ca;border-top:6px solid #8e263e;border-radius:12px;padding:0;color:#1f2a30;font-family:Cambria,"Cambria Math",Georgia,"Times New Roman",serif}
+#fx::backdrop{background:rgba(20,20,20,.45)}
+.fx-bar{position:sticky;top:0;background:#fff;display:flex;flex-wrap:wrap;gap:12px;align-items:center;padding:14px 18px 10px;border-bottom:1px solid #dfe3e1;z-index:2}
+.fx-bar h3{margin:0;font-size:20px;white-space:nowrap;flex:1}
+.fx-bar input{order:3;width:100%;font:inherit;font-size:15px;padding:7px 10px;border:1px solid #c9ceca;border-radius:6px;box-sizing:border-box}
+.fx-x{background:none;border:1px solid #dfe3e1;border-radius:6px;font-size:20px;padding:0 10px;cursor:pointer}
+.fx-sub{margin:10px 18px 0;color:#5d6970;font-size:14px}
+.fx-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:10px;padding:12px 18px 18px}
+.fx-set{display:contents}.fx-set[hidden],.fx-grp[hidden],.fx-card[hidden]{display:none}
+.fx-grp{grid-column:1/-1;margin:10px 0 0;font-size:15px;color:#13243b;border-bottom:2px solid #13243b;padding-bottom:4px;display:flex;justify-content:space-between;align-items:baseline}
+.fx-grp a{font-size:13px;color:#8e263e;font-weight:400}
+.fx-card{background:#fff;border:1px solid #dfe3e1;border-radius:10px;padding:10px 12px}
+.fx-head{display:flex;width:100%;gap:10px;align-items:flex-start;text-decoration:none;color:#1f2a30;border:0;border-bottom:1px solid #dfe3e1;background:none;padding:0 0 8px;margin:0 0 6px;font:inherit;text-align:left;cursor:pointer}
+.fx-head i{display:block;font-style:normal;font-size:12px;font-weight:700;color:#5d6970}
+.fx-head b{display:block;font-size:15px;line-height:1.25}.fx-head:hover b{color:#8e263e}
+.fx-parts{display:flex;flex-wrap:wrap;gap:4px}
+.fx-parts a,.fx-parts button{font:inherit;font-size:12.5px;color:#1f2a30;text-decoration:none;background:#f6f7f5;border:1px solid #dfe3e1;border-radius:12px;padding:2px 8px;cursor:pointer;text-align:left}
+.fx-parts a:hover,.fx-parts button:hover,.fx-parts .fx-hit{background:#f6e9ec;border-color:#8e263e;color:#8e263e}
+@media(max-width:760px){.sf-txt small{display:none}}
+@media(max-width:620px){.sf-in,.sh-in{padding-left:14px!important;padding-right:14px!important}.sf-bar{gap:6px 10px}.sf-me{flex:1 1 100%}.sf-tools{flex:1 1 100%;min-width:0;max-width:100%;justify-content:flex-end;flex-wrap:nowrap;gap:8px}.sf-tools .cdn{display:none}.sf-tools .sf-seg{flex:1 1 0!important;min-width:0!important;overflow-x:auto!important;margin-right:auto!important}.sf-tools .fx-btn{flex:none;font-size:12px;padding:4px 10px}
+ .sf-seg{overflow-x:auto;max-width:100%!important;scrollbar-width:none}.sf-seg .vbtn{padding:3px 9px!important;font-size:12px!important}.sf-seg .vbtn b{font-size:12px!important}
+ .sf-nav nav.tabs{overflow-x:auto;scrollbar-width:none}.sh-in{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}.sh-in::-webkit-scrollbar{display:none}}
+@media print{.sf-top,.sh-row,.sf-ban{display:none}}`;
+  const st = el('style', '', CSS); st.id = 'suite-css'; document.head.appendChild(st);
+
+  const ban = el('div', 'sf-ban', '<b>Work sample by Narissara Khomkhai · Requisition 004436SR</b><span>' + (PAGE === 'tracker'
+    ? 'Synthetic data as of <b>December 10, 2026</b>, sized to HIO’s published 5,627 students and 4,531 scholars. Views by role are simulated, not signed-in access. Not an HIO or Harvard system.'
+    : 'Synthetic data as of <b>December 10, 2026</b>, the same records as the operations tracker. Views by role are simulated, not signed-in access. Not an HIO or Harvard document.') + '</span>');
+  const sub0 = PAGE === 'tracker' ? 'Operations tracker · Associate Director of Operations &amp; Administration · Harvard International Office' : 'Team views · one page per team · Harvard International Office';
+  const top = el('header', 'top sf-top', `<div class="sf-in"><div class="sf-bar"><a class="sf-me" href="index.html" title="Back to the work sample"><span class="sf-mark" aria-hidden="true">NK</span><span class="sf-txt"><b>Narissara Khomkhai</b><small id="sf-sub">${sub0}</small></span></a><div class="sf-tools"></div></div><div class="sf-nav"></div></div>`);
+  const row = el('div', 'sh-row', `<div class="sf-in sh-in">${suiteRow()}</div>`);
+  const tools = $('.sf-tools', top), nav = $('.sf-nav', top);
+
+  if (PAGE === 'tracker') {
+    const old = $('.ban'); if (old) old.replaceWith(ban); else document.body.prepend(ban);
+    const brand = $('header.brand');
+    ban.after(top); top.after(row);
+    const cdn = brand && $('.cdn', brand); if (cdn) tools.appendChild(cdn);
+    const vt = $('#vtabs'); if (vt) { vt.classList.remove('wrap', 'views4'); vt.classList.add('sf-seg'); vt.setAttribute('role', 'group'); tools.appendChild(vt); }
+    const pt = $('nav.ptabs'); if (pt) { pt.classList.remove('top', 'wrap'); nav.appendChild(pt); }
+    if (brand) brand.hidden = true;
+    const vb = $('.viewbar'); if (vb) vb.hidden = true;
+    const sub = $('#sf-sub'), G = SUITE.tracker.groups;
+    const syncSub = () => { const on = $('.sf-seg .vbtn.on'), g = on && G.find(x => x.id === on.dataset.grp); if (g) sub.innerHTML = `Operations tracker · <span style="color:#fff">${E(g.t)}</span> · ${E(g.d.replace(/^[^:]+:\s*/, ''))}`; };
+    if (vt) { new MutationObserver(syncSub).observe(vt, {subtree: true, attributes: true, attributeFilter: ['class']}); syncSub(); }
+    /* a part named in the address, e.g. tracker.html#billing/3 */
+    const m = /^#(\w+)\/(\d+)$/.exec(location.hash); if (m && PG[m[1]]) setTimeout(() => go(m[1], +m[2]), 0);
+  } else {
+    const hdr = $('body > header'); document.body.prepend(row); document.body.prepend(top); document.body.prepend(ban);
+    const sn = $('.sample-nav'); if (sn) sn.remove();
+    const tabs = $('#tabs'); if (tabs) nav.appendChild(tabs);
+    if (hdr) hdr.classList.add('sf-hero');
+    const heroCss = el('style', '', `.sf-hero{background:#13243b}.sf-hero .hd{padding-top:22px;padding-bottom:22px}.sf-hero .eyebrow{color:#e9a3b2!important}.sf-hero h1{color:#e9c46a!important}.sf-hero .lead{color:#c9d3df!important}.sf-hero .lead b{color:#fff}.sf-hero .by{color:#b9c6d6!important}.sf-hero .by b{color:#fff}`);
+    document.head.appendChild(heroCss);
+    /* number each sub-index and title it with the team and section */
+    const label = () => { const team = S.team, T = TEAMS; $$('#tabs .tabw').forEach(w => { const b = $('.tab', w), dd = $('.dd', w); if (!dd) return; const k = b.dataset.tab; dd.dataset.h = `${T[team] ? T[team].t : ''}\n${b.textContent}`; $$('button', dd).forEach(x => x.classList.toggle('cur', S.tab === k && +x.dataset.sub === S.sub[k])); }); };
+    if (tabs) { new MutationObserver(label).observe(tabs, {childList: true}); label(); }
+    addEventListener('hashchange', () => { const h = location.hash.slice(1).split('/'); if (TEAMS[h[0]] && TABS[h[1]]) go(h[1], +h[2] || 0, h[0]); });
+  }
+
+  /* Full index: this page first, then the other two */
+  const btn = el('button', 'fx-btn', '☰ Full index'); btn.type = 'button'; btn.setAttribute('aria-haspopup', 'dialog'); tools.appendChild(btn);
+  const d = el('dialog', '', `<div class="fx-bar"><h3 id="fx-t">Full index</h3><button type="button" class="fx-x" aria-label="Close">×</button><input type="search" id="fx-q" placeholder="Search all pages, e.g. disputes, capacity, weekly update" aria-label="Search all pages"></div><p class="fx-sub">Every page of this work sample in one place: <b>${PAGE === 'tracker' ? 'this tracker' : 'Team views'}</b> first, then the other pages. Type to search all three; select any part to go straight to it.</p><div class="fx-grid">${allCards()}</div>`);
+  d.id = 'fx'; d.setAttribute('aria-labelledby', 'fx-t'); document.body.appendChild(d);
+  const q = $('#fx-q', d);
+  const filter = v => { v = v.trim().toLowerCase(); $$('.fx-card', d).forEach(c => { c.hidden = !!v && !c.dataset.txt.includes(v); $$('.fx-parts a, .fx-parts button', c).forEach(a => a.classList.toggle('fx-hit', !!v && a.textContent.toLowerCase().includes(v))); }); grpFilter(d); };
+  btn.onclick = () => { q.value = ''; filter(''); d.showModal(); setTimeout(() => q.focus(), 30); };
+  $('.fx-x', d).onclick = () => d.close();
+  q.addEventListener('input', () => filter(q.value));
+  q.addEventListener('keydown', e => { if (e.key === 'Escape') d.close(); });
+  d.addEventListener('click', e => {
+    if (e.target === d) return d.close();
+    const tv = e.target.closest('[data-sftv]'); if (tv) { d.close(); const [team, tab, sub] = tv.dataset.sftv.split('/'); return go(tab, +sub, team); }
+    if (e.target.closest('[data-go]')) d.close();      // the tracker's own handler opens the page with its fade
+  });
+})();
