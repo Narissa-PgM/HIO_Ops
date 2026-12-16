@@ -67,10 +67,16 @@ jobs:
           git commit -m "Public data refresh $(date -u +%Y-%m-%dT%H:%MZ)" || echo "No change to save"
           git push origin public-data-snapshots
 
-      - name: Assemble the site
+      - name: Assemble the site (only the files the pages use)
         run: |
           mkdir -p _site
-          rsync -a --exclude '.git' --exclude '.github' --exclude 'scripts' --exclude 'tests' --exclude 'snapshot' --exclude '_site' ./ _site/
+          # Pages and the shared files they load. Scripts, tests, data sources and build tools stay in the repository only.
+          for f in index.html tracker.html team-views.html career-profile.html cards.html \
+                   hio-data.js public-data.js suite.js messages.js records.js automation.js atlas.js atlas-data.js \
+                   HIO_Sample_Reports.pdf HIO_Work_Sample.pdf; do
+            if [ -f "$f" ]; then cp "$f" _site/; else echo "Not found, skipped: $f"; fi
+          done
+          ls -la _site
 
       - uses: actions/configure-pages@v5
 
