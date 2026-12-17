@@ -21,6 +21,16 @@
    "systems": []
   },
   {
+   "title": "MIDAS Maintenance",
+   "link": "https://status.huit.harvard.edu/incidents/c4r1wcwwby39",
+   "guid": "https://status.huit.harvard.edu/incidents/c4r1wcwwby39",
+   "published": "2026-12-18T03:05:00Z",
+   "maintenanceEnd": "Fri, 18 Dec 2026 00:05:00 -0500",
+   "summary": "THIS IS A SCHEDULED EVENT Dec 17 , 22:05 EST - Dec 18 , 00:05 EST Dec 17 , 11:29 EST Scheduled - HUIT will perform scheduled maintenance on MIDAS from 10:05 p.m. Thursday, December 17, through 12:05 a.m. Friday, December 18 (EDT). MIDAS will be unavailable during this time. We expect service to resume normally once maintenance is complete.",
+   "resolved": false,
+   "systems": []
+  },
+  {
    "title": "Harvard Phone (VOIP) Maintenance",
    "link": "https://status.huit.harvard.edu/incidents/99fsb11h47r9",
    "guid": "https://status.huit.harvard.edu/incidents/99fsb11h47r9",
@@ -247,16 +257,6 @@
    "summary": "Nov 23 , 23:00 EST Completed - The scheduled maintenance has been completed. Nov 23 , 21:00 EST In progress - Scheduled maintenance is currently in progress. We will provide updates as necessary. Nov 3 , 16:23 EST Scheduled - Harvard’s Crimson Print service will be temporarily unavailable for scheduled maintenance on Monday, November 23, 2026, from 9:00 to 11:00 p.m. EDT. During this time, you won",
    "resolved": true,
    "systems": []
-  },
-  {
-   "title": "Harvard Phone (VOIP) Maintenance - GSE",
-   "link": "https://status.huit.harvard.edu/incidents/l57y4vpp06f4",
-   "guid": "https://status.huit.harvard.edu/incidents/l57y4vpp06f4",
-   "published": "2026-11-20T11:00:11Z",
-   "maintenanceEnd": "Fri, 20 Nov 2026 06:00:00 -0500",
-   "summary": "Nov 20 , 06:00 EST Completed - The scheduled maintenance has been completed. Nov 19 , 18:02 EST In progress - Scheduled maintenance is currently in progress. We will provide updates as necessary. Nov 18 , 11:02 EST Scheduled - HUIT will be performing scheduled maintenance for Harvard Phone (VOIP) on Thursday, November 19th, at 6:00 PM until Friday, November 20th, at 6:00 AM EDT. During this time, ",
-   "resolved": true,
-   "systems": []
   }
  ],
  "open": [
@@ -281,6 +281,16 @@
    "systems": []
   },
   {
+   "title": "MIDAS Maintenance",
+   "link": "https://status.huit.harvard.edu/incidents/c4r1wcwwby39",
+   "guid": "https://status.huit.harvard.edu/incidents/c4r1wcwwby39",
+   "published": "2026-12-18T03:05:00Z",
+   "maintenanceEnd": "Fri, 18 Dec 2026 00:05:00 -0500",
+   "summary": "THIS IS A SCHEDULED EVENT Dec 17 , 22:05 EST - Dec 18 , 00:05 EST Dec 17 , 11:29 EST Scheduled - HUIT will perform scheduled maintenance on MIDAS from 10:05 p.m. Thursday, December 17, through 12:05 a.m. Friday, December 18 (EDT). MIDAS will be unavailable during this time. We expect service to resume normally once maintenance is complete.",
+   "resolved": false,
+   "systems": []
+  },
+  {
    "title": "Harvard Phone (VOIP) Maintenance",
    "link": "https://status.huit.harvard.edu/incidents/99fsb11h47r9",
    "guid": "https://status.huit.harvard.edu/incidents/99fsb11h47r9",
@@ -293,5 +303,5 @@
  ],
  "affectsHIO": [],
  "source": "https://status.huit.harvard.edu/history.rss",
- "refreshed": "2026-12-16T15:50:11Z"
+ "refreshed": "2026-12-17T16:37:36Z"
 }
