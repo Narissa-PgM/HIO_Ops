@@ -32,7 +32,7 @@ jobs:
       name: github-pages
       url: ${{ steps.deploy.outputs.page_url }}
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v6
 
       - name: Get the last good snapshot (a runner keeps nothing between runs)
         run: |
@@ -44,7 +44,7 @@ jobs:
           fi
           mkdir -p snapshot/data
 
-      - uses: actions/setup-python@v5
+      - uses: actions/setup-python@v6
         with:
           python-version: '3.12'
 
@@ -72,17 +72,17 @@ jobs:
           mkdir -p _site
           # Pages and the shared files they load. Scripts, tests, data sources and build tools stay in the repository only.
           for f in index.html tracker.html team-views.html career-profile.html cards.html \
-                   hio-data.js public-data.js suite.js messages.js records.js automation.js atlas.js atlas-data.js \
+                   hio-data.js public-data.js suite.js messages.js records.js automation.js atlas.js atlas-data.js case-room.js \
                    HIO_Sample_Reports.pdf HIO_Work_Sample.pdf; do
             if [ -f "$f" ]; then cp "$f" _site/; else echo "Not found, skipped: $f"; fi
           done
           ls -la _site
 
-      - uses: actions/configure-pages@v5
+      - uses: actions/configure-pages@v6
 
-      - uses: actions/upload-pages-artifact@v4
+      - uses: actions/upload-pages-artifact@v5
         with:
           path: _site
 
       - id: deploy
-        uses: actions/deploy-pages@v4
+        uses: actions/deploy-pages@v5
