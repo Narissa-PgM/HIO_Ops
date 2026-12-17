@@ -236,7 +236,7 @@ tr.on td{background:var(--gold-pale)}
 </style><script src="hio-data.js"></script>
 <script src="automation.js"></script>
 <script src="records.js"></script>
-<script src="messages.js"></script>
+<script src="messages.js?v=2026-12-17a"></script>
 <script src="public-data.js"></script>
 </head><body>
 <div class="ban">Work sample by Narissara Khomkhai · synthetic data as of <b>December 10, 2026</b> · sized to HIO’s published 5,627 students and 4,531 scholars · views by role are simulated, not signed-in access · not an HIO or Harvard system</div>
@@ -3597,6 +3597,7 @@ body.stu-mode{background:#eef1f4}
    why: ['A short status note prevents repeat emails and calls.', c.du < RAW.today ? 'The case is past HIO’s target, so the person should hear from us first.' : 'The person can plan around the expected date.']};
  }
  window.AXA = {
+  viewer: () => 'ad',   /* who is looking: the case room's default role */
   today: RAW.today, full: true, stageNames: ST, schools: SCH.map(s => s.code), staff: RAW.staff, advs: RAW.lk.ad,
   people: () => PP || (PP = P.map(p => ({id: p.id, fn: p.fn, ln: p.ln, k: p.k, s: p.s, sn: (SCH.find(x => x.code === p.s) || {}).name, v: p.v, l: p.l, ad: p.ad, en: p.en}))),
   cases: () => C,
@@ -3786,7 +3787,7 @@ body.stu-mode{background:#eef1f4}
  $('#axf').onsubmit = ev => {ev.preventDefault(); ask($('#axi').value);};
  pane.querySelectorAll('[data-axq]').forEach(b => b.onclick = () => {$('#axi').value = b.dataset.axq; ask(b.dataset.axq);});
  window.AX_OPEN = openAx;
- function home() {R.innerHTML = `<h4>What I can do</h4><div class="axcard"><b>Find a person</b><div class="axm">Type a name, even misspelled, or an ID. I show every open case, its stage and progress, the best next actions, and ready email drafts.</div></div><div class="axcard"><b>Find a group of cases</b><div class="axm">“late OPT in GSAS”, “Marco due this week”, “advisor 3 review”, “travel before the recess”.</div></div><div class="axcard"><b>Explain a procedure</b><div class="axm">“how do I process an OPT recommendation”. I show the steps, who does each, and the standard time.</div></div>`;}
+ function home() {R.innerHTML = `<h4>What I can do</h4><div class="axcard"><b>Find a person</b><div class="axm">Type a name, even misspelled, or an ID. I show every open case, its stage and progress, the best next actions, and a case conversation where the team talks it through, time-stamped.</div></div><div class="axcard"><b>Find a group of cases</b><div class="axm">“late OPT in GSAS”, “Marco due this week”, “advisor 3 review”, “travel before the recess”.</div></div><div class="axcard"><b>Explain a procedure</b><div class="axm">“how do I process an OPT recommendation”. I show the steps, who does each, and the standard time.</div></div>`;}
  /* ---------- staff questions from the review: attention today, coverage, outstanding registrations, escalation ---------- */
  const OPENM = m => !['answered', 'applied', 'held', 'closed', 'processed', 'confirmed'].includes(m.st);
  const msgs = () => window.HIO_MSG ? (A.messages ? A.messages() : HIO_MSG.all()) : [];
@@ -3929,5 +3930,5 @@ body.stu-mode{background:#eef1f4}
  const hm = (location.hash || '').match(/ask=([^&]*)/); if (hm) setTimeout(() => openAx(decodeURIComponent(hm[1])), 400);
 })();
 
-</script><!-- ASK-HIO END --><script src="suite.js"></script>
+</script><!-- ASK-HIO END --><script src="suite.js"></script><script src="case-room.js?v=2026-12-17a"></script>
 </body></html>

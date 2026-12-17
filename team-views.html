@@ -180,7 +180,7 @@ button:focus-visible,a:focus-visible,select:focus-visible,input:focus-visible{ou
 </style>
 <script src="hio-data.js"></script>
 <script src="public-data.js"></script>
-<script src="messages.js"></script>
+<script src="messages.js?v=2026-12-17a"></script>
 <script src="records.js"></script>
 <script src="automation.js"></script>
 </head>
@@ -485,7 +485,7 @@ function changesView() {
  return `<h2>Dates that changed</h2><p class="sub">Every change, with <b>the reason</b> and who made it. New since the last weekly update (<b>${nice(ls)}</b>) are marked.</p><div class="card">${L.length ? `<ul class="agenda">${L.map(c => {const e = ev[c.id]; return `<li><span class="d">${nice(c.to)}<small class="strike">${nice(c.f)}</small></span><span class="ax"><b>${esc(e ? e.t : c.id)}${c.at > ls ? ' <span class="chip c-risk">New</span>' : ''}</b><span>${esc(c.why)} · ${esc(c.by)}, ${nice(c.at)}</span></span><span class="a">${e ? `<button class="mini" type="button" data-ics="${esc(e.id)}">Update my calendar</button>` : ''}</span></li>`;}).join('')}</ul>` : '<p class="sub">No changes yet.</p>'}</div>`;
 }
 
-/* ---------- views: In the loop ---------- */
+/* ---------- views: Team update ---------- */
 function loopRows(team) {const R = []; TV.sops.forEach(s => s.loop.forEach((r, ri) => {if (r[0] === team) R.push([s, r, ri]);})); return R;}
 function vLoop() {
  const t = S.team, nm = subName();
@@ -1084,6 +1084,7 @@ addEventListener('hio-auto', () => {const y = scrollY; render(); scrollTo(0, y);
  const VIS = c => S.team === 'v' ? c.ad === S.adv : S.team === 'o' ? c.ow === S.stf : S.team === 's' ? c.s === S.sch : true;
  const sig = c => `${c.ow.split(' ')[0]}\nHIO Operations, Harvard International Office`;
  window.AXA = {
+  viewer: () => S.team,   /* who is looking: the case room's default role */
   today: TV.today, full: false, stageNames: TV.stages, schools: TV.schools.map(s => s[0]), staff: TV.staff, advs: TV.advs,
   /* role sets the kind of work; case assignment sets which records: each person searches only their own assignments */
   people: () => {const all = PP || (PP = Object.entries(TV.people).map(([id, x]) => ({id, fn: x[0], ln: x[1], s: x[2], sn: SCHN[x[2]], v: x[3], l: x[4], k: x[5], ad: (CS.find(c => c.p === id) || {}).ad}))); if (S.team === 'dr' || S.team === 'ad') return all; const ids = new Set(CS.filter(VIS).map(c => c.p)); return all.filter(p => ids.has(p.id));},
@@ -1276,7 +1277,7 @@ addEventListener('hio-auto', () => {const y = scrollY; render(); scrollTo(0, y);
  $('#axf').onsubmit = ev => {ev.preventDefault(); ask($('#axi').value);};
  pane.querySelectorAll('[data-axq]').forEach(b => b.onclick = () => {$('#axi').value = b.dataset.axq; ask(b.dataset.axq);});
  window.AX_OPEN = openAx;
- function home() {R.innerHTML = `<h4>What I can do</h4><div class="axcard"><b>Find a person</b><div class="axm">Type a name, even misspelled, or an ID. I show every open case, its stage and progress, the best next actions, and ready email drafts.</div></div><div class="axcard"><b>Find a group of cases</b><div class="axm">“late OPT in GSAS”, “Marco due this week”, “advisor 3 review”, “travel before the recess”.</div></div><div class="axcard"><b>Explain a procedure</b><div class="axm">“how do I process an OPT recommendation”. I show the steps, who does each, and the standard time.</div></div>`;}
+ function home() {R.innerHTML = `<h4>What I can do</h4><div class="axcard"><b>Find a person</b><div class="axm">Type a name, even misspelled, or an ID. I show every open case, its stage and progress, the best next actions, and a case conversation where the team talks it through, time-stamped.</div></div><div class="axcard"><b>Find a group of cases</b><div class="axm">“late OPT in GSAS”, “Marco due this week”, “advisor 3 review”, “travel before the recess”.</div></div><div class="axcard"><b>Explain a procedure</b><div class="axm">“how do I process an OPT recommendation”. I show the steps, who does each, and the standard time.</div></div>`;}
  /* ---------- staff questions from the review: attention today, coverage, outstanding registrations, escalation ---------- */
  const OPENM = m => !['answered', 'applied', 'held', 'closed', 'processed', 'confirmed'].includes(m.st);
  const msgs = () => window.HIO_MSG ? (A.messages ? A.messages() : HIO_MSG.all()) : [];
@@ -1419,6 +1420,6 @@ addEventListener('hio-auto', () => {const y = scrollY; render(); scrollTo(0, y);
  const hm = (location.hash || '').match(/ask=([^&]*)/); if (hm) setTimeout(() => openAx(decodeURIComponent(hm[1])), 400);
 })();
 
-</script><!-- ASK-HIO END --><script src="suite.js"></script>
+</script><!-- ASK-HIO END --><script src="suite.js"></script><script src="case-room.js?v=2026-12-17a"></script>
 </body>
 </html>
