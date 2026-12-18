@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-17T18:11:42Z",
+ "generated": "2026-12-18T16:16:25Z",
  "seededByHand": true,
  "sources": {
   "hrcal": {
@@ -84,23 +84,42 @@
   },
   "fedreg": {
    "lastVerified": "2026-12-16T15:00:00Z",
-   "lastSuccess": "2026-12-17T16:37:36Z",
+   "lastSuccess": "2026-12-18T16:16:25Z",
    "validation": "Pending review",
    "note": "Checked by hand on Dec 16, 2026. The workflow takes over from its first run.",
    "method": "Automated feed",
    "cadence": "daily",
-   "lastAttempt": "2026-12-17T16:37:36Z"
+   "lastAttempt": "2026-12-18T16:16:25Z"
   },
   "huit": {
-   "lastSuccess": "2026-12-17T16:37:36Z",
+   "lastSuccess": "2026-12-18T16:16:25Z",
    "validation": "Verified",
    "note": "Waiting for the first workflow run.",
    "method": "Automated feed",
    "cadence": "daily",
-   "lastAttempt": "2026-12-17T16:37:36Z"
+   "lastAttempt": "2026-12-18T16:16:25Z"
   }
  },
  "runs": [
+  {
+   "at": "2026-12-18T16:16:25Z",
+   "ok": [
+    "huit",
+    "fedreg"
+   ],
+   "failed": [],
+   "skipped": [
+    "hionews",
+    "hiostats",
+    "oira",
+    "hrcal",
+    "hiohours",
+    "acad",
+    "privsec",
+    "regs"
+   ],
+   "changed": []
+  },
   {
    "at": "2026-12-17T18:11:42Z",
    "ok": [],
