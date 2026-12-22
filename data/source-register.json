@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-21T19:49:45Z",
+ "generated": "2026-12-22T17:34:23Z",
  "seededByHand": true,
  "sources": {
   "hrcal": {
@@ -74,33 +74,52 @@
   },
   "oira": {
    "lastVerified": "2026-12-16T15:00:00Z",
-   "lastSuccess": "2026-12-16T15:50:11Z",
+   "lastSuccess": "2026-12-22T17:34:23Z",
    "validation": "Verified",
    "note": "Checked by hand on Dec 16, 2026. The workflow takes over from its first run.",
    "method": "Change monitoring",
    "cadence": "weekly",
-   "lastAttempt": "2026-12-16T15:50:11Z",
+   "lastAttempt": "2026-12-22T17:34:23Z",
    "fingerprint": "7d016e0cccee67b8"
   },
   "fedreg": {
    "lastVerified": "2026-12-16T15:00:00Z",
-   "lastSuccess": "2026-12-21T19:49:45Z",
+   "lastSuccess": "2026-12-22T17:34:23Z",
    "validation": "Pending review",
    "note": "Checked by hand on Dec 16, 2026. The workflow takes over from its first run.",
    "method": "Automated feed",
    "cadence": "daily",
-   "lastAttempt": "2026-12-21T19:49:45Z"
+   "lastAttempt": "2026-12-22T17:34:23Z"
   },
   "huit": {
-   "lastSuccess": "2026-12-21T19:49:45Z",
+   "lastSuccess": "2026-12-22T17:34:23Z",
    "validation": "Verified",
    "note": "Waiting for the first workflow run.",
    "method": "Automated feed",
    "cadence": "daily",
-   "lastAttempt": "2026-12-21T19:49:45Z"
+   "lastAttempt": "2026-12-22T17:34:23Z"
   }
  },
  "runs": [
+  {
+   "at": "2026-12-22T17:34:23Z",
+   "ok": [
+    "huit",
+    "fedreg",
+    "oira"
+   ],
+   "failed": [],
+   "skipped": [
+    "hionews",
+    "hiostats",
+    "hrcal",
+    "hiohours",
+    "acad",
+    "privsec",
+    "regs"
+   ],
+   "changed": []
+  },
   {
    "at": "2026-12-21T19:49:45Z",
    "ok": [
