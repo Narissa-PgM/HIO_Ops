@@ -4,6 +4,18 @@
 
 Work sample by Narissara Khomkhai for the Harvard International Office **Associate Director of Operations & Administration** application (Requisition 004436SR).
 
+## December 29, 2026: fewer layers
+
+- The separate full plan site is gone. *My proposal* holds the plan, and *How this works* on each page holds its steps, reason and needs. `tracker.html` only forwards old links to `index.html`.
+- Each page opens with its main part. Other parts are folded headings on the same page. Long tables show eight rows first.
+- *Federal deadlines* is one list of six dates and one table by School.
+
+## December 29, 2026: picture map
+
+- Every section has a map of four stages under the page menu. Each stage opens the working page behind it, and shows a live count where there is one.
+- The first page of a section shows the large map. Deeper pages and phones show one short row. A link switches the size and it is remembered.
+- The 56 pictures were made for this site as 3D scenes. They sit inside index.html, so there is no picture folder to upload.
+
 ## December 29, 2026: the Today page
 
 - Each number has a goal, a status and a trend counted from the sample records. Select one for the detail behind it.
