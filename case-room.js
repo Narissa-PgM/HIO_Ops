@@ -130,7 +130,7 @@
       if (t.by === 'sys' || t.sys) return dh + `<li class="hr-sys">${t.tm ? E(h12(t.tm)) + ' · ' : ''}${E(whoT(t, m))}: ${E(t.t)}</li>`;
       const me = t.by === viewer(), first = i === 0 && !isNote(m), cli = M().isClient(m);
       const tag = first ? `<span class="hr-tag ask">${m.from === 'stu' ? 'From the student or scholar' : 'Ask'} → ${E(RL[m.to] || m.to)}${m.due ? ' · by ' + E(nice(m.due)) : ''}</span>` : isNote(m) ? '' : `<span class="hr-tag re">re: ${E(shortS(m))}</span>`;
-      return dh + `<li class="hr-post${me ? ' me' : ''}${t.int ? ' int' : ''}">${av(t.by)}<div class="hr-bub"><div class="hr-ph"><b>${E(whoT(t, m))}</b>${t.tm ? ' · <time>' + E(h12(t.tm)) + '</time>' : ''}${t.int || isNote(m) ? ' <span class="hr-tag int">staff only</span>' : cli ? ' <span class="hr-tag cli">the student sees this</span>' : ''}${openM(m) && !isNote(m) ? ` <button type="button" class="hr-lnk" data-hr-rto="${m.id}">Reply</button>` : ''}</div>${tag}<p>${E(t.t).replace(/\n/g, '<br>')}</p>${t.ai ? `<small class="hr-aimark">✦ Drafted with AI assist · reviewed and sent by ${E(RL[t.rev] || t.rev)}</small>` : ''}</div></li>`;
+      return dh + `<li class="hr-post${me ? ' me' : ''}${t.int ? ' int' : ''}">${av(t.by)}<div class="hr-bub"><div class="hr-ph"><b>${E(whoT(t, m))}</b>${t.tm ? ' · <time>' + E(h12(t.tm)) + '</time>' : ''}${t.int || isNote(m) ? ' <span class="hr-tag int">staff only</span>' : cli ? ' <span class="hr-tag cli">the student sees this</span>' : ''}${openM(m) && !isNote(m) ? ` <button type="button" class="hr-lnk" data-hr-rto="${m.id}">Reply</button>` : ''} <button type="button" class="hr-lnk" data-hr-mk>Make a task</button></div>${tag}<p>${E(t.t).replace(/\n/g, '<br>')}</p>${t.ai ? `<small class="hr-aimark">✦ Drafted with AI assist · reviewed and sent by ${E(RL[t.rev] || t.rev)}</small>` : ''}</div></li>`;
     }).join('');
   }
   const seenLine = id => { const S = {}; msgsOf(id).forEach(m => Object.entries(m.seen || {}).forEach(([k, at]) => { if (!S[k] || S[k] < at) S[k] = at; })); const L = Object.entries(S).sort((a, c) => String(c[1]).localeCompare(String(a[1]))); return `<p class="hr-note hr-seen">👁 Seen: ${L.length ? L.map(([k, at]) => `${E(RL[k] || k)} <time>${E(nice(at.slice(0, 10)) + (at.length > 10 ? ', ' + h12(at.slice(11)) : ''))}</time>`).join(' · ') : 'not yet'}</p>`; };
@@ -144,6 +144,25 @@
       ${FED[c.t] ? '<p class="hr-fed">🔒 <b>Federal date:</b> it does not move.</p>' : ''}
       <details class="hr-more"><summary>More about this case</summary><p class="hr-note"><b>Operations:</b> ${E(c.ow || '—')} · <b>Advisor:</b> ${E(c.ad || '—')}${c.s ? ' · <b>School:</b> ' + E(c.s) : ''}</p>${RISKT[c.t] ? `<p class="hr-note"><b>If it slips:</b> ${E(RISKT[c.t])}.</p>` : ''}${(() => { const oc = (A() ? A().cases() : []).filter(x => x.p === c.p && x.id !== c.id && x.sg < 5); return oc.length ? `<p class="hr-note"><b>Other open cases for ${E(p.fn)}:</b> ${oc.map(x => `<button type="button" class="hr-lnk" data-axroom="${x.id}">${E(x.t)} ${E(x.id)}</button>`).join(' · ')}</p>` : ''; })()}${A() && A().open ? `<button type="button" class="hr-b sm" data-hr-full="${c.id}">Open the full case record</button>` : ''}</details>`;
   }
+  /* ---------- tasks made from a message: they stay inside the case, so the same work is never counted twice ---------- */
+  const TKK = 'hio-tasks-v1', tasksOf = id => (LS.get(TKK, {})[id] || []), tasksSet = (id, L) => { const a = LS.get(TKK, {}); a[id] = L; LS.set(TKK, a); };
+  const taskWho = c => [...new Set([c.ow, c.ad, 'Associate Director'].filter(Boolean))];
+  function tasksHTML(c) {
+    const L = tasksOf(c.id);
+    return `<h4>Tasks <span class="hr-note">${L.filter(t => !t.dn).length} open</span></h4>${L.map((t, i) => `<label class="hr-tk${t.dn ? ' dn' : ''}"><input type="checkbox" data-hr-tkd="${i}"${t.dn ? ' checked' : ''}><span>${E(t.t)}<small>${E(t.who)}, by ${E(nice(t.by))}</small></span></label>`).join('')}
+      <div class="hr-tkf"><input id="hrTk" maxlength="90" aria-label="New task" placeholder="New task, or use “Make a task” on a message"><select id="hrTkW" aria-label="Who does it">${taskWho(c).map(w => `<option>${E(w)}</option>`).join('')}</select><button type="button" class="hr-b sm" data-hr-tka>Add</button></div>`;
+  }
+  /* ---------- who steps in next, by date. A closed case has no next person ---------- */
+  function nextHTML(c) {
+    if (c.sg >= 5) return '';
+    const D = c.du, late = days(D) < 0 ? -days(D) : 0; let bk = ''; try { bk = (window.HIO_AUTO && HIO_AUTO.backup ? HIO_AUTO.backup() : {})[c.ow] || ''; } catch (x) {}
+    const S = [['Owner', c.ow || 'Operations', D], ['Reminder', c.ow || 'Operations', wdAfter(D, 1)], ['Backup joins', bk || 'Named backup', wdAfter(D, 3)], ['Associate Director', 'Helps decide', nextWork(addD(D, 14))], ['HIO Director', 'Is told on Friday', nextWork(addD(D, 30))]];
+    let k = 0; S.forEach((s, i) => { if (late && s[2] <= TODAY()) k = i; });
+    return `<details class="hr-more"${late ? ' open' : ''}><summary>${late ? `${late} day${late === 1 ? '' : 's'} late. Now: ${E(['the owner', 'a reminder to the owner', 'the backup joins', 'the Associate Director helps', 'the HIO Director is told'][k])}` : 'Who steps in if this is late'}</summary><ol class="hr-nx">${S.map((s, i) => `<li class="${late && i < k ? 'd' : late && i === k ? 'c' : ''}"><b>${E(s[0])}</b><span>${E(s[1])}</span><small>${E(short(s[2]))}</small></li>`).join('')}</ol></details>`;
+  }
+  /* ---------- the same case in the tools Harvard already has. No name, visa or SEVIS detail leaves the case ---------- */
+  const post = c => `${c.id} is at “${ST()[c.sg]}”. ${c.du < TODAY() ? 'It was due' : 'It is due'} ${short(c.du)}. ${String(c.ow || 'Operations').split(' ')[0]} has it. Open the case to read more.`;
+  const toolsHTML = c => `<details class="hr-more"><summary>This case in Jira, Teams and SharePoint</summary><div class="hr-tl"><p><b>Jira ticket</b>${E(c.id)} · ${['To do', 'In progress', 'In progress', 'In review', 'In review', 'Done'][c.sg]} · ${E(String(c.ow || '').split(' ')[0])} · due ${E(short(c.du))}</p><p><b>Teams post</b><span id="hrPost">${E(post(c))}</span><button type="button" class="hr-lnk" data-hr-copy>Copy the post</button></p><p><b>SharePoint</b>HIO Operations › Working papers › ${E(c.id)}</p><p class="hr-note">Passports, visas and SEVIS details stay in HIO’s own case system.</p></div></details>`;
   let CUR = null, MORE = false, CASE = null, KEEPC = null;
   const askRow = m => { const r = risk(m), op = openM(m), sel = op && m.id === CUR && MORE, life = M().lifeOf && M().lifeOf(m); return `<div class="hr-ask hr-r-${r.k === 'delay' ? 'late' : r.k}${sel ? ' sel' : ''}">${av(m.to === 'stu' ? 'stu' : m.to)}<span><b>${E(m.to === 'stu' ? (m.pname || 'Student or scholar') : RL[m.to] || m.to)}</b><small>${E(shortS(m))}</small>${inbox(m) ? '<small class="hr-you">For you</small>' : ''}</span><span class="d">${chip(r)}<small>${m.due ? 'by <b>' + E(short(m.due)) + '</b>' : ''}</small></span>${op ? `<span class="hr-askb"><button type="button" class="hr-b sm" data-hr-rto="${m.id}">Reply</button>${life ? '' : `<button type="button" class="hr-b sm" data-hr-done="${m.id}">✓ Done</button>`}<button type="button" class="hr-lnk" data-hr-more="${m.id}" aria-expanded="${sel}">More ${sel ? '▴' : '▾'}</button></span>` : ''}</div>${sel ? `<div class="hr-res"><p class="hr-note">More for ${E(m.id)}${life ? ` · this ${E(m.kind === 'doc' ? 'document' : 'item')} goes through its own steps (received, checked, approved, done)` : ''}</p><div class="hr-acts"><button type="button" class="hr-b sm" data-hr-thread="${m.id}">${life ? 'Work through its steps' : 'Open in Messages'}</button>${A() && A().open ? `<button type="button" class="hr-b sm" data-hr-full="${CASE}">Full case record</button>` : ''}</div></div>` : ''}`; };
 
@@ -188,6 +207,7 @@
         <p class="hr-note">${E(c.id)} · case record · synthetic</p><h3 id="hrT">${E(c.t)}</h3>${snap(c)}
         <h4>Waiting on <span class="hr-note">${open.length} open</span></h4>${open.length ? open.map(askRow).join('') : '<p class="hr-note">Nothing open on this case.</p>'}
         ${done.length ? `<details class="hr-more"><summary>Settled (${done.length})</summary>${done.map(askRow).join('')}</details>` : ''}
+        ${v === 's' ? '' : nextHTML(c) + tasksHTML(c) + toolsHTML(c)}
       </aside><section class="hr-right" aria-label="Case conversation">
         <div class="hr-rhead">${chip([worst(A_), caseChip(c)].sort((a, z) => (RK[z.k] || 0) - (RK[a.k] || 0))[0])}<b>Case conversation</b><span class="hr-note">${roles.map(k => av(k, 1)).join('')}</span><label class="hr-demo">Demo: view as <select id="hrAs">${INT.map(k => `<option value="${k}" ${k === v ? 'selected' : ''}>${E(RL[k])}</option>`).join('')}</select></label><button type="button" class="hr-b" data-hr-close>Close</button></div>
         ${aiCard(c)}
@@ -198,7 +218,10 @@
 
   /* ---------- the dialog ---------- */
   const css = document.createElement('style');
-  css.textContent = `#hrDlg{border:0;border-radius:14px;padding:0;width:min(1280px,97vw);height:94vh;max-height:94vh;box-shadow:0 20px 60px rgba(0,0,0,.3);font:17px/1.5 Cambria,Georgia,serif;color:#1f2a30}#hrDlg::backdrop{background:rgba(31,42,48,.5)}#hrDlg [hidden]{display:none!important}#hrDlg :focus-visible{outline:3px solid #a5762a;outline-offset:2px}
+  css.textContent = `.hr-tk{display:flex;gap:9px;background:#fff;border:1px solid #e3dfda;border-radius:9px;padding:7px 10px;margin:0 0 6px;font-size:.9em;cursor:pointer}.hr-tk input{width:19px;height:19px;flex:none;margin-top:2px}.hr-tk small{display:block;color:#56626a}.hr-tk.dn span{text-decoration:line-through;color:#56626a}.hr-tkf{display:grid;grid-template-columns:1fr auto auto;gap:6px}.hr-tkf input,.hr-tkf select{font:inherit;font-size:.86em;border:1px solid #c9ced1;border-radius:7px;padding:5px 8px;min-width:0}
+.hr-nx{list-style:none;margin:6px 0;padding:0;display:grid;gap:4px}.hr-nx li{display:grid;grid-template-columns:1fr 1fr auto;gap:8px;background:#fff;border:1px solid #e3dfda;border-left:4px solid #b9c2c6;border-radius:8px;padding:5px 10px;font-size:.86em}.hr-nx li.d{border-left-color:#2c4a63}.hr-nx li.c{border-left-color:#9b1c1c;background:#fdf3f3}.hr-nx span{color:#56626a}
+.hr-tl p{background:#fff;border:1px solid #e3dfda;border-radius:8px;padding:7px 10px;margin:0 0 6px;font-size:.88em}.hr-tl p.hr-note{background:none;border:0;padding:0}.hr-tl b,.hr-tl .hr-lnk{display:block}
+#hrDlg{border:0;border-radius:14px;padding:0;width:min(1280px,97vw);height:94vh;max-height:94vh;box-shadow:0 20px 60px rgba(0,0,0,.3);font:17px/1.5 Cambria,Georgia,serif;color:#1f2a30}#hrDlg::backdrop{background:rgba(31,42,48,.5)}#hrDlg [hidden]{display:none!important}#hrDlg :focus-visible{outline:3px solid #a5762a;outline-offset:2px}
 .hr-room{display:grid;grid-template-columns:minmax(300px,37%) 1fr;height:100%}
 .hr-left{background:#f7f6f3;border-right:1px solid #e3dfda;overflow:auto;padding:16px 18px 24px}.hr-left h3{margin:0 0 8px;font-size:1.35em;color:#8e263e}.hr-left h4{margin:16px 0 6px;font-size:1em}
 .hr-right{display:flex;flex-direction:column;min-height:0;height:100%;background:#fff;overflow:hidden}
@@ -269,6 +292,11 @@
   dlg.addEventListener('click', e => {
     const t = e.target; if (!t.closest) return; let x;
     if (t.closest('[data-hr-close]')) return dlg.close();
+    const stay = f => { const a = dlg.querySelector('.hr-left').scrollTop; f(); refresh(); dlg.querySelector('.hr-left').scrollTop = a; };
+    if (t.closest('[data-hr-mk]')) { const b = t.closest('.hr-post').querySelector('.hr-bub>p'), i = document.getElementById('hrTk'); if (!i) return; i.value = b.textContent.replace(/\s+/g, ' ').slice(0, 90); i.scrollIntoView({block: 'center'}); i.focus(); return; }
+    if (t.closest('[data-hr-tka]')) { const i = document.getElementById('hrTk'), v = i.value.trim(), w = document.getElementById('hrTkW').value; if (v.length < 3 || SENS.test(v)) { i.focus(); i.setAttribute('aria-invalid', 'true'); i.placeholder = 'Write a few words. No ID numbers'; if (SENS.test(v)) i.value = ''; return; } const L = tasksOf(CASE); if (L.some(x => x.t === v && !x.dn)) { i.value = ''; i.placeholder = 'This task is already here'; return; } stay(() => tasksSet(CASE, L.concat({t: v, who: w, by: wdAfter(TODAY(), 2)}))); return; }
+    if (t.matches && t.matches('[data-hr-tkd]')) { const i = +t.dataset.hrTkd, L = tasksOf(CASE); L[i].dn = t.checked ? 1 : 0; stay(() => tasksSet(CASE, L)); return; }
+    if (t.closest('[data-hr-copy]')) { const b = t.closest('[data-hr-copy]'), x = document.getElementById('hrPost').textContent; if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(x).then(() => { b.textContent = 'Copied. It has no personal details'; }, () => { b.textContent = 'Select the words and copy them'; }); return; }
     if ((x = t.closest('[data-hr-more]'))) { const id = x.dataset.hrMore; if (CUR === id && MORE) MORE = false; else { CUR = id; MORE = true; } return refresh(); }
     if ((x = t.closest('[data-hr-rto]'))) { CUR = x.dataset.hrRto; setTarget('ask:' + CUR); document.getElementById('hrReply').focus(); return; }
     if ((x = t.closest('[data-hr-done]'))) { const id = x.dataset.hrDone, k = keepComp(); M().patch(id, {st: 'answered'}); M().reply(id, viewer(), 'Marked done.', null, true, {tm: tick(), sys: 1}); if (CUR === id) { CUR = null; MORE = false; } if (k && k.tg === 'ask:' + id) k.tg = 'note'; return refresh(k); }
@@ -305,9 +333,9 @@
     const h = ax.querySelector('.axh'), x = document.getElementById('axx');
     if (h && x && !h.querySelector('.ax-tools')) { const FS = [15, 17, 19, 21]; let fs = Math.min(3, Math.max(0, LS.get('hio-axfs', 1))); const wide = LS.get('hio-axw', false);
       (h.querySelector('b') || x).insertAdjacentHTML('afterend', '<span class="ax-tools"><button type="button" data-axfs="-1" aria-label="Smaller text">A−</button><button type="button" data-axfs="1" aria-label="Larger text">A+</button><button type="button" data-axwide>Wider</button></span>');
-      const apply = () => { ax.style.setProperty('--axfs', FS[fs] + 'px'); ax.classList.toggle('hr-wide', !!LS.get('hio-axw', false)); h.querySelector('[data-axwide]').textContent = LS.get('hio-axw', false) ? 'Narrower' : 'Wider'; };
-      LS.set('hio-axw', wide); apply();
-      h.addEventListener('click', e => { const b = e.target.closest('[data-axfs],[data-axwide]'); if (!b) return; if (b.dataset.axfs) { fs = Math.min(3, Math.max(0, fs + +b.dataset.axfs)); LS.set('hio-axfs', fs); } else LS.set('hio-axw', !LS.get('hio-axw', false)); apply(); });
+      const apply = () => { ax.style.setProperty('--axfs', FS[fs] + 'px'); const sd = !!LS.get('hio-axs', false); ax.classList.toggle('pop', !sd); ax.classList.remove('hr-wide'); h.querySelector('[data-axwide]').textContent = sd ? 'Open large' : 'Move to the side'; };
+      apply();
+      h.addEventListener('click', e => { const b = e.target.closest('[data-axfs],[data-axwide]'); if (!b) return; if (b.dataset.axfs) { fs = Math.min(3, Math.max(0, fs + +b.dataset.axfs)); LS.set('hio-axfs', fs); } else LS.set('hio-axs', !LS.get('hio-axs', false)); apply(); });
     }
     const r = document.getElementById('axr'); if (r) new MutationObserver(() => decorate()).observe(r, {childList: true, subtree: false});
     decorate();

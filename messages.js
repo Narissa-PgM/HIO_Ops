@@ -326,6 +326,8 @@
       return openThread(m.id, ps.dataset.mxpost);
     }
     if (!studentCtx) return;
+    const jn = t.closest('[data-mxjoin]'); if (jn) { const b = document.getElementById('mxQB').value.trim(); reply(jn.dataset.mxjoin, 'stu', b, {st: 'received', read: false}); return; }
+    if (t.closest('[data-mxnew]')) { ASKOK = document.getElementById('mxQB').value.trim(); document.querySelector('[data-mxask]').click(); return; }
     const c = studentCtx, base = {from: 'stu', pid: c.pid};
     const dc = t.closest('[data-mxdoc]'); if (dc) {
       const docs = c.cases.flatMap(x => x.need.map(d => ({x, d, s: docState(x.id)[d]}))).filter(y => !y.s || y.s.st === 'held'), y = docs[+dc.dataset.mxdoc]; if (!y) return;
@@ -339,8 +341,15 @@
     if (t.closest('[data-mxtravel]')) { const l = document.getElementById('mxTL').value, b = document.getElementById('mxTB').value, d = document.getElementById('mxTD').value.trim();
       add(Object.assign({}, base, {to: 'v', kind: 'travel', leave: l, back: b, dest: d, subj: 'Travel and travel signature', body: `I plan to travel${d ? ' to ' + d : ''}, leaving ${nice(l)} and back ${nice(b)}. Do I need a travel signature?`, due: addD(l, -1), need: 5})); return; }
     if (t.closest('[data-mxask]')) { const b = document.getElementById('mxQB').value.trim(), cs = document.getElementById('mxQC').value; if (!b) { msg('Write your message first.', 'mxAskMsg'); return; }
-      const cc = c.cases.find(x => x.id === cs); add(Object.assign({}, base, {to: 'v', kind: 'ask', case: cs, ctype: cc ? cc.t : '', subj: cc ? `Question about my ${cc.t.toLowerCase()}` : 'Question for my advisor', body: b, due: addD(TODAY, 5), need: 0})); return; }
+      const cc = c.cases.find(x => x.id === cs), same = askedBefore(c.pid, cs, b);
+      if (same && ASKOK !== b) { askNotice(same, b); return; } ASKOK = '';
+      add(Object.assign({}, base, {to: 'v', kind: 'ask', case: cs, ctype: cc ? cc.t : '', subj: cc ? `Question about my ${cc.t.toLowerCase()}` : 'Question for my advisor', body: b, due: addD(TODAY, 5), need: 0})); return; }
   });
+  /* the same person, the same request, and an open question: offer to add to it before a second one is made */
+  let ASKOK = '';
+  const wordsOf = s => new Set(String(s).toLowerCase().replace(/[^a-z0-9 ]/g, ' ').split(/\s+/).filter(w => (w.length > 3 || /^(opt|cpt|i20|visa)$/.test(w)) && !/^(when|will|please|what|have|this|that|with|from|your|about|need|does|know|could|would|there|hello|thank|thanks)$/.test(w)));
+  function askedBefore(pid, cs, b) { const W = wordsOf(b); return all().filter(m => m.pid === pid && m.from === 'stu' && m.kind === 'ask' && !DONE.includes(m.st)).find(m => (cs && m.case === cs) || (o => { const n = [...o].filter(w => W.has(w)).length; return n >= 2 && n * 2 >= Math.min(o.size, W.size); })(wordsOf(m.body || (m.thread[0] || {}).t))); }
+  function askNotice(m, b) { const h = document.getElementById('mxAskMsg'); if (!h) return; h.innerHTML = `<span class="mx-same"><b>You already have an open question about this</b>, sent ${nice(m.sent)}. Your advisor sees both together if you add to it.<br><button type="button" class="mx-btn" data-mxjoin="${m.id}">Add this to my open question</button> <button type="button" class="mx-btn" data-mxnew>It is a different question</button></span>`; }
   const alertIn = (id, t) => { const h = document.getElementById(id); if (h) { let p = h.nextElementSibling; if (!p || !p.classList.contains('mx-note')) { p = document.createElement('p'); p.className = 'mx-note'; h.after(p); } p.textContent = t; } };
   document.addEventListener('change', e => {
     const fi = e.target.closest && e.target.closest('[data-mxfile]'); if (fi) { const n = document.querySelector(`[data-mxfn="${fi.dataset.mxfile}"]`); if (n) n.textContent = fi.files[0] ? fi.files[0].name : 'No file chosen'; }

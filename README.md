@@ -2,7 +2,17 @@
 
 Work sample by Narissara Khomkhai for the Harvard International Office **Associate Director of Operations & Administration** application (Requisition 004436SR).
 
-- `index.html` interactive work sample organized by the posting’s twelve responsibilities, in its headings and order, with SMARTER inside each plan popup and seven sample reports
+## December 28, 2026: tools first
+
+- `index.html` is now the **working site**. The menu follows the posting’s twelve responsibilities, in order, and each opens a working tool: federal deadlines, release gate, School file check, Harvard tools, Director decisions, request log, billing, disputes, improvement board, workload, people and office, access review. *Today* opens first.
+- **How this works**, the same button on every page, holds the plan: steps, reason and target (SMARTER, SWOT), what it needs, and the full plan.
+- **My proposal** is one short page: first 90 days, decisions needed, what to confirm in week one, and cost.
+- `tracker.html` now holds the full plan and opens only with `?plan=1`. Old tracker links go to the same page on `index.html`.
+- Each case conversation has tasks, who steps in next, and the same case in Jira, Teams and SharePoint. Ticket downloads carry no personal details. The student page points out a repeated question.
+
+The notes below describe the parts in detail and were written for the earlier layout.
+
+- (earlier layout) interactive work sample organized by the posting’s twelve responsibilities, in its headings and order, with SMARTER inside each plan popup and seven sample reports
 - Navigation follows the twelve responsibilities (Overview first, First 90 days last); SMARTER is the checklist inside each plan, not a top-level section. “The role at a glance” on the Overview shows the same twelve, each with one headline figure that matches the tracker
 - Geography atlas: published OIRA country-by-School data for 2016–2025 plus the limited historical HIO China/India series for 2004–2010; filters for series, year and School, an actual country map and country ranking
 - `atlas-data.js` and `atlas.js` contain the atlas data, map geometry and interaction logic
