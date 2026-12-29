@@ -79,7 +79,7 @@
     const {C, docsMine} = ctx, R = [], open = C.filter(c => c.p === p.id && c.sg < 5);
     if (p.en >= TODAY && p.en <= addD(TODAY, 60) && !open.some(c => RX_FILED.test(c.t))) { const d = Math.round((P_(p.en) - P_(TODAY)) / 864e5); R.push({r: 'end', t: `Your program ends ${nice(p.en)}`, b: `In ${d} days. If you plan to stay, ask about an extension, OPT or a transfer now; nothing is filed yet.`, risk: d <= 30}); }
     const px = passport(p); if (px < p.en || px <= addD(TODAY, 180)) R.push({r: 'pp', t: `Your passport expires ${nice(px)}`, b: px < p.en ? 'That is before your program ends. Please renew it and send the new passport page here.' : 'Within six months. Please renew it before you travel.', risk: px <= addD(TODAY, 60)});
-    open.filter(c => c.sg === 0 && c.o <= addD(TODAY, -7) && docsMine(c).length).forEach(c => R.push({r: 'docs', t: `We are still waiting for ${docsMine(c).length} document${docsMine(c).length > 1 ? 's' : ''}`, b: `For your ${c.t.toLowerCase()} request, asked on ${nice(c.o)}.`, risk: c.du < TODAY}));
+    open.filter(c => c.sg === 0 && c.o <= addD(TODAY, -7) && docsMine(c).length).forEach(c => R.push({r: 'docs', t: `We are still waiting for ${docsMine(c).length} document${docsMine(c).length > 1 ? 's' : ''}`, b: `For your ${HIO_BY.lc(c.t)} request, asked on ${nice(c.o)}.`, risk: c.du < TODAY}));
     return R;
   }
   function reminderStats(ctx) {

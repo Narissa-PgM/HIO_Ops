@@ -1,3 +1,28 @@
+/* ---------- who really wrote it: the label follows the words, not a tick box. Only runs of three or more words in a row count as kept from a draft ---------- */
+window.HIO_BY = (() => {
+  const E = s => String(s == null ? '' : s).replace(/[&<>"]/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;'}[c])), W = s => String(s || '').match(/\S+/g) || [], n = w => w.toLowerCase().replace(/^[^\w]+|[^\w]+$/g, '') || w;
+  function pairs(a, b) { const A = a.map(n), B = b.map(n), L = Array.from({length: A.length + 1}, () => new Uint16Array(B.length + 1)); for (let i = A.length - 1; i >= 0; i--) for (let j = B.length - 1; j >= 0; j--) L[i][j] = A[i] === B[j] ? L[i + 1][j + 1] + 1 : Math.max(L[i + 1][j], L[i][j + 1]);
+    const R = []; let i = 0, j = 0; while (i < A.length && j < B.length) { if (A[i] === B[j]) R.push([i++, j++]); else if (L[i + 1][j] >= L[i][j + 1]) i++; else j++; }
+    const K = []; for (let s = 0; s < R.length;) { let e = s; while (e + 1 < R.length && R[e + 1][0] === R[e][0] + 1 && R[e + 1][1] === R[e][1] + 1) e++; if (e - s >= 2 || R.length === B.length) K.push(...R.slice(s, e + 1)); s = e + 1; } return K; }
+  function of(draft, text) { const a = W(draft), b = W(text); if (!a.length || !b.length) return {k: 'own', own: 100}; const K = pairs(a, b), kept = K.length / b.length; if (kept > .985 && b.length >= a.length * .97 && a.map(n).join(' ') === b.map(n).join(' ')) return {k: 'same', own: 0}; const own = Math.max(1, Math.round((1 - kept) * 100)); return kept < .25 ? {k: 'own', own: 100} : {k: 'mix', own}; }
+  const label = (r, who) => r.k === 'same' ? `Suggested draft, sent unchanged by ${who}` : r.k === 'mix' ? `Suggested draft, edited by ${who}. ${r.own}% of the words are new` : `Written by ${who}`;
+  const live = r => r.k === 'same' ? 'Readers will see: <b>suggested draft, sent unchanged</b>' : r.k === 'mix' ? `Readers will see: <b>suggested draft, edited by you</b> (${r.own}% of the words are yours)` : 'Readers will see: <b>written by you</b>';
+  function diff(draft, text) { const a = W(draft), b = W(text), K = pairs(a, b).concat([[a.length, b.length]]); let i = 0, j = 0, o = ''; K.forEach(([x, y]) => { if (i < x) o += `<del>${E(a.slice(i, x).join(' '))}</del> `; if (j < y) o += `<ins>${E(b.slice(j, y).join(' '))}</ins> `; if (y < b.length) o += E(b[y]) + ' '; i = x + 1; j = y + 1; }); return o; }
+  const mark = (t, who) => { const d = t.dr; if (!d) return ''; const l = `<small class="by-m">${E(label(d, who))}</small>`; return d.k === 'mix' && d.o ? `<details class="by-d"><summary>${l} <u>See what changed</u></summary><p>${diff(d.o, t.t)}</p></details>` : l; };
+  /* dates, case numbers and the greeting are read back, so a person checks facts and not a box */
+  const MO = 'jan feb mar apr may jun jul aug sep oct nov dec'.split(' ');
+  function facts(text, o) { const F = [], seen = new Set(), add = (t, ok, w) => { if (!seen.has(t)) { seen.add(t); F.push({t, ok, w}); } }, yr = o.today.slice(0, 4);
+    (text.match(/\bC\d{5}\b/g) || []).forEach(x => add(x, x === o.id, x === o.id ? 'this case' : 'a different case'));
+    const D = (y, m, d) => { const s = `${y}-${String(m).padStart(2, '0')}-${String(d).padStart(2, '0')}`, w = new Date(s + 'T12:00').getDay(), n = Math.round((new Date(s + 'T12:00') - new Date(o.today + 'T12:00')) / 864e5); return [s, n < 0 ? [false, 'in the past'] : !w || w === 6 ? [false, 'a weekend'] : (o.closed || []).includes(s) ? [false, 'Harvard is closed'] : [true, n === 0 ? 'today' : `in ${n} day${n === 1 ? '' : 's'}`]]; };
+    let m, r = /\b(jan|feb|mar|apr|may|jun|jul|aug|sep|oct|nov|dec)[a-z]*\.? (\d{1,2})(?:,? (\d{4}))?\b/gi; while ((m = r.exec(text))) { const mo = MO.indexOf(m[1].toLowerCase()) + 1; let y = m[3] || yr; if (!m[3] && mo < +o.today.slice(5, 7) - 6) y = +yr + 1; const z = D(y, mo, +m[2])[1]; add(m[0], z[0], z[1]); }
+    r = /\b(\d{1,2})\/(\d{1,2})\/(\d{2,4})\b/g; while ((m = r.exec(text))) { const z = D(m[3].length === 2 ? '20' + m[3] : m[3], +m[1], +m[2])[1]; add(m[0], z[0], z[1]); }
+    const h = text.match(/^\s*(?:Hello|Dear|Hi) ([A-Z][\w’'-]+)/); if (h && o.fn) add('Hello ' + h[1], h[1] === o.fn, h[1] === o.fn ? 'the right person' : `this case is ${o.fn}’s`); return F; }
+  const chips = F => F.length ? `<span class="by-f">${F.map(f => `<span class="${f.ok ? 'ok' : 'no'}">${f.ok ? '✓' : '!'} <b>${E(f.t)}</b> ${E(f.w)}</span>`).join('')}</span>` : '';
+  const st = document.createElement('style'); st.textContent = '.by-m{color:#4a5560;font-size:.86em}.by-d{margin-top:5px;font-size:.92em}.by-d summary{cursor:pointer}.by-d summary u{color:#7c1626;font-size:.86em;margin-left:4px}.by-d p{background:#fffcf4;border:1px solid #e3d8c0;border-radius:4px;padding:9px 12px;margin:6px 0 0;line-height:1.6}.by-d del,.by-x del{color:#8c2535;background:#f9e4e6}.by-d ins,.by-x ins{color:#12503b;background:#dcefe5;text-decoration:none;font-weight:700}.by-l{display:block;font-size:.95em;margin:0 0 5px}.by-f{display:flex;flex-wrap:wrap;gap:5px 8px;margin:0 0 6px}.by-f>span{background:#e2f0e9;color:#12503b;border-radius:4px;padding:2px 9px;font-size:.93em}.by-f>.no{background:#a51c30;color:#fff}.by-f b{font-weight:700}'; document.head.appendChild(st);
+  // a request name inside a sentence: SEVIS, OPT, STEM, I-20 and DS-2019 keep their capitals
+  const lc = s => String(s || '').replace(/[A-Za-z0-9-]+/g, w => /[A-Z].*[A-Z]|[A-Z].*\d/.test(w) ? w : w.toLowerCase());
+  return {lc, of, label, live, diff, mark, facts, chips};
+})();
 /* HIO messages: every message between teams, and from students and scholars, kept with the case inside the platform.
    Email is the further step. It unlocks only when the timeline says a message will make a date slip (Will be late, Too late),
    or for contacts outside the platform. Notice emails never carry personal details.
@@ -193,7 +218,7 @@
         : `<p style="margin:0 0 6px"><span class="mx-r mx-ok">${E(stuSt())}</span> <span class="mx-note">${E(KIND[m.kind] || 'Message')} · sent ${nice(m.sent)}</span></p>`}
       ${meta(m) ? `<p style="margin:0 0 6px">${meta(m)}</p>` : ''}
       ${!staff ? '' : r.why && !life ? `<div class="mx-why k-${r.k}">${r.why}</div>` : r.why && life && !['processed', 'confirmed', 'closed'].includes(lifeOf(m)) ? `<div class="mx-why k-${r.k}">${r.why}</div>` : ''}
-      ${m.kind === 'doc' ? `<p class="mx-note">Document: <b>${E(m.doc)}</b>${m.file ? ` · file <b>${E(m.file)}</b>` : ' · <b style="color:#a51c30">no file attached</b>'}. Sent through the HIO page, so it never sat in an inbox.</p>` : ''}
+      ${m.kind === 'doc' ? `<p class="mx-note">Document: <b>${E(m.doc)}</b>${m.file ? ` · file <b>${E(m.file)}</b>` : ' · <b style="color:#a51c30">no file attached</b>'}. Sent through the HIO page, so it never sat in an inbox.</p>${m.form ? `<p><button type="button" class="mx-btn" data-fm-open="${m.id}">Open the finished form</button></p>` : ''}` : ''}
       ${m.kind === 'addr' && m.addr ? `<p class="mx-note">New U.S. address from <b>${nice(m.moved)}</b>: ${E(m.addr)}. Reported within 10 days of the move: <b>${m.moved && workBetween(m.moved, m.sent) <= 10 ? 'yes' : 'check'}</b>.</p>` : ''}
       ${m.kind === 'travel' && m.leave ? `<p class="mx-note">Leaving <b>${nice(m.leave)}</b>, back <b>${nice(m.back)}</b>${m.dest ? `, to ${E(m.dest)}` : ''}. Travel signatures take 5 to 7 business days and stop at noon Dec 24.</p>` : ''}
       ${lifeHTML(m, viewer)}
@@ -261,7 +286,7 @@
       <p class="mx-note" style="background:#fbf3e4;border:1px solid #ead8b5;border-radius:8px;padding:6px 10px"><b>Synthetic demonstration only.</b> Do not upload actual student, scholar, immigration or confidential institutional information.</p>
       <div class="mx-rule"><span>🔒 <b>Send everything here, not by email.</b> It goes straight to your request. We reply here too; an email only tells you a reply is waiting if a date is at risk. You see your own messages with HIO, never staff notes.</span></div>
       <h3 id="mxs-docs">Documents we still need</h3>
-      ${docs.length ? `<div class="mx-list">${docs.map((x, i) => `<div class="mx-row" style="cursor:default;grid-template-columns:1fr auto"><span><b>${E(x.d)}</b><small>For your ${E(x.c.t.toLowerCase())} request (${E(x.c.id)})${x.c.by ? ` · please send by <b>${nice(x.c.by)}</b>` : ''}</small></span><span class="mx-acts" style="margin:0"><label class="mx-btn ghost" style="cursor:pointer">Choose file<input type="file" accept=".pdf,.jpg,.jpeg,.png" data-mxfile="${i}" style="display:none"></label><span class="mx-note" data-mxfn="${i}">No file chosen</span><button type="button" class="mx-btn" data-mxdoc="${i}">Send</button></span></div>`).join('')}</div>
+      ${docs.length ? `<div class="mx-list">${docs.map((x, i) => `<div class="mx-row" style="cursor:default;grid-template-columns:1fr auto"><span><b>${E(x.d)}</b><small>For your ${E(HIO_BY.lc(x.c.t))} request (${E(x.c.id)})${x.c.by ? ` · please send by <b>${nice(x.c.by)}</b>` : ''}</small></span><span class="mx-acts" style="margin:0"><label class="mx-btn ghost" style="cursor:pointer">Choose file<input type="file" accept=".pdf,.jpg,.jpeg,.png" data-mxfile="${i}" style="display:none"></label><span class="mx-note" data-mxfn="${i}">No file chosen</span><button type="button" class="mx-btn" data-mxdoc="${i}">Send</button></span></div>`).join('')}</div>
       <p class="mx-note" id="mxDocMsg" role="status">Choose a sample file first: <b>Send</b> records a document only with a file attached. Work sample: the file stays on your computer; only its name is recorded. Use a blank or sample file, never a real document.</p>` : '<p class="sub">Nothing missing. Thank you.</p>'}
       <h3 id="mxs-change">Tell us about a change</h3>
       <div class="mx-2"><div class="mx-f" style="background:#fff;border:1px solid #dfe3e1;border-radius:10px;padding:10px 12px"><b>New U.S. address</b><span class="mx-note">Required within <b>10 days</b> of moving.</span>
@@ -333,7 +358,7 @@
       const docs = c.cases.flatMap(x => x.need.map(d => ({x, d, s: docState(x.id)[d]}))).filter(y => !y.s || y.s.st === 'held'), y = docs[+dc.dataset.mxdoc]; if (!y) return;
       const f = document.querySelector(`[data-mxfile="${dc.dataset.mxdoc}"]`), file = f && f.files[0] ? f.files[0].name : '';
       if (!file) { msg('Choose a sample file first. A document is recorded only with a file attached.', 'mxDocMsg'); return; }
-      add(Object.assign({}, base, {to: 'o', kind: 'doc', doc: y.d, file, case: y.x.id, ctype: y.x.t, subj: `${y.d} for ${y.x.t.toLowerCase()}`, body: `Sending my ${y.d.toLowerCase()}.`, due: y.x.by || y.x.du, need: y.x.need2 || 2}));
+      add(Object.assign({}, base, {to: 'o', kind: 'doc', doc: y.d, file, case: y.x.id, ctype: y.x.t, subj: `${y.d} for ${HIO_BY.lc(y.x.t)}`, body: `Sending my ${y.d.toLowerCase()}.`, due: y.x.by || y.x.du, need: y.x.need2 || 2}));
       return;
     }
     if (t.closest('[data-mxaddr]')) { const a1 = document.getElementById('mxA1').value.trim(), a2 = document.getElementById('mxA2').value.trim(), mv = document.getElementById('mxAM').value; if (!a1 || !a2) { alertIn('mxs-change', 'Add the street and the city, state and ZIP.'); return; }
@@ -343,7 +368,7 @@
     if (t.closest('[data-mxask]')) { const b = document.getElementById('mxQB').value.trim(), cs = document.getElementById('mxQC').value; if (!b) { msg('Write your message first.', 'mxAskMsg'); return; }
       const cc = c.cases.find(x => x.id === cs), same = askedBefore(c.pid, cs, b);
       if (same && ASKOK !== b) { askNotice(same, b); return; } ASKOK = '';
-      add(Object.assign({}, base, {to: 'v', kind: 'ask', case: cs, ctype: cc ? cc.t : '', subj: cc ? `Question about my ${cc.t.toLowerCase()}` : 'Question for my advisor', body: b, due: addD(TODAY, 5), need: 0})); return; }
+      add(Object.assign({}, base, {to: 'v', kind: 'ask', case: cs, ctype: cc ? cc.t : '', subj: cc ? `Question about my ${HIO_BY.lc(cc.t)}` : 'Question for my advisor', body: b, due: addD(TODAY, 5), need: 0})); return; }
   });
   /* the same person, the same request, and an open question: offer to add to it before a second one is made */
   let ASKOK = '';

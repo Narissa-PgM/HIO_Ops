@@ -1,9 +1,9 @@
 /* HIO case room · work sample by Narissara Khomkhai · synthetic data only
    One conversation per case: the whole team talks on the record itself, every post time-stamped, so nobody retells the story
-   and nothing lives in an email chain. AI assist (built-in rules in this sample, no AI service is called) gives a short summary,
+   and nothing lives in an email chain. The draft helper (built-in rules in this sample, no AI service is called) gives a short summary,
    drafts a reply when someone is waiting on you, and shows options with pros and cons when it is not sure.
    Every post needs the sender's tick: "I reviewed this message and I am responsible for what it says."
-   Eligibility and immigration decisions stay with advisors; the AI never makes them. Staff pages only. */
+   Eligibility and immigration decisions stay with advisors; the rules never make them. Staff pages only. */
 (() => {
   if (window.HIO_ROOM) return;
   try { if (window.self !== window.top) return; } catch (x) { return; }
@@ -61,33 +61,33 @@
   const ownerRole = c => c.sg >= 3 ? 'v' : 'o';
   const ownerName = c => { try { const n = A().nextStep ? A().nextStep(c) : null; return n && n.who ? n.who : (c.sg >= 3 ? c.ad : c.ow); } catch (x) { return c.sg >= 3 ? c.ad : c.ow; } };
 
-  /* ---------- AI assist (rules in this sample) ---------- */
+  /* ---------- the draft helper (rules in this sample) ---------- */
   const O = (t, to, pros, cons, draft) => ({t, to, pros, cons, draft});
   function options(c, m) {
     const p = personOf(c.p), fn = p.fn, me = RL[viewer()], T = TODAY(), late = c.du < T, dl = -days(c.du), fed = FED[c.t], nd = nice(wdAfter(T, 2));
     const fedCon = fed ? ['Federal date: it does not move, whatever we choose'] : [];
     if (m && inbox(m) && m.kind === 'review') return {sit: 'An advisor review', rec: 0, conf: 'low', decide: true, opts: [
       O('Approve after your review, and hand it to operations', 'o', ['Keeps the case on its date', 'Operations has what it needs in one message'], ['Only once you have checked eligibility yourself'], `Reviewed ${c.id} for ${fn} ${p.ln}. Approved: please prepare the SEVIS entry and issue by ${nd}.`),
-      O(`Ask ${fn} for a missing item first`, 'stu', ['The file is complete before you decide'], [`${fn} sees this on their HIO page; the case waits for the answer`], `Hello ${fn},\n\nThank you for your ${c.t.toLowerCase()} request. Before we can finish it, we need [the exact item]. Please upload it to your request on your HIO page by ${nd}.\n\nThank you,\nHIO advising`),
+      O(`Ask ${fn} for a missing item first`, 'stu', ['The file is complete before you decide'], [`${fn} sees this on their HIO page; the case waits for the answer`], `Hello ${fn},\n\nThank you for your ${HIO_BY.lc(c.t)} request. Before we can finish it, we need [the exact item]. Please upload it to your request on your HIO page by ${nd}.\n\nThank you,\nHIO advising`),
       O('Hold it and ask the Associate Director', 'ad', ['A second view on a hard case'], ['Adds a day or two', ...fedCon], `${c.id} (${c.t}, ${fn} ${p.ln}) needs a second view before I decide: [what is unclear]. Could you look by ${nd}?`)]};
     if (m && inbox(m) && m.kind === 'escalate') return {sit: 'An escalation', rec: dl > 14 ? 1 : 0, conf: 'low', opts: [
       O('Agree a firm date with the advisor today', 'v', ['The advisor keeps the case they know', 'One clear date everyone can see'], ['Still late until it is done', ...fedCon], `${c.id} is ${left(c.du)}. Can you finish the review by ${nd}? If not, tell me here today and I will move it.`),
       O('Reassign it to a backup advisor', 'v', ['Moves it today'], ['The new advisor has to read in; the history is all here, so that is quick'], `I am moving ${c.id} to a backup advisor so it can finish by ${nd}. Everything so far is on this case.`),
-      O(`Tell ${fn} the new expected date`, 'stu', [`${fn} hears from us before they ask`], ['Only once the new date is firm'], `Hello ${fn},\n\nYour ${c.t.toLowerCase()} request is taking longer than we planned. We expect to finish it by ${nd}. Nothing is needed from you now, and we will write here when it is done.\n\nThank you,\nHIO`)]};
+      O(`Tell ${fn} the new expected date`, 'stu', [`${fn} hears from us before they ask`], ['Only once the new date is firm'], `Hello ${fn},\n\nYour ${HIO_BY.lc(c.t)} request is taking longer than we planned. We expect to finish it by ${nd}. Nothing is needed from you now, and we will write here when it is done.\n\nThank you,\nHIO`)]};
     if (m && inbox(m) && m.from === 'stu' && m.kind === 'ask') return {sit: `A question from ${fn}`, rec: 0, conf: 'low', opts: [
       O('Answer from the procedure, in plain words', 'stu', ['One clear answer, kept on the request'], [`${fn} sees this reply`, 'Check it against the policy register first'], `Hello ${fn},\n\nThank you for your question. [The answer, in plain words, from the procedure.] Your request is at the “${ST()[c.sg]}” step, and we expect to finish by ${nice(c.du < T ? wdAfter(T, 2) : c.du)}.\n\nThank you,\nHIO`),
-      O('Ask an advisor before answering', 'v', ['Right for anything about eligibility'], ['Adds a day'], `${fn} asked about ${c.t.toLowerCase()} on ${c.id}: “${String((m.thread[0] || {}).t || '').slice(0, 120)}”. Could you advise by ${nd}? I will answer ${fn} here.`),
+      O('Ask an advisor before answering', 'v', ['Right for anything about eligibility'], ['Adds a day'], `${fn} asked about ${HIO_BY.lc(c.t)} on ${c.id}: “${String((m.thread[0] || {}).t || '').slice(0, 120)}”. Could you advise by ${nd}? I will answer ${fn} here.`),
       O('Offer a short call', 'stu', ['Good when the question is personal or complex'], ['Takes a booking'], `Hello ${fn},\n\nThank you for your question. It is easiest to answer in a short call. Could you book a time on your HIO page this week?\n\nThank you,\nHIO`)]};
     if (late) return {sit: `${c.t} ${left(c.du)}`, rec: dl > 14 ? 1 : 0, conf: dl > 14 ? 'low' : 'high', opts: [
       O(`Agree a firm date with ${ownerName(c)}`, ownerRole(c), ['Gives the case one date everyone can see', 'Keeps it off the escalation list'], ['Still late until it is done', ...fedCon], `${c.id} (${c.t}, ${fn} ${p.ln}) is ${left(c.du)} at “${ST()[c.sg]}”. Can you finish this step by ${nd}? Please reply here.`),
       O('Escalate to the Associate Director', 'ad', ['Follows the 14-day rule', 'Gets a decision on staffing'], ['One more step for the case'], `${c.id} is ${left(c.du)} at “${ST()[c.sg]}”, past the 14-day escalation point. ${RISKT[c.t] ? 'If it slips further, ' + RISKT[c.t] + '. ' : ''}Could you decide the owner and a date by ${nd}?`),
-      O(`Tell ${fn} the new expected date`, 'stu', [`${fn} hears from us before they ask`], ['Only once the new date is firm'], `Hello ${fn},\n\nYour ${c.t.toLowerCase()} request is taking longer than we planned. We expect to finish it by ${nd}. Nothing is needed from you now.\n\nThank you,\nHIO`)]};
+      O(`Tell ${fn} the new expected date`, 'stu', [`${fn} hears from us before they ask`], ['Only once the new date is firm'], `Hello ${fn},\n\nYour ${HIO_BY.lc(c.t)} request is taking longer than we planned. We expect to finish it by ${nd}. Nothing is needed from you now.\n\nThank you,\nHIO`)]};
     if (c.sg === 0) return {sit: 'Documents still needed', rec: 0, conf: 'high', opts: [
-      O(`Ask ${fn} for the exact item`, 'stu', ['Fastest: one clear ask on their HIO page'], [`${fn} sees this`], `Hello ${fn},\n\nThank you for your ${c.t.toLowerCase()} request (${c.id}). Everything else is in place. We still need [the exact item]. Please upload it to your request by ${nd}.\n\nThank you,\nHIO`),
+      O(`Ask ${fn} for the exact item`, 'stu', ['Fastest: one clear ask on their HIO page'], [`${fn} sees this`], `Hello ${fn},\n\nThank you for your ${HIO_BY.lc(c.t)} request (${c.id}). Everything else is in place. We still need [the exact item]. Please upload it to your request by ${nd}.\n\nThank you,\nHIO`),
       O('Ask the School contact to help', 's', ['The School can nudge and confirm enrollment'], ['One more handoff'], `${c.id} (${fn} ${p.ln}) is waiting on [the item]. Could you help us get it by ${nd}?`)]};
     if (c.sg === 3) return {sit: 'Waiting for advisor review', rec: 0, conf: 'high', opts: [
       O('Ask the advisor to review by a date', 'v', ['Reviews waiting on advisors are the most common delay'], ['Adds to a full queue'], `${c.id} (${fn} ${p.ln}) is complete and validated. Could you review it by ${nice(c.du)}? Nothing is outstanding.`),
-      O(`Tell ${fn} where it stands`, 'stu', [`${fn} plans around the date`], [], `Hello ${fn},\n\nYour ${c.t.toLowerCase()} request is with an advisor for review. We expect to finish by ${nice(c.du)}. Nothing is needed from you now.\n\nThank you,\nHIO`)]};
+      O(`Tell ${fn} where it stands`, 'stu', [`${fn} plans around the date`], [], `Hello ${fn},\n\nYour ${HIO_BY.lc(c.t)} request is with an advisor for review. We expect to finish by ${nice(c.du)}. Nothing is needed from you now.\n\nThank you,\nHIO`)]};
     return {sit: `${c.t} at “${ST()[c.sg]}”`, rec: 0, conf: 'high', opts: [
       O(`Confirm the next step with ${ownerName(c)}`, ownerRole(c), ['Everyone sees the same next step and date'], [], `${c.id}: next step is “${ST()[Math.min(5, c.sg + 1)]}”, by ${nice(c.du)}. Can you confirm here?`),
       O('Post a short status note for the team', 'case', ['Whoever covers sees it at once'], ['No one is asked to act'], `Status for ${c.id}: at “${ST()[c.sg]}”, due ${nice(c.du)}. ${me}.`)]};
@@ -98,7 +98,7 @@
     if (m.from === 'stu' && M().lifeOf && M().lifeOf(m)) { const what = m.kind === 'doc' ? (m.doc || 'document').toLowerCase() : m.kind === 'addr' ? 'new U.S. address' : 'travel plans'; return R(`Hello ${fn},\n\nThank you. We received your ${what} on ${nice(m.sent)}. We check it within 2 working days and reply here. You do not need to send it again.\n\nThank you,\nHIO`, 'high', `${fn} sees this reply. Checking the item itself happens in its steps under More.`); }
     if (m.kind === 'handoff') return R(`Thank you. I will prepare the SEVIS entry for ${c.id} and issue by ${nice(m.due || wdAfter(T, 2))}. I will post here when it is done.`, 'high', 'The decision is made; this confirms the next step and the date.');
     if (m.kind === 'confirm' || m.kind === 'update') return R(`Thank you, noted. I will update ${c.id} today and post here if anything changes.`, 'high', 'An update to acknowledge.');
-    const o = options(c, m); return {text: '', conf: 'low', why: o.decide ? 'This is an advisor’s decision, so here are the options. The AI does not decide eligibility.' : 'Not a clear rule for this one, so here are the options.', target: 'ask:' + m.id, opt: o};
+    const o = options(c, m); return {text: '', conf: 'low', why: o.decide ? 'This is an advisor’s decision, so here are the options. These drafts never decide eligibility.' : 'Not a clear rule for this one, so here are the options.', target: 'ask:' + m.id, opt: o};
   }
   function autoDraft(c) {
     const A_ = asksOf(c.id).filter(openM), v = viewer(), m = (CUR && A_.find(q => q.id === CUR)) || A_.find(q => q.to === v) || A_.find(q => q.from === v && ['late', 'delay', 'tight'].includes(risk(q).k));
@@ -130,7 +130,7 @@
       if (t.by === 'sys' || t.sys) return dh + `<li class="hr-sys">${t.tm ? E(h12(t.tm)) + ' · ' : ''}${E(whoT(t, m))}: ${E(t.t)}</li>`;
       const me = t.by === viewer(), first = i === 0 && !isNote(m), cli = M().isClient(m);
       const tag = first ? `<span class="hr-tag ask">${m.from === 'stu' ? 'From the student or scholar' : 'Ask'} → ${E(RL[m.to] || m.to)}${m.due ? ' · by ' + E(nice(m.due)) : ''}</span>` : isNote(m) ? '' : `<span class="hr-tag re">re: ${E(shortS(m))}</span>`;
-      return dh + `<li class="hr-post${me ? ' me' : ''}${t.int ? ' int' : ''}">${av(t.by)}<div class="hr-bub"><div class="hr-ph"><b>${E(whoT(t, m))}</b>${t.tm ? ' · <time>' + E(h12(t.tm)) + '</time>' : ''}${t.int || isNote(m) ? ' <span class="hr-tag int">staff only</span>' : cli ? ' <span class="hr-tag cli">the student sees this</span>' : ''}${openM(m) && !isNote(m) ? ` <button type="button" class="hr-lnk" data-hr-rto="${m.id}">Reply</button>` : ''} <button type="button" class="hr-lnk" data-hr-mk>Make a task</button></div>${tag}<p>${E(t.t).replace(/\n/g, '<br>')}</p>${t.ai ? `<small class="hr-aimark">✦ Drafted with AI assist · reviewed and sent by ${E(RL[t.rev] || t.rev)}</small>` : ''}</div></li>`;
+      return dh + `<li class="hr-post${me ? ' me' : ''}${t.int ? ' int' : ''}">${av(t.by)}<div class="hr-bub"><div class="hr-ph"><b>${E(whoT(t, m))}</b>${t.tm ? ' · <time>' + E(h12(t.tm)) + '</time>' : ''}${t.int || isNote(m) ? ' <span class="hr-tag int">staff only</span>' : cli ? ' <span class="hr-tag cli">the student sees this</span>' : ''}${openM(m) && !isNote(m) ? ` <button type="button" class="hr-lnk" data-hr-rto="${m.id}">Reply</button>` : ''} <button type="button" class="hr-lnk" data-hr-mk>Make a task</button></div>${tag}<p>${E(t.t).replace(/\n/g, '<br>')}</p>${t.dr ? HIO_BY.mark(t, whoT(t, m)) : ''}</div></li>`;
     }).join('');
   }
   const seenLine = id => { const S = {}; msgsOf(id).forEach(m => Object.entries(m.seen || {}).forEach(([k, at]) => { if (!S[k] || S[k] < at) S[k] = at; })); const L = Object.entries(S).sort((a, c) => String(c[1]).localeCompare(String(a[1]))); return `<p class="hr-note hr-seen">👁 Seen: ${L.length ? L.map(([k, at]) => `${E(RL[k] || k)} <time>${E(nice(at.slice(0, 10)) + (at.length > 10 ? ', ' + h12(at.slice(11)) : ''))}</time>`).join(' · ') : 'not yet'}</p>`; };
@@ -182,18 +182,18 @@
     return `<div class="hr-comp"><div class="hr-toline"><span class="hr-note">To</span> <span id="hrToL">${toLabel(def)}</span> <button type="button" class="hr-lnk" data-hr-who>Change who</button></div>
       <div class="hr-crow" id="hrWhoF" ${tg[0] === 'new' ? '' : 'hidden'}><select id="hrTo" aria-label="Send to">${A_.map(m => `<option value="ask:${m.id}" ${def === 'ask:' + m.id ? 'selected' : ''}>Reply: ${E(shortS(m).slice(0, 52))} (${E(other(m) === 'stu' ? pn.fn : RL[other(m)] || other(m))})</option>`).join('')}<option value="note" ${def === 'note' ? 'selected' : ''}>Everyone on this case (staff only)</option><option value="new" ${tg[0] === 'new' ? 'selected' : ''}>Ask a team member something new…</option><option value="stu" ${def === 'stu' ? 'selected' : ''}>${E(pn.fn)}, on their HIO page</option></select>
       <span id="hrNewF" ${tg[0] === 'new' ? '' : 'hidden'}><select id="hrNewTo" aria-label="Ask whom">${INT.filter(k => k !== v).map(k => `<option value="${k}" ${tg[1] === k ? 'selected' : ''}>${E(RL[k])}</option>`).join('')}</select><label>by <input type="date" id="hrNewDue" value="${wdAfter(TODAY(), 2)}" min="${TODAY()}"></label></span></div>
-      <textarea id="hrReply" rows="4" placeholder="Write here. Everyone on the case sees it, with a time stamp." data-ai="${keep && keep.ai ? '1' : ''}">${E(keep ? keep.v : '')}</textarea>
+      <textarea id="hrReply" rows="4" placeholder="Write here. Everyone on the case sees it, with a time stamp." >${E(keep ? keep.v : '')}</textarea>
       <label class="hr-int" id="hrIntW" hidden><input type="checkbox" id="hrInt"> Staff only: keep this off the student’s page</label>
-      <div class="hr-sendrow"><label class="hr-rev"><input type="checkbox" id="hrRev"> <b>I reviewed this message and I am responsible for what it says.</b><small id="hrRevAI" ${keep && keep.ai ? '' : 'hidden'}>✦ Drafted with AI assist: check names, dates and facts. The post will say you reviewed it.</small></label><button type="button" class="hr-b solid hr-send" data-hr-send>Send</button></div><p class="hr-note" id="hrMsg" role="status"></p></div>`;
+      <div class="hr-sendrow"><div class="hr-rev" id="hrBy"></div><input type="checkbox" id="hrRev" hidden><button type="button" class="hr-b solid hr-send" data-hr-send>Send</button></div><p class="hr-note" id="hrMsg" role="status"></p></div>`;
   }
   const AIV = {}, DR = {};
   let LASTO = null;
   function aiCard(c) {
-    if (AIV[c.id] === 'hide') return `<div class="hr-ai min"><button type="button" class="hr-lnk" data-hr-ai="show">✦ Show the AI summary</button></div>`;
+    if (AIV[c.id] === 'hide') return `<div class="hr-ai min"><button type="button" class="hr-lnk" data-hr-ai="show">Show the quick summary</button></div>`;
     const S = summaryRows(c), open = asksOf(c.id).filter(openM), d = DR[c.id], o = options(c, null), unsure = d && d.conf === 'low' && d.opt, oo = unsure ? d.opt : o; LASTO = oo;
     const dm = d && /^ask:/.test(d.target || '') ? M().get(d.target.slice(4)) : null;
     const wait = open.length ? open.slice(0, 2).map(m => `${E(m.to === 'stu' ? (m.pname || 'Student') : RL[m.to] || m.to)}: ${E(lc(shortS(m)))} by <b>${E(short(m.due))}</b> ${chip(risk(m))}`).join('<br>') + (open.length > 2 ? ` <span class="hr-note">+${open.length - 2} more</span>` : '') : 'Nobody: nothing open';
-    return `<div class="hr-ai${unsure ? ' tall' : ''}"><div class="hr-aih"><span class="hr-aitag">✦ AI summary</span><span class="hr-note">from ${S.n} post${S.n === 1 ? '' : 's'} and the case record · check it before you rely on it</span><button type="button" class="hr-lnk" data-hr-ai="hide">Hide</button></div>
+    return `<div class="hr-ai${unsure ? ' tall' : ''}"><div class="hr-aih"><span class="hr-aitag">Quick summary</span><span class="hr-note">from ${S.n} post${S.n === 1 ? '' : 's'} and the case record · check it before you rely on it</span><button type="button" class="hr-lnk" data-hr-ai="hide">Hide</button></div>
       <ul class="hr-ai3"><li><span>Now</span><span>${E(ST()[c.sg])}, step ${c.sg + 1} of ${ST().length} · due <b>${E(nice(c.du))}</b> (${E(left(c.du))})${FED[c.t] ? ' · <b>federal date</b>' : ''}</span></li><li><span>Waiting on</span><span>${wait}</span></li><li><span>Suggested</span><span>${d && !unsure && dm ? `<b>Answer ${E(other(dm) === 'stu' ? (dm.pname || 'the student') : RL[other(dm)])}: a draft is ready below</b> ${confChip('high')}` : `<b>${E(oo.opts[oo.rec].t)}</b> ${confChip(oo.conf)}`}</span></li></ul>
       ${unsure ? `<p class="hr-note"><b>${E(d.why)}</b> Pick one: it puts a draft in the reply box.</p>${optsHTML(d.opt)}` : d ? `<p class="hr-note">✍ A suggested reply is in the box below. ${E(d.why)} Change anything, then tick and send.</p>` : `<button type="button" class="hr-b sm" data-hr-ai="draft">✦ Suggest a reply</button>`}
       ${!unsure && oo.opts.length > 1 ? `<details class="hr-more"><summary>Other ways to handle it (${oo.opts.length})</summary>${optsHTML(oo)}</details>` : ''}
@@ -261,32 +261,36 @@
 .axroom{background:#8e263e!important;color:#fff!important}.hr-home{border:1px solid #e3dfda;border-left:4px solid #8e263e;border-radius:12px;padding:10px 12px;margin:0 0 12px;background:#fbf5f6}.hr-home h4{margin:0 0 6px}.hr-home button.hr-hrow{display:grid;grid-template-columns:auto 1fr auto;gap:8px;align-items:center;width:100%;text-align:left;font:inherit;font-size:.92em;background:#fff;border:1px solid #e3dfda;border-radius:9px;padding:6px 9px;margin:0 0 6px;cursor:pointer;color:inherit}.hr-hrow small{display:block;color:#56626a}`;
   document.head.appendChild(css);
   const dlg = document.createElement('dialog'); dlg.id = 'hrDlg'; dlg.setAttribute('aria-labelledby', 'hrT'); document.body.appendChild(dlg);
-  const keepComp = () => { const ta = document.getElementById('hrReply'); if (!ta) return null; return {v: ta.value, ai: ta.dataset.ai === '1', tg: curTarget()}; };
+  let DTX = '', OKD = '';
+  /* the line above Send: how the message will be labelled, and the facts it holds */
+  function byLine() { const ta = document.getElementById('hrReply'), w = document.getElementById('hrBy'); if (!ta || !w) return; const v = ta.value.trim(), c = caseOf(CASE), r = HIO_BY.of(DTX, v), F = v ? HIO_BY.facts(v, {id: c.id, today: TODAY(), fn: curTarget() === 'stu' ? personOf(c.p).fn : ''}) : [], bad = F.some(f => !f.ok), need = v && (r.k !== 'own' || bad);
+    if (OKD !== v) OKD = ''; w.innerHTML = !v ? '<span class="by-l">Your name goes on what you send.</span>' : `<span class="by-l">${HIO_BY.live(r)}</span>${HIO_BY.chips(F)}${need ? `<label><input type="checkbox" id="hrFx"${OKD ? ' checked' : ''}> ${F.length ? 'I checked these facts' : 'I read it, and it is right'}</label>` : ''}`; const h = document.getElementById('hrRev'); h.checked = !need || !!OKD; }
+  const keepComp = () => { const ta = document.getElementById('hrReply'); if (!ta) return null; return {v: ta.value, d: DTX, tg: curTarget()}; };
   function open(id, keep) {
     const c = caseOf(id); if (!c || !M()) return false; KEEPC = c;
     if (id !== CASE) { MORE = false; if (!keep) CUR = null; }
     CASE = id;
-    if (!keep) { const d = autoDraft(c); DR[id] = d; if (d && d.conf === 'high' && d.text) keep = {v: d.text, ai: true, tg: d.target}; }
-    dlg.innerHTML = room(c, keep); if (!dlg.open) dlg.showModal();
-    syncTo(); const ch = document.getElementById('hrChat'); if (ch) ch.scrollTop = ch.scrollHeight;
+    if (!keep) { const d = autoDraft(c); DR[id] = d; if (d && d.conf === 'high' && d.text) keep = {v: d.text, d: d.text, tg: d.target}; }
+    DTX = keep && keep.d || ''; dlg.innerHTML = room(c, keep); if (!dlg.open) dlg.showModal();
+    syncTo(); byLine(); const ch = document.getElementById('hrChat'); if (ch) ch.scrollTop = ch.scrollHeight;
     return true;
   }
   const refresh = keep => open(CASE, keep || keepComp());
-  function fill(text, target) { const ta = document.getElementById('hrReply'); ta.value = text; ta.dataset.ai = '1'; document.getElementById('hrRevAI').hidden = false; document.getElementById('hrRev').checked = false; if (target) setTarget(target); ta.focus(); }
+  function fill(text, target) { const ta = document.getElementById('hrReply'); ta.value = text; DTX = text; OKD = ''; if (target) setTarget(target); byLine(); ta.focus(); }
   function setTarget(tg) { const s = document.getElementById('hrTo'), p = String(tg).split(':'); if (!s) return; if (p[0] === 'ask' && [...s.options].some(o => o.value === tg)) s.value = tg; else if (p[0] === 'new') { s.value = 'new'; document.getElementById('hrNewTo').value = p[1]; } else if (p[0] === 'stu') s.value = 'stu'; else s.value = 'note'; document.getElementById('hrNewF').hidden = s.value !== 'new'; if (s.value === 'new') document.getElementById('hrWhoF').hidden = false; syncTo(); }
   const SENS = /\bN\d{10}\b|\b\d{3}-\d{2}-\d{4}\b|\bA-?\d{8,9}\b|\b(?:\d[ -]?){13,16}\b/i;
   function send() {
-    const c = caseOf(CASE), ta = document.getElementById('hrReply'), v = (ta.value || '').trim(), tg = curTarget(), ai = ta.dataset.ai === '1', who = viewer(), say = (h, ok) => { const o = document.getElementById('hrMsg'); o.innerHTML = h; o.className = 'hr-note ' + (ok ? 'hr-chk-ok' : 'hr-chk-bad'); };
+    const c = caseOf(CASE), ta = document.getElementById('hrReply'), v = (ta.value || '').trim(), tg = curTarget(), who = viewer(), by = HIO_BY.of(DTX, v), say = (h, ok) => { const o = document.getElementById('hrMsg'); o.innerHTML = h; o.className = 'hr-note ' + (ok ? 'hr-chk-ok' : 'hr-chk-bad'); };
     if (!v) return say('Write something first.');
     if (SENS.test(v)) return say('⛔ Remove the SEVIS ID, A-number or other identifier. This demo takes synthetic data only.');
     if (/\[[^\]\n]{2,80}\]/.test(v)) return say('⚠ Fill in the [bracketed] parts first.');
-    if (!document.getElementById('hrRev').checked) return say('⚠ Tick the box first: the message goes out under your name.');
-    const meta = Object.assign({tm: tick()}, ai ? {ai: 1, rev: who} : {}), p = personOf(c.p);
+    if (!document.getElementById('hrRev').checked) return say('⚠ Please check the facts above first.');
+    const meta = Object.assign({tm: tick()}, {dr: by.k === 'mix' ? {k: by.k, own: by.own, o: DTX} : {k: by.k, own: by.own}}), p = personOf(c.p);
     if (tg.startsWith('ask:')) { const id = tg.slice(4), m = M().get(id), int = M().isClient(m) && document.getElementById('hrInt').checked; M().reply(id, who, v, null, int, meta); CUR = id; }
     else if (tg.startsWith('new:')) { const to = tg.slice(4); let due = document.getElementById('hrNewDue').value || wdAfter(TODAY(), 2); if (due < TODAY()) due = TODAY(); const m = M().add({case: c.id, ctype: c.t, pid: c.p, pname: p.fn + ' ' + p.ln, from: who, to, kind: 'ask', subj: `${c.t}: ${v.split(/[.?!\n]/)[0].slice(0, 60)}`, due: nextWork(due), need: 1, body: v, meta}); CUR = m.id; }
-    else if (tg === 'stu') { const m = M().add({case: c.id, ctype: c.t, pid: c.p, pname: p.fn + ' ' + p.ln, from: who, to: 'stu', kind: 'update', subj: `About your ${c.t.toLowerCase()} request`, due: '', need: 0, body: v, meta}); M().patch(m.id, {st: 'answered'}); CUR = null; }
+    else if (tg === 'stu') { const m = M().add({case: c.id, ctype: c.t, pid: c.p, pname: p.fn + ' ' + p.ln, from: who, to: 'stu', kind: 'update', subj: `About your ${HIO_BY.lc(c.t)} request`, due: '', need: 0, body: v, meta}); M().patch(m.id, {st: 'answered'}); CUR = null; }
     else { let n = M().all().find(m => m.case === c.id && isNote(m)); if (!n) n = M().add({case: c.id, ctype: c.t, pid: c.p, pname: p.fn + ' ' + p.ln, from: who, to: 'case', kind: 'note', subj: `Team notes: ${c.t} ${c.id}`, due: '', need: 0, body: v, meta: Object.assign({int: true}, meta)}), M().patch(n.id, {st: 'closed'}); else M().reply(n.id, who, v, null, true, meta); }
-    DR[CASE] = null; open(CASE, {v: '', ai: false, tg: /^ask:|^new:/.test(tg) && CUR ? 'ask:' + CUR : tg.startsWith('new:') ? 'note' : tg});
+    DR[CASE] = null; open(CASE, {v: '', d: '', tg: /^ask:|^new:/.test(tg) && CUR ? 'ask:' + CUR : tg.startsWith('new:') ? 'note' : tg});
     say(`✓ Sent ${h12(meta.tm)}${tg === 'stu' || (/^ask:/.test(tg) && M().isClient(M().get(tg.slice(4))) && !(document.getElementById('hrInt') || {}).checked) ? ', on the student’s HIO page too' : ''}.`, true);
   }
   dlg.addEventListener('click', e => {
@@ -309,7 +313,8 @@
     if (t.closest('[data-hr-send]')) return send();
   });
   dlg.addEventListener('change', e => { const t = e.target; if (t.id === 'hrTo') { document.getElementById('hrNewF').hidden = t.value !== 'new'; return syncTo(); } if (t.id === 'hrNewTo') return syncTo(); if (t.id === 'hrAs') { AS = t.value; DR[CASE] = null; CUR = null; MORE = false; return open(CASE); } });
-  dlg.addEventListener('input', e => { const t = e.target; if (t.id === 'hrReply' && !t.value.trim()) { t.dataset.ai = ''; const w = document.getElementById('hrRevAI'); if (w) w.hidden = true; } });
+  dlg.addEventListener('input', e => { if (e.target.id === 'hrReply') byLine(); });
+  dlg.addEventListener('change', e => { if (e.target.id === 'hrFx') { OKD = e.target.checked ? document.getElementById('hrReply').value.trim() : ''; document.getElementById('hrRev').checked = !!OKD; } else if (/^hr(To|NewTo)$/.test(e.target.id)) setTimeout(byLine, 0); });
   dlg.addEventListener('close', () => { if (dlg.open) return; CASE = null; CUR = null; MORE = false; });   /* a case reopened at once keeps its state */
   /* any button anywhere with data-axroom opens a case conversation */
   document.addEventListener('click', e => { const b = e.target.closest && e.target.closest('[data-axroom]'); if (!b) return; e.preventDefault(); e.stopPropagation(); const id = b.dataset.axroom; if (dlg.open) dlg.close(); open(id); }, true);
