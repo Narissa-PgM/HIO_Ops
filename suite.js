@@ -53,14 +53,18 @@
       const failed = !!r.lastErrorAt && (!r.lastSuccess || r.lastErrorAt > r.lastSuccess), old = !!ok && (Date.now() - Date.parse(ok)) / 36e5 > (AGE[x.cadence] || AGE.monthly);   // a source still waiting for its first run is not called stale
       return failed || old ? {n: x.name, ok, failed} : null; }).filter(Boolean); })();
   const staleLine = () => !STALE.length ? '' : ` · <span class="sf-stale" title="${E(STALE.map(x => `${x.n}: last good copy ${x.ok ? fmtD(x.ok) : 'none'}`).join('\n'))}">${STALE.length} source${STALE.length > 1 ? 's show' : ' shows'} an earlier copy</span>`;
-  const dateLine = () => `<span class="sf-dl">Scenario date <b>${fmtD(SIMD)}</b> (synthetic records)${PUBD ? ` · Public sources refreshed <b>${fmtD(PUBD)}</b>` : ''}${staleLine()} · <button type="button" class="sf-reset" title="Clears the messages, record changes, archive and settings you made in this browser">Reset demo data</button></span>`;
+  const dateLine = () => `<span class="sf-dl">Invented records, set on <b>${fmtD(SIMD)}</b> · <button type="button" class="sf-reset sf-about">About this data</button> <button type="button" class="sf-reset sf-clear" title="Clears the changes you made in this browser">Reset demo data</button></span>`;
+  /* where the numbers come from, in one place */
+  document.addEventListener('click', e => { if (!(e.target.closest && e.target.closest('.sf-about'))) return; let d = document.getElementById('sfAbout'); if (!d) { d = document.createElement('dialog'); d.id = 'sfAbout'; document.body.appendChild(d); d.addEventListener('click', x => { if (x.target === d || x.target.closest('[data-x]')) d.close(); }); }
+    const S = ((window.HIO_DATA || {}).sources || []).filter(x => x.origin !== 'Synthetic' && x.access !== 'Restricted' && x.url), RG = ((window.HIO_PUBLIC || {}).register || {}).sources || {}, bad = new Set(STALE.map(x => x.n)); let ck = ''; try { ck = typeof snapCheck === 'function' ? (/differs/.test(snapCheck()) ? '<p class="ab-n">The totals do not match. Please use Reset demo data.</p>' : '<p class="ab-y"><b>✓ Totals checked.</b> The same totals appear on every page.</p>') : ''; } catch (x) {}
+    d.innerHTML = `<div class="ab-h"><h2>About this data</h2><button type="button" data-x>Close</button></div>${ck}<div class="ab-2"><div><b>The records are invented</b><p>Every person, case and invoice is made up. All records are set on <b>${fmtD(SIMD)}</b>, so every page tells the same story.</p></div><div><b>The size is real</b><p>The sample is sized to the totals HIO publishes: <b>5,627 students</b> and <b>4,531 scholars</b>.</p></div></div><h3>Public sources${PUBD ? `, last refreshed ${fmtD(PUBD)}` : ''}</h3><ul>${S.map(x => { const r = RG[x.id] || {}, k = r.lastSuccess || r.lastVerified; return `<li><a href="${E(x.url)}" target="_blank" rel="noopener">${E(x.name)}</a><span>${k ? `${bad.has(x.name) ? 'Earlier copy, ' : ''}${fmtD(k)}` : 'Not copied yet'}</span></li>`; }).join('')}</ul><p>This is a work sample by Narissara Khomkhai for Requisition 004436SR. It is not an HIO or Harvard system.</p>`; d.showModal(); });
   document.addEventListener('click', e => {
-    const b = e.target.closest && e.target.closest('.sf-reset'); if (!b) return;
+    const b = e.target.closest && e.target.closest('.sf-clear'); if (!b) return;
     if (!b.dataset.armed) { b.dataset.armed = '1'; b.textContent = 'Click again to clear your changes'; setTimeout(() => { if (b.isConnected) { delete b.dataset.armed; b.textContent = 'Reset demo data'; } }, 5000); return; }
     try { Object.keys(localStorage).filter(k => /^(hio-|tv-)/.test(k)).forEach(k => localStorage.removeItem(k)); ['hio-admin-on', 'stu-in'].forEach(k => sessionStorage.removeItem(k)); } catch (err) {}
     location.reload();
   });
-  const DLCSS = `.sf-dl{display:inline-flex;flex-wrap:wrap;align-items:center;gap:4px 6px;justify-content:center}.sf-stale{color:inherit}.sf-reset{font:inherit;font-size:12px;border:1px solid #c9a96b;background:#fff;color:#6e4f19;border-radius:12px;padding:0 9px;cursor:pointer}.sf-reset[data-armed]{background:#a51c30;border-color:#a51c30;color:#fff}`;
+  const DLCSS = `#sfAbout{width:min(780px,calc(100% - 28px));max-height:88vh;overflow:auto;padding:22px 28px 26px;font:17.5px/1.5 Cambria,Georgia,serif;color:#2b2a27;border:0;border-top:6px solid #a51c30}#sfAbout h2{margin:0;font-size:27px;color:#13243b}#sfAbout h3{font-size:20px;color:#13243b;margin:20px 0 4px}.ab-h{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px}.ab-h button{font:inherit;font-size:17px;padding:8px 18px;background:#fffcf4;border:1px solid #cdbf9d;border-radius:5px;cursor:pointer}.ab-2{display:grid;grid-template-columns:1fr 1fr;gap:16px}.ab-2>div{background:#fdf3cf;padding:12px 18px}.ab-2 b{color:#13243b}#sfAbout p{margin:4px 0;max-width:none}.ab-y{background:#eef5ec;border-left:6px solid #1c6b50;padding:9px 14px;margin:0 0 14px!important}.ab-n{background:#fbe9e9;padding:9px 14px}#sfAbout ul{list-style:none;margin:0 0 14px;padding:0}#sfAbout li{display:flex;justify-content:space-between;gap:18px;border-bottom:1px solid #e3d8c0;padding:7px 0}#sfAbout li span{color:#5a5344;text-align:right;flex:none}#sfAbout a{color:#7c1626}@media(max-width:600px){.ab-2{grid-template-columns:1fr}#sfAbout li{display:block}#sfAbout li span{text-align:left}}.sf-dl{display:inline-flex;flex-wrap:wrap;align-items:center;gap:4px 6px;justify-content:center}.sf-stale{color:inherit}.sf-reset{font:inherit;font-size:12px;border:1px solid #c9a96b;background:#fff;color:#6e4f19;border-radius:12px;padding:0 9px;cursor:pointer}.sf-reset[data-armed]{background:#a51c30;border-color:#a51c30;color:#fff}`;
 
   /* ---------- suite row: every page of the work sample, the current one highlighted ---------- */
   const LINKS = [['story', 'index.html#story', 'The short video'], ['tracker', 'index.html#exec', 'Working tools'], ['tv', 'team-views.html', 'Team views'], ['pdf', 'HIO_Sample_Reports.pdf', 'Seven reports · PDF'], ['cp', 'career-profile.html', 'Career profile']];
@@ -246,16 +250,16 @@ html .top .idx.sf-2r{display:grid!important;justify-content:space-between;column
 @media print{.sf-top,.sh-row,.sf-ban{display:none}}` + DLCSS;
   const st = el('style', '', CSS + SECCSS + ROWCSS + `\n.sf-nav .pt button,.sf-nav .tab{font-size:14.5px!important;color:#fff!important;font-weight:600}.sf-nav .pt:not(.on) button,.sf-nav .tab:not(.on){font-weight:400}.sf-nav .pt.on,.sf-nav .tab.on{border-bottom-width:3px!important}`); st.id = 'suite-css'; document.body.appendChild(st);
 
-  const ban = el('div', 'sf-ban', '<b>Work sample by Narissara Khomkhai · Requisition 004436SR</b><span>' + (PAGE === 'tracker'
-    ? 'Synthetic records sized to HIO’s published 5,627 students and 4,531 scholars. Not an HIO or Harvard system.'
-    : 'Synthetic records, the same as the working tools. Views by role are simulated, not signed-in access. Not an HIO or Harvard document.') + '</span>' + dateLine());
+  const ban = el('section', 'sf-ban', '<b>Work sample by Narissara Khomkhai · Requisition 004436SR</b> <span>' + (PAGE === 'tracker'
+    ? 'Not an HIO or Harvard system.'
+    : 'Not an HIO or Harvard system.') + '</span>' + dateLine());
   const sub0 = PAGE === 'tracker' ? 'Work sample · Associate Director of Operations &amp; Administration · Harvard International Office' : 'Team views · one page per team · Harvard International Office';
   const top = el('header', 'top sf-top', `<div class="sf-in"><div class="sf-bar"><a class="sf-me" href="index.html" title="Back to the work sample"><span class="sf-mark" aria-hidden="true">NK</span><span class="sf-txt"><b>Narissara Khomkhai</b><small id="sf-sub">${sub0}</small></span></a><div class="sf-tools"></div></div><div class="sf-rowslot"></div><div class="sf-nav"></div></div>`);
   const row = el('div', 'sf-row', suiteRow());
   const tools = $('.sf-tools', top), nav = $('.sf-nav', top);
 
   if (PAGE === 'tracker') {
-    const old = $('.ban'); if (old) old.replaceWith(ban); else document.body.prepend(ban);
+    ban.setAttribute('aria-label', 'About this work sample'); const old = $('.ban'); if (old) old.replaceWith(ban); else document.body.prepend(ban);
     const brand = $('header.brand');
     ban.after(top); $('.sf-rowslot', top).replaceWith(row);
     const cdn = brand && $('.cdn', brand); if (cdn) tools.appendChild(cdn);

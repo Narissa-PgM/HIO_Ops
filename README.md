@@ -4,6 +4,14 @@
 
 Work sample by Narissara Khomkhai for the Harvard International Office **Associate Director of Operations & Administration** application (Requisition 004436SR).
 
+## December 29, 2026: the Today page
+
+- Each number has a goal, a status and a trend counted from the sample records. Select one for the detail behind it.
+- *Needs a decision* names the decision, who decides and the due date. A decision made in Team views shows here.
+- The twelve responsibilities each carry a status set by a plain rule. *See owners and rules* lists them.
+- *Print the one-page brief* makes one page for the Director. *Copy a link to this list* in the case queue keeps the filters, never a typed name.
+- *About this data* holds the data note, the public sources and the totals check in one place.
+
 ## December 28, 2026: tools first
 
 - `index.html` is now the **working site**. The menu follows the posting’s twelve responsibilities, in order, and each opens a working tool: federal deadlines, release gate, School file check, Harvard tools, Director decisions, request log, billing, disputes, improvement board, workload, people and office, access review. *Today* opens first.
