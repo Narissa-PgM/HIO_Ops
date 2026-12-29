@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 <html lang="en">
-<head>
+<head><script>/* some previews do not allow saving: keep changes in memory for the visit, so every button still works */
+['localStorage', 'sessionStorage'].forEach(k => { try { window[k].setItem('_t', '1'); window[k].removeItem('_t'); } catch (e) { const d = {}, P = {getItem: x => Object.prototype.hasOwnProperty.call(d, x) ? d[x] : null, setItem: (x, v) => { d[x] = String(v); }, removeItem: x => { delete d[x]; }, clear: () => Object.keys(d).forEach(x => delete d[x]), key: i => Object.keys(d)[i] || null}; try { Object.defineProperty(window, k, {configurable: true, value: new Proxy(d, {get: (t, x) => x === 'length' ? Object.keys(d).length : P[x] || d[x]})}); } catch (er) {} } });</script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Team views · Harvard International Office operations · work sample by Narissara Khomkhai</title>

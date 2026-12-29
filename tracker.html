@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 <html lang="en">
-<head><script>/* The working tools are on index.html. This file holds the full plan, opened with ?plan=1 */
+<head><script>/* some previews do not allow saving: keep changes in memory for the visit, so every button still works */
+['localStorage', 'sessionStorage'].forEach(k => { try { window[k].setItem('_t', '1'); window[k].removeItem('_t'); } catch (e) { const d = {}, P = {getItem: x => Object.prototype.hasOwnProperty.call(d, x) ? d[x] : null, setItem: (x, v) => { d[x] = String(v); }, removeItem: x => { delete d[x]; }, clear: () => Object.keys(d).forEach(x => delete d[x]), key: i => Object.keys(d)[i] || null}; try { Object.defineProperty(window, k, {configurable: true, value: new Proxy(d, {get: (t, x) => x === 'length' ? Object.keys(d).length : P[x] || d[x]})}); } catch (er) {} } });</script><script>/* The working tools are on index.html. This file holds the full plan, opened with ?plan=1 */
 (() => { if (window.PLAN_IN) { if (PLAN_IN.in) document.documentElement.classList.add("in"); return; } const q = new URLSearchParams(location.search); if (!q.has("plan")) { document.documentElement.style.display = "none"; location.replace("index.html" + location.search + location.hash); } else if (q.has("in")) document.documentElement.classList.add("in"); })();</script><script>document.documentElement.classList.add("jd")</script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
@@ -3371,7 +3372,7 @@ LEFT   JOIN cost_estimate c
   const links = $$('.idx a'), secs = links.map(a => document.getElementById(a.getAttribute('href').slice(1)));
   const mark = () => { const y = scrollY + top() + 40; let k = 0; secs.forEach((s, i) => { if (s && s.offsetParent !== null && s.offsetTop <= y) k = i; }); const pgOn = secs.findIndex(s => s && s.classList.contains('pg-on')); if (pgOn >= 0 && !(secs[k] && secs[pgOn].contains(secs[k]))) k = pgOn; links.forEach((a, i) => a.classList.toggle('on', i === k)); };
   addEventListener('scroll', mark, {passive: true}); mark();
-  if (location.hash && document.getElementById(location.hash.slice(1))) setTimeout(() => jump(location.hash), 50);
+  { const lh = (location.hash || (window.PLAN_IN && PLAN_IN.hash ? '#' + PLAN_IN.hash : '')); if (lh && document.getElementById(lh.slice(1))) setTimeout(() => jump(lh), 50); }
 })();
 
 (function () {
@@ -3884,7 +3885,7 @@ html.paged main>section[data-s].pg-on{display:block;min-height:auto}
   });
   window.HIO_PAGE = el => { const s = el && (el.matches && el.matches('main > section[data-s]') ? el : el.closest && el.closest('main > section[data-s]')); if (!s) return; secs.forEach(x => x.classList.toggle('pg-on', x === s)); setTimeout(() => dispatchEvent(new Event('scroll')), 0); };
   root.classList.add('paged');
-  const h = location.hash && document.getElementById(location.hash.slice(1));
+  const h = (location.hash || (window.PLAN_IN && PLAN_IN.hash ? '#' + PLAN_IN.hash : '')) && document.getElementById((location.hash || (window.PLAN_IN && PLAN_IN.hash ? '#' + PLAN_IN.hash : '')).slice(1));
   window.HIO_PAGE(h || secs[0]);
   document.addEventListener('click', e => { const b = e.target.closest('[data-pg]'); if (b && window.HIO_GOTO) window.HIO_GOTO(+b.dataset.pg); });
   addEventListener('hashchange', () => { const t = document.getElementById(location.hash.slice(1)); if (t) { window.HIO_PAGE(t); } });
@@ -4555,5 +4556,10 @@ html .top .idx.sf-2r{display:grid!important;justify-content:space-between;column
   const t = document.getElementById(a); if (!t) return; if (window.HIO_PAGE) HIO_PAGE(t); let n = t; while (n.parentElement && !n.parentElement.matches('main > section')) n = n.parentElement; if (!n.parentElement) return;
   r.classList.add('one'); n.classList.add('in-k'); let x = n.nextElementSibling; while (x && !x.matches('h2,h3,.was,.std-bar,.pg-end')) { x.classList.add('in-k'); x = x.nextElementSibling; } scrollTo(0, 0); dispatchEvent(new Event('resize')); };
  addEventListener('load', () => setTimeout(run, 250)); })();
+
+/* links from the plan back to the working tools: ask the tools page to go there */
+if (window.PLAN_IN) document.addEventListener('click', e => { const a = e.target.closest && e.target.closest('a[href]'); if (!a) return; const h = a.getAttribute('href');
+ if (/^#./.test(h)) { const t = document.getElementById(h.slice(1)); if (t && !e.defaultPrevented) { e.preventDefault(); if (window.HIO_PAGE) HIO_PAGE(t); t.scrollIntoView({block: 'start', behavior: 'instant'}); } return; }
+ const m = /^(index\.html)(?:#(.*))?$/.exec(h); if (!m) return; e.preventDefault(); const w = PLAN_IN.in ? parent : window.opener; if (w) w.postMessage({hioGo: m[2] || 'exec'}, '*'); if (!PLAN_IN.in) window.close(); });
 </script></body>
 </html>
