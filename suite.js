@@ -9,7 +9,7 @@
   const scan = t => { const s = String(t || ''); return RULES.filter(([rx]) => rx.test(s)).map(r => r[1]); };
   const NOTE = h => `This demo takes synthetic data only. Remove ${h.join(' and ')}.`;
   const TEXT = 'input:not([type]),input[type=text],input[type=search],input[type=email],textarea';
-  const mark = el => { const h = scan(el.value); let n = el.nextElementSibling && el.nextElementSibling.classList.contains('hg-warn') ? el.nextElementSibling : null;
+  const mark = el => { if (el.closest('.fm-q')) return [];   /* a guided form checks its own answers, and they stay in this browser */ const h = scan(el.value); let n = el.nextElementSibling && el.nextElementSibling.classList.contains('hg-warn') ? el.nextElementSibling : null;
     if (h.length) { el.setAttribute('data-guard-bad', '1'); el.setAttribute('aria-invalid', 'true'); if (!n) { n = document.createElement('span'); n.className = 'hg-warn'; n.setAttribute('role', 'alert'); el.after(n); } n.textContent = NOTE(h); }
     else { el.removeAttribute('data-guard-bad'); el.removeAttribute('aria-invalid'); if (n) n.remove(); } return h; };
   document.addEventListener('input', e => { if (e.target.matches && e.target.matches(TEXT)) mark(e.target); }, true);

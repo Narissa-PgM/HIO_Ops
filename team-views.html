@@ -523,7 +523,7 @@ window.HIO_BY = (() => {
     const stuSt = () => { const L = lifeOf(m); return m.st === 'held' ? 'Already received, nothing to do' : m.st === 'answered' ? 'Answered' : !L || L === 'received' ? 'Received' : ['review', 'validated', 'approval'].includes(L) ? 'Being checked' : L === 'processed' ? 'Updated on your record' : 'Done'; };
     return `<div class="mx-wrap">${staff ? `<p style="margin:0 0 6px">${chip(r)} <span class="mx-note">${E(KIND[m.kind] || 'Message')} · ${E(WHO[m.from] || m.from)} → ${E(WHO[m.to] || m.to)} · sent ${nice(m.sent)}${m.due ? ` · <b>due ${nice(m.due)}</b>` : ''}</span>${cli ? '<span class="mx-aud cli">Client correspondence</span>' : '<span class="mx-aud int">Internal: staff only</span>'}</p>`
         : `<p style="margin:0 0 6px"><span class="mx-r mx-ok">${E(stuSt())}</span> <span class="mx-note">${E(KIND[m.kind] || 'Message')} · sent ${nice(m.sent)}</span></p>`}
-      ${meta(m) ? `<p style="margin:0 0 6px">${meta(m)}</p>` : ''}
+      ${staff && ['answered', 'processed', 'confirmed', 'closed', 'applied'].includes(m.st) ? `<p class="mx-done"><b>✓ Done</b>${m.doneBy ? ` by ${E(m.doneBy)}` : ''}. ${E(WHO[m.from] || (m.from === 'stu' ? pn(m) : m.from))} can see it.</p>` : ''}${meta(m) ? `<p style="margin:0 0 6px">${meta(m)}</p>` : ''}
       ${!staff ? '' : r.why && !life ? `<div class="mx-why k-${r.k}">${r.why}</div>` : r.why && life && !['processed', 'confirmed', 'closed'].includes(lifeOf(m)) ? `<div class="mx-why k-${r.k}">${r.why}</div>` : ''}
       ${m.kind === 'doc' ? `<p class="mx-note">Document: <b>${E(m.doc)}</b>${m.file ? ` · file <b>${E(m.file)}</b>` : ' · <b style="color:#a51c30">no file attached</b>'}. Sent through the HIO page, so it never sat in an inbox.</p>${m.form ? `<p><button type="button" class="mx-btn" data-fm-open="${m.id}">Open the finished form</button></p>` : ''}` : ''}
       ${m.kind === 'addr' && m.addr ? `<p class="mx-note">New U.S. address from <b>${nice(m.moved)}</b>: ${E(m.addr)}. Reported within 10 days of the move: <b>${m.moved && workBetween(m.moved, m.sent) <= 10 ? 'yes' : 'check'}</b>.</p>` : ''}
@@ -532,7 +532,7 @@ window.HIO_BY = (() => {
       <div class="mx-th">${m.thread.map(t => `<div class="mx-m ${t.by === 'sys' && !t.int ? 'sys' : t.int ? 'int' : me(t.by) ? 'me' : ''}"><small>${t.int ? '<b>Staff only</b> · ' : ''}${E(lab(t.by))} · ${nice(t.at)}</small>${E(t.t)}</div>`).join('')}</div>
       ${DONE.includes(m.st) && !(staff && cli) ? '' : `<p class="mx-note"><b>Synthetic demonstration only.</b> Do not upload actual student, scholar, immigration or confidential institutional information.</p><div class="mx-f"><label>${staff && cli ? 'Write a reply or a staff note' : 'Reply in the platform'}<textarea id="mxReply" rows="3" placeholder="${staff && cli ? 'A reply goes to their page. A staff note stays internal.' : `Your reply stays with ${m.case ? 'case ' + E(m.case) : 'this message'}`}"></textarea></label></div>
       <div class="mx-acts">${staff && cli ? `<button type="button" class="mx-btn" data-mxsend="${m.id}">Reply to ${m.pid ? E(pn(m)) : 'them'}</button><button type="button" class="mx-btn ghost" data-mxnote="${m.id}">Add a staff-only note</button>` : `<button type="button" class="mx-btn" data-mxsend="${m.id}">Send in the platform</button>`}
-      ${canAct && !life && m.to === viewer ? `<button type="button" class="mx-btn ghost" data-mxdone="${m.id}">Mark answered</button>` : ''}
+      ${canAct && !life && m.to === viewer ? `<button type="button" class="mx-btn ghost" data-mxdone="${m.id}">Mark done</button>` : ''}
       ${canAct ? `<label class="mx-note">Hand off to <select data-mxto="${m.id}"><option value="">Choose</option>${['dr', 'ad', 'v', 'o', 's'].filter(k => k !== m.to).map(k => `<option value="${k}">${WHO[k]}</option>`).join('')}</select></label>` : ''}</div>
       ${!staff ? '' : r.email && !em ? `<p class="mx-note">⚠ <b>${E(r.t)}</b>: please answer here now. The sender may follow up by email.</p>` : em ? `<div class="mx-acts"><a class="mx-btn red" href="${mailto(em)}">✉ ${m.from === 'stu' ? 'Email them a notice' : 'Email now'} (${E(r.t)})</a><span class="mx-note">${m.ext ? 'The email goes to a contact outside the platform.' : m.from === 'stu' ? 'Reply here first. The notice only says a reply is waiting on their HIO page, with no personal details.' : 'The email only points to the platform, with no personal details.'} Keep the answer here.</span></div>` : r.k === 'done' ? '' : `<p class="mx-note">✉ Email is off: the timeline still has room. It unlocks by itself if this reaches <b>Answer today</b>.</p>`}`}
       <p class="mx-note" role="status" id="mxMsg"></p></div>`;
@@ -650,7 +650,7 @@ window.HIO_BY = (() => {
         reply(m.id, 'sys', `Closed by ${W}. Evidence kept: ${ev}`, {st: 'closed', ev, closedBy: W}, true); if (window.HIO_REC && HIO_REC.event) HIO_REC.event(`Closed ${m.id} (${KIND[m.kind]}) with evidence`, ev, W); }
       return openThread(m.id, viewer);
     }
-    const dn = t.closest('[data-mxdone]'); if (dn) { patch(dn.dataset.mxdone, {st: 'answered'}); return openThread(dn.dataset.mxdone, viewer); }
+    const dn = t.closest('[data-mxdone]'); if (dn) { patch(dn.dataset.mxdone, {st: 'answered', doneBy: WHO[viewer] || viewer}); return openThread(dn.dataset.mxdone, viewer); }
     const ps = t.closest('[data-mxpost]'); if (ps) {
       const q = s => dlg.querySelector(s).value.trim(), to = q('#mxNTo');
       if (!q('#mxNSubj') || !q('#mxNBody')) return msg('Add a subject and a message.');
@@ -1255,15 +1255,30 @@ window.HIO_BY = (() => {
 })();
 
 </script>
-</head>
+<style>/* team to do */
+.td-h{display:flex;flex-wrap:wrap;align-items:center;gap:6px 28px;margin:6px 0 14px}.td-h h2{margin:0;font-size:32px}.td-h .selrow{margin:0}.td-h #tdN{margin:0 0 0 auto;font-size:19px}.late{color:#a51c30!important;font-style:normal;font-weight:700}
+main h2+#tdW,.td-h~h2{margin-top:0}.td-h~h2{font-size:25px;margin:40px 0 12px}
+.td-u,.td-w{list-style:none;margin:0;padding:0;display:grid;gap:12px}.td{display:flex;align-items:center;gap:18px;background:var(--sheet);border:1px solid var(--edge);border-left:7px solid #13243b;border-radius:4px;box-shadow:var(--cut);padding:15px 20px}
+.td-b{flex:1;min-width:0;display:grid;gap:2px;font-size:17px;line-height:1.45}.td-b>b{font-size:20px;color:#13243b;line-height:1.3}.td-l{display:flex;flex-wrap:wrap;gap:2px 22px}.td-l.big{font-size:18px;margin:0 0 14px}.td-s{color:#7c1626;text-underline-offset:4px}
+.td-a{display:flex;gap:10px;flex:none}.td-a .btn,.td-ft .btn,.td-f .btn,.td-bk .btn,.td-m .btn{font-size:18px;padding:11px 20px;min-height:48px;white-space:nowrap}
+.td.ok{border-left-color:#1c6b50;background:#eef5ec}.td.ok>i{flex:none;width:40px;height:40px;border-radius:50%;background:#1c6b50;color:#fff;display:grid;place-items:center;font-style:normal;font-weight:700;font-size:21px}.td.ok .td-b,.td.ok .td-b span{color:#2b2a27}.td.none{border-left-color:#d8cbae;box-shadow:none}
+.td-m{display:flex;align-items:center;gap:16px;margin:16px 0 0;font-size:17px;color:#5f5745}
+.td-w li{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr) minmax(0,1.3fr);gap:4px 20px;padding:11px 20px;border-bottom:1px solid #dccfb3;font-size:17px;line-height:1.4}.td-w{gap:0}.td-w b{color:#13243b}.td-w em{font-style:normal;color:#7a4a00;font-weight:700}.td-w .ok em{color:#1c6b50}.td-w .bk em{color:#a51c30}
+.td-o{margin:46px 0 0;padding-top:14px;border-top:1px solid #d8cbae;font-size:17px;color:#5f5745}.td-o button{font:inherit;background:none;border:0;color:#7c1626;text-decoration:underline;text-underline-offset:4px;cursor:pointer;padding:6px 10px}
+.td-q{background:#fdf3cf;padding:12px 18px;margin:0 0 16px;font-size:18px}.td-q p{margin:4px 0}.td-how{font-size:18px;line-height:1.55;margin:0 0 18px;padding-left:26px}.td-how li{padding:2px 0}.td-f h3{margin:0 0 6px;font-size:19px}.td-f textarea,.td-bk textarea{width:100%;box-sizing:border-box;font:inherit;font-size:18px;padding:10px 12px;border:1.5px solid #9c8f72;border-radius:4px;background:#fffefa}.td-f select{font:inherit;font-size:17px;padding:7px 10px;border:1.5px solid #9c8f72;border-radius:4px;background:#fffefa}.td-to{display:block;margin:0 0 8px;font-size:17px}.td-f p,.td-bk p{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;margin:10px 0 0;font-size:17px}.okc{color:#1c6b50}
+.td-bk{margin:14px 0 0;font-size:17px}.td-bk summary{cursor:pointer;color:#7c1626;text-decoration:underline;text-underline-offset:4px;padding:6px 0}.td-ft{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin:22px 0 0;padding-top:16px;border-top:1px solid #d8cbae}
+header .team small{font-size:15px}header .team small.n{display:block!important;font-size:17px;color:#7c1626;font-weight:700}
+.mx-done{background:#eef5ec;border-left:6px solid #1c6b50;padding:9px 14px;font-size:17px;margin:0 0 10px;color:#174b39}
+@media(max-width:760px){.td{flex-wrap:wrap;padding:14px 15px}.td-b{flex-basis:calc(100% - 60px)}.td-a{width:100%}.td-a .btn{flex:1}.td-w li{grid-template-columns:1fr}.td-h #tdN{margin-left:0}}
+</style></head>
 <body>
 <header>
  <nav class="sample-nav" aria-label="Work sample pages"><a href="index.html">Working tools</a><a href="team-views.html" class="on" aria-current="page">Team views</a><a href="career-profile.html">Career profile</a></nav>
  <div class="hd">
   <p class="eyebrow">Harvard International Office · Operations &amp; Administration</p>
   <h1>Team views</h1>
-  <p class="lead">One simple page for each team: <b>what needs you</b>, <b>what you will hear and when</b>, a <b>shared calendar</b> where federal dates are locked, <b>messages kept with each case</b> (email only when a date is at risk), and <b>step-by-step procedures</b>.</p>
-  <p class="by"><b>Work sample by Narissara Khomkhai</b> · Synthetic data, as of <b id="asof"></b>, same records as the working tools · views by role are simulated, not signed-in access · Harvard staff holidays (HR calendar) and HIO service hours (HIO, Dec 8) kept as two calendars</p>
+  <p class="lead">Choose your team. Finish an item, mark it done, and the next person has it.</p>
+  <p class="by">Invented data, as of <b id="asof"></b>. Each role is a demonstration, not a real sign-in.</p>
   <div class="teams" id="teams" role="tablist" aria-label="Choose your team"></div>
  </div>
  <nav class="tabs" id="tabs" aria-label="Sections"></nav>
@@ -1313,9 +1328,9 @@ const SOPI = Object.fromEntries(TV.sops.map(s => [s.id, s]));
 const whoChip = w => `<span class="who w-${w}">${esc(WHO[w] || w)}</span>`;
 
 /* ---------- state ---------- */
-const S = {team: 'dr', tab: 'week', sub: {week: 0, loop: 0, cal: 0, sop: 0}, sch: LS.get('tv-sch') || 'GSAS', adv: LS.get('tv-adv') || 'Student advisor 1', stf: LS.get('tv-stf') || 'Lena (Operations)', month: '2026-12', mine: true, off: new Set(), q: '', g: '', allSops: false};
+const S = {team: 'dr', tab: 'week', sub: {week: 3, loop: 0, cal: 0, sop: 0}, sch: LS.get('tv-sch') || 'GSAS', adv: LS.get('tv-adv') || 'Student advisor 1', stf: LS.get('tv-stf') || 'Lena (Operations)', month: '2026-12', mine: true, off: new Set(), q: '', g: '', allSops: false};
 const TABS = {
- week: {t: 'To do this week', subs: {dr: ['Needs the Director', 'Next 30 days', 'Dates that changed'], ad: ['Weekly routine', 'All queues', 'Next 30 days'], v: ['My reviews', 'Follow-ups', 'Next 30 days'], o: ['My queue', 'Before the recess', 'Next 30 days'], s: ['Your School', 'Dates and deadlines', 'Next 30 days']}},
+ week: {t: 'To do', subs: {dr: ['Needs the Director', 'Next 30 days', 'Dates that changed', 'To do'], ad: ['Weekly routine', 'All queues', 'Next 30 days', 'To do'], v: ['My reviews', 'Follow-ups', 'Next 30 days', 'To do'], o: ['My queue', 'Before the recess', 'Next 30 days', 'To do'], s: ['Your School', 'Dates and deadlines', 'Next 30 days', 'To do']}},
  loop: {t: 'Team update', subs: {dr: ['Messages', 'What you hear and when', 'Weekly update', 'Email, when at risk', 'Plan on a page'], ad: ['Messages', 'Who hears what', 'Weekly update', 'Email, when at risk', 'Plan on a page'], v: ['Messages', 'What you hear and when', 'Email, when at risk', 'Plan on a page'], o: ['Messages', 'What you hear and when', 'Email, when at risk', 'Plan on a page'], s: ['Messages', 'What you hear and when', 'Monthly School report', 'Email, when at risk', 'Plan on a page']}},
  cal: {t: 'Calendar', subs: {all: ['Calendar', 'Update dates', 'Change log']}},
  sop: {t: 'Procedures', subs: {all: ['All procedures']}}
@@ -1350,10 +1365,10 @@ function show(fn) {
 }
 function go(tab, sub, team) {show(() => {if (team) S.team = team; S.tab = tab; S.sub[tab] = sub || 0;});}
 function drawTeams() {
- $('#teams').innerHTML = Object.entries(TEAMS).map(([k, v]) => `<button type="button" role="tab" class="team${S.team === k ? ' on' : ''}" aria-selected="${S.team === k}" data-team="${k}"><span class="ic" aria-hidden="true">${v.ic}</span><span><b>${v.t}</b><small>${v.w}</small></span></button>`).join('');
- $$('#teams .team').forEach(b => b.onclick = () => {if (b.dataset.team !== S.team) show(() => {S.team = b.dataset.team; S.sub.week = 0; S.sub.loop = 0;});});
+ $('#teams').innerHTML = Object.entries(TEAMS).map(([k, v]) => `<button type="button" role="tab" class="team${S.team === k ? ' on' : ''}" aria-selected="${S.team === k}" data-team="${k}"><span class="ic" aria-hidden="true">${v.ic}</span><span><b>${v.t}</b><small class="n">${plural(tdItems(k).length, 'item')} to do</small></span></button>`).join('');
+ $$('#teams .team').forEach(b => b.onclick = () => {if (b.dataset.team !== S.team) show(() => {S.team = b.dataset.team; TDN = 8; S.sub.week = 3; S.sub.loop = 0;});});
  $('#tabs').innerHTML = Object.entries(TABS).map(([k, v]) => {const subs = subsOf(k, S.team); return `<div class="tabw"><button type="button" class="tab${S.tab === k ? ' on' : ''}" data-tab="${k}" aria-haspopup="${subs.length > 1}">${v.t}</button>${subs.length > 1 ? `<div class="dd" role="menu">${subs.map((s, i) => `<button type="button" role="menuitem" data-tab="${k}" data-sub="${i}">${esc(s)}</button>`).join('')}</div>` : ''}</div>`;}).join('');
- $$('#tabs [data-tab]').forEach(b => b.onclick = () => {const sub = b.dataset.sub == null ? 0 : +b.dataset.sub; if (S.tab === b.dataset.tab && S.sub[S.tab] === sub) return; go(b.dataset.tab, sub); b.blur();});
+ $$('#tabs [data-tab]').forEach(b => b.onclick = () => {const sub = b.dataset.sub == null ? (b.dataset.tab === 'week' ? 3 : 0) : +b.dataset.sub; if (S.tab === b.dataset.tab && S.sub[S.tab] === sub) return; go(b.dataset.tab, sub); b.blur();});
 }
 function pills() {const subs = subsOf(S.tab, S.team); if (subs.length < 2) return ''; return `<div class="pills" role="tablist">${subs.map((s, i) => `<button type="button" role="tab" data-pill="${i}" class="${S.sub[S.tab] === i ? 'on' : ''}" aria-selected="${S.sub[S.tab] === i}">${esc(s)}</button>`).join('')}</div>`;}
 function secPicker(team = S.team) {const k = PICK[team]; if (!k) return ''; return `<div class="selrow"><label for="pickSel"><b>${k[1]}</b></label><select id="pickSel" data-k="${k[0]}">${k[2]().map(([v, l]) => `<option value="${esc(v)}"${v === S[k[0]] ? ' selected' : ''}>${esc(l)}</option>`).join('')}</select></div>`;}
@@ -1476,6 +1491,7 @@ function tilesHTML(tiles) {
 const PROMISE = `<div class="promise"><b>Two rules for every date:</b> <b>federal dates never move</b>, and HIO’s own work dates move to the <b>working day before</b> a holiday. Harvard closes from noon <b>Dec 24</b> through <b>Jan 1</b>, and HIO has no regular services until <b>Jan 4</b> (in person from <b>Jan 11</b>), so December work is due by <b>Wed, Dec 23</b>.</div>`;
 function vWeek() {
  const t = S.team, nm = subName();
+ if (nm === 'To do') return vTodo();
  if (nm === 'Next 30 days') return next30View(!!PICK[t]);
  if (nm === 'Dates that changed') return changesView();
  if (t === 'dr') {
@@ -1599,7 +1615,7 @@ function weeklyView() {
   const txt = () => strip(weeklyHTML(weeklyData()).replace(/<li>/g, '\n• ').replace(/<h4>/g, '\n\n').replace(/<\/p>/g, '\n').replace(/<br>/g, '\n')).replace(/\n{3,}/g, '\n\n').trim();
   $('#wkCopy').onclick = () => copy(txt(), '#wkMsg');
   $('#wkPost').onclick = () => {if (!window.HIO_MSG) return; const m = HIO_MSG.add({from: 'ad', to: 'dr', kind: 'update', subj: 'Weekly update, ' + nice(T), body: txt(), due: '', need: 0}); $('#wkMsg').innerHTML = `Posted to the Director’s Messages as <b>${m.id}</b>. No email: the Director reads it in the platform, and email unlocks only if a decision in it reaches <b>Answer today</b>.`;};
-  $('#wkMail').onclick = () => {location.href = 'mailto:' + $('#wkTo').value + '?subject=' + encodeURIComponent($('#wkSubj').value) + '&body=' + encodeURIComponent(txt().slice(0, 1700));};
+  $('#wkMail').onclick = () => {{ const mb = document.createElement('p'); mb.className = 'mx-done'; mb.setAttribute('role', 'status'); mb.innerHTML = '<b>Your email app should open now.</b> If it does not, use Copy and paste it into your email. The email is sent only when you press Send there.'; const at = $('#wkMail').parentElement; document.querySelectorAll('.acts + .mx-done').forEach(z => z.remove()); at.after(mb);} location.href = 'mailto:' + $('#wkTo').value + '?subject=' + encodeURIComponent($('#wkSubj').value) + '&body=' + encodeURIComponent(txt().slice(0, 1700));};
   $('#wkEml').onclick = () => {const W = weeklyData(), list = W.items.filter(x => x.d).map(x => ({id: 'need-' + slug(x.t), d: x.d, t: x.t, n: x.s, own: 'HIO Director', k: 'loop'})).concat(W.nx); dl('Weekly-update.eml', eml($('#wkTo').value, $('#wkCc').value, $('#wkSubj').value, weeklyHTML(W, 'mail'), icsOf(list, 'HIO weekly update')), 'message/rfc822'); $('#wkMsg').textContent = 'Email file downloaded. Open it, check it, and send.';};
   $('#wkSent').onclick = () => {const o = cst(); o.sent.push(ISO(Date.now()) > T ? ISO(Date.now()) : T); csave(o); $('#wkMsg').textContent = 'Logged as sent. Next week’s update shows only newer changes.';};
  });
@@ -1890,7 +1906,7 @@ function mailDlg(id, opt) {
    const txt = () => strip(d.body.replace(/<li>/g, '\n• ').replace(/<\/p>/g, '\n\n').replace(/<br>/g, '\n').replace(/<\/ul>/g, '\n')).replace(/\n{3,}/g, '\n\n').trim();
    $('#mCopy').onclick = () => copy(txt(), '#mMsg');
    $('#mSubj').onclick = () => copy(d.subj, '#mMsg');
-   $('#mOpen').onclick = () => {location.href = 'mailto:' + d.to + '?' + (d.cc ? 'cc=' + encodeURIComponent(d.cc) + '&' : '') + 'subject=' + encodeURIComponent(d.subj) + '&body=' + encodeURIComponent(txt());};
+   $('#mOpen').onclick = () => {{ const mb = document.createElement('p'); mb.className = 'mx-done'; mb.setAttribute('role', 'status'); mb.innerHTML = '<b>Your email app should open now.</b> If it does not, use Copy and paste it into your email. The email is sent only when you press Send there.'; const at = $('#mOpen').parentElement; document.querySelectorAll('.acts + .mx-done').forEach(z => z.remove()); at.after(mb);} location.href = 'mailto:' + d.to + '?' + (d.cc ? 'cc=' + encodeURIComponent(d.cc) + '&' : '') + 'subject=' + encodeURIComponent(d.subj) + '&body=' + encodeURIComponent(txt());};
    $('#mEml').onclick = () => {dl(slug(d.subj) + '.eml', emlNoIcs(d.to, d.cc, d.subj, d.body), 'message/rfc822'); $('#mMsg').textContent = 'Draft downloaded. Open it, check it, and send.';};
   }}, !!back$);
   lastOpen = () => {draw(); return null;};
@@ -2065,7 +2081,7 @@ function importCsv(text) {
 function render() {
  drawTeams(); setHash();
  const V = {week: vWeek, loop: vLoop, cal: vCal, sop: vSop}[S.tab];
- const m = $('#main'); m.innerHTML = pills() + (S.tab === 'week' && window.HIO_AUTO ? HIO_AUTO.ui.tvBanner(S.team, S.team === 'v' ? S.adv : S.team === 'o' ? S.stf : S.team === 's' ? S.sch : '', CS) : '') + (S.tab === 'week' && window.HIO_MSG ? HIO_MSG.ui.weekBanner(S.team) : '') + V() + (S.tab === 'week' && S.team === 's' && window.HIO_REC ? HIO_REC.ui.schoolShared(S.sch) : '');
+ const m = $('#main'); const TDV = subName() === 'To do'; m.innerHTML = (TDV ? '' : pills()) + (!TDV && S.tab === 'week' && window.HIO_AUTO ? HIO_AUTO.ui.tvBanner(S.team, S.team === 'v' ? S.adv : S.team === 'o' ? S.stf : S.team === 's' ? S.sch : '', CS) : '') + (!TDV && S.tab === 'week' && window.HIO_MSG ? HIO_MSG.ui.weekBanner(S.team) : '') + V() + (!TDV && S.tab === 'week' && S.team === 's' && window.HIO_REC ? HIO_REC.ui.schoolShared(S.sch) : '');
  $$('#main [data-pill]').forEach(b => b.onclick = () => {if (+b.dataset.pill !== S.sub[S.tab]) go(S.tab, +b.dataset.pill);});
  const ss = $('#pickSel'); if (ss) ss.onchange = () => show(() => {S[ss.dataset.k] = ss.value; LS.set('tv-' + ss.dataset.k, ss.value);});
  bindAgenda(m); bindSopLinks(m); bindMail(m);
@@ -2088,6 +2104,117 @@ function render() {
 }
 $('#csvIn').onchange = e => {const f = e.target.files[0]; if (!f) return; const r = new FileReader(); r.onload = () => {const g = window.HIO_GUARD && HIO_GUARD.rows(String(r.result).split(/\r?\n/)); if (g) {openDlg({t: 'Import from Excel', b: `<p><b style="color:#a51c30">${esc(g.note)}</b></p>`}); return;} const msg = importCsv(String(r.result)); render(); openDlg({t: 'Import from Excel', b: `<p>${msg}</p><p class="sub">Moved dates are in the change log and the next weekly update.</p>`});}; r.readAsText(f); e.target.value = '';};
 $('#asof').textContent = niceL(T).replace(/^\w+, /, '');
+/* ---------- To do: one list for each person. Mark done, see who has it next, undo. A finished step moves the real case, so the next person and the student see it too ---------- */
+const TDK = 'hio-todo-v1', CAK = 'hio-trk-case-actions';
+const jget = (k, d) => {try {return JSON.parse(LS.get(k)) || d;} catch (e) {return d;}}, tdLog = () => jget(TDK, []), tdSave = L => LS.set(TDK, JSON.stringify(L));
+const STU_SEES = ['We received your request', 'We have your documents', 'We checked your record', 'Your advisor is reviewing it', 'Your advisor is finishing it', 'Done'];
+const CSX = Object.fromEntries(CS.map(c => [c.id, c]));
+const actor = t => t === 'o' ? S.stf : t === 'v' ? S.adv : t === 's' ? S.sch + ' contact' : WHO[t];
+const fst = id => PE(id)[0], pos = n => n + '’s', tdTime = at => {const x = new Date(at), h = x.getHours(); return (h % 12 || 12) + ':' + String(x.getMinutes()).padStart(2, '0') + (h < 12 ? ' a.m.' : ' p.m.');};
+function tdSync() {const A = jget(CAK, {}); TV.cases.forEach(r => {const c = CSX[r[0]], a = A[r[0]]; if (c && a && a.sg != null) c.sg = a.sg;});}
+function caseTo(id, to, what, by) {const A = jget(CAK, {}), a = A[id] || (A[id] = {st: {}, log: []}); a.sg = to; a.cl = to === 5 ? T : ''; a.log.unshift({d: T, t: new Date().toISOString(), by, what, why: 'Marked done in Team views'}); LS.set(CAK, JSON.stringify(A)); CSX[id].sg = to;}
+const MDONE = ['answered', 'applied', 'held', 'closed', 'processed', 'confirmed'];
+const plural = (n, a, b) => n.toLocaleString() + ' ' + (n === 1 ? a : b || a + 's');
+/* what each team is asked to do, in the order a person would do it */
+function tdItems(team) {
+ tdSync(); const L = [], mine = c => team === 'o' ? c.ow === S.stf : c.ad === S.adv, inList = new Set();
+ const one = (c, o) => {inList.add(c.id); L.push(Object.assign({id: 'c-' + c.id + '-' + c.sg, pid: c.p, c, d: c.du, sub: c.t}, o));};
+ if (team === 'o') CS.filter(c => mine(c) && c.sg < 3).forEach(c => {const n = pname(c.p); one(c, c.sg === 0
+  ? {t: 'Collect the missing documents from ' + n, how: [`Open ${pos(fst(c.p))} page to see what is missing.`, 'They send it through that page, not by email.', 'Check that it is readable and up to date.'], to: 1, msg: 'The documents are in. Next for you: check the record.'}
+  : c.sg === 1 ? {t: 'Check the record of ' + n, how: ['Compare the name, birth date, program and dates with SEVIS.', 'Ask the School if something is different.', 'When everything matches, it is ready for the advisor.'], to: 3, own: c.ad, msg: c.ad + ' has it now.'}
+  : {t: 'Pass to the advisor: ' + n, how: ['The record is checked and complete.', 'Add a note if the advisor needs to know something.'], to: 3, own: c.ad, msg: c.ad + ' has it now.'});});
+ if (team === 'v') CS.filter(c => mine(c) && (c.sg === 3 || c.sg === 4)).forEach(c => {const n = pname(c.p); one(c, c.sg === 3
+  ? {t: 'Review and decide: ' + n, btn: 'Approve', how: ['Read the request and the documents.', 'Approve it, or send it back with the reason.', 'After you approve, one step is left for you: finish it in SEVIS.'], to: 4, back: 1, msg: 'Approved. Next for you: finish and sign it.'}
+  : {t: 'Finish and sign: ' + n, how: ['Issue or update the form in SEVIS, or file the petition.', 'Sign it, and send it from their HIO page.'], to: 5, msg: `Finished. ${fst(c.p)} can see it on their HIO page.`, fin: 1});});
+ if (team === 'dr') {
+  dispNeedDr().forEach(d => L.push({id: 'd-' + d.id, t: `Decide ${d.id}: $${d.amt.toLocaleString()}, ${d.payer}`, sub: d.reason + (d.note ? '. ' + d.note : ''), d: dispDue(d), sop: 'HIO-21', picks: [['Approve the credit', 'The Associate Director will issue the credit.'], ['Keep the charge', 'The Associate Director will tell the hospital.']], how: ['Read the reason and the recommendation.', 'Choose one. The Associate Director is told at once.'], mid: d.id === 'D-301' ? 'M-106' : ''}));
+  L.push({id: 'rota', t: 'Approve the on-call plan for the winter recess', sub: 'One advisor on the emergency line each week, Dec 24 to Jan 3', d: '2026-12-14', sop: 'HIO-04', btn: 'Approve', msg: 'Approved. The Associate Director and the advisors are told.', how: ['Federal dates do not pause while Harvard is closed.', 'One advisor and one backup are named for each week.'], mid: 'M-105'});
+  const f = ['OPT filing windows', 'Program end dates in the next 60 days', 'Spring SEVIS registration'].map(FED);
+  L.push({id: 'fed-1210', t: 'Read: where the federal dates stand', sub: f.map(x => `${x.n.replace(' in the next 60 days', '')} ${x.pc}%`).join(', '), d: '2026-12-11', btn: 'Mark as read', msg: 'Marked as read. The Associate Director can see it.', how: ['These dates never move.', 'Ask a question if a number looks low.'], tbl: () => listTable(['Federal date', 'Done', 'Date'], f.map(x => [esc(x.n), `<b>${x.dn.toLocaleString()} of ${x.c.toLocaleString()}</b>`, nice(x.d)]))});
+ }
+ if (team === 'ad') {
+  const late = CS.filter(c => c.sg < 5 && -days(c.du) > 30), stuck = CS.filter(c => c.sg === 3 && isLate(c)), rec = CS.filter(c => c.sg < 5 && c.du >= '2026-12-24' && c.du <= '2027-01-08');
+  L.push({id: 'ad-stuck', t: 'Help move requests that are late with an advisor', sub: plural(stuck.length, 'request'), d: T, sop: 'HIO-12', msg: 'Done. Each advisor sees their late requests first.', how: ['Ask each advisor what is in the way.', 'Offer a backup where someone is away.'], tbl: () => listTable(CASEH, caseRows(stuck))},
+   {id: 'ad-late', t: 'Agree on a new date for requests more than 30 days late', sub: plural(late.length, 'request'), d: '2026-12-11', sop: 'HIO-01', msg: 'Done. The new dates go in Friday’s update.', how: ['Start with the oldest.', 'Agree on a date with the owner, and tell the student.'], tbl: () => listTable(CASEH, caseRows(late))},
+   {id: 'ad-week', t: 'Send the weekly update to the Director', sub: 'Three lines: what is done, what is late, what needs a decision', d: '2026-12-11', sop: 'HIO-01', msg: 'Sent. The Director has it.', how: ['Open Team update, then Weekly update.', 'Check the numbers, then send it by 3 p.m.']},
+   {id: 'ad-rec', t: 'Share the list of requests due during the recess', sub: `${plural(rec.length, 'request')}, to finish by Dec 23`, d: '2026-12-14', sop: 'HIO-04', msg: 'Done. Each person sees their own part.', how: ['Each owner gets their own list.', 'What cannot be finished goes to the on-call advisor.'], tbl: () => listTable(CASEH, caseRows(rec))});
+ }
+ if (team === 's') {
+  const D = TV.deadlines.filter(d => d.s === S.sch), dl = n => D.find(d => d.n === n), k = '-' + S.sch, rg = dl('Spring SEVIS registration'), en = dl('Program end dates in the next 60 days'), ms = CS.filter(c => c.s === S.sch && c.sg === 0), sc = CS.filter(c => c.s === S.sch && c.sg < 5 && c.t === 'J-1 extension');
+  if (rg && rg.cnt > rg.done) L.push({id: 's-reg' + k, t: 'Confirm spring enrollment', sub: `${plural(rg.cnt - rg.done, 'student')} still to confirm`, d: '2027-01-08', sop: 'HIO-05', tell: 1, msg: 'HIO Operations is told, and will check the list.', how: ['Use the School template. Program codes are in a drop-down list.', 'Send one file. HIO checks it the same day.'], mid: 'M-108'});
+  if (en && en.cnt > en.done) L.push({id: 's-end' + k, t: 'Confirm program end dates', sub: `${plural(en.cnt - en.done, 'person', 'people')} finish in the next 60 days`, d: '2026-12-23', sop: 'HIO-17', tell: 1, msg: 'HIO Operations is told.', how: ['Is the end date right? Confirm it.', 'More time needed? The student starts the extension form.'], tbl: () => listTable(CASEH, caseRows(CS.filter(c => c.s === S.sch && c.sg < 5 && /extension|End of program/.test(c.t))))});
+  if (ms.length) L.push({id: 's-doc' + k, t: 'Send what HIO still needs from the School', sub: plural(ms.length, 'request') + ' waiting for documents', d: '2026-12-17', sop: 'HIO-09', tell: 1, msg: 'HIO Operations is told, and will check them.', how: ['Open the list to see who is waiting.', 'Send only the missing item.'], tbl: () => listTable(CASEH, caseRows(ms))});
+  if (sc.length) L.push({id: 's-sch' + k, t: 'Confirm which scholars are staying', sub: plural(sc.length, 'extension'), d: '2026-12-18', sop: 'HIO-19', tell: 1, msg: 'HIO Operations is told.', how: ['Ask the department to confirm or extend.', 'The new date and funding go in the same request.'], tbl: () => listTable(CASEH, caseRows(sc))});
+ }
+ const own = new Set(L.map(x => x.mid).filter(Boolean)), G = tdLog(), gone = new Set(G.filter(x => !x.case).map(x => x.x));
+ const M = !window.HIO_MSG ? [] : HIO_MSG.forTeam(team).filter(m => m.to === team && !MDONE.includes(m.st) && !own.has(m.id) && !(m.case && inList.has(m.case) && /review|handoff/.test(m.kind)) && !(team === 'dr' && /approve|decide/.test(m.kind))).map(m => ({id: 'm-' + m.id, m, pid: m.pid || '', d: m.due || '', t: m.from === 'stu' ? `${pname(m.pid)}: ${(/^[A-Z][a-z]/.test(m.subj) ? m.subj.charAt(0).toLowerCase() + m.subj.slice(1) : m.subj).replace(/\bj-1\b/g, 'J-1')}` : m.subj + (m.pid && !m.subj.includes(PE(m.pid)[1]) ? ': ' + pname(m.pid) : ''), sub: `From ${m.from === 'stu' ? 'a student or scholar' : WHO[m.from] || m.from}`, btn: m.kind === 'update' ? 'Mark as read' : '', msg: m.from === 'stu' ? `Done. ${fst(m.pid)} can see it on their HIO page.` : `Done. ${WHO[m.from] || 'The sender'} can see it.`}));
+ return M.concat(L.filter(x => !gone.has(x.id))).sort((a, b) => (a.d || '9').localeCompare(b.d || '9'));
+}
+const tdDue = d => !d ? '' : days(d) < 0 ? `<em class="late">${plural(-days(d), 'day')} late</em>` : days(d) === 0 ? '<em class="late">Due today</em>' : `<span>Due <b>${nice(d)}</b></span>`;
+const stuA = (pid, t) => pid ? `<a class="td-s" href="index.html?me=${encodeURIComponent(pid)}" target="_blank" rel="noopener">${t || `See ${esc(pos(fst(pid)))} page`} ↗</a>` : '';
+const tdBtn = (x, big) => x.picks ? x.picks.map((p, i) => `<button type="button" class="btn${i ? ' ghost' : ''}" data-td-pick="${i}" data-td="${x.id}">${p[0]}</button>`).join('') : `<button type="button" class="btn" data-td-do data-td="${x.id}">${x.btn || 'Mark done'}</button>`;
+const tdRow = x => `<li class="td" id="td-${x.id}"><div class="td-b"><b>${esc(x.t)}</b><span>${esc(x.sub)}</span><span class="td-l">${tdDue(x.d)}${stuA(x.pid)}</span></div><div class="td-a"><button type="button" class="btn ghost" data-td-open data-td="${x.id}">${x.picks ? 'Decide' : 'Open'}</button>${x.picks ? '' : tdBtn(x)}</div></li>`;
+const tdDone = g => {const c = g.case && CSX[g.case]; return `<li class="td ok" id="td-${g.x}"><i aria-hidden="true">✓</i><div class="td-b"><b>${esc(g.t)}</b><span><b>${esc(g.pick || (g.read ? 'Read' : 'Done'))}</b> by ${esc(g.by)} at ${tdTime(g.at)} ${esc(g.msg)}</span>${g.pid && c ? `<span class="td-l">${esc(fst(g.pid))} now sees “${STU_SEES[c.sg]}”. ${stuA(g.pid)}</span>` : g.pid ? `<span class="td-l">${stuA(g.pid)}</span>` : ''}</div>${!c || c.sg === g.to ? `<div class="td-a"><button type="button" class="btn ghost" data-td-undo="${g.id}">Undo</button></div>` : ''}</li>`;};
+function tdWait(team) {
+ const by = actor(team), R = [];
+ tdLog().filter(g => g.by === by && g.own && g.case).forEach(g => {const c = CSX[g.case]; if (!c) return; R.push(c.sg === 5 ? [1, g.t.split(': ').pop().replace(/^Check the record of /, ''), c.t, `Finished by ${g.own}`] : c.sg > g.to ? [1, pname(c.p), c.t, `Approved by ${g.own}. Signing is next`] : c.sg < g.to ? [2, pname(c.p), c.t, 'Sent back to you. It is on your list'] : [0, pname(c.p), c.t, `With ${g.own} since ${tdTime(g.at)}`]);});
+ (window.HIO_MSG ? HIO_MSG.forTeam(team).filter(m => m.from === team) : []).forEach(m => {const dn = MDONE.includes(m.st), last = m.thread[m.thread.length - 1] || {}, who = m.to === 'stu' ? pname(m.pid) : m.to === 'hosp' ? 'Affiliated hospital' : WHO[m.to] || m.to; R.push([dn ? 1 : 0, m.subj, 'You asked ' + who, dn ? (m.doneBy ? `Done by ${m.doneBy}` : 'Answered') + (last.by && last.by !== team && last.by !== 'sys' ? `: “${last.t.slice(0, 90)}${last.t.length > 90 ? '…' : ''}”` : '') : `No answer yet${m.due ? `. Due ${nice(m.due)}` : ''}`]);});
+ R.sort((a, b) => (b[0] === 2) - (a[0] === 2) || a[0] - b[0]);
+ return R.length ? `<ul class="td-w">${R.map(r => `<li class="${r[0] === 1 ? 'ok' : r[0] === 2 ? 'bk' : ''}"><b>${esc(r[1])}</b><span>${esc(r[2])}</span><em>${r[0] === 1 ? '✓ ' : ''}${esc(r[3])}</em></li>`).join('')}</ul>` : '<p class="sub">Nothing. When you pass something on, you can follow it here.</p>';
+}
+let TDN = 8, TDL = [], TDQ = false;
+const tdMine = team => {const by = actor(team); return tdLog().filter(g => g.by === by).reverse();};
+function vTodo() {
+ const team = S.team, L = TDL = tdItems(team), D = tdMine(team), late = L.filter(x => x.d && days(x.d) < 0).length, sh = L.slice(0, TDN);
+ const old = subsOf('week', team).slice(0, 3);
+ return `<div class="td-h"><h2>To do</h2>${secPicker()}<p id="tdN">${tdCount(L.length, late, D.length)}</p></div>
+ <ul class="td-u" id="tdU">${sh.length ? sh.map(tdRow).join('') : '<li class="td none"><div class="td-b"><b>All done</b><span>New work appears here.</span></div></li>'}</ul>${L.length > TDN ? `<p class="td-m"><button type="button" class="btn ghost" data-td-more>Show ${Math.min(10, L.length - TDN)} more</button><span>${L.length - TDN} more, in order of date</span></p>` : ''}
+ <h2>Waiting for someone else</h2><div id="tdW">${tdWait(team)}</div><h2>Done today</h2><ul class="td-u" id="tdD">${D.length ? D.map(tdDone).join('').replace(/ id="td-/g, ' data-i="') : '<li class="td none"><div class="td-b"><span>Nothing yet. Each finished item is kept here, with who did it and when.</span></div></li>'}</ul>
+ <p class="td-o">Also for this team: ${old.map((s, i) => `<button type="button" data-td-old="${i}">${esc(s)}</button>`).join('')}</p>`;
+}
+const tdCount = (n, late, dn) => `<b>${n}</b> to do${late ? `, <b class="late">${late} late</b>` : ''}. <b>${dn}</b> done today.`;
+function tdFin(x, pick, why) {   // one place where everything is finished
+ const team = S.team, by = actor(team), at = new Date().toISOString(), g = {id: x.id + '-' + Date.now(), x: x.id, t: x.t, by, at, msg: x.msg || '', pid: x.pid || '', team}; TDQ = true;
+ if (x.c) {const to = pick === 'back' ? x.back : x.to; g.case = x.c.id; g.from = x.c.sg; g.to = to; if (pick === 'back') {g.pick = 'Sent back'; g.own = x.c.ow; g.msg = `${x.c.ow} has it now. Reason: ${why}`;} else {g.own = x.own || ''; if (x.btn === 'Approve') g.pick = 'Approved';} caseTo(x.c.id, to, pick === 'back' ? 'Sent back: ' + why : x.t, by); if (window.HIO_MSG) HIO_MSG.all().filter(m => m.case === x.c.id && m.to === team && /review|handoff/.test(m.kind) && !MDONE.includes(m.st)).forEach(m => {HIO_MSG.patch(m.id, {st: 'answered', doneBy: by}); (g.mids = g.mids || []).push([m.id, m.st]);});}
+ else if (x.picks) {g.pick = x.picks[pick][0]; g.msg = x.picks[pick][1];} else if (x.btn) {g.read = /read/.test(x.btn); if (!g.read) g.pick = 'Approved';}
+ const md = x.m ? x.m.id : x.mid, m = md && window.HIO_MSG && HIO_MSG.get(md);
+ if (m && !MDONE.includes(m.st)) {(g.mids = g.mids || []).push([m.id, m.st]); const st = m.from === 'stu' && HIO_MSG.lifeOf(m) ? {st: 'processed', procOn: T} : {st: 'answered'}; st.doneBy = by; if (g.pick) HIO_MSG.reply(m.id, team, g.pick + '.', st); else if (why) HIO_MSG.reply(m.id, team, why, st); else HIO_MSG.patch(m.id, st);}
+ if (x.tell && window.HIO_MSG) {const n = HIO_MSG.add({from: 's', to: 'o', kind: 'update', subj: `${S.sch}: ${x.t.charAt(0).toLowerCase() + x.t.slice(1)}, done`, body: `${x.sub}. The School marked this done.`, sch: S.sch, due: addW(T, 1), need: 1}); if (n) g.tid = n.id;}
+ tdSave(tdLog().concat(g)); TDQ = false; return g;
+}
+function tdUndo(id) {
+ const L = tdLog(), g = L.find(z => z.id === id); if (!g) return; TDQ = true;
+ if (g.case) caseTo(g.case, g.from, 'Undone: ' + g.t, g.by); (g.mids || []).forEach(([m, st]) => HIO_MSG.patch(m, {st, doneBy: '', procOn: ''})); if (g.tid) HIO_MSG.patch(g.tid, {st: 'held'});
+ tdSave(L.filter(z => z.id !== id)); TDQ = false;
+}
+const tdKeep = f => {const y = scrollY; f(); scrollTo(0, y);};
+function tdAfter(x, g) {   // the row stays in place and says what happened
+ const li = document.getElementById('td-' + x.id); if (li && li.closest('#tdU')) {li.outerHTML = tdDone(g); TDL = TDL.filter(z => z.id !== x.id); const n = $('#tdN'); if (n) n.innerHTML = tdCount(TDL.length, TDL.filter(z => z.d && days(z.d) < 0).length, tdMine(S.team).length); $('#tdW').innerHTML = tdWait(S.team); $('#tdD').innerHTML = tdMine(S.team).map(tdDone).join('').replace(/ id="td-/g, ' data-i="'); drawTeams(); const b = document.querySelector(`#td-${CSS.escape(x.id)} [data-td-undo]`); if (b) b.focus({preventScroll: true});} else tdKeep(render);
+}
+function tdOpen(x) {
+ const c = x.c, m = x.m, toS = {o: [['v', 'the advisor'], ['stu', 'the student'], ['s', 'the School'], ['ad', 'the Associate Director']], v: [['o', 'Operations'], ['stu', 'the student'], ['ad', 'the Associate Director']], dr: [['ad', 'the Associate Director']], ad: [['dr', 'the Director'], ['v', 'the advisors'], ['o', 'Operations']], s: [['o', 'HIO Operations'], ['ad', 'the Associate Director']]}[S.team].filter(z => z[0] !== 'stu' || x.pid);
+ openDlg({t: x.t, s: esc(x.sub), b: `<p class="td-l big">${tdDue(x.d)}${stuA(x.pid)}</p>
+  ${m ? `<div class="td-q">${m.thread.filter(z => z.by !== 'sys').map(z => `<p><b>${esc(z.by === 'stu' ? fst(m.pid) : z.by === S.team ? 'You' : WHO[z.by] || z.by)}</b> ${esc(z.t)}</p>`).join('')}${m.file ? `<p>File: <b>${esc(m.file)}</b></p>` : ''}</div>` : ''}${x.how ? `<ol class="td-how">${x.how.map(h => `<li>${h}</li>`).join('')}</ol>` : ''}
+  <div class="td-f"><h3>${m && m.kind !== 'update' ? 'Your answer' : 'Question or note'}</h3>${m ? '' : `<label class="td-to">To <select id="tdTo">${toS.map(z => `<option value="${z[0]}">${z[1]}</option>`).join('')}</select></label>`}<textarea id="tdMsg" rows="3" aria-label="Message"></textarea><p><button type="button" class="btn ghost" id="tdSend">${m ? 'Send answer and mark done' : 'Send'}</button><span id="tdSt" role="status"></span></p></div>
+  ${x.back != null ? `<details class="td-bk"><summary>Send it back instead</summary><label>What is missing or wrong?<textarea id="tdWhy" rows="2"></textarea></label><p><button type="button" class="btn ghost" id="tdBack">Send back to ${esc(c.ow)}</button><span id="tdSt2" role="status"></span></p></details>` : ''}
+  ${x.tbl ? `<details class="td-bk"><summary>See the list</summary>${x.tbl()}</details>` : ''}<div class="td-ft">${tdBtn(x)}${x.sop ? sopBtn(x.sop) : ''}</div>`,
+  after: () => {
+   $('#tdSend').onclick = () => {const v = $('#tdMsg').value.trim(), st = $('#tdSt'); if (!v) {st.textContent = 'Write something first.'; $('#tdMsg').focus(); return;}
+    if (m) {const g = tdFin(x, null, v); dlg.close(); return tdAfter(x, g);}
+    const to = $('#tdTo'), lab = to.selectedOptions[0].text; TDQ = true; HIO_MSG.add({from: S.team, to: to.value, kind: 'ask', subj: c ? `About ${pname(c.p)}, ${c.t}` : x.t, body: v, case: c ? c.id : '', pid: x.pid || '', ctype: c ? c.t : '', sch: c ? c.s : S.team === 's' ? S.sch : '', due: addW(T, 1), need: 1}); TDQ = false; $('#tdMsg').value = ''; st.innerHTML = `<b class="okc">✓ Sent to ${esc(lab)} at ${tdTime(new Date())}</b> The answer will show under “Waiting for someone else”.`; const w = $('#tdW'); if (w) w.innerHTML = tdWait(S.team);};
+   const bk = $('#tdBack'); if (bk) bk.onclick = () => {const v = $('#tdWhy').value.trim(); if (!v) {$('#tdSt2').textContent = 'Please add the reason.'; $('#tdWhy').focus(); return;} const g = tdFin(x, 'back', v); dlg.close(); tdAfter(x, g);};
+  }});
+}
+document.addEventListener('click', e => {
+ const q = s => e.target.closest(s); let b;
+ if (b = q('[data-td-more]')) {TDN += 10; return tdKeep(render);}
+ if (b = q('[data-td-old]')) return go('week', +b.dataset.tdOld);
+ if (b = q('[data-td-undo]')) {const id = b.dataset.tdUndo; tdUndo(id); return tdKeep(render);}
+ if (!(b = q('[data-td]'))) return; const x = TDL.find(z => z.id === b.dataset.td); if (!x) return;
+ if (b.hasAttribute('data-td-open')) return tdOpen(x);
+ const g = tdFin(x, b.dataset.tdPick != null ? +b.dataset.tdPick : null); if (dlg.open) dlg.close(); tdAfter(x, g);
+});
+addEventListener('storage', e => {if (/^hio-/.test(e.key || '')) tdKeep(render);});
 /* ---------- messages inside the platform (messages.js) and records and access (records.js) ---------- */
 if (window.HIO_REC) HIO_REC.apply(CS);   // the Associate Director's logged changes, replayed on these records
 if (window.HIO_AUTO) HIO_AUTO.attach(CS);   // while someone is out, their open cases sit with their backup
@@ -2105,7 +2232,7 @@ if (window.HIO_MSG) {
   return true;
  });
  HIO_MSG.setNote(k => k === 'dr' || k === 'ad' ? 'You see <b>every message</b>, including other teams’ (below), for oversight.' : `You see messages on <b>${esc(k === 'v' ? S.adv : k === 'o' ? S.stf : S.sch)}</b>’s own assignments. When a case is reassigned, its messages move with it.`);
- addEventListener('hio-msg', () => {if (S.tab === 'week' || subName() === 'Messages') {const y = scrollY; render(); scrollTo(0, y);}});
+ addEventListener('hio-msg', () => {if (TDQ) return; if (S.tab === 'week' || subName() === 'Messages') {const y = scrollY; render(); scrollTo(0, y);}});
 }
 addEventListener('hio-rec', () => {const y = scrollY; render(); scrollTo(0, y);});
 addEventListener('hio-auto', () => {const y = scrollY; render(); scrollTo(0, y);});
@@ -2520,7 +2647,7 @@ addEventListener('hio-auto', () => {const y = scrollY; render(); scrollTo(0, y);
   const scan = t => { const s = String(t || ''); return RULES.filter(([rx]) => rx.test(s)).map(r => r[1]); };
   const NOTE = h => `This demo takes synthetic data only. Remove ${h.join(' and ')}.`;
   const TEXT = 'input:not([type]),input[type=text],input[type=search],input[type=email],textarea';
-  const mark = el => { const h = scan(el.value); let n = el.nextElementSibling && el.nextElementSibling.classList.contains('hg-warn') ? el.nextElementSibling : null;
+  const mark = el => { if (el.closest('.fm-q')) return [];   /* a guided form checks its own answers, and they stay in this browser */ const h = scan(el.value); let n = el.nextElementSibling && el.nextElementSibling.classList.contains('hg-warn') ? el.nextElementSibling : null;
     if (h.length) { el.setAttribute('data-guard-bad', '1'); el.setAttribute('aria-invalid', 'true'); if (!n) { n = document.createElement('span'); n.className = 'hg-warn'; n.setAttribute('role', 'alert'); el.after(n); } n.textContent = NOTE(h); }
     else { el.removeAttribute('data-guard-bad'); el.removeAttribute('aria-invalid'); if (n) n.remove(); } return h; };
   document.addEventListener('input', e => { if (e.target.matches && e.target.matches(TEXT)) mark(e.target); }, true);
@@ -3275,5 +3402,6 @@ body.fm-wide .stu-hello{display:none}.fm-in h2{font-size:28px;color:#13243b;marg
 .fm-tell{list-style:disc;padding-left:24px;columns:2;column-gap:40px}.fm-tell li{padding:3px 0;break-inside:avoid}.fm-pv{color:#4a4437;border-left:5px solid #e9c46a;padding:4px 0 4px 16px;max-width:64ch}
 @media(max-width:1020px){.fm-g,.fm-g.rev{grid-template-columns:minmax(0,1fr)}.fm-p{position:static}.fm-pp{max-height:none}.hh{grid-template-columns:1fr;gap:18px}.hh-r{margin-left:20px}.hh-r::before{display:none}}
 @media(max-width:600px){.stu-main{padding:18px 14px 50px}.stu-hello h1{font-size:28px}.fm-s{padding:20px 17px}.fm-fs{grid-template-columns:1fr}.fm-f.half{grid-column:1/-1}.fm-rail{flex-wrap:nowrap;overflow-x:auto}.fm-rail button{white-space:nowrap}.fm-sv{display:none}.fm-tell{columns:1}.w-l{font-size:15px}.stu-tabs button{padding:9px 10px;font-size:17px}.fm-an dl{grid-template-columns:1fr}.fm-an dd{margin-bottom:6px}}
+.fm-nav{position:sticky;bottom:0;background:var(--sheet);margin:24px -32px -26px!important;padding:14px 32px 18px;border-top:1px solid #e3d8c0;align-items:center;flex-wrap:wrap;z-index:3}.fm-nav .ghost{order:-1}.fm-nm{margin:0;color:#a51c30;font-weight:700;font-size:17px}.fm-pr{background:#fdf3cf;padding:9px 14px;font-size:16px;margin:-6px 0 20px!important}@media(max-width:600px){.fm-nav{margin:22px -17px -20px!important;padding:12px 17px 16px}}
 </style></body>
 </html>
