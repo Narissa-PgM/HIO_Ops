@@ -1,8 +1,13 @@
 # HIO Operations and Administration · work sample
 
-**The site opens with a short video.** One invented student has two majors, and her form shows one. The Program list, School file check, Nightly compare and Held forms pages (index.html#reg, #files, #match, #held) show how that is prevented, found and fixed. What it runs on (index.html#arch) shows the data architecture, its protection and its cost. Student pages (index.html?me=H4260&tab=forms) have guided forms for family, extensions and OPT dates: each answer is checked, and the finished form prints in the field order of HIO’s own form. My family shows one household with linked records. "See all the tools" opens the 39 working pages (index.html#exec).
+**The site opens with a short video.** One invented student has two majors, and her form shows one. The Program list, School file check, Nightly compare and Held forms pages (index.html#reg, #files, #match, #held) show how that is prevented, found and fixed. What it runs on (index.html#arch) shows the data architecture, its protection and its cost. Student pages (index.html?me=H3293&tab=forms) have guided forms for family, extensions and OPT dates: each answer is checked, and the finished form prints in the field order of HIO’s own form. My family shows one household with linked records. "See all the tools" opens the 39 working pages (index.html#exec).
 
 Work sample by Narissara Khomkhai for the Harvard International Office **Associate Director of Operations & Administration** application (Requisition 004436SR).
+
+## December 29, 2026: the brief
+
+- *The brief* is one page: twelve responsibilities, one idea and one bar each. A line opens a short example. *All the details* holds the working pages.
+- OPT, program ending and SEVIS registration each have a name list with School filter, search and Excel export. Every bar shows the number written beside it.
 
 ## December 29, 2026: fewer layers
 
