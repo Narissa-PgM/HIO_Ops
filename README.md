@@ -4,6 +4,15 @@
 
 Work sample by Narissara Khomkhai for the Harvard International Office **Associate Director of Operations & Administration** application (Requisition 004436SR).
 
+## December 31, 2026: how it learns, with approval
+
+- New panel on the *Agent desk* (index.html#agent): people's corrections become a suggestion, both rules run on the same 24 invented cases, and a named person decides. Six steps: record, notice, suggest, test, decide, watch.
+- Three suggestions end in three ways. *Remind Schools earlier* passes and waits for a person. *Stop the second reminder* fails, because small Schools would answer late. *Send short messages without asking* is not allowed, because the system may not suggest a change to its own limits.
+- An approved rule changes the date the agent uses for its follow-ups. If the next results fall below the old rule's record, the old rule comes back by itself. One click also brings it back.
+- This is supervised improvement with written rules. It is not a model that trains itself, and it calls no AI service. Everything is forgotten when the page closes.
+- The self-test now has 44 checks, all passed: 32 for the agent and 12 for the limits on learning.
+- Corrected: after January 25, the agent's letters to Schools asked for lists by a date that had passed. They now give five working days, or the last day before the federal date.
+
 ## December 31, 2026: today's date, and how the platform works
 
 - The site runs on **today's date** in Boston, not a fixed one. Late counts, due dates, holidays, messages, bills and forecasts are worked out from it each time a page opens. The invented records move with the date. Real dates do not: February 24, holidays, published rules and the day each source was checked.
