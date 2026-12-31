@@ -65,7 +65,7 @@ window.HIO_BY = (() => {
   /* who a message is for: client correspondence (the student or scholar is a party) or internal (staff only) */
   const isClient = m => m.from === 'stu' || m.to === 'stu';
   function risk(m, today = TODAY) {
-    if (DONE.includes(m.st)) return {k: 'done', t: m.rep ? 'Replaced by a newer copy' : m.st === 'held' ? 'Held as a repeat' : m.st === 'applied' || m.st === 'closed' ? 'Closed' : 'Answered', email: false, why: ''};
+    if (DONE.includes(m.st)) return {k: 'done', t: m.ret ? 'Sent back, waiting for a new copy' : m.rep ? 'Replaced by a newer copy' : m.st === 'held' ? 'Held as a repeat' : m.st === 'applied' || m.st === 'closed' ? 'Closed' : 'Answered', email: false, why: ''};
     if (m.st === 'processed' || m.st === 'confirmed') return {k: 'done', t: LIFE_T[m.st], email: false, why: ''};
     if (m.ext) return {k: 'ext', t: 'Outside the platform', email: true, why: `${WHO[m.to] || 'This contact'} has no access to the platform, so email is the route. Keep the reply in the case here.`};
     if (!m.due) return {k: 'ok', t: 'On track', email: false, why: 'No due date. Stays in the platform.'};
@@ -102,6 +102,7 @@ window.HIO_BY = (() => {
         if (['received', 'review', 'validated'].includes(dup.st)) { const u = s.upd[dup.id] || (s.upd[dup.id] = {}); u.st = 'held'; u.rep = msg.id; (u.more = u.more || []).push({by: 'sys', at: TODAY, t: `Replaced by a newer copy (${msg.id}).`}); }
       } else if (dup) { msg.st = 'held'; msg.thread.push({by: 'sys', at: TODAY, t: `Held: this document already arrived on ${nice(dup.sent)} (${dup.id}). No action needed.`}); }
     }
+    if (msg.kind === 'doc') all().filter(x => x.ret && x.pid === msg.pid && x.doc === msg.doc && (x.case || '') === (msg.case || '')).forEach(x => { const u = s.upd[x.id]; u.ret = ''; u.rep = msg.id; });
     s.add.push(msg); save(s); fire(); return msg;
   }
   const reset = () => { try { localStorage.removeItem(KEY); } catch (e) {} fire(); };
@@ -215,12 +216,12 @@ window.HIO_BY = (() => {
     const cli = isClient(m), life = !!lifeOf(m), staff = viewer !== 'stu';
     const canAct = staff && !DONE.includes(m.st);
     const em = r.email && staff && (m.from === viewer || m.ext || m.from === 'stu') ? emailFor(m, viewer) : null;   // the person waiting may email; the person who owes the answer answers here
-    const stuSt = () => { const L = lifeOf(m); return m.rep ? 'Replaced by your newer copy' : m.st === 'held' ? 'Already received, nothing to do' : m.st === 'answered' ? 'Answered' : !L || L === 'received' ? 'Received' : ['review', 'validated', 'approval'].includes(L) ? 'Being checked' : L === 'processed' ? 'Updated on your record' : 'Done'; };
+    const stuSt = () => { const L = lifeOf(m); return m.ret ? 'Please send a new copy' : m.rep ? 'Replaced by your newer copy' : m.st === 'held' ? 'Already received, nothing to do' : m.st === 'answered' ? 'Answered' : !L || L === 'received' ? 'Received' : ['review', 'validated', 'approval'].includes(L) ? 'Being checked' : L === 'processed' ? 'Updated on your record' : 'Done'; };
     return `<div class="mx-wrap">${staff ? `<p style="margin:0 0 6px">${chip(r)} <span class="mx-note">${E(KIND[m.kind] || 'Message')} · ${E(WHO[m.from] || m.from)} → ${E(WHO[m.to] || m.to)} · sent ${nice(m.sent)}${m.due ? ` · <b>due ${nice(m.due)}</b>` : ''}</span>${cli ? '<span class="mx-aud cli">Client correspondence</span>' : '<span class="mx-aud int">Internal: staff only</span>'}</p>`
         : `<p style="margin:0 0 6px"><span class="mx-r mx-ok">${E(stuSt())}</span> <span class="mx-note">${E(KIND[m.kind] || 'Message')} · sent ${nice(m.sent)}</span></p>`}
       ${staff && ['answered', 'processed', 'confirmed', 'closed', 'applied'].includes(m.st) ? `<p class="mx-done"><b>✓ Done</b>${m.doneBy ? ` by ${E(m.doneBy)}` : ''}. ${E(WHO[m.from] || (m.from === 'stu' ? pn(m) : m.from))} can see it.</p>` : ''}${meta(m) ? `<p style="margin:0 0 6px">${meta(m)}</p>` : ''}
       ${!staff ? '' : r.why && !life ? `<div class="mx-why k-${r.k}">${r.why}</div>` : r.why && life && !['processed', 'confirmed', 'closed'].includes(lifeOf(m)) ? `<div class="mx-why k-${r.k}">${r.why}</div>` : ''}
-      ${m.kind === 'doc' ? `<p class="mx-note">Document: <b>${E(m.doc)}</b>${m.file ? ` · file <b>${E(m.file)}</b>` : ' · <b style="color:#a51c30">no file attached</b>'}. Sent through the HIO page, so it never sat in an inbox.${m.up && staff ? `<br><b>${m.case ? 'Filed on' : 'Waiting in Intake until Operations opens'} ${m.case ? `case ${E(m.case)}` : 'a case'}</b>, in HIO’s own case system. Sent at ${E(m.tm)}, ${Math.max(1, Math.round(m.size / 1024))} KB. Work sample: the file itself stayed on the sender’s computer.` : ''}</p>${m.form ? `<p><button type="button" class="mx-btn" data-fm-open="${m.id}">Open the finished form</button></p>` : ''}` : ''}
+      ${m.kind === 'doc' ? `<p class="mx-note">Document: <b>${E(m.doc)}</b>${m.file ? ` · file <b>${E(m.file)}</b>` : ' · <b style="color:#a51c30">no file attached</b>'}. Sent through the HIO page, so it never sat in an inbox.${m.up && staff ? `<br><b>${m.case ? 'Filed on' : 'Waiting in Intake until Operations opens'} ${m.case ? `case ${E(m.case)}` : 'a case'}</b>, in HIO’s own case system. Sent at ${E(m.tm)}, ${Math.max(1, Math.round(m.size / 1024))} KB.` : ''}</p>${window.HIO_FILE ? HIO_FILE.card(m, viewer) : ''}${m.form ? `<p><button type="button" class="mx-btn" data-fm-open="${m.id}">Open the finished form</button></p>` : ''}` : ''}
       ${m.kind === 'addr' && m.addr ? `<p class="mx-note">New U.S. address from <b>${nice(m.moved)}</b>: ${E(m.addr)}. Reported within 10 days of the move: <b>${m.moved && workBetween(m.moved, m.sent) <= 10 ? 'yes' : 'check'}</b>.</p>` : ''}
       ${m.kind === 'travel' && m.leave ? `<p class="mx-note">Leaving <b>${nice(m.leave)}</b>, back <b>${nice(m.back)}</b>${m.dest ? `, to ${E(m.dest)}` : ''}. Travel signatures take 5 to 7 business days and stop at noon Dec 24.</p>` : ''}
       ${lifeHTML(m, viewer)}
@@ -281,14 +282,14 @@ window.HIO_BY = (() => {
     const mine = forStudent(ctx.pid).sort((a, b) => b.sent.localeCompare(a.sent) || b.id.localeCompare(a.id));
     const docs = ctx.cases.flatMap(c => c.need.map(d => ({c, d, s: docState(c.id)[d]}))).filter(x => !x.s || x.s.st === 'held');
     const unread = mine.filter(m => m.thread.some(t => t.by !== 'stu' && t.by !== 'sys') && !m.stuRead).length;
-    const stTxt = m => { const L = lifeOf(m); if (m.rep) return 'Replaced by your newer copy'; if (m.st === 'held') return 'Already received, nothing to do'; if (m.st === 'answered') return 'Answered';
+    const stTxt = m => { const L = lifeOf(m); if (m.ret) return 'Please send a new copy'; if (m.rep) return 'Replaced by your newer copy'; if (m.st === 'held') return 'Already received, nothing to do'; if (m.st === 'answered') return 'Answered';
       return !L ? 'Received' : L === 'received' ? 'Received' : ['review', 'validated', 'approval'].includes(L) ? 'Being checked' : L === 'processed' ? 'Updated on your record' : 'Done: on your record'; };
-    const stK = m => { const L = lifeOf(m); return m.st === 'held' ? 'done' : m.st === 'answered' || ['processed', 'confirmed', 'closed'].includes(L) ? 'ok' : 'tight'; };
+    const stK = m => { const L = lifeOf(m); return m.ret ? 'delay' : m.st === 'held' ? 'done' : m.st === 'answered' || ['processed', 'confirmed', 'closed'].includes(L) ? 'ok' : 'tight'; };
     return `<div class="mx-wrap">
       <p class="mx-note" style="background:#fbf3e4;border:1px solid #ead8b5;border-radius:8px;padding:6px 10px"><b>Synthetic demonstration only.</b> Do not upload actual student, scholar, immigration or confidential institutional information.</p>
       <div class="mx-rule"><span>🔒 <b>Send everything here, not by email.</b> It goes straight to your request. We reply here too; an email only tells you a reply is waiting if a date is at risk. You see your own messages with HIO, never staff notes.</span></div>
       <h3 id="mxs-docs">Documents we still need</h3>
-      ${docs.length ? `<div class="mx-list">${docs.map((x, i) => `<div class="mx-row" style="cursor:default;grid-template-columns:1fr auto"><span><b>${E(x.d)}</b><small>For your ${E(HIO_BY.lc(x.c.t))} request (${E(x.c.id)})${x.c.by ? ` · please send by <b>${nice(x.c.by)}</b>` : ''}</small></span><span class="mx-acts" style="margin:0"><label class="mx-btn ghost" style="cursor:pointer">Choose file<input type="file" accept=".pdf,.jpg,.jpeg,.png" data-mxfile="${i}" style="display:none"></label><span class="mx-note" data-mxfn="${i}">No file chosen</span><button type="button" class="mx-btn" data-mxdoc="${i}">Send</button></span></div>`).join('')}</div>
+      ${docs.length ? `<div class="mx-list">${docs.map((x, i) => `<div class="mx-row" style="cursor:default;grid-template-columns:1fr auto"><span><b>${E(x.d)}</b><small>For your ${E(HIO_BY.lc(x.c.t))} request (${E(x.c.id)})${x.c.by ? ` · please send by <b>${nice(x.c.by)}</b>` : ''}</small></span><span class="mx-acts" style="margin:0">${window.HIO_FILE && HIO_FILE.isId(x.d) ? `<span class="mx-note">A made-up sample page is sent</span>` : `<label class="mx-btn ghost" style="cursor:pointer">Choose file<input type="file" accept=".pdf,.jpg,.jpeg,.png" data-mxfile="${i}" style="display:none"></label><span class="mx-note" data-mxfn="${i}">No file chosen</span>`}<button type="button" class="mx-btn" data-mxdoc="${i}">Send</button></span></div>`).join('')}</div>
       <p class="mx-note" id="mxDocMsg" role="status">Choose a sample file first: <b>Send</b> records a document only with a file attached. Work sample: the file stays on your computer; only its name is recorded. Use a blank or sample file, never a real document.</p>` : '<p class="sub">Nothing missing. Thank you.</p>'}
       <h3 id="mxs-change">Tell us about a change</h3>
       <div class="mx-2"><div class="mx-f" style="background:#fff;border:1px solid #dfe3e1;border-radius:10px;padding:10px 12px"><b>New U.S. address</b><span class="mx-note">Required within <b>10 days</b> of moving.</span>
@@ -358,9 +359,9 @@ window.HIO_BY = (() => {
     const c = studentCtx, base = {from: 'stu', pid: c.pid};
     const dc = t.closest('[data-mxdoc]'); if (dc) {
       const docs = c.cases.flatMap(x => x.need.map(d => ({x, d, s: docState(x.id)[d]}))).filter(y => !y.s || y.s.st === 'held'), y = docs[+dc.dataset.mxdoc]; if (!y) return;
-      const f = document.querySelector(`[data-mxfile="${dc.dataset.mxdoc}"]`), file = f && f.files[0] ? f.files[0].name : '';
+      const f = document.querySelector(`[data-mxfile="${dc.dataset.mxdoc}"]`), smp = window.HIO_FILE && HIO_FILE.isId(y.d), file = smp ? HIO_FILE.sampleName(y.d) : f && f.files[0] ? f.files[0].name : '';
       if (!file) { msg('Choose a sample file first. A document is recorded only with a file attached.', 'mxDocMsg'); return; }
-      add(Object.assign({}, base, {to: 'o', kind: 'doc', doc: y.d, file, case: y.x.id, ctype: y.x.t, subj: `${y.d} for ${HIO_BY.lc(y.x.t)}`, body: `Sending my ${y.d.toLowerCase()}.`, due: y.x.by || y.x.du, need: y.x.need2 || 2}));
+      add(Object.assign({}, base, {to: window.HIO_FILE ? HIO_FILE.to(y.d) : 'o', smp: smp ? 1 : 0, kind: 'doc', doc: y.d, file, case: y.x.id, ctype: y.x.t, subj: `${y.d} for ${HIO_BY.lc(y.x.t)}`, body: `Sending my ${y.d.toLowerCase()}.`, due: y.x.by || y.x.du, need: y.x.need2 || 2}));
       return;
     }
     if (t.closest('[data-mxaddr]')) { const a1 = document.getElementById('mxA1').value.trim(), a2 = document.getElementById('mxA2').value.trim(), mv = document.getElementById('mxAM').value; if (!a1 || !a2) { alertIn('mxs-change', 'Add the street and the city, state and ZIP.'); return; }

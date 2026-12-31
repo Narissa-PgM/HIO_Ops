@@ -4,6 +4,16 @@
 
 Work sample by Narissara Khomkhai for the Harvard International Office **Associate Director of Operations & Administration** application (Requisition 004436SR).
 
+## December 31, 2026: files and access
+
+- *Files and access* answers three questions about an uploaded document: who can open it, where it is kept, and who is told. The student sees the same three answers beside the upload.
+- The rule: a file is kept in ISSM only. This platform shows a page and keeps no copy.
+- Staff open a **safe preview**: view only, the viewer’s name across the page, the number hidden, closed after 2 minutes. Nobody can mark a document as checked before opening it. *Ask for a new copy* sends the reason to the student.
+- Every opening, refusal and shown number is in an **access log**. Students see how often their own file was opened, and by which role.
+- For identity documents this sample sends a made-up page and takes no file. No uploaded file is read into the preview, saved or sent.
+- The page lists the systems at Harvard, MIT, Yale and other universities that gave the ideas, with links. No code or screens were copied.
+- Corrected: a passport number is Level 4 at Harvard, not “the highest level”.
+
 ## December 31, 2026: what comes next
 
 - A closed case stays closed. A new year, term, date, form or employer opens a **new, linked case**. Reopening is only for correcting a mistake, and it asks for the reason.

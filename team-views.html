@@ -205,7 +205,7 @@ window.HIO_DATA = {
     {id: 'travel', area: 'Travel', rule: 'A travel signature on the I-20 or DS-2019 is requested through HIO’s form. HIO’s page sets how long a signature is valid.', src: 'HIO: Travel Signature Request Form', url: 'https://www.hio.harvard.edu/forms/travel-signature-request', status: 'In force', words: 'travel signature i-20 ds-2019 reentry'},
     {id: 'ibt', area: 'Billing', rule: 'Harvard departments are billed by internal journal, with service, date, account coding and the ordering department’s authorization kept.', src: 'Harvard Financial Policy: Internal Billing Transactions', url: 'https://policies.fad.harvard.edu/pages/internal-billing-transactions', status: 'In force', words: 'internal billing journal department account'},
     {id: 'ar', area: 'Billing', rule: 'Outside organizations, including affiliated hospitals, are invoiced through Central Accounts Receivable.', src: 'Harvard Central AR: Bill through Central AR', url: 'https://oc.finance.harvard.edu/how-to/accounts-receivable/bill-through-central-ar', status: 'In force', words: 'invoice hospital accounts receivable central ar'},
-    {id: 'priv', area: 'Data', rule: 'Government ID numbers such as SEVIS, passport and visa numbers are Harvard’s highest data risk level and never go on an invoice or email.', src: 'Harvard Privacy and Security: Classify risk', url: 'https://privsec.harvard.edu/classify-risk', status: 'In force', words: 'privacy security sevis id passport data level'}
+    {id: 'priv', area: 'Data', rule: 'Passport and other government ID numbers are Level 4 at Harvard, high risk. HIO treats SEVIS and visa numbers the same way, and none of them go on an invoice or in an email.', src: 'Harvard Privacy and Security: Classify risk', url: 'https://privsec.harvard.edu/classify-risk', status: 'In force', words: 'privacy security sevis id passport data level'}
   ],
   /* kind: federal = a date set by regulation; internal = HIO's own target; planning = an assumption to confirm */
   deadlines: [
@@ -372,7 +372,7 @@ window.HIO_BY = (() => {
   /* who a message is for: client correspondence (the student or scholar is a party) or internal (staff only) */
   const isClient = m => m.from === 'stu' || m.to === 'stu';
   function risk(m, today = TODAY) {
-    if (DONE.includes(m.st)) return {k: 'done', t: m.rep ? 'Replaced by a newer copy' : m.st === 'held' ? 'Held as a repeat' : m.st === 'applied' || m.st === 'closed' ? 'Closed' : 'Answered', email: false, why: ''};
+    if (DONE.includes(m.st)) return {k: 'done', t: m.ret ? 'Sent back, waiting for a new copy' : m.rep ? 'Replaced by a newer copy' : m.st === 'held' ? 'Held as a repeat' : m.st === 'applied' || m.st === 'closed' ? 'Closed' : 'Answered', email: false, why: ''};
     if (m.st === 'processed' || m.st === 'confirmed') return {k: 'done', t: LIFE_T[m.st], email: false, why: ''};
     if (m.ext) return {k: 'ext', t: 'Outside the platform', email: true, why: `${WHO[m.to] || 'This contact'} has no access to the platform, so email is the route. Keep the reply in the case here.`};
     if (!m.due) return {k: 'ok', t: 'On track', email: false, why: 'No due date. Stays in the platform.'};
@@ -409,6 +409,7 @@ window.HIO_BY = (() => {
         if (['received', 'review', 'validated'].includes(dup.st)) { const u = s.upd[dup.id] || (s.upd[dup.id] = {}); u.st = 'held'; u.rep = msg.id; (u.more = u.more || []).push({by: 'sys', at: TODAY, t: `Replaced by a newer copy (${msg.id}).`}); }
       } else if (dup) { msg.st = 'held'; msg.thread.push({by: 'sys', at: TODAY, t: `Held: this document already arrived on ${nice(dup.sent)} (${dup.id}). No action needed.`}); }
     }
+    if (msg.kind === 'doc') all().filter(x => x.ret && x.pid === msg.pid && x.doc === msg.doc && (x.case || '') === (msg.case || '')).forEach(x => { const u = s.upd[x.id]; u.ret = ''; u.rep = msg.id; });
     s.add.push(msg); save(s); fire(); return msg;
   }
   const reset = () => { try { localStorage.removeItem(KEY); } catch (e) {} fire(); };
@@ -522,12 +523,12 @@ window.HIO_BY = (() => {
     const cli = isClient(m), life = !!lifeOf(m), staff = viewer !== 'stu';
     const canAct = staff && !DONE.includes(m.st);
     const em = r.email && staff && (m.from === viewer || m.ext || m.from === 'stu') ? emailFor(m, viewer) : null;   // the person waiting may email; the person who owes the answer answers here
-    const stuSt = () => { const L = lifeOf(m); return m.rep ? 'Replaced by your newer copy' : m.st === 'held' ? 'Already received, nothing to do' : m.st === 'answered' ? 'Answered' : !L || L === 'received' ? 'Received' : ['review', 'validated', 'approval'].includes(L) ? 'Being checked' : L === 'processed' ? 'Updated on your record' : 'Done'; };
+    const stuSt = () => { const L = lifeOf(m); return m.ret ? 'Please send a new copy' : m.rep ? 'Replaced by your newer copy' : m.st === 'held' ? 'Already received, nothing to do' : m.st === 'answered' ? 'Answered' : !L || L === 'received' ? 'Received' : ['review', 'validated', 'approval'].includes(L) ? 'Being checked' : L === 'processed' ? 'Updated on your record' : 'Done'; };
     return `<div class="mx-wrap">${staff ? `<p style="margin:0 0 6px">${chip(r)} <span class="mx-note">${E(KIND[m.kind] || 'Message')} · ${E(WHO[m.from] || m.from)} → ${E(WHO[m.to] || m.to)} · sent ${nice(m.sent)}${m.due ? ` · <b>due ${nice(m.due)}</b>` : ''}</span>${cli ? '<span class="mx-aud cli">Client correspondence</span>' : '<span class="mx-aud int">Internal: staff only</span>'}</p>`
         : `<p style="margin:0 0 6px"><span class="mx-r mx-ok">${E(stuSt())}</span> <span class="mx-note">${E(KIND[m.kind] || 'Message')} · sent ${nice(m.sent)}</span></p>`}
       ${staff && ['answered', 'processed', 'confirmed', 'closed', 'applied'].includes(m.st) ? `<p class="mx-done"><b>✓ Done</b>${m.doneBy ? ` by ${E(m.doneBy)}` : ''}. ${E(WHO[m.from] || (m.from === 'stu' ? pn(m) : m.from))} can see it.</p>` : ''}${meta(m) ? `<p style="margin:0 0 6px">${meta(m)}</p>` : ''}
       ${!staff ? '' : r.why && !life ? `<div class="mx-why k-${r.k}">${r.why}</div>` : r.why && life && !['processed', 'confirmed', 'closed'].includes(lifeOf(m)) ? `<div class="mx-why k-${r.k}">${r.why}</div>` : ''}
-      ${m.kind === 'doc' ? `<p class="mx-note">Document: <b>${E(m.doc)}</b>${m.file ? ` · file <b>${E(m.file)}</b>` : ' · <b style="color:#a51c30">no file attached</b>'}. Sent through the HIO page, so it never sat in an inbox.${m.up && staff ? `<br><b>${m.case ? 'Filed on' : 'Waiting in Intake until Operations opens'} ${m.case ? `case ${E(m.case)}` : 'a case'}</b>, in HIO’s own case system. Sent at ${E(m.tm)}, ${Math.max(1, Math.round(m.size / 1024))} KB. Work sample: the file itself stayed on the sender’s computer.` : ''}</p>${m.form ? `<p><button type="button" class="mx-btn" data-fm-open="${m.id}">Open the finished form</button></p>` : ''}` : ''}
+      ${m.kind === 'doc' ? `<p class="mx-note">Document: <b>${E(m.doc)}</b>${m.file ? ` · file <b>${E(m.file)}</b>` : ' · <b style="color:#a51c30">no file attached</b>'}. Sent through the HIO page, so it never sat in an inbox.${m.up && staff ? `<br><b>${m.case ? 'Filed on' : 'Waiting in Intake until Operations opens'} ${m.case ? `case ${E(m.case)}` : 'a case'}</b>, in HIO’s own case system. Sent at ${E(m.tm)}, ${Math.max(1, Math.round(m.size / 1024))} KB.` : ''}</p>${window.HIO_FILE ? HIO_FILE.card(m, viewer) : ''}${m.form ? `<p><button type="button" class="mx-btn" data-fm-open="${m.id}">Open the finished form</button></p>` : ''}` : ''}
       ${m.kind === 'addr' && m.addr ? `<p class="mx-note">New U.S. address from <b>${nice(m.moved)}</b>: ${E(m.addr)}. Reported within 10 days of the move: <b>${m.moved && workBetween(m.moved, m.sent) <= 10 ? 'yes' : 'check'}</b>.</p>` : ''}
       ${m.kind === 'travel' && m.leave ? `<p class="mx-note">Leaving <b>${nice(m.leave)}</b>, back <b>${nice(m.back)}</b>${m.dest ? `, to ${E(m.dest)}` : ''}. Travel signatures take 5 to 7 business days and stop at noon Dec 24.</p>` : ''}
       ${lifeHTML(m, viewer)}
@@ -588,14 +589,14 @@ window.HIO_BY = (() => {
     const mine = forStudent(ctx.pid).sort((a, b) => b.sent.localeCompare(a.sent) || b.id.localeCompare(a.id));
     const docs = ctx.cases.flatMap(c => c.need.map(d => ({c, d, s: docState(c.id)[d]}))).filter(x => !x.s || x.s.st === 'held');
     const unread = mine.filter(m => m.thread.some(t => t.by !== 'stu' && t.by !== 'sys') && !m.stuRead).length;
-    const stTxt = m => { const L = lifeOf(m); if (m.rep) return 'Replaced by your newer copy'; if (m.st === 'held') return 'Already received, nothing to do'; if (m.st === 'answered') return 'Answered';
+    const stTxt = m => { const L = lifeOf(m); if (m.ret) return 'Please send a new copy'; if (m.rep) return 'Replaced by your newer copy'; if (m.st === 'held') return 'Already received, nothing to do'; if (m.st === 'answered') return 'Answered';
       return !L ? 'Received' : L === 'received' ? 'Received' : ['review', 'validated', 'approval'].includes(L) ? 'Being checked' : L === 'processed' ? 'Updated on your record' : 'Done: on your record'; };
-    const stK = m => { const L = lifeOf(m); return m.st === 'held' ? 'done' : m.st === 'answered' || ['processed', 'confirmed', 'closed'].includes(L) ? 'ok' : 'tight'; };
+    const stK = m => { const L = lifeOf(m); return m.ret ? 'delay' : m.st === 'held' ? 'done' : m.st === 'answered' || ['processed', 'confirmed', 'closed'].includes(L) ? 'ok' : 'tight'; };
     return `<div class="mx-wrap">
       <p class="mx-note" style="background:#fbf3e4;border:1px solid #ead8b5;border-radius:8px;padding:6px 10px"><b>Synthetic demonstration only.</b> Do not upload actual student, scholar, immigration or confidential institutional information.</p>
       <div class="mx-rule"><span>🔒 <b>Send everything here, not by email.</b> It goes straight to your request. We reply here too; an email only tells you a reply is waiting if a date is at risk. You see your own messages with HIO, never staff notes.</span></div>
       <h3 id="mxs-docs">Documents we still need</h3>
-      ${docs.length ? `<div class="mx-list">${docs.map((x, i) => `<div class="mx-row" style="cursor:default;grid-template-columns:1fr auto"><span><b>${E(x.d)}</b><small>For your ${E(HIO_BY.lc(x.c.t))} request (${E(x.c.id)})${x.c.by ? ` · please send by <b>${nice(x.c.by)}</b>` : ''}</small></span><span class="mx-acts" style="margin:0"><label class="mx-btn ghost" style="cursor:pointer">Choose file<input type="file" accept=".pdf,.jpg,.jpeg,.png" data-mxfile="${i}" style="display:none"></label><span class="mx-note" data-mxfn="${i}">No file chosen</span><button type="button" class="mx-btn" data-mxdoc="${i}">Send</button></span></div>`).join('')}</div>
+      ${docs.length ? `<div class="mx-list">${docs.map((x, i) => `<div class="mx-row" style="cursor:default;grid-template-columns:1fr auto"><span><b>${E(x.d)}</b><small>For your ${E(HIO_BY.lc(x.c.t))} request (${E(x.c.id)})${x.c.by ? ` · please send by <b>${nice(x.c.by)}</b>` : ''}</small></span><span class="mx-acts" style="margin:0">${window.HIO_FILE && HIO_FILE.isId(x.d) ? `<span class="mx-note">A made-up sample page is sent</span>` : `<label class="mx-btn ghost" style="cursor:pointer">Choose file<input type="file" accept=".pdf,.jpg,.jpeg,.png" data-mxfile="${i}" style="display:none"></label><span class="mx-note" data-mxfn="${i}">No file chosen</span>`}<button type="button" class="mx-btn" data-mxdoc="${i}">Send</button></span></div>`).join('')}</div>
       <p class="mx-note" id="mxDocMsg" role="status">Choose a sample file first: <b>Send</b> records a document only with a file attached. Work sample: the file stays on your computer; only its name is recorded. Use a blank or sample file, never a real document.</p>` : '<p class="sub">Nothing missing. Thank you.</p>'}
       <h3 id="mxs-change">Tell us about a change</h3>
       <div class="mx-2"><div class="mx-f" style="background:#fff;border:1px solid #dfe3e1;border-radius:10px;padding:10px 12px"><b>New U.S. address</b><span class="mx-note">Required within <b>10 days</b> of moving.</span>
@@ -665,9 +666,9 @@ window.HIO_BY = (() => {
     const c = studentCtx, base = {from: 'stu', pid: c.pid};
     const dc = t.closest('[data-mxdoc]'); if (dc) {
       const docs = c.cases.flatMap(x => x.need.map(d => ({x, d, s: docState(x.id)[d]}))).filter(y => !y.s || y.s.st === 'held'), y = docs[+dc.dataset.mxdoc]; if (!y) return;
-      const f = document.querySelector(`[data-mxfile="${dc.dataset.mxdoc}"]`), file = f && f.files[0] ? f.files[0].name : '';
+      const f = document.querySelector(`[data-mxfile="${dc.dataset.mxdoc}"]`), smp = window.HIO_FILE && HIO_FILE.isId(y.d), file = smp ? HIO_FILE.sampleName(y.d) : f && f.files[0] ? f.files[0].name : '';
       if (!file) { msg('Choose a sample file first. A document is recorded only with a file attached.', 'mxDocMsg'); return; }
-      add(Object.assign({}, base, {to: 'o', kind: 'doc', doc: y.d, file, case: y.x.id, ctype: y.x.t, subj: `${y.d} for ${HIO_BY.lc(y.x.t)}`, body: `Sending my ${y.d.toLowerCase()}.`, due: y.x.by || y.x.du, need: y.x.need2 || 2}));
+      add(Object.assign({}, base, {to: window.HIO_FILE ? HIO_FILE.to(y.d) : 'o', smp: smp ? 1 : 0, kind: 'doc', doc: y.d, file, case: y.x.id, ctype: y.x.t, subj: `${y.d} for ${HIO_BY.lc(y.x.t)}`, body: `Sending my ${y.d.toLowerCase()}.`, due: y.x.by || y.x.du, need: y.x.need2 || 2}));
       return;
     }
     if (t.closest('[data-mxaddr]')) { const a1 = document.getElementById('mxA1').value.trim(), a2 = document.getElementById('mxA2').value.trim(), mv = document.getElementById('mxAM').value; if (!a1 || !a2) { alertIn('mxs-change', 'Add the street and the city, state and ZIP.'); return; }
@@ -2220,8 +2221,129 @@ addEventListener('storage', e => {if (/^hio-/.test(e.key || '')) tdKeep(render);
 /* ---------- messages inside the platform (messages.js) and records and access (records.js) ---------- */
 if (window.HIO_REC) HIO_REC.apply(CS);   // the Associate Director's logged changes, replayed on these records
 if (window.HIO_AUTO) HIO_AUTO.attach(CS);   // while someone is out, their open cases sit with their backup
+/* Uploaded files: who may open one, where it is kept, who is told, a safe preview, and a log of every look.
+   Shared by index.html and team-views.html. The rule behind it: the file stays in ISSM. This platform shows a page and keeps no copy.
+   Every page image here is drawn from made-up data. No file that a visitor picks is ever read, shown, saved or sent. */
+(() => {
+ if (window.HIO_FILE || !window.HIO_MSG) return;
+ const M = HIO_MSG, TODAY = M.TODAY, KEY = 'hio-files-v1', nice = M.nice;
+ const E = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'}[c]));
+ const load = () => { try { return Object.assign({log: [], ask: {}}, JSON.parse(localStorage.getItem(KEY))); } catch (e) { return {log: [], ask: {}}; } };
+ const save = s => { try { localStorage.setItem(KEY, JSON.stringify(s)); } catch (e) {} };
+ const now = () => new Date().toLocaleTimeString('en-US', {hour: 'numeric', minute: '2-digit'});
+ let H = {cs: () => null, pn: id => ({id, name: id, fn: id}), me: null, sch: s => s || 'The School'}, AS = {}, TIMER = null;
+
+ /* ---------- four kinds of file. When a name fits two kinds, the stricter one wins ---------- */
+ const KIND = {
+  health: {n: 'Health record', lv: 4}, id: {n: 'Identity document', lv: 4}, money: {n: 'Money document', lv: 4}, school: {n: 'School or work proof', lv: 3}, form: {n: 'Form or other proof', lv: 3}};
+ const kind = d => /medical|health record/i.test(d) ? 'health' : /passport|visa (stamp|page)|i-94|\bEAD\b|i-797|your current (i-20|ds-2019)/i.test(d) ? 'id' : /funding|bank|sponsor letter|financial|payment/i.test(d) ? 'money' : /enrol|admission|offer letter|transfer form|degree|english|employment letter|school approval|support from your school|course registration/i.test(d) ? 'school' : 'form';
+ const isId = d => kind(d) === 'id';
+ const ID = ['Passport photo page', 'Visa stamp', 'I-94 arrival record', 'Copy of your EAD card'];
+ const REAL = /passport|visa|i-?94|\bead\b|ssn|social.?security|driver|licen[cs]e|bank|medical/i;
+ const sampleName = d => `sample-${String(d).toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '').slice(0, 34)}.pdf`;
+
+ /* ---------- who may open it ---------- */
+ const ROLE = {own: 'Operations owner', adv: 'Advisor', ad: 'Associate Director', dr: 'HIO Director', oth: 'Someone not on this case', sch: 'School contact'};
+ const ctx = m => { const c = m.case && H.cs(m.case), p = H.pn(m.pid) || {}; return {c, p, own: c ? c.ow : 'Operations, on intake', adv: (c && c.ad) || p.ad || 'The advisor', sch: (c && c.s) || p.s || ''}; };
+ function rule(role, d) {
+  const k = kind(d);
+  if (role === 'adv') return ['yes'];
+  if (role === 'own') return k === 'health' ? ['no', 'A health record is for the advisor only. You can see that it arrived, and hand it over below.'] : ['yes'];
+  if (role === 'sch') return k === 'school' ? ['yes'] : ['no', 'A School sees that the file arrived, and not what is in it. The case owner can answer a question about it.'];
+  if (role === 'oth') return k === 'health' ? ['no', 'A health record is for the advisor on the case only.'] : ['why', 'You are not on this case. If you are covering for someone, say why. The Associate Director is told at once.'];
+  return ['why', 'You can open it for oversight. Say why, and the case team will see that you did.'];
+ }
+ const WHY = {oth: ['I am covering for the case owner', 'The person is here and the owner is not', 'A federal date is today'], ad: ['A complaint or a dispute', 'A legal or audit request', 'I am checking our quality'], dr: ['A complaint or a dispute', 'A legal or audit request', 'I am checking our quality']};
+ const whoName = (role, x) => role === 'own' ? x.own : role === 'adv' ? x.adv : role === 'sch' ? `${H.sch(x.sch)} contact` : role === 'oth' ? (/Priya/.test(x.own) ? 'Lena (Operations)' : 'Priya (Operations)') : ROLE[role];
+ const first = n => String(n).replace(/ \(.*/, '');
+
+ /* ---------- the log ---------- */
+ const add = (m, who, role, act, why) => { const s = load(); s.log.unshift({d: TODAY, tm: now(), m: m.id, pid: m.pid, cs: m.case || '', doc: m.doc, who, role, act, why: why || ''}); save(s); try { dispatchEvent(new CustomEvent('hio-files')); } catch (e) {} };
+ const logOf = id => load().log.filter(x => x.m === id);
+ const opened = id => logOf(id).some(x => x.act === 'Opened');
+
+ /* ---------- the three answers, for the person who sends and for the staff who receive ---------- */
+ const kept = '<b>In ISSM</b>, HIO’s own case system, and nowhere else. Never in an email.';
+ function facts(d, x, stu) {
+  const k = kind(d), o = E(first(x.own)), a = E(x.adv);
+  const who = k === 'health' ? `<b>${a}</b> only.` : `<b>${o}</b> and <b>${a}</b>, who work on ${stu ? 'your' : 'this'} request${k === 'school' ? `, and <b>${stu ? 'your School' : E(H.sch(x.sch))}</b>` : ''}.`;
+  const not = `${k === 'health' ? 'A director' : 'A director, or a colleague covering,'} needs a written reason.${k === 'school' ? '' : stu ? ' Your School and department cannot open it.' : ' The School cannot open it.'}`;
+  const told = stu ? `<b>You</b> get a receipt now. <b>${k === 'health' ? a : o}</b> sees it on today’s work list${k === 'health' ? '' : `, and ${a} after the first check`}. No email carries the file.` : `<b>${E(x.p.fn || 'The sender')}</b> got a receipt. <b>${k === 'health' ? a : o}</b> has it on the work list${k === 'health' ? '' : `, and ${a} after the first check`}. No email carries the file.`;
+  return `<dl class="fs-3"><div><dt>Who can open it</dt><dd>${who} ${not}</dd></div><div><dt>Where it is kept</dt><dd>${kept}</dd></div><div><dt>Who is told</dt><dd>${told}</dd></div></dl>`;
+ }
+
+ /* ---------- a drawn page. It is made up, it says so, and it names the viewer ---------- */
+ const yr = (d, n) => `${+d.slice(0, 4) + n}${d.slice(4)}`, long = d => d ? new Date(d + 'T12:00:00').toLocaleDateString('en-US', {month: 'short', day: 'numeric', year: 'numeric'}) : '';
+ const num = p => [...String(p.id || 'x')].reduce((a, c) => (a * 33 + c.charCodeAt(0)) % 9000, 7) + 1000;
+ const ends = p => { try { if (window.HIO_AUTO && p.en) return HIO_AUTO.passport(p); } catch (e) {} return ''; };
+ function page(m, x, who, show) {
+  const id = isId(m.doc), pp = /passport/i.test(m.doc), p = x.p, t = (a, b, s, o = {}) => `<text x="${a}" y="${b}" font-size="${o.z || 17}" font-weight="${o.w || 400}" fill="${o.c || '#1f2a30'}">${E(s)}</text>`;
+  const F = id ? [['Name', p.name], ['Status', p.v || 'On the record'], [pp ? 'Passport number' : 'Number', show ? `SAMPLE ${num(p)}` : '•••• hidden'], ['Valid until', pp ? long(ends(p)) || 'On the record' : 'On the record']] : [['Name', p.name], ['Document', m.doc.length > 29 ? m.doc.slice(0, 28) + '…' : m.doc], ['Received', long(m.sent)], ['Request', m.case || 'New request']];
+  const mark = `${first(who)} · ${long(TODAY)}`;
+  return `<svg viewBox="0 0 640 372" role="img" aria-label="A made-up sample page for ${E(p.name)}. ${E(m.doc)}."><defs><clipPath id="fsc"><rect x="20" y="16" width="600" height="340" rx="16"/></clipPath><linearGradient id="fsg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fffaf0"/><stop offset="1" stop-color="#efe4cb"/></linearGradient></defs>
+  <rect x="26" y="24" width="600" height="340" rx="16" fill="#0a1626" opacity=".45"/><rect x="20" y="16" width="600" height="340" rx="16" fill="url(#fsg)"/><g clip-path="url(#fsc)"><rect x="20" y="16" width="600" height="56" fill="#8e263e"/>${t(44, 52, id ? 'SAMPLE PAGE, NOT A REAL DOCUMENT' : 'SAMPLE DOCUMENT', {z: 21, w: 700, c: '#fff'})}
+  ${id ? `<rect x="46" y="98" width="150" height="190" rx="12" fill="#d8c8a4"/><circle cx="121" cy="168" r="36" fill="#b98f63"/><path d="M66 288c0-52 24-74 55-74s55 22 55 74z" fill="#22395a"/>` : `<rect x="46" y="98" width="150" height="190" rx="8" fill="#fffdf7" stroke="#d8c8a4" stroke-width="2"/>${[0, 1, 2, 3, 4, 5, 6].map(i => `<rect x="62" y="${118 + i * 23}" width="${i % 3 === 2 ? 70 : 118}" height="8" rx="4" fill="#cbbb97"/>`).join('')}`}
+  ${F.map((f, i) => t(222, 112 + i * 63, f[0], {z: 19, c: '#5b5138'}) + t(222, 139 + i * 63, f[1], {z: 26, w: 700})).join('')}
+  <g transform="rotate(-20 320 190)" fill="#8e263e" opacity=".13" font-size="21" font-weight="700">${[70, 145, 220, 295, 370].map((y, i) => `<text x="${i % 2 ? -10 : -70}" y="${y}">${E((mark + '     ').repeat(4))}</text>`).join('')}</g></g></svg>`;
+ }
+ function compare(m, x) {
+  const p = x.p, pp = /passport/i.test(m.doc), e = pp && ends(p), bad = e && p.en && e < p.en, R = [['Name', `${p.name}, as on the record`, 1]];
+  if (pp) R.push(['Valid until', e ? bad ? `${long(e)}. The program ends later, ${long(p.en)}` : `${long(e)}. After the program ends, ${long(p.en)}` : 'Compare it with the program end in ISSM', bad ? 0 : e ? 1 : 2]);
+  R.push(['Document', `It is the one asked for: ${m.doc}`, 1]);
+  return `<ul class="fs-c">${R.map(r => `<li class="${r[2] === 1 ? 'ok' : r[2] ? 'q' : 'no'}"><b>${r[0]}</b> ${E(r[1])}</li>`).join('')}</ul>${bad ? '<p class="fs-tip"><b>What I would do:</b> accept it for today, and ask for the renewed passport page now. Renewal takes months, and the extension waits for it.</p>' : ''}`;
+ }
+ const BACK = {'It cannot be read': 'some of the page is too blurred for us to read. A photo in daylight, with all four corners in the picture, usually works well', 'It is the wrong page': 'we received a different page. We need the one with your photo and your name', 'It is out of date': 'the document we received has expired. Please send the current one, or tell us when you expect it', 'It is a different document': 'this is not the document we asked for, and it is easy to mix them up'};
+
+ /* ---------- the card inside a staff message ---------- */
+ const asOpt = (m, v) => H.me ? null : [['own', 'Operations owner'], ['adv', 'Advisor'], ['ad', 'Associate Director'], ['dr', 'HIO Director'], ['oth', 'Colleague not on this case'], ['sch', 'School contact']];
+ const roleOf = (m, v) => { const x = ctx(m); if (v === 'ad' || v === 'dr') return v; if (v === 's') return 'sch'; if (H.me) { const me = H.me(v); return v === 'v' ? (me === x.adv || !x.c ? 'adv' : 'oth') : me === x.own || !x.c ? 'own' : 'oth'; } return AS[m.id] || (v === 'v' ? 'adv' : 'own'); };
+ const nameOf = (role, x, v) => H.me && (role === 'own' || role === 'oth') ? H.me(v) || whoName(role, x) : whoName(role, x);
+ function inner(m, v, st = {}) {
+  const x = ctx(m), role = AS[m.id] || roleOf(m, v), K = KIND[kind(m.doc)], R = rule(role, m.doc), who = nameOf(role, x, v), L = logOf(m.id), op = asOpt(m, v);
+  const act = st.open ? `<div class="fs-view"><div class="fs-pg">${page(m, x, who, st.num)}</div><div class="fs-side"><p class="fs-k">Does it match?</p>${compare(m, x)}<p class="fs-b">${isId(m.doc) && !st.num ? '<button type="button" class="mx-btn ghost" data-fs-num>Show the number</button>' : ''}<button type="button" class="mx-btn" data-fs-close>Close the file</button></p>${m.st === 'held' || role === 'sch' ? '' : `<details><summary>Something is wrong with it</summary><p><label>Reason <select data-fs-why2>${Object.keys(BACK).map(b => `<option>${b}</option>`).join('')}</select></label></p><p><button type="button" class="mx-btn red" data-fs-back>Ask for a new copy</button></p></details>`}</div></div><p class="mx-note">View only: no download and no copy. A phone photo cannot be stopped, so the page carries the viewer’s name. It closes by itself after 2 minutes.</p>`
+   : st.no ? `<p class="fs-no" role="status"><b>Not opened.</b> ${R[1]} This try is in the log.</p>`
+   : `${R[0] === 'why' ? `<p>${R[1]}</p><p><label>Reason <select data-fs-why><option value="">Choose one</option>${WHY[role].map(w => `<option>${w}</option>`).join('')}</select></label></p>` : ''}<p class="fs-b"><button type="button" class="mx-btn" data-fs-open>Open the file safely</button><span role="status" data-fs-msg></span></p>`;
+  return `<p class="fs-h"><b>${E(m.doc)}</b><span class="fs-lv">${K.n} · Level ${K.lv}</span></p>
+   ${op ? `<p class="fs-as"><label>See it as <select data-fs-as>${op.map(o => `<option value="${o[0]}"${o[0] === role ? ' selected' : ''}>${o[1]}${o[0] === 'own' || o[0] === 'adv' ? `, ${E(first(whoName(o[0], x)))}` : ''}</option>`).join('')}</select></label></p>` : ''}
+   ${act}${st.open ? '' : facts(m.doc, x)}
+   <details class="fs-l"${L.length && !st.open ? ' open' : ''}><summary>${L.length ? `Access log: ${L.length} ${L.length === 1 ? 'entry' : 'entries'}` : 'Access log: nobody has opened it yet'}</summary>${L.length ? `<ol>${L.slice(0, 8).map(l => `<li class="${l.act === 'Refused' ? 'no' : ''}"><b>${E(l.act)}</b> ${E(l.who)}, ${nice(l.d)}, ${E(l.tm)}${l.why ? `. ${E(l.why)}` : ''}</li>`).join('')}</ol>` : ''}</details>`;
+ }
+ const card = (m, v) => v === 'stu' || !m.file || m.form ? '' : `<section class="fs" data-fs="${m.id}" data-v="${v}" aria-label="The file">${inner(m, v)}</section>`;
+ const paint = (el, st) => { const m = M.get(el.dataset.fs); if (!m) return; clearTimeout(TIMER); el.innerHTML = inner(m, el.dataset.v, st); if (st && st.open) TIMER = setTimeout(() => { if (el.isConnected) paint(el); }, HIO_FILE.stay); const f = el.querySelector(st && st.open ? '[data-fs-close]' : st && st.no ? '.fs-no' : '[data-fs-open]'); if (f) { if (st && st.no) f.tabIndex = -1; f.focus({preventScroll: true}); } };
+
+ document.addEventListener('change', e => {
+  const s = e.target.closest && e.target.closest('[data-fs-as]'); if (s) { const el = s.closest('[data-fs]'); AS[el.dataset.fs] = s.value; paint(el); el.querySelector('[data-fs-as]').focus({preventScroll: true}); return; }
+  /* a file that sounds like a real identity document is let go at once */
+  const f = e.target; if (f.type === 'file' && (f.id === 'upFile' || f.dataset.mxfile != null) && f.files[0]) {
+   const out = document.getElementById(f.id === 'upFile' ? 'upMsg' : 'mxDocMsg');
+   if (REAL.test(f.files[0].name) && !/sample/i.test(f.files[0].name)) { f.value = ''; if (out) { out.textContent = 'That sounds like a real document, so it was not taken. Choose the document’s name in the list, and use the made-up sample page.'; out.className = f.id === 'upFile' ? 'bad' : 'mx-note fs-bad'; } }
+   else if (out) { out.textContent = 'Chosen, but not sent yet. Press Send.'; out.className = f.id === 'upFile' ? 'wait' : 'mx-note fs-wait'; }
+  }
+ });
+ /* nobody marks a file as checked without looking at it */
+ document.addEventListener('click', e => { const b = e.target.closest && e.target.closest('[data-mxlife="validated"]'); if (!b) return; const el = document.querySelector('#mxDlg [data-fs]'); if (el && !opened(el.dataset.fs)) { e.stopImmediatePropagation(); const t = document.getElementById('mxMsg'), o = el.querySelector('[data-fs-msg]'); [t, o].forEach(n => { if (n) n.textContent = 'Open the file first. A check without a look is not a check.'; }); el.scrollIntoView({block: 'nearest'}); const q = el.querySelector('[data-fs-open]'); if (q) q.focus({preventScroll: true}); } }, true);
+ document.addEventListener('click', e => {
+  const t = e.target.closest && e.target.closest('[data-fs-open],[data-fs-close],[data-fs-num],[data-fs-back]'); if (!t) return;
+  const el = t.closest('[data-fs]'), v = el.dataset.v, m = M.get(el.dataset.fs), x = ctx(m), role = AS[m.id] || roleOf(m, v), who = nameOf(role, x, v), R = rule(role, m.doc);
+  if (t.hasAttribute('data-fs-close')) return paint(el);
+  if (t.hasAttribute('data-fs-num')) { add(m, who, role, 'Number shown'); return paint(el, {open: 1, num: 1}); }
+  if (t.hasAttribute('data-fs-back')) { const why = el.querySelector('[data-fs-why2]').value; add(m, who, role, 'Sent back', why); clearTimeout(TIMER);
+   M.reply(m.id, role === 'adv' ? 'v' : role === 'ad' || role === 'dr' ? role : 'o', `Dear ${x.p.fn || 'student'},\n\nThank you for sending your ${/^(I-|EAD|HIO)/.test(m.doc) ? m.doc : m.doc.charAt(0).toLowerCase() + m.doc.slice(1)}. I am sorry to ask again: ${BACK[why]}.\n\nPlease send a new copy on this page when you can. Your place in the queue is kept, and nothing else is needed from you today.`, {st: 'held', ret: why, stuRead: false}); return M.ui.openThread(m.id, v); }
+  if (R[0] === 'no') { add(m, who, role, 'Refused', 'No right to open this kind of file'); return paint(el, {no: 1}); }
+  let why = ''; if (R[0] === 'why') { why = el.querySelector('[data-fs-why]').value; if (!why) { el.querySelector('[data-fs-msg]').textContent = 'Choose a reason first.'; el.querySelector('[data-fs-why]').focus(); return; } }
+  add(m, who, role, 'Opened', why);
+  if (role === 'oth') M.add({from: 'sys', to: 'ad', kind: 'update', case: m.case || '', pid: m.pid, ctype: m.ctype || '', subj: `Covering: ${first(who)} opened a file on another person’s case`, body: `${who} opened “${m.doc}”. Reason given: ${why}. The rule allows it for today. Please check that the reason fits, and that the owner is really away.`});
+  paint(el, {open: 1});
+ });
+
+ /* ---------- for the student ---------- */
+ const seen = m => { const L = logOf(m.id).filter(l => l.act === 'Opened'); if (!L.length) return 'Nobody has opened it yet.'; const l = L[0]; return `Opened ${L.length === 1 ? 'once' : L.length === 2 ? 'twice' : L.length + ' times'}. Last by ${l.role === 'own' || l.role === 'oth' ? 'Operations' : l.role === 'sch' ? 'your School' : l.role === 'adv' ? 'your advisor' : 'an HIO director'}, ${nice(l.d)}.`; };
+ const to = d => kind(d) === 'health' ? 'v' : 'o';
+ window.HIO_FILE = {KIND, ID, ROLE, kind, isId, rule, card, facts, ctx, seen, to, sampleName, add, opened, log: () => load().log, load, save, ask: (k, v) => { const s = load(); s.ask[k] = v; save(s); }, host: h => { Object.assign(H, h); }, stay: 120000};
+})();
 if (window.HIO_MSG) {
  const CSI = Object.fromEntries(CS.map(c => [c.id, c]));
+ HIO_FILE.host({cs: id => CSI[id], pn: id => { const x = PE(id); return {id, fn: x[0], name: pname(id), s: x[2], v: x[3], ad: (CS.find(c => c.p === id) || {}).ad}; }, me: v => v === 'v' ? S.adv : v === 'o' ? S.stf : '', sch: s => SCHN[s] || 'The School'});
  HIO_MSG.setNames({person: pid => pname(pid)});
  HIO_MSG.go = (tab, sub) => go(tab, sub);
  /* each person sees messages on their own assignments; the Director and the Associate Director see everything */
@@ -3470,7 +3592,24 @@ html.in-brief #smap,html.in-brief .sf-nav,html.in-brief .viewbar{display:none!im
 @media(max-width:1000px){.brl button{grid-template-columns:70px minmax(0,1fr);padding-right:14px}.brl img{width:70px}.brl .vb{grid-column:1/-1;padding-left:4px}.brl .st{grid-column:1/-1;margin-left:4px}}
 @media(max-width:760px){.br-h h1{font-size:29px}.br-p,.br-v,.br-2{grid-template-columns:1fr}.due li.has{grid-template-columns:1fr}.due-x{grid-template-columns:1fr 1fr}.nm-f .btn{margin-left:0}.nm-f>div{width:100%}.nm-f>div button{flex:1}}
 .brl .st{align-self:center}
-</style><style id="tv-visual">
+</style><style id="fs-css">/* uploaded files: the staff card, the safe preview, the three answers */
+.fs{border:1px solid #d9cfb6;border-left:6px solid #13243b;border-radius:10px;background:#fffdf7;padding:12px 16px 14px;margin:12px 0;color:#1f2a30;font-size:16px;line-height:1.45}.fs p{margin:0 0 10px}
+.fs .fs-h{display:flex;flex-wrap:wrap;gap:4px 12px;align-items:center;font-size:18px;color:#13243b}.fs-lv{font-size:14px;font-weight:700;border-radius:12px;padding:2px 10px;background:#e8edf4;color:#13243b}
+.fs select{font:inherit;padding:6px 8px;border:1px solid #8798ad;border-radius:6px;background:#fff;color:#1f2a30;max-width:100%}.fs label{font-weight:700}.fs label select{font-weight:400;margin-left:6px}
+.fs-b{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center}.fs-b [role=status]{color:#8e1828;font-weight:700}.fs-no{background:#fbeef0;border-radius:8px;padding:10px 14px;outline:none}
+.fs-3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:12px 0}.fs-3>div{border-top:4px solid #13243b;background:#f7f1e2;border-radius:0 0 6px 6px;padding:9px 12px}.fs-3 dt{font-weight:700;color:#13243b;margin-bottom:3px}.fs-3 dd{margin:0;font-size:15.5px;line-height:1.4;color:#1f2a30}
+.fs-view{display:grid;grid-template-columns:minmax(0,1.45fr) minmax(0,1fr);gap:16px;margin:4px 0 8px}.fs-pg{background:radial-gradient(ellipse at 40% 0,#24446e,#13243b 75%);border-radius:12px;padding:12px;align-self:start;user-select:none}.fs-pg svg{display:block;width:100%;height:auto}.fs-k{font-weight:700;color:#13243b}
+.fs-c{list-style:none;margin:0 0 12px;padding:0;display:grid;gap:8px}.fs-c li{position:relative;padding-left:26px}.fs-c li::before{position:absolute;left:0;top:2px;width:18px;height:18px;border-radius:50%;display:grid;place-items:center;font-size:12px;font-weight:700;color:#fff;content:"✓";background:#1c6b50}.fs-c li.no::before{content:"✕";background:#a51c30}.fs-c li.q::before{content:"?";background:#13243b}
+.fs-tip{background:#fbf0d9;border-radius:6px;padding:8px 12px}.fs summary{cursor:pointer;font-weight:700;color:#13243b}.fs details p{margin-top:10px}.fs-l{border-top:1px solid #e6dfc8;padding-top:9px;margin-top:10px}.fs-l ol{margin:8px 0 0;padding-left:20px;display:grid;gap:3px}.fs-l .no{color:#8e1828}
+.up-s .wait{color:#7a5513}.fs-wait{color:#7a5513!important;font-weight:700}.fs-bad{color:#8e1828!important;font-weight:700}
+.up-smp{border:2px dashed #b9ae95;border-radius:8px;padding:12px 14px;background:#fbf6e9;font-size:16px}.up-smp b{color:#13243b}.up-l .up-seen{font-size:15px;color:#13243b}.up-l>li.back{border-left-color:#a51c30}
+/* the page: files and access */
+.fp .nx-m{opacity:.55}.fp .nx-m.on{opacity:1}.fp .nx-m.on ellipse.lit{opacity:1}.fp ellipse.lit{opacity:0;transition:opacity .25s}
+.fp-d{list-style:none;margin:10px 0 20px;padding:0;display:grid;gap:12px}.fp-d li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 20px;align-items:center;background:#fffdf7;border:1px solid #e0d7c0;border-left:6px solid #d9a520;border-radius:8px;padding:12px 18px;color:#1f2a30}.fp-d li.n-act{border-left-color:#a51c30}.fp-d li.n-ok{border-left-color:#1c6b50}.fp-d h3{margin:0 0 3px;font-size:19px;border:0;padding:0;color:#13243b}.fp-d p{margin:0;font-size:16px;line-height:1.45}.fp-d .acts2{display:flex;flex-wrap:wrap;gap:8px}
+.fp-m td:not(:first-child){text-align:left}.fp-m .y{color:#175a43;font-weight:700}.fp-m .w{color:#6b4a00;font-weight:700}.fp-m .n{color:#5d6970}
+.fp-dec{background:#fffdf7;border:1px solid #e0d7c0;border-top:6px solid #13243b;border-radius:8px;padding:14px 20px;margin:12px 0 22px;color:#1f2a30}.fp-dec h3{margin:0 0 6px;border:0;padding:0;font-size:20px;color:#13243b}.fp-dec p{margin:0 0 8px;max-width:78ch}
+@media(max-width:760px){.fs-3,.fs-view,.fp-d li{grid-template-columns:minmax(0,1fr)}}</style>
+<style id="tv-visual">
 .item .n,.tile .n{color:#22395a}
 .item.urg .n,.tile.urg .n{color:#a51c30}
 .item.urg,.tile.urg{border-top:3px solid #a51c30}
