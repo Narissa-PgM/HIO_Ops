@@ -4,6 +4,16 @@
 
 Work sample by Narissara Khomkhai for the Harvard International Office **Associate Director of Operations & Administration** application (Requisition 004436SR).
 
+## December 31, 2026: today's date, and how the platform works
+
+- The site runs on **today's date** in Boston, not a fixed one. Late counts, due dates, holidays, messages, bills and forecasts are worked out from it each time a page opens. The invented records move with the date. Real dates do not: February 24, holidays, published rules and the day each source was checked.
+- This term's records last to **February 19, 2027**. After that the banner says "Sample day" until the next term is added.
+- To see another day, add `?on=2027-01-15` to the address.
+- *How the platform works* (index.html#how) shows six ways in, three layers and three uses in one moving picture. Every card opens its page. The motion can be paused.
+- A due date counted in business days now skips Harvard's holidays.
+- Corrected: *School file check* could not be opened, because *Files and access* used the same page name. `node src/check.js` now looks for this.
+- The seven reports in the PDF and `tracker.html` keep their own printed dates.
+
 ## December 31, 2026: files and access
 
 - *Files and access* answers three questions about an uploaded document: who can open it, where it is kept, and who is told. The student sees the same three answers beside the upload.
