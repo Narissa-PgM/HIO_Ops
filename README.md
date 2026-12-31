@@ -1,218 +1,280 @@
-# HIO Operations and Administration · work sample
+# Prospect Intelligence Hub · work sample by Narissara Khomkhai
 
-**The site opens with one choice.** Three cases are waiting, and the visitor picks which to open first. The day counts show why, and the next button is the brief. One of the cases is a student with two majors whose form shows one. The Program list, School file check, Nightly compare and Held forms pages (index.html#reg, #files, #match, #held) show how that is prevented, found and fixed. What it runs on (index.html#arch) shows the data architecture, its protection and its cost. Student pages (index.html?me=H3293&tab=forms) have guided forms for family, extensions and OPT dates: each answer is checked, and the finished form prints in the field order of HIO’s own form. My family shows one household with linked records. "See all the tools" opens the 39 working pages (index.html#exec).
+For the **Executive Director of Prospect Development**, Harvard Alumni Affairs and Development (UDAS), requisition **004544SR**.
 
-Work sample by Narissara Khomkhai for the Harvard International Office **Associate Director of Operations & Administration** application (Requisition 004436SR).
+- `index.html` · **the visual brief**, the page to open first: one decision, three steps, four named measures (assignment, coverage, speed, School service) and one picture for each of the six areas of the role
+- `details.html` · the full details: 38 sections, every exhibit, record, report and source
+- `career-profile.html` · the experience behind it
+- `AAD_ProspectDev_Walkthrough.mp4` · the 3-minute walkthrough, shown on the visual brief and the career profile. Keep it in the same folder. A new video with the same file name replaces it, with no other change.
+- `AAD_ProspectDev_Brief.pdf` · the two-page brief, for print and email. The visual brief links to it, so keep them together.
+- `AAD_ProspectDev_Records.xlsx` · sample records for import and export, with a dashboard, a score check, an import check and a demo sign-in. Keep it beside the two pages; both link to it.
 
-## December 29, 2026: the brief
+## The visual brief (`index.html`)
+Built for a reader with two minutes, and for one who wants to click. Both pages hold the same 6,001 synthetic records, so every count agrees.
+- **Headline:** the decision first (wait to announce the $1.6B initiative), then the three steps that lift the odds from 52% to 66% by June 30, and the largest goal that passes the 70% line ($1.55B with the steps, $1.45B today). A chart shows every goal from $1.2B to $2.0B.
+- **Timeline:** every date is illustrative. Day 1 is January 4, 2027.
+- **Every number, block, person and place opens its cases.** A case list shows who is current (has a gift officer), future (no gift officer yet) or on hold. It can be searched, sorted, downloaded and acted on: assign, record the lead School, or ask for a brief.
+- **Scores show their arithmetic.** A chance of a gift is ten signals times their weights, with a curve, a range and a try-it. A review priority is six parts out of 100: each part shows what the record holds, the points earned and the rule behind them. The weights are a starting proposal, and the page says so. The campaign odds show their four steps and all 2,000 simulated totals.
+- **Map:** world, continents, countries and U.S. states, with current and future counts, today or after the plan. Places outside the United States show what to check first.
+- **Six pictures, one for each area of the posting,** each with a next step, who, when and a measure. Tasks can be ticked, options chosen, and an AI draft edited and released only after a person checks it.
+- **Signals to decide on:** seven synthetic facts from news, events and colleagues. Each shows its evidence, the question to ask first and what a yes would change (rating, chance, goal odds). Confirm, look further, hold or set a reminder. One post about a family matter is kept out on purpose.
+- **Who should lead a shared prospect:** a suggested route, the points behind it for both Schools, and a short message to edit and copy. The points open the conversation, and two directors agree the lead.
+- **The prospect brief:** every record shows where its brief stands, who writes it, who checks it, who receives it and when. The brief itself opens in one popup: what the record shows (with sources), what is not known yet, what to take care with and how to open the first contact. It is released only after each line is checked.
+- **What could stop the plan:** six risks, each measured in goal odds by the same simulation. The reader sets how likely each one is, and the order moves.
+- **Gates before a public goal:** six measures with what closes each one, and three that only campaign leadership can answer.
+- **My steps:** opens on the three steps, each with what it adds, who does it, by when and one button. Everything else done in the visit reads the same way: done, what happens next, who, by when, undo. It can be copied as a numbered message or downloaded. Nothing is sent or stored.
+- **Links shared before December 25, 2026** (for example `#lead:l2`) open the same section in `details.html`. `details.html#prof:p1:P-26806` opens one record.
+- To rebuild: `node src/map/build_shapes.mjs <folder with the map packages>` (only if the shapes change), `python3 src/build.py`, `python3 src/brief/data.py`, then `python3 src/brief/build_brief.py`.
 
-- *The brief* is one page: twelve responsibilities, one idea and one bar each. A line opens a short example. *All the details* holds the working pages.
-- OPT, program ending and SEVIS registration each have a name list with School filter, search and Excel export. Every bar shows the number written beside it.
+# Full details (`details.html`)
 
-## December 29, 2026: fewer layers
+## The first screen
+- **One decision:** the $1.6B campaign decision, with today's odds and the 90-day plan. Three bars show the simulated odds today, the modeled odds with the proposed projects, and the 70% review threshold, next to the recommendation and one button, "Explore the campaign decision".
+- **Four numbers:** cleared $5M+ prospects with no gift officer, the coverage gap at 3:1, research on time and School agreements at risk, with a note that the first two count different groups.
+- **Three exhibits:** (1) Campaign readiness, with a work-package simulation, simulation noise, assumption range and sensitivity, (2) One Harvard prospect development, with shared prospects by School, a double-counting check, governance and donor trust, (3) Portfolio and resource allocation, an operating map of four programs and every project with Benefits, Capacity, Risk and Milestones lenses and the trade-offs.
+- **More from this sample:** one button opens the six areas, research, peers, RACI, the year wheel, the automation and AI plan, the 96 scenarios and the dated decisions. Menus and the Full index reach everything too.
+- **Popups hold the details.** Every tile, number, source and in-page step opens in place. A popup opened from a popup has a Back button. Sources open as popups with what they say, the kind of evidence and the date, never as outside links.
 
-- The separate full plan site is gone. *My proposal* holds the plan, and *How this works* on each page holds its steps, reason and needs. `tracker.html` only forwards old links to `index.html`.
-- Each page opens with its main part. Other parts are folded headings on the same page. Long tables show eight rows first.
-- *Federal deadlines* is one list of six dates and one table by School.
+## How it is organized
+- **Start here row:** Leadership view (the AVP, and the landing page), This role, Gift officer view, Team view, Prospect profile, Reports.
+- **Section bar:** six areas that follow the posting's thirteen responsibilities in its own order. Each menu lists the responsibilities first, then the related sections in other views.
+- **This role:** one section per responsibility, opening with the posting's exact words.
+- **Governance and standards** under every section: one closed panel that opens in place, with tabs for SMARTER, AA&D values (from the posting), SWOT and One Harvard (what the Schools keep, what is shared, how it is coordinated, how we know it works). Related procedures are linked separately below it (owner, trigger, steps, standard time, check, escalation).
+- **Viewing as:** switch roles to see access change. One access matrix (Who sees what) governs every view, section, popup, report and admin action. This is a demonstration in a static page, not security; in practice Harvard's identity system and the CRM's roles would enforce it.
+- **Prospect numbers:** every number opens its own synthetic record: brief, research requests, scores and reasons, relationships, owner and moves, communication history, sensitive notes (by role) and audit trail. Eight records are written in full, one for each point in the relationship.
+- **Full index:** organized by the posting's six areas (job responsibilities, then working sections). Search, or filter by type and by audience. Governance text is searchable but shown inside its parent section, not as separate entries.
+- **Section menus:** each lists the posting's job responsibilities, then the working sections whose home is that area. Every section appears in exactly one menu, with no numbers. Each section carries a short breadcrumb (view › area).
 
-## December 29, 2026: picture map
+## What is real and what is not
+Every prospect, School, gift officer and figure is **synthetic**, generated from a fixed seed, so every reader sees the same numbers. Schools are lettered, not named. Published facts open their sources in popups (136 sources: Harvard's own postings, Gazette, Crimson, Harvard Magazine and financial reports, Apra, CASE, PMI, peer universities and labeled vendor surveys) and were checked December 21 and 22, 2026. Items no public source confirms (who holds the UDAS AVP role, team size, Harvard's clearance policy) are left out on purpose. It is a proposal, not an approved plan, and holds no real donor data.
 
-- Every section has a map of four stages under the page menu. Each stage opens the working page behind it, and shows a live count where there is one.
-- The first page of a section shows the large map. Deeper pages and phones show one short row. A link switches the size and it is remembered.
-- The 56 pictures were made for this site as 3D scenes. They sit inside index.html, so there is no picture folder to upload.
+## Methods
+- **Predictive model:** logistic regression on ten giving and engagement signals, trained on 4,201 of 6,001 synthetic records and tested on the other 1,800 (6,000 generated records plus the featured record, P-20614). Reported as AUC (ranking strength, not accuracy), decile lift, Brier score and calibration by decile. No age, gender, race or zip code.
+- **Capacity:** one definition for every count, chart and list ($5M and up, $1M and up, $250K and up, $100K and up).
+- **Campaign feasibility:** the goal is an adjustable input (default $1.6B, illustrative). The gift range chart, prospects needed, readiness checklist and the odds recalculate together. 2,000 simulated five-year campaigns (the estimate settles by 1,000 runs; simulation noise about ±2 pp), with common random numbers so a change to one group of prospects shows its own effect, and held prospects excluded; the three-year model score is scaled for the horizon and by pipeline stage, and the page says it would need calibration on past campaigns before real use.
+- **Service:** six research request types with standards in business days (weekends and an illustrative University holiday calendar skipped); completed on-time and open overdue reported separately; six-check release gate.
+- **School agreements:** hours logged against each fee-based agreement, contract value at an illustrative hourly rate, pace to June 30, exhaustion date, unfunded service and the decision due.
+- **Portfolio, programs and projects:** four programs, fifteen change projects and one ongoing workstream (PJ7, quarterly portfolio reviews). Under Schools and resources, with a shortcut from Direction and team.
+  - **Prioritize and decide:** five weighted criteria re-rank the projects. Each project can be approved, accelerated, continued to its next gate, deferred or stopped (privacy and compliance work is protected). Every decision recalculates project hours, peak team load, FY27 spend, dependent milestones, benefits and the simulated campaign odds.
+  - **Program contribution maps:** how each project's target adds up to its program's benefit. PJ4 is split into two work packages (principal gift opportunities, and campaign coverage gaps at the levels short of 3:1), and both feed the PJ8 readiness simulation.
+  - **Project records:** every project number opens its own record with scope, schedule, money, dependencies, change control, acceptance, benefits, and a 90-day stabilization for system changes.
+  - **Capacity:** monthly load by team, options to test (delay PJ15, move PJ16, borrow improvement time, protect service in peak months) and a recommended leveling, calendar 2027 hours reconciled with the FY27 and FY28 budgets, and the FY27 variance split into recurring savings, timing, deferred spending and uncommitted contingency.
+  - **Stage gates:** a tailored model informed by PMI's standards (PMI does not prescribe these five gates). Status reads as readiness to start, since nothing has started as of December 21, 2026.
+- **The situation, from published sources:** where the role sits in AA&D and UDAS, FY2024 to FY2026 giving and federal research revenue, the 2025 to 2026 changes, and what they mean for prospect development (marked as my reading).
+- **Evidence in each responsibility:** benchmarks against the plan (portfolio size, research ratio, conversion, Ohio State's rating-band ratios), Harvard's last campaign and five peer campaigns, AI adoption and Harvard's approved-tool and data-level rules, and the privacy rules that apply to donor information.
+- **End page on every section:** the takeaway, the decision or ask, the projects that deliver it, the evidence, and a button to the next section.
+- **Team help:** nine common situations, each with its procedure and a ready message.
 
-## December 29, 2026: the Today page
+## Version 7.0 · December 26, 2026
+- **The 3-minute video is on the first screen of `index.html`.** One button under the headline opens it in a popup and plays it, with eight parts to jump to. Closing the popup stops it.
+- **"See the work" is now the first thing on `career-profile.html`,** above the name and photo: the video on the left, the two-page brief on the right.
+- `index.html` is the one page to share: video, brief, tools and links to everything else.
 
-- Each number has a goal, a status and a trend counted from the sample records. Select one for the detail behind it.
-- *Needs a decision* names the decision, who decides and the due date. A decision made in Team views shows here.
-- The twelve responsibilities each carry a status set by a plain rule. *See owners and rules* lists them.
-- *Print the one-page brief* makes one page for the Director. *Copy a link to this list* in the case queue keeps the filters, never a typed name.
-- *About this data* holds the data note, the public sources and the totals check in one place.
+## Version 6.9 · December 25, 2026
+- **The $1.6B is now one initiative inside a larger campaign.** It was never a goal for all of Harvard, and the pages now say so in the first line, the headline, the footer, the PDF, the career profile and the walkthrough.
+- **"Why $1.6B?" popup.** It sets the sample next to published figures: the last campaign ($9.62B), one School inside it (nearly $1.4B) and one year of gifts (more than $1.5B in fiscal 2026). It says why the size fits the 6,001 invented records, what carries over to a larger goal, and that the sample does not suggest what Harvard should raise.
+- The full version's opening no longer has two buttons for the same popup.
+- **New walkthrough video.** Three minutes, soft paper style, with a narrator and captions. The narration and the three-steps picture come from Gemini Notebook. The other scenes are drawn here, and every bar, dot and dial uses its real number. `video/ex_audio.py`, `video/ex_scenes.py` and `video/ex_film.py` build it. The title line is a computer-made voice (Kokoro, Apache 2.0). Font: Google Sans Flex (SIL Open Font License).
+- "Campaign odds" are now "goal odds", and "simulated campaigns" are now "simulated runs". No number changed.
 
-## December 28, 2026: tools first
+## Version 6.8 · December 25, 2026
+- **Career profile, new design.** Same look as the profile at `AAD/career-profile.html`, tailored to this role: five proof points, a 45-second walkthrough, the career timeline, three platform conversions, an operating model in six parts, and every duty in the posting with proof from the career record.
+- **`AAD_ProspectDev_Walkthrough.mp4`** · silent, with captions. Replaced in version 6.9 by the narrated video.
+- `cp/build_cp2.py` builds the page. Work-sample figures come from `src/brief/data.json`.
 
-- `index.html` is now the **working site**. The menu follows the posting’s twelve responsibilities, in order, and each opens a working tool: federal deadlines, release gate, School file check, Harvard tools, Director decisions, request log, billing, disputes, improvement board, workload, people and office, access review. *Today* opens first.
-- **How this works**, the same button on every page, holds the plan: steps, reason and target (SMARTER, SWOT), what it needs, and the full plan.
-- **My proposal** is one short page: first 90 days, decisions needed, what to confirm in week one, and cost.
-- `tracker.html` now holds the full plan and opens only with `?plan=1`. Old tracker links go to the same page on `index.html`.
-- Each case conversation has tasks, who steps in next, and the same case in Jira, Teams and SharePoint. Ticket downloads carry no personal details. The student page points out a repeated question.
+## Version 6.7 · December 25, 2026
+- **The posting's 13 duties, and where to see each.** One list on the visual brief, in the posting's order. Each duty opens the work behind it.
+- **Budget and vendors:** the plan and forecast by line, what is a lasting saving and what is only timing, a decision on research database B, and a date for every contract.
+- **Training:** six short lessons, who they are for, when, and how we would know they work.
+- **A two-page PDF** (`AAD_ProspectDev_Brief.pdf`) to print, email or attach. `src/brief/pdf.py` builds it from the numbers on `index.html`, so rebuild it after any change.
+- **The goal is marked as invented** in the opening of both pages, the note under the chart, the footer and the PDF. The budget is marked as synthetic and not approved.
+- Harvard's rule for public AI tools now sits beside the example check, with its source. The score popup and the full version say the test records come from the same years the model learned from, and that real use needs a test on later years.
 
-The notes below describe the parts in detail and were written for the earlier layout.
+## Version 6.6 · December 25, 2026
+- **Why wait, when the gap is only $50M?** Every option side by side, with the odds today and after the three steps. $1.55B passes only after the steps. Today its odds are 59%.
+- **What if the review line were not 70%?** The advice at every line from 50% to 80%. It holds above 65%. At 65% or lower, $1.6B passes once the steps are done. At 51% or lower, it passes today.
+- **What "a person checks first" means:** who checks each kind of AI work, against what, what happens if it fails, and one draft checked line by line.
+- **How the 1,970 hours add up:** task by task, with checking time taken off and a control to test a smaller saving.
+- One line tells the hiring team what the sample shows. The page buttons now read "Opening" and "Area 1 of 6" to match the numbered bar. The briefs comparison says what it means, "still open" says "not asked yet", and the timeline is marked as of December 21, 2026.
+- The shared code is in `src/zj_why.js`.
 
-- (earlier layout) interactive work sample organized by the posting’s twelve responsibilities, in its headings and order, with SMARTER inside each plan popup and seven sample reports
-- Navigation follows the twelve responsibilities (Overview first, First 90 days last); SMARTER is the checklist inside each plan, not a top-level section. “The role at a glance” on the Overview shows the same twelve, each with one headline figure that matches the tracker
-- Geography atlas: published OIRA country-by-School data for 2016–2025 plus the limited historical HIO China/India series for 2004–2010; filters for series, year and School, an actual country map and country ranking
-- `atlas-data.js` and `atlas.js` contain the atlas data, map geometry and interaction logic
-- `career-profile.html` HIO career profile: five proof points, career timeline and role mix, platform conversions, a four-part operating model, the twelve duties with career proof, and credentials
-- Section-by-section paging: scroll-snap stops at each section, with a fixed previous/next pager and section count
-- The tailored résumé and cover letter are kept outside this repository and submitted through Careers@Harvard
-- Each responsibility opens its plan; Process improvement holds the improvement backlog
-- First 90 days includes a detailed 13-week calendar, a gate register and daily/weekly/monthly/gate reporting cadence
-- Common issues redesigned as an issue register: summary counts, category index, status, problem, repeatable response, decision owner and closure evidence
-- Scope section includes a proposed decision-rights table: what the Associate Director owns, what is recommended to the Director, and what stays with HUIT, Finance, OGC or ITCRB
-- Program and project management section: 12-month three-tranche portfolio, benefits register, program board, capacity/dependency rules, then the 90-day project charter, WBS, critical path, RAID log, change control, stakeholder cadence and closure
-- Newcomer services queue: nine sample records with intake owner, assigned advisor, stage, progress and next action; filters for unassigned, assigned, needs correction and past due
-- Each work-area popup has an operational view, Area progress and coordination: progress counted from completed deliverables and gate evidence (Record milestone completion), an automation flow with a human checkpoint, RACI and a delivery gate, plus a section-level milestone summary
-- Sample reports now print one per page: `?print=reports` builds seven scaled Letter pages with the synthetic-data label in each header; `HIO_Sample_Reports.pdf` is the regenerated seven-page version
-- Automation roadmap chart in Delivery: five builds over 12 weeks with cumulative hours saved to 120 a month
-- Modernization popup aligned to HUIT Enterprise Architecture/HEART, ITCRB/MYTP, security, accessibility, AI governance and vendor review
-- AI triage concept with RAG citations, public-content-only scope, human handoff and evaluation; no live case advice
-- Work-sample-only content: no years of experience, citizenship, prior-employer metrics or resume-style evidence; those belong in a separate career profile
-- Scope & assumptions section explains role assumptions, access, team size and evidence standard, and shows an institutional partnership map (HIO, Schools, HUIT, Campus Services Finance, the Office of the General Counsel, affiliated hospitals, Privacy and Security) with hand-offs, not reporting lines
-- Country data section: OIRA 2019-20 to 2025-26 unique nonresident totals, three planning scenarios, and an explanation of the OIRA country × School denominator problem
-- Workflow management board (one queue, six stages, WIP limits) and a stress-test plan with sample peak scenarios
-- Registration report includes a student ID / advisor follow-up queue, presented as a filtered view of ISSM/ISD rather than a second tracker
-- `tracker.html` operations tracker in four views (Executive, This role, Operations team, Client profile). The Early warning page under This role reads nine warning signs live from the tracker data, lists the cases to look at first using transparent points (no personal traits), shows an individuals control chart of weekly turnaround and a School grouping, and holds 96 scenarios (12 common issues × 4 seasons × one case or a batch), each with the early sign, prevention, steps, standard procedure, RACI and a draft email
-- **Ask HIO** (internal help assistant): a floating *Ask HIO* button on every tracker page and in Team views (press `/` to open). Type a name (misspellings and sound-alikes work), a person or case ID, or a question such as “late travel”, “Lena due this week”, “advisor 2 review”, “due in the recess”, “how do I process OPT” or “deadlines”. For a person it shows every open case with its **stage and progress**, the **best next actions** (who and by when), and **email drafts** from the tracker’s templates with five tones, six situations, why now and what happens if no one acts. Groups of cases open straight into the case queue. It runs in the browser on the synthetic data; no AI service is called. In production the same questions would go to a University-approved AI model, with a person reviewing every email
-- **Front door** on `index.html`: three cards at the top (Ask HIO, Operations tracker, Team views) so a reader starts with the working tools; the full operating model follows
-- `team-views.html` **Team views**: one simple page for each team, the **HIO Director**, the **Associate Director** (the hub), **advisors (DSO/ARO)**, the **operations team** and **School contacts**, built from the same records as the tracker. Each team sees *To do this week* (what needs them, with dates), *Team update* (what they hear and when, the Friday update to the Director, the monthly School report), a **shared calendar** and **23 procedures**
-  - **Shared calendar**: Harvard staff holidays (Dec 24 half day, Dec 25, winter recess Dec 28 to 31, Jan 1) and HIO service hours (no regular services from noon Dec 24 through Jan 3, virtual from Jan 4, in person from Jan 11) are shaded as two separate calendars. **Federal dates are locked** and cannot be moved; HIO's own work dates move to the working day before a holiday, and every change needs a reason that flows into the Friday update. Calendar files for Outlook, and an Excel export and import
-  - **Email drafts in each team's own role** (now *Email, when at risk*; Messages come first): the Director, Associate Director, advisors, operations and School contacts each draft the emails they send, tied to their step in a procedure. Five tones and six situations (first ask, reminder, past the date, before the recess, pushback, new to this), a suggested pair, why it is needed now, and what happens if no one acts. In any procedure, the *How* column under *Who is told, and when* opens a draft
-  - All names and figures are synthetic and every email address is a placeholder
-- Billing reflects HIO's published fees as of Dec 10, 2026 (post-completion OPT $150, STEM OPT $350, post-completion Academic Training $150, paid by card) and three collection channels: student card fees, internal journals to Harvard departments, and monthly hospital statements confirmed before a Central AR invoice. The tracker's Billing page opens every statement and invoice line: service date, HIO case, service, scholar, payer route, fee, who helped and the trail from service to payment. SEVIS IDs, passport or visa numbers, date of birth and citizenship never appear on an invoice. Government filing fees, including the status of the $100,000 H-1B payment, are noted as paid by the department, not billed by HIO. Department and hospital rates are sample rates
-- Overview opens with spring 2027 readiness: classes start January 25, 2027 and SEVIS registration is due February 24, 2027 (30 days later), with the rules checked as of December 10, 2026. Business system ownership maps the systems and tools HIO uses today, from the posting and HIO’s own pages
-- `HIO_Work_Sample.pdf` full print of the current site (Full detail mode, all sections), regenerated Dec 10, 2026
-- `HIO_Sample_Reports.pdf` the seven reports
+## Version 6.5 · December 25, 2026
+- **The prospect brief is now a real page, not a label.** "Ask for a brief" leads to the brief, its writer, its second reader, the gift officer who receives it, the due date and where it is kept. A record that already has a brief shows it instead of asking again.
+- **The prospect intelligence cycle** in the full version opens in place. Each of the six steps has its list, who is responsible, what comes out and when. Step 1 lists all 264 top prospects with no gift officer (261 ready to assign, 3 on hold), with search, sort, download and assign.
+- Correction: step 4 of the cycle showed 3 prospects on hold beside the 977 shared ones. Those 3 belong to another group. It now shows how many shared prospects have an agreed lead (267).
+- The shared code is in `src/zh_brief.js` and the six steps are in `src/zi_cycle.js`.
 
-All figures except HIO's published counts are synthetic. This is not a Harvard document.
+## Version 6.4 · December 25, 2026
+- Correction: bars in the review priority were drawn against the largest part (28 points), so 10 of 10 filled about a third. Every bar now fills against its own maximum: 10 of 10 is a full bar.
+- The review priority shows, for each part, what the record holds and how the points are earned, plus where the scale comes from and how steady it is. A low number on a strong prospect says so: it is about the record, not the person.
+- The same check was made on every bar on both pages. Bars that only compare groups no longer sit in a grey track, and charts that can pass 100% mark the 100% line.
 
-The web version is the current one. Federal-policy statuses were verified on **December 10, 2026**. Every rule, its source link and its verification date live in one shared file, `hio-data.js`, which the overview, the tracker, Team views and Ask HIO all read. Recheck before relying on them.
+## Version 6.3 · December 25, 2026
+- **My steps** rewritten in plain words on both pages: it starts with three steps to take, and each step says what was done, what happens next, who does it and by when.
+- **Opening** leads with the decision, names the three steps, and puts the largest goal that passes ($1.55B) at headline level. Both pages use the same words and numbers.
+- **Four measures** are numbered and named. **People** explains why April runs at 133% and how each of two changes brings it to 95%. **Signals** has a four-station picture and small before-and-after bars.
+- **Timeline** marked as illustrative in the banner, the 90-day plan, the footer and the full version.
+- Correction: the full version tested goals in $100M steps and gave $1.40B as the largest goal that passes today. Both pages now test every $50M, and the answer is $1.45B.
+- Accessibility: the keyboard now moves into a popup when it opens on the brief. Leads carry a star, months carry their number and case dots differ in shape, so color is never the only signal. Page buttons are larger on phones.
+- The shared code is in `src/zf_steps.js`.
 
-## Review round, December 2026
+## Version 6.2 · December 25, 2026
+- Four additions, on both pages and with no new sections or menus: signals to decide on, the suggested lead for shared prospects with a ready message, risks measured in campaign odds, and gates before a public goal.
+- Correction: the brief said 42% of shared prospects had one lead. That counted every shared prospect with a gift officer. The count now separates lead agreed (267 of 977, 27%), lead still to agree (141), no gift officer yet (562) and on hold (7).
+- Fix: in the full version, "Undo last" now works while a popup is open.
+- The shared code is in `src/ze_desk.js`.
 
-- **Overview priorities.** Four cards under the header, each opening its records with team, action and deadline: registration readiness (42.1% validated, 776 of 1,844), 83 overdue service cases, $14,600 in billing review (41 draft charges on unfinished cases) and 120 hours a month of projected automation capacity. Below them, four connected flows link the twelve responsibilities: student and scholar lifecycle, systems and information, service and financial, people and operations. The population statistics stay as context.
-- **Service to cash.** Charges on cases that are not complete are draft charges, kept out of invoices, accruals and receivables. Every billing line sits in one stage (draft, unconfirmed, in hospital review and accrued at quarter end, invoiced, paid), with an eight-check trail and its evidence. Reports computed from the same lines: earned by month with a run-rate forecast, hospital aging, unbilled completed services, unconfirmed charges, the quarter accrual, card disputes, dispute aging and a revenue sensitivity panel.
-- **Scope and definitions.** Team views shows the 575 open service cases; the tracker's 2,419 adds the 1,844 spring registration records, which run as batches with their own capacity line. Exception counts are defined in the data dictionary: 326 flagged records office-wide, 19 batch exceptions in Batch 7, and 57 in the illustrative Feb 22 escalation queue.
-- **Policy register.** Every rule with its source link, status and verification date (December 10, 2026), now inside `hio-data.js`.
-- **New tracker pages.** Forecasts (registration completion by School, seasonal demand, dispute aging), Capacity (3, 4 or 5 staff, temporary staff, leave, signing officials, automation) and Dependents (2,674 linked dependent records with their own steps). Forecasts use operational factors only, never nationality or personal traits. The 310 to 190 hours a month (120 released, about 39%) is projected, not measured.
-- **Ask HIO** is a search and workflow assistant. Policy answers show their source and date, eligibility questions go to an advisor, each recommended action says why and links its procedure and date, and a person reviews everything. Views by role are simulated, not signed-in access. Example SEVIS IDs are clearly fictional test IDs (N-TEST-0001).
-- **Popups** use a single scroll area with the close button always visible.
+## Version 6.1 · December 25, 2026
+- New headline on both pages.
+- Charts are live: blocks, bars, dots, flows and trip counts open their cases, on small and enlarged charts, by mouse or keyboard.
+- Score arithmetic for every record, for each signal, for the trip score and for the campaign odds.
+- Map of current and future prospects, on the front page, under New prospects and pipeline growth, and beside Plan a trip. Places are synthetic. Shapes: Natural Earth and U.S. Census Bureau, public domain.
+- Assigning a prospect the plan named keeps that prospect in the plan, so following the plan never lowers its modeled odds.
+- Workbook: a Places sheet with current and future counts by continent, country and state.
 
-## Second review round, December 2026
+## Version 6.0 · December 25, 2026
+- New front page: a visual brief in pictures, about 830 words against about 5,500 on the earlier leadership page.
+- The full work sample moved, unchanged in content, to `details.html`, with a button back to the brief.
+- Career-profile links point to the full details.
 
-- **One billing ledger.** Every billing line carries its own events: requested, completed, fee calculated, authorized, accrued, issued, paid, reconciled or disputed. A stage is reached only when its event exists, so no charge becomes paid because days passed; every paid line has a payment record. The billing page, Schools scorecard, person profiles, case popups, the executive summary, the Director view, the Overview and the Excel export all read the same ledger and use the same three measures: draft charges, completed but not billed, and open receivables.
-- **Shared data file, `hio-data.js`.** One copy of the policy register, the deadline register, teams, partners and the Overview snapshot. The snapshot is generated from the tracker's records, and the tracker checks it against them every time it opens. Case, person, dependent and billing records stay in the tracker. `policy-register.js` is replaced by this file.
-- **Deadline register.** Each requirement with its source, population, federal deadline, internal deadlines, team, escalation threshold, completion evidence and verification date. Federal dates, internal targets and planning assumptions are kept apart. The Schools scorecard now reads the spring registration date from the register (Feb 24, 2027), and the Federal deadlines page shows a consistency check.
-- **Registration outcomes.** Three numbers, not one average: share expected to complete, records expected outstanding with a 90% range, and the probability that every record completes on time. Built from an illustrative risk score, a queue simulation and a 1,000-run Monte Carlo, with staff-shortage and late-School-file scenarios, plus a turnaround control chart. Described as illustrative, with survival analysis named as the next step.
-- **Capacity.** Carries the 575-case backlog, counts registration by remaining stage, phases automation in as each one is delivered, and shows temporary staff cost against the hours it closes.
-- **Dependents.** 5,258 requirement items with their own status, outstanding documents, owner, date, principal case, exceptions and evidence. Filters and 50-row pages. A closed principal case never closes a dependent item.
-- **Director decisions** page in the tracker: regulatory readiness, resource allocation, systems modernization, financial stewardship, institutional coordination and operational effectiveness, each opening its records, options and dates.
-- **Overview visuals:** how the work flows, who it depends on, and where pressure meets by School. Each opens its records inside the popup.
-- **Files regenerated** from the corrected pages: `HIO_Work_Sample.pdf` (full detail), `HIO_Sample_Reports.pdf` and `Sample_export_HIO_cases.xlsx`, which now includes a billing sheet from the ledger.
+## Version 5.1 · December 24, 2026
+Integration, consistency and use by a busy reader. No new sections or menus.
+- **One selected record.** Changing the record in the conversation, the sample list, the gallery or the number box now moves the heading, decision, tabs, brief and conversation together. The Team view shares the same record.
+- **Recommendations follow the record.** After an import or a change on the page, the next action, VERITAS brief, open questions and action plan are rebuilt from the updated record. A clearance or proposal step closes when the record settles it, and the next step moves up. The earlier wording stays in the audit trail and under "Earlier note, kept as history". The import result shows each recommendation before and after. Undo restores everything.
+- **An AI draft never posts itself.** The steps are generate, review and edit, confirm and post, audit. A chosen draft goes to the editor, below anything already typed. The posted message says whether it was edited.
+- **Two clocks, kept apart.** Scenario history ends at the page date, December 21, 2026. Messages and changes made in a visit carry the reader's own date, time and time zone, and never count toward turnaround.
+- **Decision first on the profile.** Record, owner, stage and clearance, then the next action and date, then capacity, propensity, evidence and review priority, all on the first screen. Tabs, timeline, relationship map and the brief follow. The eight samples are in an expandable gallery and in a list beside the question.
+- **Plain section lines.** The collapsed "Approach" lines now state each section's management decision. Shared prospects are shown as shared, assigned, unassigned and coverage (977, 411, 566, 42.1%).
+- **Assigning an owner no longer settles clearance** on a prospect shared by two Schools. Clearance is a separate, recorded decision.
+- **Review grade C is now "Evidence review"**, so it is not mistaken for the Qualification stage.
+- **Six new live checks (31 in all):** one record across the profile, wording that matches the record, narratives after a change (nine kinds of change tried and put back), session messages outside turnaround, drafts that wait for a person, and section lines in words.
+- **Printing** keeps cards whole, puts charts side by side and leaves out controls.
 
-## Public data layer and winter calendars, December 16, 2026
+## Version 5.0 · December 24, 2026
+- **Eight written sample records**, one for each point in the relationship: new identification, qualification, cross-School cultivation, international cultivation, solicitation, foundation stewardship, re-engagement and on hold. Each has its own evidence, moves, contacts, relationships, team conversation and audit trail. The other records use the same structure, generated and marked unconfirmed.
+- **Excel in and out.** Export what a role may see, change it in Excel, and import it back. Every change is checked first (rights, rules, versions) and shown as ready, no right, breaks a rule, changed since export or ignored. An import updates every total that depends on it, shows before and after, is written to the audit trail, and can be undone in one step. A sample edited file shows how it works. The file is read in the browser and is not sent anywhere.
+- **Sample workbook** with 202 prospects and about 800 related rows, live formulas, drop-down lists, a dashboard with charts, a score check with weights you can change, 20 import rules, a data dictionary and a demo sign-in.
+- **Demo sign-in.** Six demo users, each with different rights by section. It asks for no password and says plainly that it is a demonstration. In real use the University's single sign-on and the CRM's roles would do this.
+- **Changes connect.** Recording a clearance, logging a contact, completing a move or importing a file updates the header, review grade, portfolio and pipeline totals, simulation and audit trail together.
+- **New visuals, each tied to a decision:** decision map, where qualified prospects end up, how sure each score is (90% range from the model's own covariance), whether a grade survives different weights, how many research briefs are worth writing (with a slider), a timeline and relationship map on each record, and a map of system connections that says what works in the demo and what would need Harvard IT.
+- **Live integrity checks.** 25 checks on records, written samples, the model, rights and the Excel round trip, run on demand and after an import.
+- **Restricted notes** open only for a stated purpose, and the view is logged. They are never exported.
+- **Corrections.** Every research request now belongs to the prospect's own School and gift officer. A generated record now has one contact history instead of two that could disagree. A prospect shared by two Schools with no owner always shows clearance as pending. Evidence confidence on written records comes from the evidence register. Small shifts in review grades follow from this.
+- **Faster and safer.** The model and simulation load in about half the time with the same results. A page security policy blocks network requests from the page.
 
-**Two winter calendars, never merged.**
+## Version 4.6 · December 24, 2026
+- **One connected record for P-20614.** The December request in the team conversation is now request R-5203 everywhere: requested Dec 18 by Gift officer 03, researched by Researcher 3 with a second review by Researcher 5, due Dec 29, released Dec 21. Research, the team update, moves, communication, the audit trail and the brief all show the same facts. Weekend dates moved to business days. The recognition preference ("not requested") now agrees across tabs.
+- **Evidence behind every claim.** The Research tab has its biography and philanthropy narrative back, plus an evidence register: each claim with its source, date, researcher, reviewer and status (reconciled, verified, recorded, estimate, to confirm, unavailable). Open questions have refresh dates. Nothing missing is filled with an assumption.
+- **Scores kept apart.** The Scores tab separates capacity, three-year propensity (model version, scoring date, horizon), philanthropic alignment, evidence confidence, readiness and review priority. A clearance gate sits on its own: no score overrides a hold, a contact preference, due diligence or pending clearance. The header shows the permission to proceed.
+- **Review grade corrected for every record.** Owner credit is halved while cross-School clearance is pending. Evidence confidence no longer rises with the wealth rating. Alignment uses faculty ties, volunteering, reunions and events, not the model score. A pipeline stage no longer counts as a written plan. Data quality checks the actual fields. New grade spread on rated prospects: A 6, B 376, C 1,289, D 4,191, H 31.
+- **Working tabs.** Moves show status (completed, decision due, planned, conditional), purpose, owner, dependency and next decision. Communication shows time, purpose, outcome and follow-up, filtered by donor-facing or internal coordination. Relationships mark each connection as confirmed or inferred, with evidence and the date verified. The Sensitive tab shows donor preferences and information governance to everyone allowed on the record. The audit trail is generated from events, including correction, denied access and undo.
+- **Team update tied to its request.** It shows the linked request, status, first response time (2 h 28 min from the messages), time to release and the escalation rule. A School role that cannot open the record no longer sees its conversation in either place it appears.
+- **The VERITAS brief summarizes the tabs.** Engagement, Truth and Trust, and Action are built from the communication history, evidence register and action plan, so the brief changes when they change.
 
-| Calendar | Dates | Source |
-|---|---|---|
-| Harvard staff holidays | Dec 24 half day, Dec 25, winter recess Dec 28 to 31, Jan 1. Dec 21 to 23 are working days | Harvard HR holiday calendar |
-| HIO service hours | No regular services, including travel signatures, from noon Dec 24 through Jan 3. Virtual advising from Jan 4. In person from Jan 11 | HIO news, Dec 8, 2026 |
+## Version 4.5 · December 24, 2026
+- **Decision first on every prospect profile.** A header above every tab shows the record, the relationship type and owner, the review grade, and four facts: estimated gift capacity, indicative gift conversation, propensity model ranking and readiness. Below them are the recommended next action with its owner and due date, a "Coordination required" flag for prospects shared by two Schools, and the relationship journey (Identify, Qualify, Cultivate, Solicit, Steward). Hold notices stay at the top.
+- **Proposed VERITAS Prospect Intelligence Framework**, labeled as my own approach, not an official Harvard method, and made donor-centered: Values and Vision, Engagement and Relationships, Readiness and Results, Investment Potential, Truth and Trust, Action and Accountability, Stewardship and Sustainability. Capacity, indicative range and confirmed commitment are kept apart. Truth and Trust runs through every part: each carries its source, verified date and confidence.
+- **Depth follows the stage.** Identification, Qualification, Cultivation, Solicitation, Stewardship and Re-engagement each lead with three parts; the other four stay one click away. This keeps research and personal information to what the next decision needs, in line with Apra's ethics principles.
+- **Four frameworks, four jobs:** One Harvard for coordination across Schools, VERITAS for understanding the prospect and recommending the action, SMARTER for execution and measures, and Impact Circle for impact and lasting engagement.
 
-The capacity model, registration queue, Team views calendar and emails, Ask HIO and the procedures now use these. The earlier Dec 21 to Jan 1 closure is gone. The tracker's Capacity page adds the closure model: requests expected while services are closed, the backlog on Jan 4 and when it clears, the travel signature request-by date (Dec 15, calculated from HIO's 5 to 7 business days), and the decisions it creates.
+## Version 4.4 · December 23, 2026
+- From a final review of the page, kept on top of version 4.3, so the 38 sample reports and the distinct source labels stay.
+- **Dates agree.** The analytics structure is decided by Day 75 (March 19), after the options paper, not "in January". Service standards go live by Day 60 (March 4). The first-90-days plan shows an illustrative start (January 4, 2027) with each Day number dated. Fixed School and fiscal deadlines stay on their own dates.
+- **Popups are easier to use with a keyboard or screen reader.** The page behind a popup can't be reached until the popup closes. Tab stays inside the popup, focus returns to where the reader was, and wide tables can be scrolled with the keyboard. A popup that can't open shows a message instead of a blank box. Copying a ready message falls back to a clear note when the browser blocks the clipboard.
+- **Lifecycle analysis is more rigorous.** Cohorts can be compared at the same age (90, 180 or 365 days). Time to solicitation uses a competing-risk estimate, because a prospect can leave before being asked, and shows "Not reached" when no median is observed. Recommendation follow-through counts only recommendations old enough to judge. A dated sample audit trail and a CSV download of the synthetic recommendations are included.
+- **Capacity and budget wording is clearer.** The portfolio gate shows the original plan, the recommended leveling and the options currently chosen. The opening refreshes when capacity choices change. FY27 figures are labeled an illustrative planning allocation, not an approved budget. A project blocked upstream now blocks the projects that depend on it.
+- **Smaller fixes.** The campaign exhibit separates the what-if from the baseline evidence. Benefits attribution wording no longer implies a causal claim without a controlled pilot. The opening is more compact, small screens and printing work better, and a note shows if JavaScript is off.
 
-**Four integration methods.** Automated feeds (HUIT status RSS, Federal Register API), change monitoring (HIO News, HIO Statistics, OIRA), reviewed reference data (calendars, holidays, policy pages) and authorized integration (HIO systems, School records, HART, Oracle), which never touches this repository. Every source shows four separate attributes: origin, freshness, validation and access. It is described as scheduled, source-connected data, not real time.
+## Version 4.3 · December 23, 2026
+- **Reports by audience and cadence, redesigned.** A sample report for every one of the 38 sections, replacing the twelve earlier reports. The catalog is a grid of eight audiences by five cadences (daily to yearly). Each section's end page names its own report. Reports follow the access rules for each role.
+- **One master format for every report:** header (audience, cadence and delivery day, period, owner, status, data), a one-sentence headline, key figures with target and status (On track, Watch, Act), four kinds of analysis (what happened, why, what is likely next, what to do), decisions with dates, next steps with owners, and data quality, the KPI served, what the audience expects and the three questions.
+- **Quality check and smoke test.** Source labels are now distinct where a publisher appears twice (for example "Harvard Careers · Executive Director of Prospect Development" and "Harvard Careers · AVP"). The Full index lists each destination once. A new site-wide check looks for repeated source labels, cards, headings, sentences and buttons, duplicate IDs and broken values across all 38 sections and 350 popups: none remain. The smoke test opens every section for all six roles and every report.
 
-**Files**
+## Version 4.2 · December 22, 2026
+- Consistency fixes from a second review. Changing the planning case on the opening now updates every section, not only the opening. Unchecking a work package redraws the bars and the recommendation, not only the number. The opening and charts describe a five-year campaign, with June 30, 2027 as the checkpoint for project results. The feasibility chart now says 2,000 runs. Goal odds show one decimal only where rounding would reach the 70% threshold (69.5% stays 69.5%). A project counts as delivered only when approved or accelerated, not when continued to its next gate.
+- Capacity acceptance gate. The leveling option brings the peak from 133% to 107%, which is better but not resolved, so the recommendation is conditional until the remaining overload is cleared. Capacity choices made inside the portfolio exhibit now update it.
+- Model validation beyond AUC, on the same synthetic hold-out. Brier score 0.073 against a 0.080 baseline (8.0% better), a calibration chart by score decile, and rules for when a model is suspended, recalibrated, rolled back or replaced. It is linked from Predictive models and from the campaign exhibit.
+- Prospect lifecycle conversion. Six stages from identification to gift. Conversion by year identified, including records that closed without a gift. Time from qualification to solicitation by capacity band, using Kaplan-Meier survival analysis. Prospects stalled in each stage. Whether research recommendations become gift officer actions. It is linked from Pipeline health and the campaign exhibit.
+- Benefits attribution in the portfolio exhibit, using PJ4 as the example: output, then operational outcome, then fundraising outcome, credited against a matched group, never in full.
 
-| File | What it holds |
-|---|---|
-| `hio-data.js` | Policy and deadline registers, both calendars, source register definitions, impacts, the internal architecture, and the tracker snapshot |
-| `*.json` (top level) | Refreshed or reviewed public data: `system-status`, `policy-updates`, `hio-news`, `public-statistics`, `academic-calendar`, `source-register` |
-| `reviews.json` | Human decisions on detected changes. Only a person edits it |
-| `public-data.js` | The `*.json` files bundled for the pages |
-| `refresh_public_data.py` | The refresh: polite fetching, validation, change detection, last good copy kept on failure. Standard library only |
-| `build_public_js.py`, `privacy_scan.py` | The bundler, and a scan that stops the deploy if a real-looking ID appears |
-| `.github/workflows/refresh-and-deploy.yml` | Daily at 10:17 UTC, by hand, or on a push to main. Publishes only the pages, their scripts and the two PDFs |
-| `test_refresh.py` | Offline tests with fixture pages (not deployed) |
+## Version 4.1 · December 22, 2026
+- From an executive review edition of this sample: the readiness section, the campaign exhibit and the opening now give the same recommendation in the same words. "With planned project results" follows the decisions made in the portfolio simulator, and the opening updates when they change. A planning-case menu sits on the opening.
+- 261 now reads "cleared for review, not yet approved outreach". The remaining "announce at 70%" wording is gone.
+- The campaign exhibit adds what must be true before the model is used for real: calibration and a Brier score, a time hold-out, a pilot for the assumed stage moves, and recalibration on Harvard's last campaign. The convergence check is labeled as a stability check, not validation.
+- The One Harvard exhibit adds the worked clearance case for one prospect shared by two Schools.
+- A guard so a prospect listed in two work packages is moved once and restored to its true stage after each simulation.
+- Small drawings on the three exhibit tiles. "What is real" is now "Data and sources".
 
-**How the workflow runs.** It reads the last good data from the `public-data-snapshots` branch, because a runner keeps nothing between runs. It refreshes only sources that are due, validates each one and keeps the last good copy when one fails. It then bundles the data, runs the privacy scan, saves the new snapshot and its history to that branch, and builds and deploys Pages in the same workflow. A commit made with the workflow's token would not trigger a separate Pages build.
+## Version 4.0 · December 22, 2026
+- Rebuilt the first screen around one decision, with readiness bars, the recommendation, four numbers and three exhibits. Everything else moved one click away into "More from this sample", the menus and the Full index. Dropped the fiscal-year countdown.
+- Corrected terms. AUC is ranking strength, not accuracy. The 52% to 66% change is modeled, a scenario estimate and not realized impact. The 70% line is an illustrative review threshold, not Harvard policy and not enough on its own. 261 and 567 are named as different groups. Automation hours are shown as estimated gross and net after checking, with verified net only from the Phase 0 baseline.
+- 2,000 simulated campaigns instead of 400, with a convergence check, simulation noise kept apart from assumption range, and a sensitivity chart. At 2,000 runs the strong-market case is 69.5%, just under the threshold, so it no longer reads as ready.
+- Added peer evidence: Caltech's Prospect Parking Lots (CASE 2025 Gold), the University of Cincinnati's PAM and DWIGHT (CASE 2021 Grand Gold), Ohio State's campaign planning pyramid (CASE 2019 Platinum), and the 2023 randomized trial of about 500,000 new donors that found thank-you calls did not raise retention.
 
-**One-time setup on GitHub:**
-1. Settings > Pages > Source: **GitHub Actions**.
-2. Run the workflow once by hand (Actions > Refresh public data and deploy > Run workflow, with "Check every source now" ticked).
-3. GitHub turns off scheduled workflows in public repositories after 60 days without repository activity. If that happens, re-enable the workflow from the Actions tab.
+## Version 3.4 · December 21, 2026
+- 96 scenarios: twelve common prospect development issues across four seasons of Harvard's fiscal year, each for one prospect and for a whole portfolio or School, scored likelihood times impact. Each opens its early sign and threshold, prevention, steps if it happens, standard procedure, who does what, a ready message and the same issue across the year. On the first screen and as a Team view section.
 
-**Cost:** $0. GitHub Pages and standard GitHub-hosted runners are free for public repositories. No database, server, Power BI licence or AI service is used.
+## Version 3.3 · December 21, 2026
+- Automation and AI plan: twelve uses in four phases (baseline and guardrails, rules and scripts first, AI pilots with a person checking, scale what passed its gate), each with owner, data level, hours returned, measure and project; guardrails, what a person always decides, and the role's part in AI planning. On the first screen and in Responsibility 7.
 
-## One frame for the whole suite, December 16, 2026
+## Version 3.2 · December 21, 2026
+- RACI: seventeen pieces of work in the posting's six areas against ten roles, one accountable owner per line, filter by role; each line and role opens its own popup. On the first screen and in Coordination across AA&D.
+- The year on three rings: one fiscal-year wheel for the central University and AA&D calendar (published dates such as Commencement May 27, College Reunions June 4–6, Section 117 deadlines), the Schools' calendars and the prospect development calendar; each month opens all three; the months where all three meet are flagged.
 
-- `suite.js` (new, loads last on every page) gives the **Operations tracker** and **Team views** the same frame as the work sample: the cream work-sample banner, the navy masthead with the NK mark, the page's own sections in the masthead with a **numbered sub-index under each one**, a **START HERE** row inside the masthead linking every page (on the work sample it starts with **Overview**, and the section row below starts at **1 Compliance**; the tabs sit in one row when they fit, otherwise two even rows), and one **Full index** with a search box.
-- The **Full index is the same on all three pages**: this page's sections first, then the other two, so a search for "disputes" or "weekly update" finds it in the work sample, the tracker and Team views at once. Every part opens directly, including on another page (for example `tracker.html#billing/3` or `team-views.html#ad/loop/1`).
-- The tracker's four views (Executive, This role, **Operations team**, Client profile) are now a switch in the masthead; the "Team view" group was renamed so it is not confused with the Team views page.
-- `cards.html` (the older 11-card operating model) is folded into the work sample and now only forwards to `index.html`.
-- `suite.js`, `messages.js`, `records.js` and `automation.js` are generated offline from the pages and committed as finished files. The site needs no build step, and no build tools are kept in this repository.
+## Version 3.1 · December 21, 2026
+- New research tile, Peers and how they restructured: where twelve peers place prospect development and analytics, five restructurings and what they showed, the governance that makes a federated model work, and the recommendation for Harvard. The structure options section and three end pages now cite it.
 
-## Messages inside the platform, email only at risk, December 16, 2026
+## Version 3.0 · December 21, 2026
+- One-screen brief replaces the long overview; area, campaign and research details moved into popups.
+- New research, cited: eleven documented results (what has worked, with the step at Harvard), eleven methods ranked by evidence, and international prospects (where they are, how peers organize, rules by region, Section 117 and sanctions, and where it sits in the plan).
+- Sources and in-page jumps now open as popups; end pages no longer jump to the next section.
 
-- `messages.js` (new, loaded by the tracker and Team views) keeps every message **with its case, inside the platform**: handoffs between operations and advisors, approvals for the Director, questions to School contacts, and what students and scholars send.
-- **Team views → Team update → Messages** for each team: what is waiting for you, what you sent, reply, hand off, mark answered, or start a new message. **To do this week** shows a banner when messages are waiting. The weekly update is **posted to the Director's Messages**; the email copy is secondary.
-- **Student and scholar page → Send to HIO** (`tracker.html?me=...`): send each missing document, a new U.S. address (10-day rule), travel plans, or a message to the advisor. Replies come back on the same page. **My requests** shows a sent document as *being checked*, then *received through your HIO page*. A document sent twice is held as a repeat.
-- **Student view → Forms → Upload** (`index.html?me=H1698&tab=forms`): send any form as a PDF, JPG or PNG up to 10 MB. Each one gets a receipt number and a time, and shows *Sent, Being checked, On your record, Done*. A corrected copy replaces the earlier one until that one is on the record.
-- **Where an uploaded form lands.** In this sample the file never leaves the visitor's computer: only its name, size and time are saved, in that browser. At HIO it would go from the signed-in page, through a virus scan, to the person's request in HIO's own case system, and stay as long as that record does. It would not go to email, SharePoint or a shared drive, because these forms can hold passport and SEVIS details. HIO and HUIT would confirm the upload route, the scan and how long files are kept.
-- **Tracker → Operations team → Intake** (renamed from Email intake) lists everything sent through the HIO page first. **Apply to the case** and the student's page turns green; email from people outside the platform is sorted below it.
-- **The email rule.** Working days to the due date (Harvard staff hours and HIO service hours, so weekends, holidays, the Dec 24 half day and the closure from noon Dec 24 to Jan 3 do not count), minus the working days the steps after the answer still need:
-  - 3 or more spare days: **On track**, no email.
-  - 1 or 2: **Tight**, a reminder in the platform, no email.
-  - 0: **Answer today**, and below 0: **Will be late**. Email unlocks for the person waiting.
-  - Past the due date: **Too late**. Email, and tell the Associate Director.
-  - Contacts outside the platform (hospital billing) use email; the reply is still filed on the case.
-- Every email the platform drafts **carries no personal details**: it says a message is waiting and points back to the platform. The person who owes the answer is asked to answer in the platform, not to email.
-- **Email drafts** are now **Email, when at risk**, for outside contacts and messages past the risk line.
-- Work sample: 17 synthetic seed messages tied to real synthetic cases; changes are saved in this browser only. At HIO this would run inside HIO's student system or another Harvard-approved system behind HarvardKey, not on GitHub Pages.
+## Version 2.2 · December 21, 2026
+- The portfolio works as one decision tool: weighted prioritization with five decisions, dependencies that cascade, monthly capacity options, fiscal-year reconciliation and an honest budget variance.
+- PJ7 reclassified as ongoing operations. PJ4 split into two work packages that feed the campaign simulation. Benefits register with owners, actuals, realization and review dates.
+- Campaign simulation uses common random numbers, so one project's effect is visible. Held prospects are excluded and shown as conditional pipeline. One 70% readiness threshold throughout.
+- Fixes: the Full index opens the section (no duplicate popup), cards that open nothing are no longer styled as buttons, project links open project records, evidence folded into expanders.
 
-## Records and access, December 16, 2026
+## Version 2.1 · December 21, 2026
+- Cited research layer (44 sources), a new section on the University's position, benchmarks, campaign peers, AI and privacy evidence.
+- Portfolio, program and project management: four programs, sixteen projects, roadmap, stage gates, RAID, benefits, capacity and budget.
+- An end page closing every one of the 37 sections.
 
-`records.js` (new, loaded by the tracker and Team views) and a new tracker page, **This role → Records and access**:
+## Version 1.1 · December 21, 2026
+One capacity definition (the unassigned top-band count is now 264 prospects rated $5M and up); adjustable campaign goal reconciled with the gift range chart and simulation; every prospect number opens its own record; one access matrix across views, reports and admin actions; business-day service measures; School agreement decisions; projects tied to budget and staff time; Team help; Leadership view as the landing page; mobile, print and accessibility checks (axe, WCAG 2 AA: no serious issues).
 
-- **Who sees what.** The Director and the Associate Director see every record and every message. Advisors see their caseload, operations staff their queue, School contacts their School's people (status and dates, no immigration documents). In Team views, Messages now show only each person's assignments, and the Director and the Associate Director also get an oversight list of every other message. **Reassigning a case moves access with it**, and the change log keeps who held it. A *Preview what one person sees* control shows the counts for any advisor, staff member or School.
-- **Shared appointments and joint degrees.** 12 synthetic people (10 scholars, 2 joint-degree students). The **sponsoring unit on the visa documents owns the case**; the second unit sees it read-only. Each unit's FTE is shown. *Record a change* (FTE, pay source, title, location, primary appointment ending) flags the HIO step before it takes effect (J-1: authorization for work or pay outside the sponsoring department; H-1B, O-1, TN: amendment check; joint degrees: 2026 D/S rule review) and posts it to the advisor's Messages. School contacts see their shared people under To do this week. The client profile shows the shared appointment.
-- **Close a term and archive.** Closing a term makes its closed cases read-only, takes them out of the daily lists, posts a term summary to the Director's Messages and gives each case a retention date; open cases roll forward. Fall 2026 has 5,786 closed cases. Retention uses the federal minimums (F-1: 3 years, 8 CFR 214.3(g); J-1: 3 years, 22 CFR 62.10; H-1B public access file: 1 year after the LCA, 20 CFR 655.760) and points to Harvard's General Records Schedule (grs.harvard.edu, HarvardKey) as the final check. Nothing is destroyed automatically: the Associate Director confirms, the Director approves, and Harvard's in-office destruction form documents it. **Legal holds** stop destruction for a person until released.
-- **Admin mode (Associate Director).** Turn it on to change any field on any case, change many cases at once from a filter, or load changes from a CSV (template provided; every row is checked first, problems are held back and downloadable, closed days are flagged). Every change needs a reason, is saved as a batch in the change log and can be undone. Admin mode turns itself off when the browser closes. Changes reach Team views too. Federal dates are not overwritten here: they are corrected at their source in the policy and deadline register.
-- Work sample: changes are saved in this browser only. In production this would sit behind HarvardKey with role-based access, Level 3 to 4 data handling and Harvard-approved retention.
+## Version 1.2 · December 21, 2026
+Two-minute summary at the top of This role; a What is real and what is synthetic panel; lift shown against its base rate; service table marks today's gaps against the 90% goal; fairness check on the model by School and constituent type, with who reviews it and how often; the database-overlap saving and a contract decision calendar in the budget section; a step-by-step cross-School clearance case; Try-a-role buttons on every view; the campaign goal labeled synthetic and adjustable.
 
-## Automated operational workflows, December 16, 2026
+## Version 1.3 · December 21, 2026
+How every measure is reviewed (four design rules, five questions, causes ruled out in order, no re-litigation) in responsibility 6; six alerts that reach the AVP, with thresholds, recipients, agreed responses and today's status, in Pipeline health; and a three-question test (who decides, what benefit, how we would know) for all twelve reports.
 
-`automation.js` (new, loaded by the tracker and Team views) and a new tracker page, **This role → Automated workflows**. Public-source updates run on a schedule; the operational workflows below demonstrate how monitoring, reminders and coverage could work inside an authorized Harvard environment. A person still decides every fix, reply and date change.
+## Version 1.4 · December 21, 2026
+Three planning cases for the campaign (base, downturn, strong market) that re-run the simulation; trip planning in the Gift officer view, ranking regions by readiness and urgency rather than gift size alone, with a who-to-see list and a one-click trip-list request; field signals in the Team view, where colleagues' observations and news are checked by a researcher before reaching a record (nothing about health, family or personal life is recorded); and one University ID across Schools in responsibility 11, linking records without merging them.
 
-- **Data health check.** Lists records that look wrong before they cause a late filing, each with a priority (*Fix before a filing*, *Fix this week*, *Check*), the operations owner and how to fix it: possible duplicate records, a name that differs from SEVIS, no I-94 after arrival, a passport that expires before the program ends, cases more than 30 days past due, and cases due on a day HIO is closed. *Send to owner* posts it to Messages (no email); *Mark fixed* is logged. With Admin mode on, all closed-day due dates move to the working day before in one logged, undoable batch. Passport, I-94 and SEVIS-name values are synthetic in this work sample.
-- **Reminders.** Program ending in 60 days with nothing filed (60 and 30 days before), passport expiring before the program ends or within 6 months, documents still missing 7 days after the request, and cases due on a closed day. Each person sees their reminders where they already work: **Reminders for you** on the student's HIO page (with a Send to HIO button), and a daily digest in each advisor's, operations owner's and School contact's **To do this week**. Send days that fall on a closed day move to the working day before; email follows the Messages risk rule.
-- **Backup coverage.** Each advisor and operations staff member has a named backup (changeable). Add someone's days out and their open cases, with the messages on them, sit with the backup for those days only, then return. Team views tells the backup who they are covering for and until when, and tells the person who is out where their cases are. Every change is logged in Records and access.
-- Team views' intro now promises *messages kept with each case (email only when a date is at risk)* instead of email drafts.
+## Version 1.5 · December 21, 2026
+A review grade (A Review now, B Plan, C Qualify, D Monitor, H Hold) for every rated prospect, from six weighted parts of the record, shown in the portfolio and on each profile, with three human checkpoints; separate workflows by relationship type (principal, major, leadership annual, foundations and corporations), whose modeled opportunity adds up to the campaign simulation's average; foundations and corporations routed on their own list by program fit; and guardrails for using benchmarks.
 
-## Review fixes before sharing, December 16, 2026
+## Version 1.6 · December 21, 2026
+One Harvard added as the fourth key on every section: federated for a decentralized University, with what the Schools keep, what is shared across Harvard, how it is coordinated and how we know it works, plus the three One Harvard principles.
 
-**What is live and what is simulated** (also shown at the top of *Automated workflows*):
+## Version 1.7 · December 21, 2026
+The goal notice now shows the new odds as soon as the goal changes.
+One planning state: choosing a planning case or moving the goal re-renders the view, so the Leadership headline, charts, readiness, reports and segment totals always agree; each case states its assumptions for both the chance a gift closes and gift size. Hold is now a control: the 264 identified prospects show 261 cleared for review and 3 on hold, and held prospects are left out of suggestions, trip lists and the portfolio review list, with a notice on their profile. School agreements now separate contract revenue, staff cost, the approved rate subsidy, unfunded overages, other service costs and the cost-recovery rate.
 
-| Capability | In this work sample |
-|---|---|
-| Public data refresh | **Live**: scheduled GitHub Actions workflow |
-| Regulatory monitoring | **Live**: public-source monitoring, human review before anything counts |
-| Operational reminders | Simulated: interactive, on synthetic records |
-| Data quality monitoring | Simulated: interactive; passport, I-94 and SEVIS-name values are synthetic |
-| Backup coverage | Simulated: interactive |
-| Role-based access | Simulated: roles chosen on screen, not enforced by sign-in |
-| Case updates, messages, archive | Simulated: saved in this browser only |
+## Version 1.8 · December 21, 2026
+Navigation simplified, substance unchanged: one home area for every section and each section in exactly one menu; menus show job responsibilities, then working sections, with no competing numbers or descriptions; a breadcrumb on every section; the four frameworks in one Governance and standards panel that opens in place, with related procedures kept separate; Campaign readiness opens with goal, odds, shortfall and recommended action; the Full index is organized by area, with type and audience filters and no unexplained counts.
 
-- **Federal deadlines and internal targets are separate.** A case's date is HIO's *internal completion target*, which owners, bulk changes, file loads and the data health check can adjust (with a reason, a log and undo). The *federal or regulatory deadline* behind it is protected: shown read-only by case type, kept in the deadline register with its source, and never moved by these tools.
-- **Spring registration is stated precisely.** F-1 students must be registered in SEVIS no later than 30 days after their School's session start: **Feb 24, 2027 for Schools starting Jan 25** (FAS, GSAS, HKS, HBS). Schools with other start dates have their own deadline. J-1 exchange visitors are validated within 30 days of the Program Begin Date and are tracked separately. The student page reminder now goes to F-1 students only.
-- **Notice wherever someone can upload or enter records:** *Synthetic demonstration only. Do not upload actual student, scholar, immigration or confidential institutional information.*
-- **One scenario date**, set once in `hio-data.js` (`asOf`), read by every page and shared file, and shown in the banner next to the date the public sources were last refreshed.
-- **Reset demo data** in the banner of every page clears everything saved in this browser (messages, record changes, archive, coverage, settings).
-- Wording: "No matching incident reported in the monitored public HUIT feed"; "potentially relevant Federal Register notices awaiting review".
-- **Deployment publishes only what the pages use**: the five pages, the shared `.js` files and the two PDFs. Scripts, tests, data sources and workflow files stay in the repository.
+## Version 1.9 · December 21, 2026
+A one-page decision brief opens the Leadership view (three decisions with dates, four numbers, and a recommendation on the goal). Campaign readiness now recommends what to do: with a 70% rule for announcing a goal and the highest goal the pipeline carries today. Operational tables (School agreement detail, project detail) sit behind expanders. Two sections became artifacts: a draft one-page School service agreement, two worked cross-School cases (a shared prospect, and a School that resists the shared definitions), and a dated 90-day deliverables table. Option C gets the conditions under which it would be right. Alerts read “would send (simulated)” and are counted by type. The one published figure is cited in full (Jonathan Shaw, Harvard Magazine, October 15, 2026). UDAS is spelled out at first use, and the fiscal-year countdown is explained.
 
-## Confidentiality, case lifecycle and two Ask HIO entry points, December 16, 2026
+## Version 2.0 · December 21, 2026
+Visual first. The Leadership view opens on an executive overview: four KPI cards (goal odds with the 70% gate, prospects to assign, research on time with a 13-week sparkline, School agreements at risk), the campaign decision with an odds ring and the three planning cases side by side, a dated decision timeline, the prospect intelligence cycle with live counts, and thirteen responsibility tiles with one live measure each. This role opens on the same cycle and tiles. Gift officer, Team and Reports views open with a numbers strip. Every section now opens with an action strip (priority, next action, measure, working exhibit); each responsibility shows its process path as clickable steps; the reasoning is folded into a one-line summary of its key phrases, one click away.
 
-A second review found five issues and asked for clearer role separation. What changed:
+## Version 8 (December 30, 2026)
+- index.html is the new home page; brief.html is the earlier visual brief. index.html#brief shows the job in thirteen lines.
+- The Ask button first lists what needs attention, then answers from approved passages. No language model.
+- Model lab: a demonstration trained on generated records, not the sample's prospect scores.
 
-- **Internal and client messages are separate.** A message is *client correspondence* when the student or scholar is a party, and *internal* otherwise. The student portal lists only their own correspondence, a student cannot open an internal message by its ID, and staff can add **staff-only notes** to a client thread that never reach the student. Handoff and lifecycle notes are staff-only too.
-- **Seven-stage lifecycle** for documents, address changes and travel: Received (acknowledged on their page), In review (completeness and document checks), Validated (verified against the source), Approval required (travel signatures: an authorized DSO/ARO only), Processed (the synthetic record is updated, with a change ID), Confirmed (the student is told), Closed (an evidence note is required).
-- **A document needs a file.** Send is refused without one, and a document with no file cannot be validated.
-- **Applied updates change the record.** Processing writes the address, travel signature or document to the person's synthetic record, shown on their profile and in Records and access → Change log.
-- **Data health issues close only with evidence.** Resolve asks for a correction, writes it to the record, runs the same check again, and allows Close with evidence only after the re-check passes. Mark fixed is gone.
-- **Demo portal wording.** The student page opens with *Open demo student portal*, says it is an independent work sample with synthetic data, and makes no HarvardKey claim.
-- **Two Ask HIO entry points, one policy register.** *Ask HIO · Staff* (operational search: attention today, coverage, outstanding registrations by School, escalation, procedures) is hidden on the student portal. *Ask HIO for students and scholars* shows questions for the person's classification: F-1 students, J-1 students, J-1 scholars, H-1B, O-1 and TN, and dependents when the record has any. A question about another classification's route gets a clear *does not apply* answer.
-- **Role and case permissions.** Records and access shows the review's matrix by function and role. In Team views, staff Ask HIO searches only the viewer's assigned cases; the Director and Associate Director see everything.
-- **Demo data guard.** Real-looking SEVIS, passport, A-number, I-94, Social Security or card numbers, and real email addresses, are flagged as typed and cannot be sent, saved or imported (CSV and Excel imports are scanned too).
-- **Stale public data.** If a public source fails its refresh or ages past its cadence, the banner names it with its last good date. A source still waiting for its first run is not called stale.
+## Copyright and license
+© 2026 Narissara Khomkhai. All rights reserved. See LICENSE.txt.
