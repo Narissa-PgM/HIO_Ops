@@ -1,8 +1,30 @@
 # HIO Operations and Administration · work sample
 
-**The site opens with one choice.** Three cases are waiting, and the visitor picks which to open first. The day counts show why, and the next button is the brief. One of the cases is a student with two majors whose form shows one. The Program list, School file check, Nightly compare and Held forms pages (index.html#reg, #files, #match, #held) show how that is prevented, found and fixed. What it runs on (index.html#arch) shows the data architecture, its protection and its cost. Student pages (index.html?me=H3293&tab=forms) have guided forms for family, extensions and OPT dates: each answer is checked, and the finished form prints in the field order of HIO’s own form. My family shows one household with linked records. "See all the tools" opens the 39 working pages (index.html#exec).
+**The site opens with one choice.** Three cases are waiting, and the visitor picks which to open first. The day counts show why, and the next button is the brief. One of the cases is a student with two majors whose form shows one. The Program list, School file check, Nightly compare and Held forms pages (index.html#reg, #files, #match, #held) show how that is prevented, found and fixed. What it runs on (index.html#arch) shows the data architecture, its protection and its cost. Student pages (index.html?me=H3293&tab=forms) have guided forms for family, extensions and OPT dates: each answer is checked, and the finished form prints in the field order of HIO’s own form. My family shows one household with linked records. "See all the tools" opens the working pages (index.html#exec).
 
 Work sample by Narissara Khomkhai for the Harvard International Office **Associate Director of Operations & Administration** application (Requisition 004436SR).
+
+## December 31, 2026: what comes next
+
+- A closed case stays closed. A new year, term, date, form or employer opens a **new, linked case**. Reopening is only for correcting a mistake, and it asks for the reason.
+- Every closed case now says what comes next, by when, and who acts. The names behind each federal date carry a suggested next step, also in the Excel export.
+- *Looking ahead* shows what starts in each of the next 12 months, and three recommendations in order.
+- **The prediction:** how long finished cases of the same type took. Learned from cases opened to October 15, tested on 785 cases from October 16 to 31. No country, age, gender or School is used, and with fewer than 20 similar cases it gives no number.
+- The student page shows the filing date after an OPT case closes. Before, it said there was nothing to do.
+- OPT and STEM OPT sample students now start in 2025, because OPT needs a full academic year first.
+
+## December 31, 2026: case team, writing desk and deeper reports
+
+- *Case team* studies three hard cases with a rules reader, a numbers reader and a critic. They may disagree, a written rule can close an option, and two people sign. It follows hand-written rules in the browser. No AI service is used.
+- *Search the rules* looks by exact words and by meaning, with word families written by hand. The page tests itself with 45 questions and shows what it missed.
+- *Writing desk* has twelve hard messages in four tones, with urgency where it fits. The 33 case emails have the same choices, and the facts stay the same in every tone.
+- Each of the seven reports now opens with its answer, and adds the findings, the choices, the risks and what is not known. The PDF has 16 pages.
+
+## December 31, 2026: the Agent desk
+
+- Agent desk added: an agent does four jobs from start to finish inside the page, changes its plan when the facts change, checks its own drafts and stops for a yes. It follows written rules and calls no AI service.
+- Jobs: get the Approval desk ready, rescue messages that will miss their date, get ready for spring registration, write the weekly note. It prepares work for the Approval desk and never approves it.
+- The Agent desk runs 32 self-tests, all passed: each job after a yes, after a no, with look-only, with a tool that fails once, with a tool that stays broken, and after undo. It also refuses requests that belong to a person.
 
 ## December 29, 2026: the brief
 
@@ -53,7 +75,7 @@ The notes below describe the parts in detail and were written for the earlier la
 - Program and project management section: 12-month three-tranche portfolio, benefits register, program board, capacity/dependency rules, then the 90-day project charter, WBS, critical path, RAID log, change control, stakeholder cadence and closure
 - Newcomer services queue: nine sample records with intake owner, assigned advisor, stage, progress and next action; filters for unassigned, assigned, needs correction and past due
 - Each work-area popup has an operational view, Area progress and coordination: progress counted from completed deliverables and gate evidence (Record milestone completion), an automation flow with a human checkpoint, RACI and a delivery gate, plus a section-level milestone summary
-- Sample reports now print one per page: `?print=reports` builds seven scaled Letter pages with the synthetic-data label in each header; `HIO_Sample_Reports.pdf` is the regenerated seven-page version
+- Sample reports now print as Letter pages: `?print=reports` builds them with the synthetic-data label in each header; `HIO_Sample_Reports.pdf` is the PDF
 - Automation roadmap chart in Delivery: five builds over 12 weeks with cumulative hours saved to 120 a month
 - Modernization popup aligned to HUIT Enterprise Architecture/HEART, ITCRB/MYTP, security, accessibility, AI governance and vendor review
 - AI triage concept with RAG citations, public-content-only scope, human handoff and evaluation; no live case advice
