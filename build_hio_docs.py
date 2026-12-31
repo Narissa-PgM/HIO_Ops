@@ -144,7 +144,7 @@ def header(doc):
     r.bold = True
     p = doc.add_paragraph()
     p.paragraph_format.space_after = Pt(0)
-    r = p.add_run("Cambridge, MA · 617-852-9805 · sawatdee@me.com · linkedin.com/in/narissara · U.S. citizen · DSO/ARO eligible")
+    r = p.add_run("Cambridge, MA · 617-852-9805 · Narissa.K9@proton.me · linkedin.com/in/narissara · U.S. citizen · DSO/ARO eligible")
     r.font.size = Pt(8.5)
     r.font.color.rgb = MUTED
     set_cell_border(p, color="8E263E", sz="8")
@@ -286,7 +286,7 @@ r.bold = True
 r.font.size = Pt(10.5)
 p = doc.add_paragraph()
 p.paragraph_format.space_after = Pt(0)
-r = p.add_run("sawatdee@me.com · 617-852-9805")
+r = p.add_run("Narissa.K9@proton.me · 617-852-9805")
 r.font.size = Pt(9.5)
 r.font.color.rgb = MUTED
 
