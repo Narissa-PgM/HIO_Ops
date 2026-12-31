@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-31T18:53:44Z",
+ "generated": "2026-12-31T20:51:05Z",
  "seededByHand": true,
  "sources": {
   "hrcal": {
@@ -101,6 +101,24 @@
   }
  },
  "runs": [
+  {
+   "at": "2026-12-31T20:51:05Z",
+   "ok": [],
+   "failed": [],
+   "skipped": [
+    "huit",
+    "fedreg",
+    "hionews",
+    "hiostats",
+    "oira",
+    "hrcal",
+    "hiohours",
+    "acad",
+    "privsec",
+    "regs"
+   ],
+   "changed": []
+  },
   {
    "at": "2026-12-31T18:53:44Z",
    "ok": [],
@@ -1162,24 +1180,6 @@
   },
   {
    "at": "2026-12-16T16:50:46Z",
-   "ok": [],
-   "failed": [],
-   "skipped": [
-    "huit",
-    "fedreg",
-    "hionews",
-    "hiostats",
-    "oira",
-    "hrcal",
-    "hiohours",
-    "acad",
-    "privsec",
-    "regs"
-   ],
-   "changed": []
-  },
-  {
-   "at": "2026-12-16T16:50:18Z",
    "ok": [],
    "failed": [],
    "skipped": [
